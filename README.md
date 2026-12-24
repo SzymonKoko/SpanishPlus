@@ -86,6 +86,12 @@ See [AGENTS.md](AGENTS.md), [docs/WORKFLOW.md](docs/WORKFLOW.md), and the [PR te
 
 ```text
 .
+├── app/                      # Android app module (Kotlin + Jetpack Compose)
+│   └── src/
+│       ├── main/             # App code and resources
+│       ├── test/             # JVM unit tests
+│       └── androidTest/      # Emulator/device tests
+├── gradle/                   # Gradle wrapper and version catalog
 ├── .github/
 │   ├── ISSUE_TEMPLATE/
 │   └── PULL_REQUEST_TEMPLATE.md
@@ -93,15 +99,20 @@ See [AGENTS.md](AGENTS.md), [docs/WORKFLOW.md](docs/WORKFLOW.md), and the [PR te
 │   ├── PRODUCT_BRIEF.md
 │   ├── LEARNING_DESIGN.md
 │   ├── ARCHITECTURE.md
+│   ├── DEVELOPMENT.md        # Build, run, and test instructions
 │   ├── WORKFLOW.md
 │   └── backlog/              # Backlog index and issue references
+├── build.gradle.kts, settings.gradle.kts, gradle.properties
+├── gradlew, gradlew.bat
 ├── AGENTS.md
 └── README.md
 ```
 
 ## Current status
 
-This repository is at the project-planning/bootstrap stage. The initial nine medium-sized GitHub issues are live. Start with [Issue #1](https://github.com/SzymonKoko/SpanishPlus/issues/1) for the Android foundation; see the [backlog index](docs/backlog/README.md) for all workstreams.
+The Android foundation from [Issue #1](https://github.com/SzymonKoko/SpanishPlus/issues/1) is in place: the app opens offline and switches between home, learn, review, progress, and settings. The first four are placeholders. Settings stores one preference, the daily goal. There is no learning content yet; the [backlog index](docs/backlog/README.md) lists the next workstreams.
+
+To build and test the app, see [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
 
 ## Learning and design references
 

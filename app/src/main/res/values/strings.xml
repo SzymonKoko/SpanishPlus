@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The learner speaks Polish, so Polish is the default (and only) UI language. -->
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="pl">
+    <string name="app_name" translatable="false">SpanishPlus</string>
+
+    <string name="destination_home">Start</string>
+    <string name="destination_learn">Nauka</string>
+    <string name="destination_review">Powtórki</string>
+    <string name="destination_progress">Postępy</string>
+    <string name="destination_settings">Opcje</string>
+
+    <string name="home_title">Witaj w SpanishPlus</string>
+    <string name="home_placeholder">Tutaj pojawi się plan na dziś.</string>
+    <string name="learn_title">Lekcje</string>
+    <string name="learn_placeholder">Tutaj pojawią się krótkie lekcje hiszpańskiego.</string>
+    <string name="review_title">Materiał do powtórki</string>
+    <string name="review_placeholder">Tutaj pojawią się słowa i zwroty do powtórzenia.</string>
+    <string name="progress_title">Twoje postępy</string>
+    <string name="progress_placeholder">Tutaj pojawi się podsumowanie nauki.</string>
+
+    <string name="settings_title">Ustawienia</string>
+    <string name="settings_daily_goal">Dzienny cel nauki</string>
+    <string name="settings_daily_goal_minutes">%1$d min</string>
+</resources>

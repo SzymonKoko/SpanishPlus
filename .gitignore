@@ -8,3 +8,7 @@ build/
 Thumbs.db
 *.apk
 *.aab
+.kotlin/
+captures/
+*.jks
+*.keystore
