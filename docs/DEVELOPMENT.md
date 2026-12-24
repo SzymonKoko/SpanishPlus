@@ -1,0 +1,51 @@
+# Build and test
+
+## Requirements
+
+- JDK 17, with `JAVA_HOME` pointing to it.
+- Android SDK with platform `android-36` and build-tools `36.0.0`. Set `ANDROID_HOME`, or put `sdk.dir` in an untracked `local.properties`.
+- An emulator or device with Android 8.0 (API 26) or newer.
+
+The Gradle wrapper downloads Gradle itself. The first build needs a network connection for dependencies; the app never does.
+
+The commands below are for PowerShell. On macOS or Linux use `./gradlew`.
+
+## Build and check
+
+```powershell
+.\gradlew.bat :app:assembleDebug
+```
+
+```powershell
+.\gradlew.bat :app:testDebugUnitTest :app:lintDebug
+```
+
+The APK is written to `app/build/outputs/apk/debug/`. Reports are in `app/build/reports/`.
+
+## Install and test on an emulator
+
+Gradle installs on **every** attached device unless `ANDROID_SERIAL` is set. If a phone is also connected, select the emulator first (`adb devices` lists serials; `adb` is in `platform-tools` in the Android SDK):
+
+```powershell
+$env:ANDROID_SERIAL = "emulator-5554"
+```
+
+```powershell
+.\gradlew.bat :app:installDebug
+```
+
+```powershell
+.\gradlew.bat :app:connectedDebugAndroidTest
+```
+
+The connected tests uninstall the app when they finish, which also deletes its local data on that device.
+
+## Check offline behavior
+
+The instrumented tests assert that the app does not request `INTERNET`. To check by hand, turn on airplane mode, force-stop the app, open it again, and visit all five destinations:
+
+```powershell
+adb -s emulator-5554 shell cmd connectivity airplane-mode enable
+```
+
+Turn it off again with `disable`.
