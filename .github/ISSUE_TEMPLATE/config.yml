@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Product brief
+    url: https://github.com/SzymonKoko/SpanishPlus/blob/main/docs/PRODUCT_BRIEF.md
+    about: Read the product goals and MVP scope before proposing work.
