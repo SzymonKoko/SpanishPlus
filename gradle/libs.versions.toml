@@ -11,6 +11,8 @@ datastore = "1.3.0"
 lifecycle = "2.10.0"
 navigation = "2.9.8"
 coroutines = "1.10.2"
+# 1.9.x is the release line for Kotlin 2.2; newer ones are built for Kotlin 2.3+.
+serialization = "1.9.0"
 junit = "4.13.2"
 androidxJunit = "1.3.0"
 androidxTestRunner = "1.7.0"
@@ -35,7 +37,9 @@ androidx-junit = { module = "androidx.test.ext:junit", version.ref = "androidxJu
 androidx-test-runner = { module = "androidx.test:runner", version.ref = "androidxTestRunner" }
 junit = { module = "junit:junit", version.ref = "junit" }
 kotlinx-coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test", version.ref = "coroutines" }
+kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "serialization" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
 kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
+kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }

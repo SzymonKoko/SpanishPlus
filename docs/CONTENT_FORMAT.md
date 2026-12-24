@@ -1,0 +1,197 @@
+# Learning content: format and editorial rules
+
+Bundled content is a set of JSON files in `app/src/main/assets/content/`. The Kotlin models in `domain/content/` define the fields: a property without a default value is a required JSON field, and unknown fields are errors. `ContentLoader` reads the files and `ContentValidator` checks them, both in the unit tests and when the app loads the catalog.
+
+The files are read-only at runtime. Learner progress, review scheduling, and placement results refer to content by ID and are stored elsewhere.
+
+## Files
+
+`manifest.json` lists the topics and the content files:
+
+```json
+{
+  "schemaVersion": 1,
+  "spanishLocale": "es-ES",
+  "topics": [{ "id": "food", "titlePl": "Jedzenie i picie" }],
+  "files": ["introductions.json", "food.json"]
+}
+```
+
+The learning path follows the order of `files`, and then the order of `lessons` inside each file.
+
+Each content file has a `schemaVersion` and any of these lists. The starter pack uses one file per topic, but an item may refer to items in any file.
+
+| List | ID prefix | Holds |
+|---|---|---|
+| `lessons` | `lesson.` | A step of the path: `newItems` it introduces and `exercises` it uses |
+| `vocabulary` | `word.` | Single words |
+| `phrases` | `phrase.` | Fixed expressions. `…` marks a slot to fill in |
+| `sentences` | `sentence.` | Example sentences for words and grammar notes |
+| `grammarNotes` | `grammar.` | Short explanations in Polish, optionally with a table of forms |
+| `dialogues` | `dialogue.` | Lines with a speaker, Spanish text, and a translation |
+| `exercises` | `exercise.` | Common fields plus a typed `payload` |
+| `audioClips` | `audio.` | Bundled recordings |
+
+## Common rules
+
+- **IDs** are the prefix plus lower-case ASCII words joined with hyphens, such as `word.cafe`. Once released, an ID is never changed or reused, because saved progress refers to it. Fixing a typo in the text keeps the ID. A different meaning gets a new ID.
+- **Languages** are explicit in field names. `es` or a name ending in `Es` is Spanish; `pl` or a name ending in `Pl` is Polish. In exercises, `direction` or `choicesLanguage` states the language of the remaining text.
+- **`cefr`** is `pre-A1` or `A1`. It is an editorial estimate, not a certified rating.
+- **`topics`** holds one or more topic IDs from the manifest.
+- **`audio`** is required on every word, phrase, sentence, and dialogue line. Write `{ "type": "unavailable" }` when there is no recording.
+
+## Vocabulary and phrases
+
+```json
+{
+  "id": "word.agua",
+  "es": "agua",
+  "pl": "woda",
+  "partOfSpeech": "noun",
+  "gender": "feminine",
+  "article": "el",
+  "cefr": "pre-A1",
+  "topics": ["food"],
+  "examples": ["sentence.el-agua-esta-fria"],
+  "notePl": "Rodzaj żeński, ale w liczbie pojedynczej z „el”.",
+  "audio": { "type": "unavailable" }
+}
+```
+
+- `es` is the dictionary form without an article.
+- `partOfSpeech` is `noun`, `verb`, `adjective`, `adverb`, `pronoun`, `preposition`, `conjunction`, `numeral`, or `interrogative`.
+- Nouns need `gender` and `article`. The article is separate because it can differ from the gender, as in `el agua`.
+- `feminineEs` holds the feminine form of an adjective or of a noun for a person.
+- `regionalVariants` lists what people say elsewhere: `[{ "es": "jugo", "region": "latin-america" }]`, with an optional `notePl`.
+- Phrases have no part of speech. `register` is `informal` (tú), `formal` (usted), or `neutral` when omitted.
+
+## Exercises
+
+```json
+{
+  "id": "exercise.water-article-cloze",
+  "cefr": "A1",
+  "topics": ["food"],
+  "skill": "grammar",
+  "practises": ["word.agua", "grammar.articles"],
+  "explanationPl": "Shown after an attempt, in Polish.",
+  "payload": {
+    "type": "cloze",
+    "textEs": "___ agua está fría.",
+    "pl": "Woda jest zimna.",
+    "acceptedAnswers": ["El"]
+  }
+}
+```
+
+`skill` is `vocabulary`, `grammar`, `reading`, or `listening`. `practises` lists the words, phrases, grammar notes, and dialogues that an answer gives evidence about; a lesson must have introduced them by then.
+
+| Payload `type` | Fields | Meaning |
+|---|---|---|
+| `recall-card` | `itemId`, `direction` | Recall the other side of a word or phrase and self-assess |
+| `translation` | `direction`, `prompt`, `acceptedAnswers` | Type a translation |
+| `cloze` | `textEs`, `pl`, `acceptedAnswers`, optional `baseFormEs` | Fill the single `___` |
+| `matching` | `itemIds` (3 or more) | Match Spanish and Polish sides |
+| `sentence-ordering` | `sentenceId`, `tokens`, optional `alternativeOrders` | Rebuild a sentence |
+| `multiple-choice` | `promptPl`, optional `promptEs` and `dialogueId`, `choicesLanguage`, `choices` (3 or more), `correctIndex` | Pick one answer |
+
+- `direction` is `pl-to-es` or `es-to-pl`.
+- The first accepted answer is the one to show as correct. List every natural answer. Leave out variants that differ only in case or punctuation, because answer evaluation (issue #4) handles those.
+- `tokens` are stored in the correct order. The UI must shuffle them.
+- The UI should also shuffle `choices` and matching pairs.
+
+## Audio
+
+No recordings are bundled yet, so everything is marked `unavailable`. To add one, put the file under `assets/content/audio/`, describe it, and refer to it:
+
+```json
+"audioClips": [
+  {
+    "id": "audio.hola",
+    "file": "content/audio/hola.ogg",
+    "origin": "human-recording",
+    "attribution": "Speaker or voice, and where the clip comes from",
+    "license": "CC-BY-4.0"
+  }
+]
+```
+
+```json
+"audio": { "type": "bundled", "clipId": "audio.hola" }
+```
+
+- `origin` is `human-recording` or `synthetic`. Never label generated speech as a recording.
+- Add a clip only when its source and license are known and allow bundling. Attribution and license are required.
+- The clip must say exactly the text it is attached to, in the Spanish variety of the catalog.
+- On-device text-to-speech is a runtime fallback, not content. The item stays `unavailable`.
+
+## What validation checks
+
+`BundledCatalogTest` loads the real files and `ContentLoaderTest` breaks a small catalog on purpose. Run both with:
+
+```powershell
+.\gradlew.bat :app:testDebugUnitTest
+```
+
+A failure lists each problem with its kind and the file name or item ID:
+
+| Kind | Examples |
+|---|---|
+| `UNREADABLE_FILE` | Malformed JSON, missing file, unknown or missing field, unknown exercise type |
+| `UNSUPPORTED_SCHEMA_VERSION` | `schemaVersion` differs from the one the app reads |
+| `DUPLICATE_ID` | The same ID twice, in any files |
+| `BROKEN_REFERENCE` | An ID or topic that does not exist or is the wrong kind; an audio file that is not bundled |
+| `MISSING_TRANSLATION` | An absent or blank Polish field |
+| `INVALID_EXERCISE` | No accepted answers, no `___`, wrong `correctIndex`, tokens that do not form the sentence, ambiguous matching |
+| `INVALID_VALUE` | Bad ID format, noun without gender, article that does not fit, unpaired `¿?`, Polish letters in Spanish text, text that is not NFC-normalized, an item practised before it is introduced |
+
+If a file cannot be read, only file problems are reported; fix them first to see the rest. Validation cannot tell whether a sentence is correct or natural. That is a human review.
+
+## Extending the content
+
+- **New words or sentences:** add them to the topic file, list the words in a lesson's `newItems`, and add an exercise that practises them.
+- **New topic:** add it to `topics` in the manifest, create the file, and add its name to `files`. Update the expected topics in `BundledCatalogTest`.
+- **New level, part of speech, or region:** add the value to the enum in `ContentModels.kt`.
+- **New exercise type:** add a subclass of `ExercisePayload` with a `@SerialName`, its checks in `ContentValidator`, tests with broken input, and a row in the table above. Listening exercises (issue #6) can be added this way. An exercise with the `listening` skill is rejected unless everything it practises has bundled audio.
+- **New optional field:** add a property with a default value. The schema version stays the same.
+- **Incompatible change:** increase `SUPPORTED_SCHEMA_VERSION` and `schemaVersion` in all files together. Content ships inside the app, so old versions do not need to be read.
+
+## Editorial rules
+
+**Accuracy**
+- Prefer short sentences that people really say over sentences built to show a word.
+- Translate the meaning into natural Polish. Put a literal translation in `notePl` only when it helps.
+- Check gender, article, agreement, and verb forms against the [RAE dictionary](https://dle.rae.es/) or the [Diccionario panhispánico de dudas](https://www.rae.es/dpd/).
+- Explain what is surprising for a Polish speaker, such as a different gender, a false friend, or `por favor` versus `proszę`.
+- Wrong choices must be clearly wrong, not merely less common.
+
+**Regional variety**
+- Canonical text is the Spanish of Spain (`es-ES`), including `vosotros`. It is the variety a learner in Poland is most likely to meet when travelling.
+- When a common word differs in Latin America, add a `regionalVariants` entry. Name countries in the note only when the usage is well documented.
+- Translation exercises accept a well-known regional variant.
+
+**Accents and punctuation**
+- Always write accents, `ñ`, and the opening `¿` and `¡`.
+- Sentences and dialogue lines end with punctuation. Words and phrases have no final full stop.
+- Explain pairs that differ only by an accent when a learner meets them, such as `sí` and `si`.
+- Accepted answers keep their accents. Whether a missing accent is an error or a hint is decided by answer evaluation (issue #4).
+
+## Review status of the starter pack
+
+The Spanish and Polish text was written by an AI assistant (Claude) in December 2026 and reread by it item by item. The rule for `el agua` and the regional notes for `patata`, `ordenador`, `bolígrafo`, `coche`, `gafas`, `bocadillo`, and `¿Qué hora es?` were compared with web sources, mostly search summaries of RAE pages and language blogs. **No native speaker has reviewed it, and no spell checker was run.**
+
+A native or fluent speaker of Spanish from Spain should confirm these items first:
+
+| Item | Question |
+|---|---|
+| `sentence.somos-once` | Is `Somos once en clase` the usual wording? |
+| `sentence.trabajo-con-el-ordenador` | `con el ordenador`, or `con ordenador`? |
+| `sentence.el-zumo-esta-muy-bueno` | Is `está muy bueno` the best choice for a beginner? |
+| `phrase.mucho-gusto` | Is it common enough in Spain to teach before `encantado`? |
+| `phrase.para-mi` | Is `Para mí, un café` a good first way to order? |
+| `phrase.buenas-tardes` | Are the times given for the greetings right? |
+| `dialogue.at-the-cafe`, `dialogue.asking-for-the-toilet` | Do they sound natural, including `Aquí tiene` and `Está al fondo, a la derecha`? |
+| `regionalVariants` in all files | Are the countries named in the notes right? |
+| `alternativeOrders` in all files | Are the listed orders natural, and is any missing? |
+
+Update this section after such a review.

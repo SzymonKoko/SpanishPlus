@@ -1,0 +1,845 @@
+{
+  "schemaVersion": 1,
+  "lessons": [
+    {
+      "id": "lesson.verbs-regular",
+      "titlePl": "Czasowniki regularne",
+      "cefr": "A1",
+      "topics": ["verbs"],
+      "newItems": [
+        "word.hablar",
+        "word.comer",
+        "word.beber",
+        "word.vivir",
+        "word.trabajar",
+        "word.estudiar",
+        "grammar.present-regular"
+      ],
+      "exercises": [
+        "exercise.regular-verbs-match",
+        "exercise.trabajar-cloze",
+        "exercise.hablar-cloze",
+        "exercise.comer-cloze",
+        "exercise.live-in-warsaw-translate",
+        "exercise.vivir-form-choice",
+        "exercise.speak-a-little-order"
+      ]
+    },
+    {
+      "id": "lesson.verbs-ser-estar-tener",
+      "titlePl": "Być i mieć: „ser”, „estar”, „tener”",
+      "cefr": "A1",
+      "topics": ["verbs"],
+      "newItems": [
+        "word.ser",
+        "word.estar",
+        "word.tener",
+        "word.cansado",
+        "grammar.ser-or-estar",
+        "grammar.tener-present"
+      ],
+      "exercises": [
+        "exercise.ser-or-estar-profession-cloze",
+        "exercise.ser-or-estar-place-cloze",
+        "exercise.tired-choice",
+        "exercise.tener-cloze",
+        "exercise.two-brothers-translate",
+        "exercise.estar-recall"
+      ]
+    },
+    {
+      "id": "lesson.verbs-plans",
+      "titlePl": "Chcę, idę, robię",
+      "cefr": "A1",
+      "topics": ["verbs"],
+      "newItems": [
+        "word.querer",
+        "word.ir",
+        "word.hacer",
+        "word.necesitar",
+        "word.comprar",
+        "word.casa",
+        "word.trabajo",
+        "word.hoy",
+        "word.manana",
+        "grammar.querer-present",
+        "grammar.ir-present",
+        "dialogue.plans"
+      ],
+      "exercises": [
+        "exercise.plans-verbs-match",
+        "exercise.going-home-cloze",
+        "exercise.al-cloze",
+        "exercise.need-help-translate",
+        "exercise.ana-wants-order",
+        "exercise.to-work-order",
+        "exercise.plans-morning-choice",
+        "exercise.today-recall"
+      ]
+    }
+  ],
+  "vocabulary": [
+    {
+      "id": "word.hablar",
+      "es": "hablar",
+      "pl": "mówić, rozmawiać",
+      "partOfSpeech": "verb",
+      "cefr": "A1",
+      "topics": ["verbs"],
+      "examples": ["sentence.hablo-un-poco", "sentence.si-hablo-un-poco"],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "word.comer",
+      "es": "comer",
+      "pl": "jeść",
+      "partOfSpeech": "verb",
+      "cefr": "A1",
+      "topics": ["verbs"],
+      "examples": ["sentence.comemos-a-las-dos"],
+      "notePl": "W Hiszpanii „comer” często znaczy po prostu „jeść obiad”.",
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "word.beber",
+      "es": "beber",
+      "pl": "pić",
+      "partOfSpeech": "verb",
+      "cefr": "A1",
+      "topics": ["verbs"],
+      "examples": ["sentence.bebo-mucha-agua"],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "word.vivir",
+      "es": "vivir",
+      "pl": "mieszkać, żyć",
+      "partOfSpeech": "verb",
+      "cefr": "A1",
+      "topics": ["verbs"],
+      "examples": ["sentence.vivo-en-varsovia", "sentence.vivo-en-el-diecisiete"],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "word.trabajar",
+      "es": "trabajar",
+      "pl": "pracować",
+      "partOfSpeech": "verb",
+      "cefr": "A1",
+      "topics": ["verbs"],
+      "examples": ["sentence.trabajo-en-una-oficina", "sentence.trabajo-ocho-horas"],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "word.estudiar",
+      "es": "estudiar",
+      "pl": "uczyć się, studiować",
+      "partOfSpeech": "verb",
+      "cefr": "A1",
+      "topics": ["verbs"],
+      "examples": ["sentence.estudio-espanol"],
+      "notePl": "„Uczyć kogoś” to inny czasownik: „enseñar”.",
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "word.ser",
+      "es": "ser",
+      "pl": "być (kimś, jakimś, skądś)",
+      "partOfSpeech": "verb",
+      "cefr": "A1",
+      "topics": ["verbs"],
+      "examples": ["sentence.marta-es-profesora", "sentence.adam-es-polaco"],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "word.estar",
+      "es": "estar",
+      "pl": "być (gdzieś, w jakimś stanie)",
+      "partOfSpeech": "verb",
+      "cefr": "A1",
+      "topics": ["verbs"],
+      "examples": ["sentence.el-bano-esta-a-la-derecha", "sentence.estoy-cansado"],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "word.tener",
+      "es": "tener",
+      "pl": "mieć",
+      "partOfSpeech": "verb",
+      "cefr": "A1",
+      "topics": ["verbs"],
+      "examples": ["sentence.tengo-dos-hermanos", "sentence.tienes-un-boligrafo"],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "word.querer",
+      "es": "querer",
+      "pl": "chcieć",
+      "partOfSpeech": "verb",
+      "cefr": "A1",
+      "topics": ["verbs"],
+      "examples": ["sentence.quiero-un-cafe", "sentence.ana-quiere-comprar"],
+      "notePl": "Z „a” i osobą znaczy „kochać”: „te quiero” to „kocham cię”.",
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "word.ir",
+      "es": "ir",
+      "pl": "iść, jechać",
+      "partOfSpeech": "verb",
+      "cefr": "A1",
+      "topics": ["verbs"],
+      "examples": ["sentence.vamos-a-casa", "sentence.voy-al-trabajo"],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "word.hacer",
+      "es": "hacer",
+      "pl": "robić",
+      "partOfSpeech": "verb",
+      "cefr": "A1",
+      "topics": ["verbs"],
+      "examples": ["sentence.que-haces-hoy"],
+      "notePl": "Forma dla „yo” jest nieregularna: „hago”.",
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "word.necesitar",
+      "es": "necesitar",
+      "pl": "potrzebować",
+      "partOfSpeech": "verb",
+      "cefr": "A1",
+      "topics": ["verbs"],
+      "examples": ["sentence.necesito-ayuda"],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "word.comprar",
+      "es": "comprar",
+      "pl": "kupować",
+      "partOfSpeech": "verb",
+      "cefr": "A1",
+      "topics": ["verbs"],
+      "examples": ["sentence.compro-pan", "sentence.ana-quiere-comprar"],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "word.cansado",
+      "es": "cansado",
+      "pl": "zmęczony",
+      "partOfSpeech": "adjective",
+      "feminineEs": "cansada",
+      "cefr": "A1",
+      "topics": ["verbs"],
+      "examples": ["sentence.estoy-cansado"],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "word.casa",
+      "es": "casa",
+      "pl": "dom",
+      "partOfSpeech": "noun",
+      "gender": "feminine",
+      "article": "la",
+      "cefr": "pre-A1",
+      "topics": ["verbs"],
+      "examples": ["sentence.vamos-a-casa", "sentence.mi-casa-es-pequena"],
+      "notePl": "Często o miejscu, w którym się mieszka, także o mieszkaniu. „Do domu” to „a casa”, bez rodzajnika.",
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "word.trabajo",
+      "es": "trabajo",
+      "pl": "praca",
+      "partOfSpeech": "noun",
+      "gender": "masculine",
+      "article": "el",
+      "cefr": "A1",
+      "topics": ["verbs"],
+      "examples": ["sentence.voy-al-trabajo"],
+      "notePl": "„Trabajo” to także „pracuję” – forma czasownika „trabajar”.",
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "word.hoy",
+      "es": "hoy",
+      "pl": "dzisiaj",
+      "partOfSpeech": "adverb",
+      "cefr": "pre-A1",
+      "topics": ["verbs"],
+      "examples": ["sentence.que-haces-hoy"],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "word.manana",
+      "es": "mañana",
+      "pl": "jutro",
+      "partOfSpeech": "adverb",
+      "cefr": "pre-A1",
+      "topics": ["verbs"],
+      "examples": ["sentence.manana-trabajo"],
+      "notePl": "Rzeczownik „la mañana” znaczy „poranek”, a „por la mañana” – „rano”.",
+      "audio": { "type": "unavailable" }
+    }
+  ],
+  "phrases": [],
+  "sentences": [
+    {
+      "id": "sentence.hablo-un-poco",
+      "es": "Hablo un poco de español.",
+      "pl": "Mówię trochę po hiszpańsku.",
+      "cefr": "A1",
+      "topics": ["verbs"],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "sentence.ana-habla",
+      "es": "Ana habla español y polaco.",
+      "pl": "Ana mówi po hiszpańsku i po polsku.",
+      "cefr": "A1",
+      "topics": ["verbs"],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "sentence.comemos-a-las-dos",
+      "es": "Comemos a las dos.",
+      "pl": "Jemy obiad o drugiej.",
+      "cefr": "A1",
+      "topics": ["verbs"],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "sentence.bebo-mucha-agua",
+      "es": "Bebo mucha agua.",
+      "pl": "Piję dużo wody.",
+      "cefr": "A1",
+      "topics": ["verbs"],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "sentence.vivo-en-varsovia",
+      "es": "Vivo en Varsovia.",
+      "pl": "Mieszkam w Warszawie.",
+      "cefr": "A1",
+      "topics": ["verbs"],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "sentence.trabajo-en-una-oficina",
+      "es": "Trabajo en una oficina.",
+      "pl": "Pracuję w biurze.",
+      "cefr": "A1",
+      "topics": ["verbs"],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "sentence.estoy-cansado",
+      "es": "Estoy cansado.",
+      "pl": "Jestem zmęczony.",
+      "cefr": "A1",
+      "topics": ["verbs"],
+      "notePl": "Kobieta powie „estoy cansada”.",
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "sentence.tengo-dos-hermanos",
+      "es": "Tengo dos hermanos.",
+      "pl": "Mam dwóch braci.",
+      "cefr": "A1",
+      "topics": ["verbs"],
+      "notePl": "Może też znaczyć „mam dwoje rodzeństwa”, bo „hermanos” obejmuje braci i siostry.",
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "sentence.vamos-a-casa",
+      "es": "Vamos a casa.",
+      "pl": "Idziemy do domu.",
+      "cefr": "A1",
+      "topics": ["verbs"],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "sentence.voy-al-trabajo",
+      "es": "Voy al trabajo en metro.",
+      "pl": "Jadę do pracy metrem.",
+      "cefr": "A1",
+      "topics": ["verbs"],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "sentence.que-haces-hoy",
+      "es": "¿Qué haces hoy?",
+      "pl": "Co dziś robisz?",
+      "cefr": "A1",
+      "topics": ["verbs"],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "sentence.manana-trabajo",
+      "es": "Mañana trabajo.",
+      "pl": "Jutro pracuję.",
+      "cefr": "A1",
+      "topics": ["verbs"],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "sentence.necesito-ayuda",
+      "es": "Necesito ayuda.",
+      "pl": "Potrzebuję pomocy.",
+      "cefr": "A1",
+      "topics": ["verbs"],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "sentence.ana-quiere-comprar",
+      "es": "Ana quiere comprar un libro.",
+      "pl": "Ana chce kupić książkę.",
+      "cefr": "A1",
+      "topics": ["verbs"],
+      "audio": { "type": "unavailable" }
+    }
+  ],
+  "grammarNotes": [
+    {
+      "id": "grammar.present-regular",
+      "titlePl": "Czas teraźniejszy: czasowniki na „-ar”, „-er”, „-ir”",
+      "bodyPl": "Od bezokolicznika odetnij „-ar”, „-er” lub „-ir” i dodaj końcówkę osoby. Czasowniki na „-er” i „-ir” różnią się tylko w formach dla „nosotros” i „vosotros”. W tabeli stoją kolejno: „hablar”, „comer” i „vivir”.",
+      "table": [
+        { "label": "yo", "es": "hablo, como, vivo", "pl": "mówię, jem, mieszkam" },
+        { "label": "tú", "es": "hablas, comes, vives", "pl": "mówisz, jesz, mieszkasz" },
+        { "label": "él, ella, usted", "es": "habla, come, vive", "pl": "mówi, je, mieszka" },
+        {
+          "label": "nosotros, nosotras",
+          "es": "hablamos, comemos, vivimos",
+          "pl": "mówimy, jemy, mieszkamy"
+        },
+        {
+          "label": "vosotros, vosotras",
+          "es": "habláis, coméis, vivís",
+          "pl": "mówicie, jecie, mieszkacie"
+        },
+        {
+          "label": "ellos, ellas, ustedes",
+          "es": "hablan, comen, viven",
+          "pl": "mówią, jedzą, mieszkają"
+        }
+      ],
+      "cefr": "A1",
+      "topics": ["verbs"],
+      "examples": [
+        "sentence.hablo-un-poco",
+        "sentence.ana-habla",
+        "sentence.comemos-a-las-dos",
+        "sentence.vivo-en-varsovia"
+      ]
+    },
+    {
+      "id": "grammar.ser-or-estar",
+      "titlePl": "„Ser” czy „estar”?",
+      "bodyPl": "Oba czasowniki znaczą „być”. „Ser” mówi, kim lub jaki ktoś jest i skąd pochodzi: „Marta es profesora”. „Estar” mówi, gdzie coś lub ktoś się znajduje i w jakim jest stanie: „El baño está a la derecha”, „Estoy cansado”. Uwaga: miejsce wydarzenia podaje się czasownikiem „ser”: „La clase es aquí”.",
+      "table": [
+        { "label": "yo", "es": "estoy", "pl": "jestem" },
+        { "label": "tú", "es": "estás", "pl": "jesteś" },
+        { "label": "él, ella, usted", "es": "está", "pl": "jest" },
+        { "label": "nosotros, nosotras", "es": "estamos", "pl": "jesteśmy" },
+        { "label": "vosotros, vosotras", "es": "estáis", "pl": "jesteście" },
+        { "label": "ellos, ellas, ustedes", "es": "están", "pl": "są" }
+      ],
+      "cefr": "A1",
+      "topics": ["verbs"],
+      "examples": [
+        "sentence.marta-es-profesora",
+        "sentence.el-bano-esta-a-la-derecha",
+        "sentence.estoy-cansado"
+      ]
+    },
+    {
+      "id": "grammar.tener-present",
+      "titlePl": "Odmiana „tener”",
+      "bodyPl": "„Tener” znaczy „mieć”. Forma dla „yo” to „tengo”, a w większości pozostałych form „e” zmienia się w „ie”: „tienes”, „tiene”, „tienen”. Używa się go też tam, gdzie po polsku mówimy „jestem”: „tengo hambre” – „jestem głodny”.",
+      "table": [
+        { "label": "yo", "es": "tengo", "pl": "mam" },
+        { "label": "tú", "es": "tienes", "pl": "masz" },
+        { "label": "él, ella, usted", "es": "tiene", "pl": "ma" },
+        { "label": "nosotros, nosotras", "es": "tenemos", "pl": "mamy" },
+        { "label": "vosotros, vosotras", "es": "tenéis", "pl": "macie" },
+        { "label": "ellos, ellas, ustedes", "es": "tienen", "pl": "mają" }
+      ],
+      "cefr": "A1",
+      "topics": ["verbs"],
+      "examples": [
+        "sentence.tengo-dos-hermanos",
+        "sentence.tienes-un-boligrafo",
+        "phrase.tengo-hambre"
+      ]
+    },
+    {
+      "id": "grammar.querer-present",
+      "titlePl": "Odmiana „querer”",
+      "bodyPl": "W formach, w których akcent pada na rdzeń, „e” zmienia się w „ie”: „quiero”, „quieres”. Formy dla „nosotros” i „vosotros” zostają bez zmiany. Po „querer” może stać rzeczownik („quiero un café”) albo bezokolicznik („quiero comprar”).",
+      "table": [
+        { "label": "yo", "es": "quiero", "pl": "chcę" },
+        { "label": "tú", "es": "quieres", "pl": "chcesz" },
+        { "label": "él, ella, usted", "es": "quiere", "pl": "chce" },
+        { "label": "nosotros, nosotras", "es": "queremos", "pl": "chcemy" },
+        { "label": "vosotros, vosotras", "es": "queréis", "pl": "chcecie" },
+        { "label": "ellos, ellas, ustedes", "es": "quieren", "pl": "chcą" }
+      ],
+      "cefr": "A1",
+      "topics": ["verbs"],
+      "examples": ["sentence.quiero-un-cafe", "sentence.ana-quiere-comprar"]
+    },
+    {
+      "id": "grammar.ir-present",
+      "titlePl": "Odmiana „ir” i przyimek „a”",
+      "bodyPl": "„Ir” jest nieregularny. Cel podaje się przyimkiem „a”: „voy a Madrid”. „A” i „el” zlewają się w „al”: „voy al trabajo”. Z „la” nic się nie zmienia: „voy a la oficina”.",
+      "table": [
+        { "label": "yo", "es": "voy", "pl": "idę" },
+        { "label": "tú", "es": "vas", "pl": "idziesz" },
+        { "label": "él, ella, usted", "es": "va", "pl": "idzie" },
+        { "label": "nosotros, nosotras", "es": "vamos", "pl": "idziemy" },
+        { "label": "vosotros, vosotras", "es": "vais", "pl": "idziecie" },
+        { "label": "ellos, ellas, ustedes", "es": "van", "pl": "idą" }
+      ],
+      "cefr": "A1",
+      "topics": ["verbs"],
+      "examples": ["sentence.vamos-a-casa", "sentence.voy-al-trabajo"]
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "dialogue.plans",
+      "titlePl": "Plany na jutro",
+      "situationPl": "Luis pyta Martę, co robi jutro.",
+      "cefr": "A1",
+      "topics": ["verbs"],
+      "lines": [
+        {
+          "speaker": "Luis",
+          "es": "¿Qué haces mañana?",
+          "pl": "Co jutro robisz?",
+          "audio": { "type": "unavailable" }
+        },
+        {
+          "speaker": "Marta",
+          "es": "Por la mañana trabajo y por la tarde voy a casa de Ana.",
+          "pl": "Rano pracuję, a po południu idę do Any.",
+          "audio": { "type": "unavailable" }
+        },
+        {
+          "speaker": "Luis",
+          "es": "¿Dónde vive Ana?",
+          "pl": "Gdzie mieszka Ana?",
+          "audio": { "type": "unavailable" }
+        },
+        {
+          "speaker": "Marta",
+          "es": "Vive en el centro. ¿Quieres venir?",
+          "pl": "Mieszka w centrum. Chcesz iść ze mną?",
+          "audio": { "type": "unavailable" }
+        },
+        {
+          "speaker": "Luis",
+          "es": "¡Sí, claro!",
+          "pl": "Tak, jasne!",
+          "audio": { "type": "unavailable" }
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "id": "exercise.regular-verbs-match",
+      "cefr": "pre-A1",
+      "topics": ["verbs"],
+      "skill": "vocabulary",
+      "practises": [
+        "word.hablar",
+        "word.comer",
+        "word.beber",
+        "word.vivir",
+        "word.trabajar",
+        "word.estudiar"
+      ],
+      "payload": {
+        "type": "matching",
+        "itemIds": [
+          "word.hablar",
+          "word.comer",
+          "word.beber",
+          "word.vivir",
+          "word.trabajar",
+          "word.estudiar"
+        ]
+      }
+    },
+    {
+      "id": "exercise.trabajar-cloze",
+      "cefr": "A1",
+      "topics": ["verbs"],
+      "skill": "grammar",
+      "practises": ["word.trabajar", "grammar.present-regular"],
+      "explanationPl": "Forma dla „yo” kończy się na „-o” we wszystkich trzech grupach czasowników regularnych.",
+      "payload": {
+        "type": "cloze",
+        "textEs": "Yo ___ en una oficina.",
+        "pl": "Pracuję w biurze.",
+        "acceptedAnswers": ["trabajo"],
+        "baseFormEs": "trabajar"
+      }
+    },
+    {
+      "id": "exercise.hablar-cloze",
+      "cefr": "A1",
+      "topics": ["verbs"],
+      "skill": "grammar",
+      "practises": ["word.hablar", "grammar.present-regular"],
+      "explanationPl": "Czasowniki na „-ar” mają dla „él” i „ella” końcówkę „-a”.",
+      "payload": {
+        "type": "cloze",
+        "textEs": "Ana ___ español y polaco.",
+        "pl": "Ana mówi po hiszpańsku i po polsku.",
+        "acceptedAnswers": ["habla"],
+        "baseFormEs": "hablar"
+      }
+    },
+    {
+      "id": "exercise.comer-cloze",
+      "cefr": "A1",
+      "topics": ["verbs"],
+      "skill": "grammar",
+      "practises": ["word.comer", "grammar.present-regular"],
+      "explanationPl": "Czasowniki na „-er” mają dla „nosotros” końcówkę „-emos”.",
+      "payload": {
+        "type": "cloze",
+        "textEs": "Nosotros ___ a las dos.",
+        "pl": "Jemy obiad o drugiej.",
+        "acceptedAnswers": ["comemos"],
+        "baseFormEs": "comer"
+      }
+    },
+    {
+      "id": "exercise.live-in-warsaw-translate",
+      "cefr": "A1",
+      "topics": ["verbs"],
+      "skill": "vocabulary",
+      "practises": ["word.vivir"],
+      "payload": {
+        "type": "translation",
+        "direction": "pl-to-es",
+        "prompt": "Mieszkam w Warszawie.",
+        "acceptedAnswers": ["Vivo en Varsovia.", "Yo vivo en Varsovia."]
+      }
+    },
+    {
+      "id": "exercise.vivir-form-choice",
+      "cefr": "A1",
+      "topics": ["verbs"],
+      "skill": "grammar",
+      "practises": ["word.vivir", "grammar.present-regular"],
+      "explanationPl": "Forma dla „tú” kończy się na „-s”.",
+      "payload": {
+        "type": "multiple-choice",
+        "promptPl": "Która forma znaczy „mieszkasz”?",
+        "choicesLanguage": "es",
+        "choices": ["vivo", "vives", "vive", "viven"],
+        "correctIndex": 1
+      }
+    },
+    {
+      "id": "exercise.speak-a-little-order",
+      "cefr": "A1",
+      "topics": ["verbs"],
+      "skill": "grammar",
+      "practises": ["word.hablar"],
+      "payload": {
+        "type": "sentence-ordering",
+        "sentenceId": "sentence.hablo-un-poco",
+        "tokens": ["hablo", "un", "poco", "de", "español"]
+      }
+    },
+    {
+      "id": "exercise.ser-or-estar-profession-cloze",
+      "cefr": "A1",
+      "topics": ["verbs"],
+      "skill": "grammar",
+      "practises": ["word.ser", "grammar.ser-or-estar"],
+      "explanationPl": "Zawód mówi, kim ktoś jest, więc używa się „ser”.",
+      "payload": {
+        "type": "cloze",
+        "textEs": "Marta ___ profesora.",
+        "pl": "Marta jest nauczycielką.",
+        "acceptedAnswers": ["es"]
+      }
+    },
+    {
+      "id": "exercise.ser-or-estar-place-cloze",
+      "cefr": "A1",
+      "topics": ["verbs"],
+      "skill": "grammar",
+      "practises": ["word.estar", "grammar.ser-or-estar"],
+      "explanationPl": "Położenie rzeczy podaje się czasownikiem „estar”. Bez akcentu „esta” znaczy „ta”.",
+      "payload": {
+        "type": "cloze",
+        "textEs": "El baño ___ a la derecha.",
+        "pl": "Toaleta jest po prawej stronie.",
+        "acceptedAnswers": ["está"]
+      }
+    },
+    {
+      "id": "exercise.tired-choice",
+      "cefr": "A1",
+      "topics": ["verbs"],
+      "skill": "grammar",
+      "practises": ["word.cansado", "word.estar", "grammar.ser-or-estar"],
+      "explanationPl": "Zmęczenie to stan, więc używa się „estar”. „Soy cansado” znaczyłoby „jestem męczący”.",
+      "payload": {
+        "type": "multiple-choice",
+        "promptPl": "Adam jest zmęczony. Co powie?",
+        "choicesLanguage": "es",
+        "choices": ["Soy cansado.", "Tengo cansado.", "Estoy cansado."],
+        "correctIndex": 2
+      }
+    },
+    {
+      "id": "exercise.tener-cloze",
+      "cefr": "A1",
+      "topics": ["verbs"],
+      "skill": "grammar",
+      "practises": ["word.tener", "grammar.tener-present"],
+      "explanationPl": "W formie dla „tú” „e” zmienia się w „ie”: „tienes”.",
+      "payload": {
+        "type": "cloze",
+        "textEs": "¿___ un bolígrafo?",
+        "pl": "Masz długopis?",
+        "acceptedAnswers": ["Tienes"],
+        "baseFormEs": "tener"
+      }
+    },
+    {
+      "id": "exercise.two-brothers-translate",
+      "cefr": "A1",
+      "topics": ["verbs"],
+      "skill": "vocabulary",
+      "practises": ["word.tener", "word.dos"],
+      "payload": {
+        "type": "translation",
+        "direction": "pl-to-es",
+        "prompt": "Mam dwóch braci.",
+        "acceptedAnswers": ["Tengo dos hermanos.", "Yo tengo dos hermanos."]
+      }
+    },
+    {
+      "id": "exercise.estar-recall",
+      "cefr": "pre-A1",
+      "topics": ["verbs"],
+      "skill": "vocabulary",
+      "practises": ["word.estar"],
+      "payload": { "type": "recall-card", "itemId": "word.estar", "direction": "es-to-pl" }
+    },
+    {
+      "id": "exercise.plans-verbs-match",
+      "cefr": "pre-A1",
+      "topics": ["verbs"],
+      "skill": "vocabulary",
+      "practises": ["word.querer", "word.ir", "word.hacer", "word.necesitar", "word.comprar"],
+      "payload": {
+        "type": "matching",
+        "itemIds": ["word.querer", "word.ir", "word.hacer", "word.necesitar", "word.comprar"]
+      }
+    },
+    {
+      "id": "exercise.going-home-cloze",
+      "cefr": "A1",
+      "topics": ["verbs"],
+      "skill": "grammar",
+      "practises": ["word.ir", "grammar.ir-present", "word.casa"],
+      "explanationPl": "Dla „nosotros” forma „ir” to „vamos”.",
+      "payload": {
+        "type": "cloze",
+        "textEs": "Nosotros ___ a casa.",
+        "pl": "Idziemy do domu.",
+        "acceptedAnswers": ["vamos"],
+        "baseFormEs": "ir"
+      }
+    },
+    {
+      "id": "exercise.al-cloze",
+      "cefr": "A1",
+      "topics": ["verbs"],
+      "skill": "grammar",
+      "practises": ["grammar.ir-present", "word.trabajo"],
+      "explanationPl": "„A” i „el” zlewają się w jedno słowo: „al”.",
+      "payload": {
+        "type": "cloze",
+        "textEs": "Voy ___ trabajo en metro.",
+        "pl": "Jadę do pracy metrem.",
+        "acceptedAnswers": ["al"]
+      }
+    },
+    {
+      "id": "exercise.need-help-translate",
+      "cefr": "A1",
+      "topics": ["verbs"],
+      "skill": "vocabulary",
+      "practises": ["word.necesitar"],
+      "explanationPl": "Po „necesitar” rzeczownik stoi bez przyimka: „necesito ayuda”.",
+      "payload": {
+        "type": "translation",
+        "direction": "pl-to-es",
+        "prompt": "Potrzebuję pomocy.",
+        "acceptedAnswers": ["Necesito ayuda.", "Yo necesito ayuda."]
+      }
+    },
+    {
+      "id": "exercise.ana-wants-order",
+      "cefr": "A1",
+      "topics": ["verbs"],
+      "skill": "grammar",
+      "practises": ["word.querer", "word.comprar", "grammar.querer-present"],
+      "explanationPl": "Po „querer” drugi czasownik stoi w bezokoliczniku.",
+      "payload": {
+        "type": "sentence-ordering",
+        "sentenceId": "sentence.ana-quiere-comprar",
+        "tokens": ["Ana", "quiere", "comprar", "un", "libro"]
+      }
+    },
+    {
+      "id": "exercise.to-work-order",
+      "cefr": "A1",
+      "topics": ["verbs"],
+      "skill": "grammar",
+      "practises": ["word.ir", "word.trabajo", "grammar.ir-present"],
+      "payload": {
+        "type": "sentence-ordering",
+        "sentenceId": "sentence.voy-al-trabajo",
+        "tokens": ["voy", "al", "trabajo", "en", "metro"],
+        "alternativeOrders": [["voy", "en", "metro", "al", "trabajo"]]
+      }
+    },
+    {
+      "id": "exercise.plans-morning-choice",
+      "cefr": "A1",
+      "topics": ["verbs"],
+      "skill": "reading",
+      "practises": ["dialogue.plans", "word.manana"],
+      "explanationPl": "Marta mówi: „Por la mañana trabajo”. Do Any idzie dopiero „por la tarde”, czyli po południu.",
+      "payload": {
+        "type": "multiple-choice",
+        "promptPl": "Co Marta robi jutro rano?",
+        "dialogueId": "dialogue.plans",
+        "choicesLanguage": "pl",
+        "choices": ["Pracuje", "Idzie do Any", "Robi zakupy"],
+        "correctIndex": 0
+      }
+    },
+    {
+      "id": "exercise.today-recall",
+      "cefr": "pre-A1",
+      "topics": ["verbs"],
+      "skill": "vocabulary",
+      "practises": ["word.hoy"],
+      "payload": { "type": "recall-card", "itemId": "word.hoy", "direction": "pl-to-es" }
+    }
+  ]
+}

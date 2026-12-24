@@ -16,9 +16,9 @@ The app is one Gradle module, `:app`, with packages under `io.github.szymonkoko.
 | Location | Holds | May depend on |
 |---|---|---|
 | `ui/` | Compose screens (one package per destination), view models, navigation, theme, shared components | `domain` |
-| `domain/` | Plain Kotlin models, rules, and repository interfaces | Kotlin and coroutines only, no Android or AndroidX |
+| `domain/` | Plain Kotlin models, rules, and repository interfaces | Kotlin, coroutines, and `kotlinx.serialization` annotations only, no Android or AndroidX |
 | `data/preferences/` | DataStore implementation of the preferences repository | `domain`, Android |
-| `data/content/` (added in issue #2) | Read-only loading and validation of bundled JSON from `app/src/main/assets/` | `domain`, Android |
+| `data/content/` | Read-only loading and validation of bundled JSON from `app/src/main/assets/content/` | `domain`, Android |
 
 `SpanishPlusApplication` creates the `data` implementations and `MainActivity` passes them to the UI as `domain` interfaces. They are the only classes that know both sides. Compose UI never opens assets or DataStore directly.
 
@@ -29,9 +29,13 @@ These boundaries are a convention checked in review, not enforced by the build. 
 | Decision | Reason |
 |---|---|
 | Single module | One small app and one developer; packages give enough separation for now. |
-| Manual constructor wiring, no DI framework | There is one dependency to provide. Reconsider if wiring becomes repetitive. |
+| Manual constructor wiring, no DI framework | There are two dependencies to provide. Reconsider if wiring becomes repetitive. |
 | Navigation Compose with string routes | The five top-level destinations take no arguments. Use typed routes once a destination needs arguments. |
 | DataStore Preferences for settings, no Room | Only the daily goal is stored. Issue #5 decides how review state and history are stored. |
+| `kotlinx.serialization` for JSON | It is Kotlin-only and generates typed readers at compile time. Its version must fit the Kotlin version. |
+| Content models in `domain` carry serialization annotations | The JSON fields and the model are the same thing here; separate classes would only duplicate them. |
+| The whole catalog is loaded and validated at once, then kept in memory | It is about 150 KB. Reconsider if loading becomes noticeable. |
+| Validation is a unit test, not a separate Gradle task | It runs with the existing checks. The asset files are declared as test inputs, so a JSON-only change runs it again. |
 | No `INTERNET` permission | The platform then blocks network access. An instrumented test fails if a dependency adds the permission. |
 | `allowBackup="false"` | Learner data is not copied to a cloud backup. The cost is that uninstalling the app or losing the phone loses progress. |
 | Polish as the default string resources | The learner speaks Polish; there is no other UI language yet. |
@@ -49,6 +53,8 @@ These boundaries are a convention checked in review, not enforced by the build. 
 **Learner state** is user-specific and mutable. It includes placement results, completed activities, review scheduling data, daily goals, settings, achievements, and history. It must not be stored by rewriting JSON files in the app assets directory.
 
 ## JSON content principles
+
+[CONTENT_FORMAT.md](CONTENT_FORMAT.md) describes the fields, the checks, and the editorial rules. The principles behind them:
 
 - Stable IDs for every content item.
 - Explicit schema/version field for each content file or catalog.

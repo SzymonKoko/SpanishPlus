@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "spanishLocale": "es-ES",
+  "topics": [
+    { "id": "introductions", "titlePl": "Przedstawianie się" },
+    { "id": "numbers", "titlePl": "Liczby" },
+    { "id": "verbs", "titlePl": "Podstawowe czasowniki" },
+    { "id": "food", "titlePl": "Jedzenie i picie" },
+    { "id": "objects", "titlePl": "Przedmioty codziennego użytku" },
+    { "id": "questions", "titlePl": "Podstawowe pytania" }
+  ],
+  "files": [
+    "introductions.json",
+    "numbers.json",
+    "verbs.json",
+    "food.json",
+    "objects.json",
+    "questions.json"
+  ]
+}
