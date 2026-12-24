@@ -94,14 +94,14 @@ See [AGENTS.md](AGENTS.md), [docs/WORKFLOW.md](docs/WORKFLOW.md), and the [PR te
 │   ├── LEARNING_DESIGN.md
 │   ├── ARCHITECTURE.md
 │   ├── WORKFLOW.md
-│   └── backlog/              # Draft issue bodies, not yet published GitHub issues
+│   └── backlog/              # Backlog index and issue references
 ├── AGENTS.md
 └── README.md
 ```
 
 ## Current status
 
-This repository is at the project-planning/bootstrap stage. The documents in `docs/backlog/` are draft issue descriptions that can be copied into GitHub Issues. They are **not** live GitHub issues yet.
+This repository is at the project-planning/bootstrap stage. The initial nine medium-sized GitHub issues are live. Start with [Issue #1](https://github.com/SzymonKoko/SpanishPlus/issues/1) for the Android foundation; see the [backlog index](docs/backlog/README.md) for all workstreams.
 
 ## Learning and design references
 
