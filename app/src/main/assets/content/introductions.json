@@ -1,0 +1,746 @@
+{
+  "schemaVersion": 1,
+  "lessons": [
+    {
+      "id": "lesson.introductions-greetings",
+      "titlePl": "Powitania i imię",
+      "cefr": "pre-A1",
+      "topics": ["introductions"],
+      "newItems": [
+        "phrase.hola",
+        "phrase.buenos-dias",
+        "phrase.buenas-tardes",
+        "phrase.buenas-noches",
+        "phrase.como-te-llamas",
+        "phrase.me-llamo",
+        "phrase.mucho-gusto",
+        "word.nombre"
+      ],
+      "exercises": [
+        "exercise.greetings-match",
+        "exercise.greeting-morning-choice",
+        "exercise.name-cloze",
+        "exercise.name-question-translate",
+        "exercise.nice-to-meet-you-recall"
+      ]
+    },
+    {
+      "id": "lesson.introductions-about-me",
+      "titlePl": "Kim jestem i skąd pochodzę",
+      "cefr": "pre-A1",
+      "topics": ["introductions"],
+      "newItems": [
+        "phrase.como-estas",
+        "phrase.muy-bien-gracias",
+        "phrase.y-tu",
+        "phrase.de-donde-eres",
+        "phrase.soy-de",
+        "word.amigo",
+        "word.profesor",
+        "word.polaco",
+        "word.espanol",
+        "grammar.ser-present",
+        "dialogue.first-meeting"
+      ],
+      "exercises": [
+        "exercise.how-are-you-translate",
+        "exercise.about-me-match",
+        "exercise.where-from-choice",
+        "exercise.from-poland-translate",
+        "exercise.ser-singular-cloze",
+        "exercise.ser-plural-cloze",
+        "exercise.friend-madrid-order",
+        "exercise.first-meeting-ana-choice"
+      ]
+    },
+    {
+      "id": "lesson.introductions-courtesy",
+      "titlePl": "Grzeczne zwroty i pożegnania",
+      "cefr": "pre-A1",
+      "topics": ["introductions"],
+      "newItems": [
+        "phrase.por-favor",
+        "phrase.gracias",
+        "phrase.de-nada",
+        "phrase.perdon",
+        "word.usted",
+        "phrase.como-se-llama",
+        "phrase.adios",
+        "phrase.hasta-luego"
+      ],
+      "exercises": [
+        "exercise.courtesy-match",
+        "exercise.thanks-reply-choice",
+        "exercise.formal-name-choice",
+        "exercise.formal-origin-translate",
+        "exercise.see-you-recall"
+      ]
+    }
+  ],
+  "vocabulary": [
+    {
+      "id": "word.nombre",
+      "es": "nombre",
+      "pl": "imię",
+      "partOfSpeech": "noun",
+      "gender": "masculine",
+      "article": "el",
+      "cefr": "pre-A1",
+      "topics": ["introductions"],
+      "examples": ["sentence.mi-nombre-es-ana"],
+      "notePl": "Nazwisko to „el apellido”.",
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "word.amigo",
+      "es": "amigo",
+      "pl": "przyjaciel",
+      "partOfSpeech": "noun",
+      "gender": "masculine",
+      "article": "el",
+      "feminineEs": "amiga",
+      "cefr": "pre-A1",
+      "topics": ["introductions"],
+      "examples": ["sentence.pablo-es-mi-amigo", "sentence.mi-amiga-es-de-madrid"],
+      "notePl": "Słowo szersze niż polski „przyjaciel”: tak mówi się też o dobrym koledze.",
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "word.profesor",
+      "es": "profesor",
+      "pl": "nauczyciel",
+      "partOfSpeech": "noun",
+      "gender": "masculine",
+      "article": "el",
+      "feminineEs": "profesora",
+      "cefr": "pre-A1",
+      "topics": ["introductions"],
+      "examples": ["sentence.marta-es-profesora"],
+      "notePl": "W Hiszpanii w szkole podstawowej uczy „maestro” lub „maestra”.",
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "word.polaco",
+      "es": "polaco",
+      "pl": "polski",
+      "partOfSpeech": "adjective",
+      "feminineEs": "polaca",
+      "cefr": "pre-A1",
+      "topics": ["introductions"],
+      "examples": ["sentence.adam-es-polaco"],
+      "notePl": "„Soy polaco” mówi Polak, „soy polaca” – Polka. Nazwy narodowości i języków pisze się po hiszpańsku małą literą.",
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "word.espanol",
+      "es": "español",
+      "pl": "język hiszpański",
+      "partOfSpeech": "noun",
+      "gender": "masculine",
+      "article": "el",
+      "cefr": "pre-A1",
+      "topics": ["introductions"],
+      "examples": ["sentence.estudio-espanol"],
+      "notePl": "Ten sam wyraz jako przymiotnik znaczy „hiszpański”; forma żeńska to „española”.",
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "word.usted",
+      "es": "usted",
+      "pl": "pan, pani",
+      "partOfSpeech": "pronoun",
+      "cefr": "pre-A1",
+      "topics": ["introductions"],
+      "examples": ["sentence.de-donde-es-usted"],
+      "notePl": "Grzeczna forma dla obu płci. Łączy się z tą samą formą czasownika co „él” i „ella”.",
+      "audio": { "type": "unavailable" }
+    }
+  ],
+  "phrases": [
+    {
+      "id": "phrase.hola",
+      "es": "¡Hola!",
+      "pl": "Cześć!",
+      "cefr": "pre-A1",
+      "topics": ["introductions"],
+      "notePl": "Pasuje także do osób, do których zwracasz się per pan lub pani.",
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "phrase.buenos-dias",
+      "es": "Buenos días",
+      "pl": "Dzień dobry",
+      "cefr": "pre-A1",
+      "topics": ["introductions"],
+      "notePl": "Mówi się tak rano i przed południem, mniej więcej do obiadu, który w Hiszpanii je się około 14:00.",
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "phrase.buenas-tardes",
+      "es": "Buenas tardes",
+      "pl": "Dzień dobry (po południu)",
+      "cefr": "pre-A1",
+      "topics": ["introductions"],
+      "notePl": "Od obiadu mniej więcej do zmroku. Polski nie ma osobnego powitania na tę porę.",
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "phrase.buenas-noches",
+      "es": "Buenas noches",
+      "pl": "Dobry wieczór; dobranoc",
+      "cefr": "pre-A1",
+      "topics": ["introductions"],
+      "notePl": "Służy i do powitania wieczorem, i do pożegnania przed snem.",
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "phrase.como-te-llamas",
+      "es": "¿Cómo te llamas?",
+      "pl": "Jak masz na imię?",
+      "register": "informal",
+      "cefr": "pre-A1",
+      "topics": ["introductions"],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "phrase.como-se-llama",
+      "es": "¿Cómo se llama?",
+      "pl": "Jak się pan nazywa? / Jak się pani nazywa?",
+      "register": "formal",
+      "cefr": "pre-A1",
+      "topics": ["introductions"],
+      "notePl": "Tak zapytasz osobę, do której zwracasz się per pan lub pani. Możesz też powiedzieć „¿Cómo se llama usted?”.",
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "phrase.me-llamo",
+      "es": "Me llamo…",
+      "pl": "Mam na imię…",
+      "cefr": "pre-A1",
+      "topics": ["introductions"],
+      "notePl": "Dosłownie „nazywam się”. Możesz podać samo imię albo imię i nazwisko.",
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "phrase.mucho-gusto",
+      "es": "Mucho gusto",
+      "pl": "Miło mi",
+      "cefr": "pre-A1",
+      "topics": ["introductions"],
+      "notePl": "W Hiszpanii często usłyszysz też „encantado” (mówi mężczyzna) lub „encantada” (mówi kobieta).",
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "phrase.como-estas",
+      "es": "¿Cómo estás?",
+      "pl": "Jak się masz?",
+      "register": "informal",
+      "cefr": "pre-A1",
+      "topics": ["introductions"],
+      "notePl": "Grzecznie, do pana lub pani: „¿Cómo está?”.",
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "phrase.muy-bien-gracias",
+      "es": "Muy bien, gracias",
+      "pl": "Bardzo dobrze, dziękuję",
+      "cefr": "pre-A1",
+      "topics": ["introductions"],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "phrase.y-tu",
+      "es": "¿Y tú?",
+      "pl": "A ty?",
+      "register": "informal",
+      "cefr": "pre-A1",
+      "topics": ["introductions"],
+      "notePl": "Grzecznie, do pana lub pani: „¿Y usted?”.",
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "phrase.de-donde-eres",
+      "es": "¿De dónde eres?",
+      "pl": "Skąd jesteś?",
+      "register": "informal",
+      "cefr": "pre-A1",
+      "topics": ["introductions"],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "phrase.soy-de",
+      "es": "Soy de…",
+      "pl": "Jestem z…",
+      "cefr": "pre-A1",
+      "topics": ["introductions"],
+      "notePl": "Po „soy de” podaj kraj albo miasto, na przykład „Soy de Polonia”.",
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "phrase.por-favor",
+      "es": "Por favor",
+      "pl": "Proszę (gdy o coś prosisz)",
+      "cefr": "pre-A1",
+      "topics": ["introductions"],
+      "notePl": "Tylko przy prośbie. Gdy coś podajesz, powiedz „aquí tienes”, a na „dziękuję” odpowiedz „de nada”.",
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "phrase.gracias",
+      "es": "Gracias",
+      "pl": "Dziękuję",
+      "cefr": "pre-A1",
+      "topics": ["introductions"],
+      "notePl": "Mocniej: „muchas gracias” – bardzo dziękuję.",
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "phrase.de-nada",
+      "es": "De nada",
+      "pl": "Nie ma za co",
+      "cefr": "pre-A1",
+      "topics": ["introductions"],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "phrase.perdon",
+      "es": "Perdón",
+      "pl": "Przepraszam",
+      "cefr": "pre-A1",
+      "topics": ["introductions"],
+      "notePl": "Pasuje i do przeprosin, i do zaczepienia kogoś z pytaniem.",
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "phrase.adios",
+      "es": "Adiós",
+      "pl": "Do widzenia",
+      "cefr": "pre-A1",
+      "topics": ["introductions"],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "phrase.hasta-luego",
+      "es": "Hasta luego",
+      "pl": "Do zobaczenia",
+      "cefr": "pre-A1",
+      "topics": ["introductions"],
+      "notePl": "W Hiszpanii to zwykłe pożegnanie, nawet jeśli nie planujecie kolejnego spotkania.",
+      "audio": { "type": "unavailable" }
+    }
+  ],
+  "sentences": [
+    {
+      "id": "sentence.mi-nombre-es-ana",
+      "es": "Mi nombre es Ana.",
+      "pl": "Mam na imię Ana.",
+      "cefr": "pre-A1",
+      "topics": ["introductions"],
+      "notePl": "Brzmi trochę bardziej oficjalnie niż „me llamo Ana”.",
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "sentence.pablo-es-mi-amigo",
+      "es": "Pablo es mi amigo.",
+      "pl": "Pablo jest moim przyjacielem.",
+      "cefr": "pre-A1",
+      "topics": ["introductions"],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "sentence.mi-amiga-es-de-madrid",
+      "es": "Mi amiga es de Madrid.",
+      "pl": "Moja przyjaciółka jest z Madrytu.",
+      "cefr": "pre-A1",
+      "topics": ["introductions"],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "sentence.marta-es-profesora",
+      "es": "Marta es profesora.",
+      "pl": "Marta jest nauczycielką.",
+      "cefr": "pre-A1",
+      "topics": ["introductions"],
+      "notePl": "Przed nazwą zawodu po „ser” nie stawia się zwykle rodzajnika.",
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "sentence.adam-es-polaco",
+      "es": "Adam es polaco.",
+      "pl": "Adam jest Polakiem.",
+      "cefr": "pre-A1",
+      "topics": ["introductions"],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "sentence.estudio-espanol",
+      "es": "Estudio español.",
+      "pl": "Uczę się hiszpańskiego.",
+      "cefr": "pre-A1",
+      "topics": ["introductions"],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "sentence.somos-de-polonia",
+      "es": "Somos de Polonia.",
+      "pl": "Jesteśmy z Polski.",
+      "cefr": "pre-A1",
+      "topics": ["introductions"],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "sentence.de-donde-es-usted",
+      "es": "¿De dónde es usted?",
+      "pl": "Skąd pan jest? / Skąd pani jest?",
+      "cefr": "pre-A1",
+      "topics": ["introductions"],
+      "audio": { "type": "unavailable" }
+    }
+  ],
+  "grammarNotes": [
+    {
+      "id": "grammar.ser-present",
+      "titlePl": "Czasownik „ser”: kim jestem i skąd pochodzę",
+      "bodyPl": "„Ser” znaczy „być”. Używasz go, gdy mówisz, kim ktoś jest, jaki jest i skąd pochodzi. Zaimek osobowy zwykle się pomija, bo osobę widać po formie czasownika: mówi się po prostu „soy Ana”, a „yo” dodaje się dla podkreślenia. W Ameryce Łacińskiej zamiast „vosotros sois” mówi się „ustedes son”.",
+      "table": [
+        { "label": "yo", "es": "soy", "pl": "jestem" },
+        { "label": "tú", "es": "eres", "pl": "jesteś" },
+        { "label": "él, ella, usted", "es": "es", "pl": "jest" },
+        { "label": "nosotros, nosotras", "es": "somos", "pl": "jesteśmy" },
+        { "label": "vosotros, vosotras", "es": "sois", "pl": "jesteście" },
+        { "label": "ellos, ellas, ustedes", "es": "son", "pl": "są" }
+      ],
+      "cefr": "A1",
+      "topics": ["introductions"],
+      "examples": [
+        "sentence.adam-es-polaco",
+        "sentence.marta-es-profesora",
+        "sentence.somos-de-polonia"
+      ]
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "dialogue.first-meeting",
+      "titlePl": "Pierwsze spotkanie",
+      "situationPl": "Ana i Adam poznają się na kursie językowym.",
+      "cefr": "pre-A1",
+      "topics": ["introductions"],
+      "lines": [
+        {
+          "speaker": "Ana",
+          "es": "¡Hola! ¿Cómo te llamas?",
+          "pl": "Cześć! Jak masz na imię?",
+          "audio": { "type": "unavailable" }
+        },
+        {
+          "speaker": "Adam",
+          "es": "Hola, me llamo Adam. ¿Y tú?",
+          "pl": "Cześć, mam na imię Adam. A ty?",
+          "audio": { "type": "unavailable" }
+        },
+        {
+          "speaker": "Ana",
+          "es": "Me llamo Ana. ¿De dónde eres?",
+          "pl": "Mam na imię Ana. Skąd jesteś?",
+          "audio": { "type": "unavailable" }
+        },
+        {
+          "speaker": "Adam",
+          "es": "Soy de Polonia. ¿Y tú?",
+          "pl": "Jestem z Polski. A ty?",
+          "audio": { "type": "unavailable" }
+        },
+        {
+          "speaker": "Ana",
+          "es": "Soy de Sevilla. Mucho gusto, Adam.",
+          "pl": "Jestem z Sewilli. Miło mi, Adamie.",
+          "audio": { "type": "unavailable" }
+        },
+        {
+          "speaker": "Adam",
+          "es": "Mucho gusto.",
+          "pl": "Miło mi.",
+          "audio": { "type": "unavailable" }
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "id": "exercise.greetings-match",
+      "cefr": "pre-A1",
+      "topics": ["introductions"],
+      "skill": "vocabulary",
+      "practises": [
+        "phrase.hola",
+        "phrase.buenos-dias",
+        "phrase.buenas-noches",
+        "phrase.mucho-gusto"
+      ],
+      "payload": {
+        "type": "matching",
+        "itemIds": [
+          "phrase.hola",
+          "phrase.buenos-dias",
+          "phrase.buenas-noches",
+          "phrase.mucho-gusto"
+        ]
+      }
+    },
+    {
+      "id": "exercise.greeting-morning-choice",
+      "cefr": "pre-A1",
+      "topics": ["introductions"],
+      "skill": "vocabulary",
+      "practises": ["phrase.buenos-dias", "phrase.buenas-tardes", "phrase.buenas-noches"],
+      "explanationPl": "Rano mówi się „buenos días”. „Buenas tardes” zaczyna się dopiero po porze obiadowej.",
+      "payload": {
+        "type": "multiple-choice",
+        "promptPl": "Jest dziewiąta rano. Jak przywitasz sąsiadkę?",
+        "choicesLanguage": "es",
+        "choices": ["Buenas noches.", "Buenos días.", "Buenas tardes."],
+        "correctIndex": 1
+      }
+    },
+    {
+      "id": "exercise.name-cloze",
+      "cefr": "pre-A1",
+      "topics": ["introductions"],
+      "skill": "vocabulary",
+      "practises": ["phrase.me-llamo"],
+      "explanationPl": "„Me llamo” to dosłownie „nazywam się”. Forma dla „yo” kończy się na „-o”.",
+      "payload": {
+        "type": "cloze",
+        "textEs": "Me ___ Ana.",
+        "pl": "Mam na imię Ana.",
+        "acceptedAnswers": ["llamo"],
+        "baseFormEs": "llamarse"
+      }
+    },
+    {
+      "id": "exercise.name-question-translate",
+      "cefr": "pre-A1",
+      "topics": ["introductions"],
+      "skill": "vocabulary",
+      "practises": ["phrase.como-te-llamas"],
+      "explanationPl": "Najczęściej pyta się „¿Cómo te llamas?”. Pytanie zaczyna się odwróconym znakiem „¿”.",
+      "payload": {
+        "type": "translation",
+        "direction": "pl-to-es",
+        "prompt": "Jak masz na imię?",
+        "acceptedAnswers": ["¿Cómo te llamas?", "¿Cuál es tu nombre?"]
+      }
+    },
+    {
+      "id": "exercise.nice-to-meet-you-recall",
+      "cefr": "pre-A1",
+      "topics": ["introductions"],
+      "skill": "vocabulary",
+      "practises": ["phrase.mucho-gusto"],
+      "payload": { "type": "recall-card", "itemId": "phrase.mucho-gusto", "direction": "pl-to-es" }
+    },
+    {
+      "id": "exercise.how-are-you-translate",
+      "cefr": "pre-A1",
+      "topics": ["introductions"],
+      "skill": "vocabulary",
+      "practises": ["phrase.como-estas"],
+      "payload": {
+        "type": "translation",
+        "direction": "es-to-pl",
+        "prompt": "¿Cómo estás?",
+        "acceptedAnswers": ["Jak się masz?", "Co u ciebie?", "Co słychać?", "Jak leci?"]
+      }
+    },
+    {
+      "id": "exercise.about-me-match",
+      "cefr": "pre-A1",
+      "topics": ["introductions"],
+      "skill": "vocabulary",
+      "practises": [
+        "phrase.como-estas",
+        "phrase.muy-bien-gracias",
+        "phrase.y-tu",
+        "word.nombre",
+        "word.profesor",
+        "word.espanol"
+      ],
+      "payload": {
+        "type": "matching",
+        "itemIds": [
+          "phrase.como-estas",
+          "phrase.muy-bien-gracias",
+          "phrase.y-tu",
+          "word.nombre",
+          "word.profesor",
+          "word.espanol"
+        ]
+      }
+    },
+    {
+      "id": "exercise.where-from-choice",
+      "cefr": "pre-A1",
+      "topics": ["introductions"],
+      "skill": "vocabulary",
+      "practises": ["phrase.de-donde-eres", "phrase.soy-de"],
+      "explanationPl": "„¿De dónde eres?” to pytanie o pochodzenie, więc odpowiedź zaczyna się od „soy de”.",
+      "payload": {
+        "type": "multiple-choice",
+        "promptPl": "Wybierz pasującą odpowiedź.",
+        "promptEs": "¿De dónde eres?",
+        "choicesLanguage": "es",
+        "choices": ["Me llamo Adam.", "Muy bien, gracias.", "Soy de Polonia."],
+        "correctIndex": 2
+      }
+    },
+    {
+      "id": "exercise.from-poland-translate",
+      "cefr": "pre-A1",
+      "topics": ["introductions"],
+      "skill": "vocabulary",
+      "practises": ["phrase.soy-de"],
+      "explanationPl": "Pochodzenie podaje się czasownikiem „ser” i przyimkiem „de”. Zaimek „yo” jest możliwy, ale zwykle zbędny.",
+      "payload": {
+        "type": "translation",
+        "direction": "pl-to-es",
+        "prompt": "Jestem z Polski.",
+        "acceptedAnswers": ["Soy de Polonia.", "Yo soy de Polonia."]
+      }
+    },
+    {
+      "id": "exercise.ser-singular-cloze",
+      "cefr": "A1",
+      "topics": ["introductions"],
+      "skill": "grammar",
+      "practises": ["grammar.ser-present", "word.polaco"],
+      "explanationPl": "Narodowość podaje się czasownikiem „ser”. Dla „él” forma to „es”.",
+      "payload": {
+        "type": "cloze",
+        "textEs": "Adam ___ polaco.",
+        "pl": "Adam jest Polakiem.",
+        "acceptedAnswers": ["es"],
+        "baseFormEs": "ser"
+      }
+    },
+    {
+      "id": "exercise.ser-plural-cloze",
+      "cefr": "A1",
+      "topics": ["introductions"],
+      "skill": "grammar",
+      "practises": ["grammar.ser-present"],
+      "explanationPl": "Dla „nosotros” forma to „somos”.",
+      "payload": {
+        "type": "cloze",
+        "textEs": "Nosotros ___ de Polonia.",
+        "pl": "Jesteśmy z Polski.",
+        "acceptedAnswers": ["somos"],
+        "baseFormEs": "ser"
+      }
+    },
+    {
+      "id": "exercise.friend-madrid-order",
+      "cefr": "pre-A1",
+      "topics": ["introductions"],
+      "skill": "grammar",
+      "practises": ["word.amigo", "grammar.ser-present"],
+      "payload": {
+        "type": "sentence-ordering",
+        "sentenceId": "sentence.mi-amiga-es-de-madrid",
+        "tokens": ["mi", "amiga", "es", "de", "Madrid"]
+      }
+    },
+    {
+      "id": "exercise.first-meeting-ana-choice",
+      "cefr": "pre-A1",
+      "topics": ["introductions"],
+      "skill": "reading",
+      "practises": ["dialogue.first-meeting", "phrase.soy-de"],
+      "explanationPl": "Ana mówi: „Soy de Sevilla”.",
+      "payload": {
+        "type": "multiple-choice",
+        "promptPl": "Skąd jest Ana?",
+        "dialogueId": "dialogue.first-meeting",
+        "choicesLanguage": "pl",
+        "choices": ["Z Polski", "Z Sewilli", "Z Madrytu"],
+        "correctIndex": 1
+      }
+    },
+    {
+      "id": "exercise.courtesy-match",
+      "cefr": "pre-A1",
+      "topics": ["introductions"],
+      "skill": "vocabulary",
+      "practises": [
+        "phrase.por-favor",
+        "phrase.gracias",
+        "phrase.de-nada",
+        "phrase.perdon",
+        "phrase.adios"
+      ],
+      "payload": {
+        "type": "matching",
+        "itemIds": [
+          "phrase.por-favor",
+          "phrase.gracias",
+          "phrase.de-nada",
+          "phrase.perdon",
+          "phrase.adios"
+        ]
+      }
+    },
+    {
+      "id": "exercise.thanks-reply-choice",
+      "cefr": "pre-A1",
+      "topics": ["introductions"],
+      "skill": "vocabulary",
+      "practises": ["phrase.de-nada", "phrase.por-favor"],
+      "explanationPl": "Polskie „proszę” ma kilka odpowiedników. Na podziękowanie odpowiada się „de nada”, a „por favor” służy do prośby.",
+      "payload": {
+        "type": "multiple-choice",
+        "promptPl": "Ktoś ci dziękuje. Co odpowiesz?",
+        "promptEs": "Gracias.",
+        "choicesLanguage": "es",
+        "choices": ["De nada.", "Por favor.", "Perdón."],
+        "correctIndex": 0
+      }
+    },
+    {
+      "id": "exercise.formal-name-choice",
+      "cefr": "pre-A1",
+      "topics": ["introductions"],
+      "skill": "grammar",
+      "practises": ["phrase.como-se-llama", "word.usted"],
+      "explanationPl": "Forma grzeczna „usted” używa zaimka „se” i formy „llama”. „¿Cómo te llamas?” to pytanie na ty.",
+      "payload": {
+        "type": "multiple-choice",
+        "promptPl": "Jak zapytasz o imię starszego pana, którego nie znasz?",
+        "choicesLanguage": "es",
+        "choices": ["¿Cómo te llamas?", "¿Cómo se llama?", "¿Cómo me llamo?"],
+        "correctIndex": 1
+      }
+    },
+    {
+      "id": "exercise.formal-origin-translate",
+      "cefr": "A1",
+      "topics": ["introductions"],
+      "skill": "grammar",
+      "practises": ["word.usted", "grammar.ser-present"],
+      "explanationPl": "Z „usted” używa się formy „es”, nie „eres”.",
+      "payload": {
+        "type": "translation",
+        "direction": "pl-to-es",
+        "prompt": "Skąd pani jest?",
+        "acceptedAnswers": ["¿De dónde es usted?", "¿De dónde es?", "¿Usted de dónde es?"]
+      }
+    },
+    {
+      "id": "exercise.see-you-recall",
+      "cefr": "pre-A1",
+      "topics": ["introductions"],
+      "skill": "vocabulary",
+      "practises": ["phrase.hasta-luego"],
+      "payload": { "type": "recall-card", "itemId": "phrase.hasta-luego", "direction": "pl-to-es" }
+    }
+  ]
+}

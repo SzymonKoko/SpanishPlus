@@ -89,6 +89,7 @@ See [AGENTS.md](AGENTS.md), [docs/WORKFLOW.md](docs/WORKFLOW.md), and the [PR te
 ├── app/                      # Android app module (Kotlin + Jetpack Compose)
 │   └── src/
 │       ├── main/             # App code and resources
+│       │   └── assets/content/  # Bundled learning content (JSON)
 │       ├── test/             # JVM unit tests
 │       └── androidTest/      # Emulator/device tests
 ├── gradle/                   # Gradle wrapper and version catalog
@@ -99,6 +100,7 @@ See [AGENTS.md](AGENTS.md), [docs/WORKFLOW.md](docs/WORKFLOW.md), and the [PR te
 │   ├── PRODUCT_BRIEF.md
 │   ├── LEARNING_DESIGN.md
 │   ├── ARCHITECTURE.md
+│   ├── CONTENT_FORMAT.md     # Content fields, validation, and editorial rules
 │   ├── DEVELOPMENT.md        # Build, run, and test instructions
 │   ├── WORKFLOW.md
 │   └── backlog/              # Backlog index and issue references
@@ -110,7 +112,11 @@ See [AGENTS.md](AGENTS.md), [docs/WORKFLOW.md](docs/WORKFLOW.md), and the [PR te
 
 ## Current status
 
-The Android foundation from [Issue #1](https://github.com/SzymonKoko/SpanishPlus/issues/1) is in place: the app opens offline and switches between home, learn, review, progress, and settings. The first four are placeholders. Settings stores one preference, the daily goal. There is no learning content yet; the [backlog index](docs/backlog/README.md) lists the next workstreams.
+The Android foundation from [Issue #1](https://github.com/SzymonKoko/SpanishPlus/issues/1) is in place: the app opens offline and switches between home, learn, review, progress, and settings. The first four are placeholders. Settings stores one preference, the daily goal.
+
+The JSON content format and a Pre-A1/A1 starter pack from [Issue #2](https://github.com/SzymonKoko/SpanishPlus/issues/2) are bundled with the app: 14 lessons on introductions, numbers, verbs, food, everyday objects, and questions, with 98 words, 36 phrases, and 102 exercises. No screen shows them yet, there are no recordings, and a native speaker has not reviewed the text. [docs/CONTENT_FORMAT.md](docs/CONTENT_FORMAT.md) describes the format and what still needs review.
+
+The [backlog index](docs/backlog/README.md) lists the next workstreams.
 
 To build and test the app, see [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
 

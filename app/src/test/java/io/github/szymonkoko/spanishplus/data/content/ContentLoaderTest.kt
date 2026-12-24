@@ -1,0 +1,384 @@
+package io.github.szymonkoko.spanishplus.data.content
+
+import io.github.szymonkoko.spanishplus.data.content.ContentProblem.Kind
+import io.github.szymonkoko.spanishplus.domain.content.AudioClip
+import io.github.szymonkoko.spanishplus.domain.content.AudioOrigin
+import io.github.szymonkoko.spanishplus.domain.content.AudioReference
+import io.github.szymonkoko.spanishplus.domain.content.ContentCatalog
+import io.github.szymonkoko.spanishplus.domain.content.GrammaticalGender
+import io.github.szymonkoko.spanishplus.domain.content.VocabularyItem
+import java.io.FileNotFoundException
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertThrows
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+/** Breaks one thing at a time in a small valid catalog and checks how it is reported. */
+class ContentLoaderTest {
+    private val assets = mutableMapOf(
+        "content/manifest.json" to MANIFEST,
+        "content/food.json" to FOOD,
+        "content/practice.json" to PRACTICE,
+    )
+
+    private fun load(): ContentCatalog =
+        ContentLoader { path -> assets[path]?.byteInputStream() ?: throw FileNotFoundException(path) }.load()
+
+    private fun edit(file: String, old: String, new: String) {
+        val text = assets.getValue("content/$file")
+        assertEquals("\"$old\" must occur once in $file", 2, text.split(old).size)
+        assets["content/$file"] = text.replace(old, new)
+    }
+
+    private fun problems() = assertThrows(InvalidContentException::class.java) { load() }.problems
+
+    /** Expects exactly one problem, so that a mistake is not reported in confusing ways as well. */
+    private fun assertProblem(kind: Kind, location: String, vararg messageParts: String) {
+        val problem = problems().single()
+        assertEquals(problem.toString(), kind to location, problem.kind to problem.location)
+        messageParts.forEach { assertTrue(problem.toString(), it in problem.message) }
+    }
+
+    @Test
+    fun `valid files become one catalog in manifest order`() {
+        val catalog = load()
+        assertEquals(listOf("lesson.food", "lesson.practice"), catalog.lessons.map { it.id })
+        val water = catalog.item("word.agua") as VocabularyItem
+        assertEquals("woda", water.pl)
+        assertEquals(GrammaticalGender.FEMININE to "el", water.gender to water.article)
+        assertEquals(AudioReference.Unavailable, water.audio)
+        assertNull(catalog.item("word.unknown"))
+    }
+
+    // Files and structure
+
+    @Test
+    fun `malformed JSON is reported with the file name`() {
+        edit("food.json", "\"schemaVersion\": 1,", "\"schemaVersion\": 1")
+        assertProblem(Kind.UNREADABLE_FILE, "food.json")
+    }
+
+    @Test
+    fun `missing file is reported`() {
+        assets -= "content/practice.json"
+        assertProblem(Kind.UNREADABLE_FILE, "practice.json", "cannot be opened")
+    }
+
+    @Test
+    fun `missing manifest is reported`() {
+        assets -= "content/manifest.json"
+        assertProblem(Kind.UNREADABLE_FILE, "manifest.json")
+    }
+
+    @Test
+    fun `unknown field is reported instead of ignored`() {
+        edit("food.json", "\"partOfSpeech\": \"noun\", \"gender\": \"masculine\"", "\"partOfSpech\": \"noun\"")
+        assertProblem(Kind.UNREADABLE_FILE, "food.json", "partOfSpech")
+    }
+
+    @Test
+    fun `newer schema version is reported as such`() {
+        edit("food.json", "\"schemaVersion\": 1,", "\"schemaVersion\": 2, \"addedLater\": [],")
+        assertProblem(Kind.UNSUPPORTED_SCHEMA_VERSION, "food.json", "2")
+    }
+
+    @Test
+    fun `problems in several files are reported together`() {
+        edit("food.json", "\"schemaVersion\": 1,", "")
+        edit("practice.json", "\"schemaVersion\": 1,", "\"schemaVersion\": 9,")
+        assertEquals(listOf("food.json", "practice.json"), problems().map { it.location })
+    }
+
+    // IDs and references
+
+    @Test
+    fun `duplicate ID in another file is reported`() {
+        edit("practice.json", "\"id\": \"sentence.extra\"", "\"id\": \"sentence.cafe\"")
+        assertTrue(problems().any { it.kind == Kind.DUPLICATE_ID && it.location == "sentence.cafe" })
+    }
+
+    @Test
+    fun `ID without the type prefix is reported`() {
+        edit("practice.json", "\"id\": \"sentence.extra\"", "\"id\": \"extra\"")
+        assertProblem(Kind.INVALID_VALUE, "extra", "sentence.")
+    }
+
+    @Test
+    fun `broken references are reported with the item that contains them`() {
+        edit("food.json", "\"examples\": [\"sentence.cafe\"]", "\"examples\": [\"sentence.gone\"]")
+        assertProblem(Kind.BROKEN_REFERENCE, "word.cafe", "sentence.gone")
+    }
+
+    @Test
+    fun `reference to the wrong kind of item is reported`() {
+        edit("food.json", "\"examples\": [\"sentence.cafe\"]", "\"examples\": [\"word.agua\"]")
+        assertProblem(Kind.BROKEN_REFERENCE, "word.cafe", "word.agua", "not a sentence or phrase")
+    }
+
+    @Test
+    fun `unknown topic is reported`() {
+        edit("practice.json", "\"topics\": [\"food\"], \"notePl\"", "\"topics\": [\"fod\"], \"notePl\"")
+        assertProblem(Kind.BROKEN_REFERENCE, "sentence.extra", "fod")
+    }
+
+    @Test
+    fun `lesson with a missing exercise is reported`() {
+        edit("practice.json", "\"exercise.recall\", \"exercise.translate\"", "\"exercise.gone\", \"exercise.translate\"")
+        assertProblem(Kind.BROKEN_REFERENCE, "lesson.practice", "exercise.gone")
+    }
+
+    @Test
+    fun `practising an item before its lesson is reported`() {
+        edit("manifest.json", "\"food.json\", \"practice.json\"", "\"practice.json\", \"food.json\"")
+        val found = problems()
+        assertTrue(found.all { it.kind == Kind.INVALID_VALUE && "before a lesson introduces it" in it.message })
+        assertTrue(found.any { it.location == "exercise.recall" })
+    }
+
+    // Text
+
+    @Test
+    fun `absent translation is reported`() {
+        edit("food.json", "\"pl\": \"kawa\", ", "")
+        assertProblem(Kind.MISSING_TRANSLATION, "food.json", "'pl'", "vocabulary[1]")
+    }
+
+    @Test
+    fun `blank translation is reported`() {
+        edit("food.json", "\"pl\": \"kawa\"", "\"pl\": \" \"")
+        assertProblem(Kind.MISSING_TRANSLATION, "word.cafe", "pl is blank")
+    }
+
+    @Test
+    fun `missing translation of a dialogue line is reported`() {
+        edit("food.json", "\"pl\": \"Kawę?\"", "\"pl\": \"\"")
+        assertProblem(Kind.MISSING_TRANSLATION, "dialogue.cafe", "lines[0].pl")
+    }
+
+    @Test
+    fun `Polish text in a Spanish field is reported`() {
+        edit("practice.json", "\"es\": \"Agua, por favor.\"", "\"es\": \"Proszę wodę.\"")
+        assertProblem(Kind.INVALID_VALUE, "sentence.extra", "Polish letters")
+    }
+
+    @Test
+    fun `missing inverted question mark is reported`() {
+        edit("food.json", "\"es\": \"¿Un café?\"", "\"es\": \"Un café?\"")
+        assertProblem(Kind.INVALID_VALUE, "dialogue.cafe", "¿?")
+    }
+
+    @Test
+    fun `accent stored as a separate character is reported`() {
+        edit("food.json", "\"es\": \"café\"", "\"es\": \"cafe\u0301\"")
+        assertProblem(Kind.INVALID_VALUE, "word.cafe", "NFC")
+    }
+
+    @Test
+    fun `noun without gender and article with the wrong gender are reported`() {
+        edit("food.json", "\"gender\": \"feminine\", \"article\": \"el\"", "\"article\": \"el\"")
+        edit("food.json", "\"gender\": \"masculine\", \"article\": \"el\"", "\"gender\": \"masculine\", \"article\": \"la\"")
+        assertEquals(
+            listOf(Kind.INVALID_VALUE to "word.agua", Kind.INVALID_VALUE to "word.cafe"),
+            problems().map { it.kind to it.location },
+        )
+    }
+
+    // Exercises
+
+    @Test
+    fun `unknown exercise type is reported`() {
+        edit("practice.json", "\"type\": \"recall-card\"", "\"type\": \"crossword\"")
+        assertProblem(Kind.UNREADABLE_FILE, "practice.json", "crossword", "exercises[0].payload")
+    }
+
+    @Test
+    fun `payload without a required field is reported`() {
+        edit("practice.json", ", \"correctIndex\": 1", "")
+        assertProblem(Kind.UNREADABLE_FILE, "practice.json", "correctIndex")
+    }
+
+    @Test
+    fun `recall card for an item it does not practise is reported`() {
+        edit("practice.json", "\"itemId\": \"word.agua\"", "\"itemId\": \"word.cafe\"")
+        assertProblem(Kind.INVALID_EXERCISE, "exercise.recall", "practises")
+    }
+
+    @Test
+    fun `translation without answers is reported`() {
+        edit("practice.json", "\"acceptedAnswers\": [\"agua\", \"el agua\"]", "\"acceptedAnswers\": []")
+        assertProblem(Kind.INVALID_EXERCISE, "exercise.translate", "acceptedAnswers is empty")
+    }
+
+    @Test
+    fun `answers that differ only in case or punctuation are reported`() {
+        edit("practice.json", "[\"agua\", \"el agua\"]", "[\"agua\", \"Agua.\"]")
+        assertProblem(Kind.INVALID_EXERCISE, "exercise.translate", "duplicates")
+    }
+
+    @Test
+    fun `cloze without exactly one blank is reported`() {
+        edit("practice.json", "Quiero ___ café.", "Quiero un café.")
+        assertProblem(Kind.INVALID_EXERCISE, "exercise.cloze", "exactly one")
+    }
+
+    @Test
+    fun `matching with too few items is reported`() {
+        edit("practice.json", "\"itemIds\": [\"word.agua\", \"word.cafe\", \"phrase.gracias\"]", "\"itemIds\": [\"word.agua\"]")
+        assertProblem(Kind.INVALID_EXERCISE, "exercise.match", "at least 3")
+    }
+
+    @Test
+    fun `ambiguous matching is reported`() {
+        edit("food.json", "\"pl\": \"kawa\"", "\"pl\": \"woda\"")
+        assertProblem(Kind.INVALID_EXERCISE, "exercise.match", "ambiguous")
+    }
+
+    @Test
+    fun `ordering tokens that do not form the sentence are reported`() {
+        edit("practice.json", "\"tokens\": [\"un\", \"café\", \"por favor\"]", "\"tokens\": [\"un\", \"cafe\", \"por favor\"]")
+        val found = problems()
+        assertTrue(found.any { it.kind == Kind.INVALID_EXERCISE && "do not form" in it.message })
+        assertTrue(found.all { it.location == "exercise.order" })
+    }
+
+    @Test
+    fun `alternative order with other tokens is reported`() {
+        edit("practice.json", "[[\"por favor\", \"un\", \"café\"]]", "[[\"por favor\", \"café\"]]")
+        assertProblem(Kind.INVALID_EXERCISE, "exercise.order", "alternativeOrders")
+    }
+
+    @Test
+    fun `correct answer outside the choices is reported`() {
+        edit("practice.json", "\"correctIndex\": 1", "\"correctIndex\": 3")
+        assertProblem(Kind.INVALID_EXERCISE, "exercise.choice", "correctIndex 3")
+    }
+
+    @Test
+    fun `repeated choice is reported`() {
+        edit("practice.json", "[\"Mleko\", \"Kawę\", \"Wodę\"]", "[\"Kawę\", \"Kawę\", \"Wodę\"]")
+        assertProblem(Kind.INVALID_EXERCISE, "exercise.choice", "duplicates")
+    }
+
+    // Audio
+
+    @Test
+    fun `listening exercise without audio is reported`() {
+        edit("practice.json", "\"skill\": \"reading\"", "\"skill\": \"listening\"")
+        assertProblem(Kind.INVALID_EXERCISE, "exercise.choice", "bundled audio")
+    }
+
+    @Test
+    fun `reference to an unknown clip is reported`() {
+        edit("practice.json", "\"audio\": { \"type\": \"unavailable\" }", "\"audio\": { \"type\": \"bundled\", \"clipId\": \"audio.agua\" }")
+        assertProblem(Kind.BROKEN_REFERENCE, "sentence.extra", "audio.agua")
+    }
+
+    @Test
+    fun `audio cannot be left unstated`() {
+        edit("practice.json", ", \"audio\": { \"type\": \"unavailable\" }", "")
+        assertProblem(Kind.UNREADABLE_FILE, "practice.json", "'audio'")
+    }
+
+    @Test
+    fun `clip needs a bundled file`() {
+        addClip(license = "CC0-1.0")
+        assertProblem(Kind.BROKEN_REFERENCE, "audio.agua", "content/audio/agua.ogg")
+    }
+
+    @Test
+    fun `clip needs a license`() {
+        addClip(license = "")
+        assets["content/audio/agua.ogg"] = "sound"
+        assertProblem(Kind.INVALID_VALUE, "audio.agua", "license")
+    }
+
+    @Test
+    fun `complete clip can be looked up`() {
+        addClip(license = "CC0-1.0")
+        assets["content/audio/agua.ogg"] = "sound"
+        assertEquals(
+            AudioClip("audio.agua", "content/audio/agua.ogg", AudioOrigin.HUMAN_RECORDING, "Test speaker", "CC0-1.0"),
+            load().audioClip("audio.agua"),
+        )
+    }
+
+    private fun addClip(license: String) = edit(
+        "practice.json",
+        "\"schemaVersion\": 1,",
+        """"schemaVersion": 1, "audioClips": [{ "id": "audio.agua", "file": "content/audio/agua.ogg",
+            "origin": "human-recording", "attribution": "Test speaker", "license": "$license" }],""",
+    )
+
+    private companion object {
+        const val MANIFEST = """{
+  "schemaVersion": 1,
+  "spanishLocale": "es-ES",
+  "topics": [{ "id": "food", "titlePl": "Jedzenie" }],
+  "files": ["food.json", "practice.json"]
+}"""
+
+        const val FOOD = """{
+  "schemaVersion": 1,
+  "lessons": [
+    { "id": "lesson.food", "titlePl": "Jedzenie", "cefr": "pre-A1", "topics": ["food"],
+      "newItems": ["word.agua", "word.cafe", "phrase.gracias", "dialogue.cafe"], "exercises": ["exercise.match"] }
+  ],
+  "vocabulary": [
+    { "id": "word.agua", "es": "agua", "pl": "woda", "partOfSpeech": "noun", "gender": "feminine", "article": "el",
+      "cefr": "pre-A1", "topics": ["food"], "examples": ["phrase.gracias"], "audio": { "type": "unavailable" } },
+    { "id": "word.cafe", "es": "café", "pl": "kawa", "partOfSpeech": "noun", "gender": "masculine", "article": "el",
+      "cefr": "pre-A1", "topics": ["food"], "examples": ["sentence.cafe"], "audio": { "type": "unavailable" } }
+  ],
+  "phrases": [
+    { "id": "phrase.gracias", "es": "Gracias", "pl": "Dziękuję", "cefr": "pre-A1", "topics": ["food"],
+      "audio": { "type": "unavailable" } }
+  ],
+  "sentences": [
+    { "id": "sentence.cafe", "es": "Un café, por favor.", "pl": "Poproszę kawę.", "cefr": "pre-A1", "topics": ["food"],
+      "audio": { "type": "unavailable" } }
+  ],
+  "dialogues": [
+    { "id": "dialogue.cafe", "titlePl": "Kawa", "situationPl": "W kawiarni.", "cefr": "pre-A1", "topics": ["food"],
+      "lines": [
+        { "speaker": "Ana", "es": "¿Un café?", "pl": "Kawę?", "audio": { "type": "unavailable" } },
+        { "speaker": "Adam", "es": "Sí, gracias.", "pl": "Tak, dziękuję.", "audio": { "type": "unavailable" } }
+      ] }
+  ],
+  "exercises": []
+}"""
+
+        const val PRACTICE = """{
+  "schemaVersion": 1,
+  "lessons": [
+    { "id": "lesson.practice", "titlePl": "Ćwiczenia", "cefr": "pre-A1", "topics": ["food"],
+      "newItems": ["grammar.un"],
+      "exercises": ["exercise.recall", "exercise.translate", "exercise.cloze", "exercise.order", "exercise.choice"] }
+  ],
+  "sentences": [
+    { "id": "sentence.extra", "es": "Agua, por favor.", "pl": "Poproszę wodę.", "cefr": "pre-A1", "topics": ["food"], "notePl": "Uwaga.", "audio": { "type": "unavailable" } }
+  ],
+  "grammarNotes": [
+    { "id": "grammar.un", "titlePl": "Rodzajnik", "bodyPl": "Opis.", "cefr": "pre-A1", "topics": ["food"],
+      "examples": ["sentence.cafe"] }
+  ],
+  "exercises": [
+    { "id": "exercise.recall", "cefr": "pre-A1", "topics": ["food"], "skill": "vocabulary", "practises": ["word.agua"],
+      "payload": { "type": "recall-card", "itemId": "word.agua", "direction": "pl-to-es" } },
+    { "id": "exercise.translate", "cefr": "pre-A1", "topics": ["food"], "skill": "vocabulary", "practises": ["word.agua"],
+      "payload": { "type": "translation", "direction": "pl-to-es", "prompt": "woda", "acceptedAnswers": ["agua", "el agua"] } },
+    { "id": "exercise.cloze", "cefr": "pre-A1", "topics": ["food"], "skill": "grammar", "practises": ["grammar.un"],
+      "payload": { "type": "cloze", "textEs": "Quiero ___ café.", "pl": "Poproszę kawę.", "acceptedAnswers": ["un"] } },
+    { "id": "exercise.match", "cefr": "pre-A1", "topics": ["food"], "skill": "vocabulary",
+      "practises": ["word.agua", "word.cafe", "phrase.gracias"],
+      "payload": { "type": "matching", "itemIds": ["word.agua", "word.cafe", "phrase.gracias"] } },
+    { "id": "exercise.order", "cefr": "pre-A1", "topics": ["food"], "skill": "grammar", "practises": ["word.cafe"],
+      "payload": { "type": "sentence-ordering", "sentenceId": "sentence.cafe",
+        "tokens": ["un", "café", "por favor"], "alternativeOrders": [["por favor", "un", "café"]] } },
+    { "id": "exercise.choice", "cefr": "pre-A1", "topics": ["food"], "skill": "reading", "practises": ["dialogue.cafe"],
+      "payload": { "type": "multiple-choice", "promptPl": "Co proponuje Ana?", "dialogueId": "dialogue.cafe",
+        "choicesLanguage": "pl", "choices": ["Mleko", "Kawę", "Wodę"], "correctIndex": 1 } }
+  ]
+}"""
+    }
+}
