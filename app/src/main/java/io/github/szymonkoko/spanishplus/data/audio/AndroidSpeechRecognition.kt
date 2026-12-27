@@ -14,6 +14,7 @@ import io.github.szymonkoko.spanishplus.domain.audio.RecognitionFailure
 import io.github.szymonkoko.spanishplus.domain.audio.RecognitionResult
 import io.github.szymonkoko.spanishplus.domain.audio.RecognitionSupport
 import io.github.szymonkoko.spanishplus.domain.audio.SpeechRecognition
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -24,7 +25,7 @@ class AndroidSpeechRecognition(private val context: Context, private val locale:
     private var onDevice = false
 
     override suspend fun support(): RecognitionSupport = withContext(Dispatchers.Main) {
-        onDevice = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && worksOnDevice()
+        onDevice = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && unlessServiceThrows(false) { worksOnDevice() }
         when {
             onDevice -> RecognitionSupport.ON_DEVICE
             SpeechRecognizer.isRecognitionAvailable(context) -> RecognitionSupport.MAY_NEED_NETWORK
@@ -61,6 +62,10 @@ class AndroidSpeechRecognition(private val context: Context, private val locale:
     }
 
     override suspend fun listen(): RecognitionResult = withContext(Dispatchers.Main) {
+        unlessServiceThrows(RecognitionResult.Failed(RecognitionFailure.OTHER)) { recognize() }
+    }
+
+    private suspend fun recognize(): RecognitionResult {
         val recognizer = if (onDevice && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             SpeechRecognizer.createOnDeviceSpeechRecognizer(context)
         } else {
@@ -71,7 +76,7 @@ class AndroidSpeechRecognition(private val context: Context, private val locale:
             recognizer.setRecognitionListener(Listener(result))
             recognizer.startListening(intent())
             // A broken service may never answer, and the microphone must not stay on.
-            withTimeoutOrNull(LISTEN_TIMEOUT_MS) { result.await() }
+            return withTimeoutOrNull(LISTEN_TIMEOUT_MS) { result.await() }
                 ?: RecognitionResult.Failed(RecognitionFailure.OTHER)
         } finally {
             recognizer.destroy()
@@ -115,6 +120,18 @@ class AndroidSpeechRecognition(private val context: Context, private val locale:
         const val SUPPORT_TIMEOUT_MS = 3_000L
         const val LISTEN_TIMEOUT_MS = 30_000L
     }
+}
+
+/**
+ * [fallback] when a call to the service throws instead of reporting an error. Some phones do that, for example
+ * with a SecurityException when the service was disabled or does not accept other apps.
+ */
+internal suspend fun <T> unlessServiceThrows(fallback: T, call: suspend () -> T): T = try {
+    call()
+} catch (e: CancellationException) {
+    throw e
+} catch (_: RuntimeException) {
+    fallback
 }
 
 /** Constants from newer Android versions are compiled in, so they are safe on older ones. */
