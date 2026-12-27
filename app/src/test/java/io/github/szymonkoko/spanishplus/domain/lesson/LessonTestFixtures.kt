@@ -4,6 +4,7 @@ import io.github.szymonkoko.spanishplus.data.content.ContentLoader
 import io.github.szymonkoko.spanishplus.domain.content.ContentCatalog
 import io.github.szymonkoko.spanishplus.domain.content.ExercisePayload
 import io.github.szymonkoko.spanishplus.domain.content.Lesson
+import io.github.szymonkoko.spanishplus.domain.review.RecallRating
 import java.io.File
 import kotlinx.coroutines.flow.MutableStateFlow
 
@@ -15,7 +16,7 @@ internal val bundledCatalog: ContentCatalog by lazy {
 internal fun lesson(id: String) = bundledCatalog.item("lesson.$id") as Lesson
 
 internal fun correctAnswer(payload: ExercisePayload): Answer = when (payload) {
-    is ExercisePayload.RecallCard -> Answer.SelfAssessed(true)
+    is ExercisePayload.RecallCard -> Answer.SelfAssessed(RecallRating.GOOD)
     is ExercisePayload.Translation -> Answer.Typed(payload.acceptedAnswers.first())
     is ExercisePayload.Cloze -> Answer.Typed(payload.acceptedAnswers.first())
     is ExercisePayload.Matching -> Answer.Matched(payload.itemIds.associateWith { it })

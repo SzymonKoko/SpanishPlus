@@ -38,6 +38,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -55,6 +56,9 @@ import io.github.szymonkoko.spanishplus.domain.lesson.Solution
 import io.github.szymonkoko.spanishplus.domain.lesson.esWithArticle
 import io.github.szymonkoko.spanishplus.domain.placement.PlacementRepository
 import io.github.szymonkoko.spanishplus.domain.preferences.UserPreferencesRepository
+import io.github.szymonkoko.spanishplus.domain.review.RecallRating
+import io.github.szymonkoko.spanishplus.domain.review.ReviewRepository
+import io.github.szymonkoko.spanishplus.domain.review.TimeSource
 import io.github.szymonkoko.spanishplus.ui.components.Body
 import io.github.szymonkoko.spanishplus.ui.components.Heading
 import io.github.szymonkoko.spanishplus.ui.components.LoadingText
@@ -79,6 +83,8 @@ fun LessonRoute(
     lessonProgressRepository: LessonProgressRepository,
     userPreferencesRepository: UserPreferencesRepository,
     dueReviews: DueReviewSource,
+    reviewRepository: ReviewRepository,
+    time: TimeSource,
     onOpenLesson: (String) -> Unit,
     onClose: () -> Unit,
 ) {
@@ -90,6 +96,8 @@ fun LessonRoute(
             lessonProgressRepository,
             userPreferencesRepository,
             dueReviews,
+            reviewRepository,
+            time,
         ),
     )
     val state by viewModel.uiState.collectAsStateWithLifecycle()
@@ -107,7 +115,12 @@ fun LessonRoute(
 
     BackHandler(enabled = inSession || unsaved) { askToLeave(TO_PATH) }
     leavingTo?.let { target ->
-        LeaveDialog(unsaved, onConfirm = { leavingTo = null; leave(target) }, onDismiss = { leavingTo = null })
+        LeaveDialog(
+            unsaved = unsaved,
+            savedTextRes = R.string.lesson_leave_saved,
+            onConfirm = { leavingTo = null; leave(target) },
+            onDismiss = { leavingTo = null },
+        )
     }
     when (val current = state) {
         LessonUiState.Loading -> LoadingText(Modifier.padding(24.dp))
@@ -131,11 +144,16 @@ fun LessonRoute(
 }
 
 @Composable
-private fun LeaveDialog(unsaved: Boolean, onConfirm: () -> Unit, onDismiss: () -> Unit) = AlertDialog(
+internal fun LeaveDialog(
+    unsaved: Boolean,
+    @StringRes savedTextRes: Int,
+    onConfirm: () -> Unit,
+    onDismiss: () -> Unit,
+) = AlertDialog(
     onDismissRequest = onDismiss,
     title = { Text(stringResource(R.string.lesson_leave_title)) },
     text = {
-        Text(stringResource(if (unsaved) R.string.lesson_leave_unsaved else R.string.lesson_leave_saved))
+        Text(stringResource(if (unsaved) R.string.lesson_leave_unsaved else savedTextRes))
     },
     confirmButton = { TextButton(onConfirm) { Text(stringResource(R.string.lesson_leave_confirm)) } },
     dismissButton = { TextButton(onDismiss) { Text(stringResource(R.string.lesson_leave_cancel)) } },
@@ -197,7 +215,7 @@ private fun LessonStart(
 }
 
 @Composable
-private fun LessonStep(
+internal fun LessonStep(
     state: LessonUiState.Step,
     saveFailure: SaveFailure?,
     onAnswer: (Answer) -> Unit,
@@ -224,11 +242,7 @@ private fun LessonStep(
                     PrimaryAction(R.string.exercise_recall_show, { revealed = true })
                 content is StepContent.Recall -> {
                     Body(stringResource(R.string.exercise_recall_question))
-                    PrimaryAction(R.string.exercise_recall_yes, { onAnswer(Answer.SelfAssessed(remembered = true)) })
-                    OutlinedButton(
-                        onClick = { onAnswer(Answer.SelfAssessed(remembered = false)) },
-                        modifier = Modifier.fillMaxWidth(),
-                    ) { Text(stringResource(R.string.exercise_recall_no)) }
+                    RecallRatings { onAnswer(Answer.SelfAssessed(it)) }
                 }
                 else -> {
                     PrimaryAction(R.string.lesson_check, { draft?.let(::submit) }, enabled = complete)
@@ -257,8 +271,31 @@ private fun LessonStep(
 }
 
 @Composable
-private fun PrimaryAction(@StringRes labelRes: Int, onClick: () -> Unit, enabled: Boolean = true) =
+internal fun PrimaryAction(@StringRes labelRes: Int, onClick: () -> Unit, enabled: Boolean = true) =
     Button(onClick, Modifier.fillMaxWidth(), enabled = enabled) { Text(stringResource(labelRes)) }
+
+/** Two rows, so that the longer labels also fit with a large font. */
+@Composable
+private fun RecallRatings(onRated: (RecallRating) -> Unit) = Column {
+    RecallRating.entries.chunked(2).forEach { ratings ->
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            ratings.forEach { rating ->
+                OutlinedButton({ onRated(rating) }, Modifier.weight(1f)) {
+                    Text(stringResource(rating.labelRes), textAlign = TextAlign.Center)
+                }
+            }
+        }
+    }
+}
+
+@get:StringRes
+private val RecallRating.labelRes: Int
+    get() = when (this) {
+        RecallRating.AGAIN -> R.string.exercise_recall_again
+        RecallRating.HARD -> R.string.exercise_recall_hard
+        RecallRating.GOOD -> R.string.exercise_recall_good
+        RecallRating.EASY -> R.string.exercise_recall_easy
+    }
 
 @Composable
 private fun StepHeader(state: LessonUiState.Step, onStop: () -> Unit) = Column {

@@ -7,6 +7,7 @@ import io.github.szymonkoko.spanishplus.domain.content.TranslationDirection
 import io.github.szymonkoko.spanishplus.domain.lesson.Outcome.ACCENT_SLIP
 import io.github.szymonkoko.spanishplus.domain.lesson.Outcome.CORRECT
 import io.github.szymonkoko.spanishplus.domain.lesson.Outcome.WRONG
+import io.github.szymonkoko.spanishplus.domain.review.RecallRating
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertThrows
@@ -154,8 +155,8 @@ class AnswerEvaluationTest {
     @Test
     fun `a recall card trusts the learner and shows nouns with their article`() {
         val card = payload("money-recall")
-        assertEquals(CORRECT, check(card, Answer.SelfAssessed(true)).outcome)
-        val forgotten = check(card, Answer.SelfAssessed(false))
+        assertEquals(CORRECT, check(card, Answer.SelfAssessed(RecallRating.GOOD)).outcome)
+        val forgotten = check(card, Answer.SelfAssessed(RecallRating.AGAIN))
         assertEquals(Evaluation(WRONG, Solution.Text("el dinero", Language.SPANISH)), forgotten)
         assertEquals("być (gdzieś, w jakimś stanie)", (check("estar-recall", Answer.DontKnow).solution as Solution.Text).text)
     }
@@ -182,7 +183,7 @@ class AnswerEvaluationTest {
     fun `only an answer that fits the exercise type can be checked`() = catalog.exercises.forEach { exercise ->
         val fitting = correctAnswer(exercise.payload)
         listOf(
-            Answer.Typed("x"), Answer.Chosen(0), Answer.SelfAssessed(true),
+            Answer.Typed("x"), Answer.Chosen(0), Answer.SelfAssessed(RecallRating.GOOD),
         ).filter { it::class != fitting::class }.forEach {
             assertFalse("${exercise.id}: $it", isComplete(exercise.payload, it))
         }

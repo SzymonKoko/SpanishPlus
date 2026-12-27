@@ -30,18 +30,22 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import io.github.szymonkoko.spanishplus.domain.content.ContentRepository
-import io.github.szymonkoko.spanishplus.domain.lesson.DueReviewSource
 import io.github.szymonkoko.spanishplus.domain.lesson.LessonProgressRepository
 import io.github.szymonkoko.spanishplus.domain.placement.PlacementRepository
 import io.github.szymonkoko.spanishplus.domain.placement.PlacementState
 import io.github.szymonkoko.spanishplus.domain.preferences.UserPreferencesRepository
+import io.github.szymonkoko.spanishplus.domain.review.ReviewRepository
+import io.github.szymonkoko.spanishplus.domain.review.ReviewSchedule
+import io.github.szymonkoko.spanishplus.domain.review.TimeSource
 import io.github.szymonkoko.spanishplus.ui.home.HomeScreen
 import io.github.szymonkoko.spanishplus.ui.learn.LearnRoute
 import io.github.szymonkoko.spanishplus.ui.lesson.LessonRoute
+import io.github.szymonkoko.spanishplus.ui.lesson.ReviewSessionRoute
 import io.github.szymonkoko.spanishplus.ui.navigation.TopLevelDestination
 import io.github.szymonkoko.spanishplus.ui.placement.PlacementRoute
 import io.github.szymonkoko.spanishplus.ui.progress.ProgressRoute
-import io.github.szymonkoko.spanishplus.ui.review.ReviewScreen
+import io.github.szymonkoko.spanishplus.ui.review.ReviewRoute
+import io.github.szymonkoko.spanishplus.ui.review.SHORT_REVIEW_MINUTES
 import io.github.szymonkoko.spanishplus.ui.settings.SettingsRoute
 import kotlinx.serialization.Serializable
 
@@ -51,13 +55,18 @@ private const val PLACEMENT_ROUTE = "placement"
 @Serializable
 private data class LessonDestination(val lessonId: String)
 
+@Serializable
+private data class ReviewSessionDestination(val short: Boolean)
+
 @Composable
 fun SpanishPlusApp(
     userPreferencesRepository: UserPreferencesRepository,
     contentRepository: ContentRepository,
     placementRepository: PlacementRepository,
     lessonProgressRepository: LessonProgressRepository,
-    dueReviews: DueReviewSource,
+    reviewRepository: ReviewRepository,
+    reviewSchedule: ReviewSchedule,
+    time: TimeSource,
     navController: NavHostController = rememberNavController(),
 ) {
     // The first load can take about a second, so it starts before a screen needs the content.
@@ -97,7 +106,18 @@ fun SpanishPlusApp(
                     onTakeTest = { navController.navigate(PLACEMENT_ROUTE) { launchSingleTop = true } },
                 )
             }
-            composable(TopLevelDestination.REVIEW.route) { ReviewScreen() }
+            composable(TopLevelDestination.REVIEW.route) {
+                ReviewRoute(
+                    contentRepository = contentRepository,
+                    schedule = reviewSchedule,
+                    time = time,
+                    onStart = { minutes ->
+                        navController.navigate(ReviewSessionDestination(short = minutes != null)) {
+                            launchSingleTop = true
+                        }
+                    },
+                )
+            }
             composable(TopLevelDestination.PROGRESS.route) {
                 ProgressRoute(contentRepository, placementRepository)
             }
@@ -113,7 +133,9 @@ fun SpanishPlusApp(
                     placementRepository = placementRepository,
                     lessonProgressRepository = lessonProgressRepository,
                     userPreferencesRepository = userPreferencesRepository,
-                    dueReviews = dueReviews,
+                    dueReviews = reviewSchedule,
+                    reviewRepository = reviewRepository,
+                    time = time,
                     // Replaces the finished lesson, so Back leads to the learning path.
                     onOpenLesson = {
                         navController.navigate(LessonDestination(it)) {
@@ -121,6 +143,18 @@ fun SpanishPlusApp(
                         }
                     },
                     onClose = { navController.popBackStack<LessonDestination>(inclusive = true) },
+                )
+            }
+            composable<ReviewSessionDestination> { entry ->
+                val short = entry.toRoute<ReviewSessionDestination>().short
+                ReviewSessionRoute(
+                    minutes = if (short) SHORT_REVIEW_MINUTES else null,
+                    contentRepository = contentRepository,
+                    lessonProgressRepository = lessonProgressRepository,
+                    dueReviews = reviewSchedule,
+                    reviewRepository = reviewRepository,
+                    time = time,
+                    onClose = { navController.popBackStack<ReviewSessionDestination>(inclusive = true) },
                 )
             }
         }
@@ -131,9 +165,10 @@ fun SpanishPlusApp(
 private fun SpanishPlusNavigationBar(navController: NavHostController) {
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentDestination = backStackEntry?.destination
-    // The test and a lesson are separate tasks; leaving them halfway through a tab would be confusing.
+    // The test, a lesson, and reviews are separate tasks; leaving them halfway through a tab would be confusing.
     if (currentDestination?.route == PLACEMENT_ROUTE) return
     if (currentDestination?.hasRoute<LessonDestination>() == true) return
+    if (currentDestination?.hasRoute<ReviewSessionDestination>() == true) return
 
     NavigationBar {
         TopLevelDestination.entries.forEach { destination ->

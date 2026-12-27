@@ -6,7 +6,7 @@
 - A small layered structure: UI/presentation, domain logic, data/content access, and local learner-state storage.
 - JSON files in app assets for immutable course content.
 - DataStore for preferences, lightweight settings, and the small placement state and lesson progress.
-- Room only when review state/history and querying requirements justify a structured local database.
+- Room for the review schedule and the learning history only.
 - Android TTS and SpeechRecognizer as optional device integrations, never mandatory for core learning.
 
 ## Code structure
@@ -16,13 +16,14 @@ The app is one Gradle module, `:app`, with packages under `io.github.szymonkoko.
 | Location | Holds | May depend on |
 |---|---|---|
 | `ui/` | Compose screens (one package per destination), view models, navigation, theme, shared components | `domain` |
-| `domain/` | Plain Kotlin models, rules, and repository interfaces | Kotlin, coroutines, and `kotlinx.serialization` annotations only, no Android or AndroidX |
+| `domain/` | Plain Kotlin models, rules, and repository interfaces | Kotlin, `java.time`, coroutines, and `kotlinx.serialization` annotations only, no Android or AndroidX |
 | `data/preferences/` | DataStore implementation of the preferences repository | `domain`, Android |
 | `data/placement/` | DataStore implementation of the placement repository | `domain`, Android |
 | `data/lesson/` | DataStore implementation of the lesson progress repository | `domain`, Android |
+| `data/review/` | Room database with the review schedule and history | `domain`, Android |
 | `data/content/` | Read-only loading and validation of bundled JSON from `app/src/main/assets/content/` | `domain`, Android |
 
-`SpanishPlusApplication` creates the `data` implementations and `MainActivity` passes them to the UI as `domain` interfaces. They are the only classes that know both sides. Compose UI never opens assets or DataStore directly.
+`SpanishPlusApplication` creates the `data` implementations and `MainActivity` passes them to the UI as `domain` interfaces. They are the only classes that know both sides. Compose UI never opens assets, DataStore, or the database directly.
 
 These boundaries are a convention checked in review, not enforced by the build. Split out a Gradle module when there is a concrete reason, such as a content validator that must run without Android.
 
@@ -31,14 +32,19 @@ These boundaries are a convention checked in review, not enforced by the build. 
 | Decision | Reason |
 |---|---|
 | Single module | One small app and one developer; packages give enough separation for now. |
-| Manual constructor wiring, no DI framework | There are five dependencies to provide. Reconsider if wiring becomes repetitive. |
-| Navigation Compose with string routes, and a typed route for a lesson | Only the lesson takes an argument. |
+| Manual constructor wiring, no DI framework | There are seven dependencies to provide. Reconsider if wiring becomes repetitive. |
+| Navigation Compose with string routes, and typed routes for a lesson and a review session | Only these two take an argument. |
 | DataStore Preferences for settings | Only the daily goal is stored. |
-| Placement as one JSON object in its own DataStore, no Room | It is small, always read as a whole, and must change atomically. Issue #5 decides how review state and history are stored. |
+| Placement as one JSON object in its own DataStore, no Room | It is small, always read as a whole, and must change atomically. |
 | Placement stores answers, not results | The rules or the content can change, and results are recalculated. See [PLACEMENT.md](PLACEMENT.md). |
-| Lesson progress as one JSON object in its own DataStore, no Room | It holds at most one short entry per exercise and item in the starter pack, a few hundred in total, and is always read as a whole. History and due dates are different; issue #5 decides about them. |
+| Lesson progress as one JSON object in its own DataStore, no Room | It holds at most one short entry per exercise and item in the starter pack, a few hundred in total, and is always read as a whole. |
+| Room for the review schedule and history | The history grows with every recall, and a JSON file would be rewritten as a whole each time. A recall must change the schedule and the history together, which needs a transaction. Statistics (issue #7) read ranges of days. The cost is one library, KSP for its compiler, and database tests that need a device. |
+| Due items are selected in Kotlin, not in SQL | The rule stays in one tested place. There is one short row per word or phrase, so all of them can be read at once. |
+| The current time comes from a `TimeSource` | Tests set the date and the time zone. The app reads the zone again each time, so a change while it runs has an effect. |
+| Database errors are reported as `IOException` | Screens handle a full disk in the same way for DataStore and Room. |
 | Session planning and answer checking are pure functions in `domain/lesson/` | They are tested without Android, and the screens only draw content by its type. See [LESSONS.md](LESSONS.md). |
-| A session asks a `DueReviewSource` for due items | Issue #5 can add a scheduler without changing the session or the screens. |
+| A session asks a `DueReviewSource` for due items | The session does not depend on how they are scheduled. See [REVIEWS.md](REVIEWS.md). |
+| Lessons and review sessions share `SessionViewModel` | Answers, saving, and restoring work the same; only the start and the end differ. |
 | View models save learner data through `LearnerDataSaver` | A failed write, for example on a full disk, shows a message and leaves the screen as it was. Only `IOException` is handled, so other errors stay visible as crashes. |
 | `kotlinx.serialization` for JSON | It is Kotlin-only and generates typed readers at compile time. Its version must fit the Kotlin version. |
 | Content models in `domain` carry serialization annotations | The JSON fields and the model are the same thing here; separate classes would only duplicate them. |
@@ -54,7 +60,7 @@ These boundaries are a convention checked in review, not enforced by the build. 
 
 `TopLevelDestination` lists the bottom-bar destinations and their order: home, learn, review, progress, settings. Each tab keeps its state. Back from any other tab returns to home, and Back from home leaves the app.
 
-Until a starting lesson is chosen, `SpanishPlusApp` shows the placement flow instead of the tabs. Repeating the test from the learn tab opens the same flow as a separate route without the bottom bar. A lesson is also a separate route without it. Leaving an unfinished session asks for confirmation.
+Until a starting lesson is chosen, `SpanishPlusApp` shows the placement flow instead of the tabs. Repeating the test from the learn tab opens the same flow as a separate route without the bottom bar. A lesson and a review session are also separate routes without it. Leaving an unfinished session asks for confirmation.
 
 ## Content versus learner state
 

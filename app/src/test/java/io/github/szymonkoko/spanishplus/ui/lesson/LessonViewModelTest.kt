@@ -8,7 +8,6 @@ import io.github.szymonkoko.spanishplus.domain.lesson.DueReviewSource
 import io.github.szymonkoko.spanishplus.domain.lesson.FakeLessonProgressRepository
 import io.github.szymonkoko.spanishplus.domain.lesson.LessonProgress
 import io.github.szymonkoko.spanishplus.domain.lesson.LessonStatus
-import io.github.szymonkoko.spanishplus.domain.lesson.NoDueReviews
 import io.github.szymonkoko.spanishplus.domain.lesson.Outcome
 import io.github.szymonkoko.spanishplus.domain.lesson.SessionPhase
 import io.github.szymonkoko.spanishplus.domain.lesson.bundledCatalog
@@ -21,6 +20,11 @@ import io.github.szymonkoko.spanishplus.domain.placement.FakePlacementRepository
 import io.github.szymonkoko.spanishplus.domain.placement.PlacementState
 import io.github.szymonkoko.spanishplus.domain.preferences.UserPreferences
 import io.github.szymonkoko.spanishplus.domain.preferences.UserPreferencesRepository
+import io.github.szymonkoko.spanishplus.domain.review.FakeReviewRepository
+import io.github.szymonkoko.spanishplus.domain.review.FakeTime
+import io.github.szymonkoko.spanishplus.domain.review.RecallRating
+import io.github.szymonkoko.spanishplus.domain.review.canBeReviewed
+import io.github.szymonkoko.spanishplus.domain.review.today
 import java.io.IOException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -45,6 +49,8 @@ class LessonViewModelTest {
     private val catalog = bundledCatalog
     private val greetings = lesson("introductions-greetings")
     private val repository = FakeLessonProgressRepository()
+    private val reviews = FakeReviewRepository()
+    private val time = FakeTime()
     private val savedState = SavedStateHandle()
     private val preferences = object : UserPreferencesRepository {
         override val preferences = flowOf(UserPreferences(dailyGoalMinutes = 20))
@@ -59,7 +65,7 @@ class LessonViewModelTest {
 
     private fun TestScope.viewModel(
         lessonId: String = greetings.id,
-        due: DueReviewSource = NoDueReviews,
+        due: DueReviewSource = DueReviewSource { emptyList() },
         state: SavedStateHandle = savedState,
     ) = LessonViewModel(
         lessonId,
@@ -68,6 +74,8 @@ class LessonViewModelTest {
         repository,
         preferences,
         due,
+        reviews,
+        time,
         state,
     ).also { viewModel ->
         backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { viewModel.uiState.collect {} }
@@ -166,7 +174,7 @@ class LessonViewModelTest {
         viewModel.onStart()
         viewModel.goTo("exercise.nice-to-meet-you-recall")
         val position = viewModel.step.position
-        viewModel.onAnswer(position, Answer.SelfAssessed(false))
+        viewModel.onAnswer(position, Answer.SelfAssessed(RecallRating.AGAIN))
         assertEquals(position + 1, viewModel.step.position)
         assertEquals(Outcome.WRONG, repository.progress.value.results["exercise.nice-to-meet-you-recall"])
     }
@@ -239,6 +247,45 @@ class LessonViewModelTest {
         assertTrue(viewModel.step.content is StepContent.Recall)
         viewModel.doStep()
         assertEquals(Outcome.CORRECT, repository.progress.value.results["word.agua"])
+    }
+
+    @Test
+    fun `everything learned in a lesson is due on the next day`() = runTest {
+        val viewModel = viewModel()
+        viewModel.onStart()
+        viewModel.finish()
+        val learned = greetings.newItems.filter(catalog::canBeReviewed)
+        assertEquals(learned.toSet(), reviews.items.value.map { it.itemId }.toSet())
+        assertEquals(setOf(time.today() + 1), reviews.items.value.map { it.dueDay }.toSet())
+        assertTrue("only recall cards are recorded", reviews.recorded.isNotEmpty())
+        assertTrue(reviews.recorded.all { it.itemId in learned && !it.wasDue })
+    }
+
+    @Test
+    fun `a recall exercise counts for its word and other exercises do not change the schedule`() = runTest {
+        val viewModel = viewModel()
+        viewModel.onStart()
+        viewModel.goTo("exercise.name-cloze")
+        viewModel.doStep(Answer.DontKnow)
+        assertTrue(reviews.recorded.isEmpty())
+        viewModel.goTo("exercise.nice-to-meet-you-recall")
+        val card = payloadOf(catalog, viewModel.step.activity) as ExercisePayload.RecallCard
+        viewModel.doStep(Answer.SelfAssessed(RecallRating.HARD))
+        assertEquals(RecallRating.HARD, reviews.item(card.itemId)?.lastRating)
+    }
+
+    @Test
+    fun `a failed save of the schedule keeps the lesson result too until both are stored`() = runTest {
+        reviews.writeError = IOException("No space left on device")
+        val viewModel = viewModel()
+        viewModel.onStart()
+        viewModel.doStep()
+        assertTrue(viewModel.step.unsaved)
+        assertTrue(repository.progress.value.isEmpty)
+        reviews.writeError = null
+        viewModel.saveProgress()
+        assertFalse(viewModel.step.unsaved)
+        assertEquals(repository.progress.value.introduced, reviews.items.value.map { it.itemId }.toSet())
     }
 
     @Test

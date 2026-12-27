@@ -52,8 +52,8 @@ Speaking recognition and advanced dialogue features can follow after the offline
 
 - **Kotlin + Jetpack Compose:** native Android UI.
 - **JSON in app assets:** bundled lessons, vocabulary, phrases, grammar notes, exercises, and audio metadata.
-- **DataStore:** lightweight settings and preferences.
-- **Room:** consider only when learner-owned progress, review state, and history need structured queries. Do not introduce it pre-emptively.
+- **DataStore:** lightweight settings, preferences, and lesson progress.
+- **Room:** the review schedule and the learning history.
 - **Android Text-to-Speech / SpeechRecognizer:** optional device capabilities; availability and offline behavior vary by device and installed language packs. Core learning must never depend on them.
 - **No required backend, account, API key, or network connection for the MVP.**
 
@@ -103,6 +103,7 @@ See [AGENTS.md](AGENTS.md), [docs/WORKFLOW.md](docs/WORKFLOW.md), and the [PR te
 │   ├── CONTENT_FORMAT.md     # Content fields, validation, and editorial rules
 │   ├── PLACEMENT.md          # Placement test and learning path rules
 │   ├── LESSONS.md            # Session steps, answer checking, and stored progress
+│   ├── REVIEWS.md            # Spaced repetition rules and review history
 │   ├── DEVELOPMENT.md        # Build, run, and test instructions
 │   ├── WORKFLOW.md
 │   └── backlog/              # Backlog index and issue references
@@ -114,13 +115,15 @@ See [AGENTS.md](AGENTS.md), [docs/WORKFLOW.md](docs/WORKFLOW.md), and the [PR te
 
 ## Current status
 
-The Android foundation from [Issue #1](https://github.com/SzymonKoko/SpanishPlus/issues/1) is in place: the app opens offline and switches between home, learn, review, progress, and settings. Home and review are still placeholders. Settings stores one preference, the daily goal.
+The Android foundation from [Issue #1](https://github.com/SzymonKoko/SpanishPlus/issues/1) is in place: the app opens offline and switches between home, learn, review, progress, and settings. Home is still a placeholder. Settings stores one preference, the daily goal.
 
 The JSON content format and a Pre-A1/A1 starter pack from [Issue #2](https://github.com/SzymonKoko/SpanishPlus/issues/2) are bundled with the app: 14 lessons on introductions, numbers, verbs, food, everyday objects, and questions, with 98 words, 36 phrases, and 102 exercises. There are no recordings, and a native speaker has not reviewed the text. [docs/CONTENT_FORMAT.md](docs/CONTENT_FORMAT.md) describes the format and what still needs review.
 
 The placement flow from [Issue #3](https://github.com/SzymonKoko/SpanishPlus/issues/3) opens on first launch: a 14-question test, or skipping it, leads to a suggested starting lesson that the learner can change. The learn tab shows the path, and the progress tab shows vocabulary, grammar, reading, and listening separately. [docs/PLACEMENT.md](docs/PLACEMENT.md) describes the rules.
 
-Lessons from [Issue #4](https://github.com/SzymonKoko/SpanishPlus/issues/4) open from the learn tab. A session fits the chosen time and mixes new material, reading, writing, and recall with six exercise types. Answers get immediate feedback, and progress is stored on the device. The review step stays empty until spaced repetition is added in [Issue #5](https://github.com/SzymonKoko/SpanishPlus/issues/5). [docs/LESSONS.md](docs/LESSONS.md) describes the rules.
+Lessons from [Issue #4](https://github.com/SzymonKoko/SpanishPlus/issues/4) open from the learn tab. A session fits the chosen time and mixes new material, reading, writing, and recall with six exercise types. Answers get immediate feedback, and progress is stored on the device. [docs/LESSONS.md](docs/LESSONS.md) describes the rules.
+
+Spaced repetition from [Issue #5](https://github.com/SzymonKoko/SpanishPlus/issues/5) brings words and phrases from lessons back at growing intervals, which depend on how well the learner recalled them. Due items open every lesson and can be reviewed on their own in the review tab. The schedule and the history of recalls are stored on the device. [docs/REVIEWS.md](docs/REVIEWS.md) describes the rules and their limitations.
 
 The [backlog index](docs/backlog/README.md) lists the next workstreams.
 
