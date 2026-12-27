@@ -220,6 +220,23 @@ class PlacementViewModelTest {
     }
 
     @Test
+    fun `the start cannot be changed while it is being saved`() = runTest {
+        val viewModel = viewModel()
+        viewModel.onSkipTest()
+        viewModel.onStartSelected("lesson.2")
+
+        repository.writes.lock()
+        viewModel.onConfirmStart()
+        viewModel.onStartSelected("lesson.3")
+        assertEquals("lesson.2", viewModel.suggestion.selectedStart.id)
+        viewModel.onConfirmStart()
+        repository.writes.unlock()
+
+        assertEquals("lesson.2", repository.state.value.startLessonId)
+        assertEquals(PlacementUiState.Finished, viewModel.uiState.value)
+    }
+
+    @Test
     fun `the message about a failed save goes away when the learner does something else`() = runTest {
         val viewModel = viewModel()
         viewModel.onSkipTest()

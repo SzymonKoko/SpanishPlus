@@ -82,6 +82,7 @@ class PlacementViewModel(
     private val attempt: StateFlow<Attempt?> = savedState.getStateFlow(ATTEMPT, null)
 
     private var saving: Job? = null
+    private val isSaving get() = saving?.isActive == true
 
     private val saver = LearnerDataSaver()
     val saveFailure: StateFlow<SaveFailure?> = saver.failure
@@ -130,11 +131,16 @@ class PlacementViewModel(
         }
     }
 
-    fun onStartSelected(lessonId: String) = update { it.copy(selectedStartId = lessonId) }
+    fun onStartSelected(lessonId: String) {
+        // The flow ends when the confirmed start is saved, so a change made meanwhile would be lost.
+        if (isSaving) return
+        update { it.copy(selectedStartId = lessonId) }
+    }
 
     fun onConfirmStart() {
         val state = uiState.value as? PlacementUiState.Suggestion ?: return
-        viewModelScope.launch {
+        if (isSaving) return
+        saving = viewModelScope.launch {
             val saved = saver.save { placementRepository.startFrom(state.selectedStart.id) }
             if (saved) update { it.copy(step = Step.FINISHED) }
         }
@@ -144,7 +150,7 @@ class PlacementViewModel(
         // The UI state can lag behind: a second tap must not save the answers of the reset attempt.
         val selections = attempt.value?.takeIf { it.step == Step.QUESTIONS }?.selections ?: return
         // A second save would also reset a start picked right after the first one.
-        if (saving?.isActive == true) return
+        if (isSaving) return
         saving = viewModelScope.launch {
             val questions = catalog.first().placementExercises
             val answers = questions.associate { it.id to (selections[it.id] == it.question.correctIndex) }
