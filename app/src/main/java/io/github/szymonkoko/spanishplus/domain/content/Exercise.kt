@@ -22,7 +22,7 @@ enum class Skill {
     @SerialName("grammar") GRAMMAR,
     @SerialName("reading") READING,
 
-    /** Only valid when everything the exercise practises has bundled audio. */
+    /** Only for [ExercisePayload.Listening], and only when everything the exercise practises has bundled audio. */
     @SerialName("listening") LISTENING,
 }
 
@@ -36,6 +36,15 @@ enum class Language {
 enum class TranslationDirection {
     @SerialName("pl-to-es") POLISH_TO_SPANISH,
     @SerialName("es-to-pl") SPANISH_TO_POLISH,
+}
+
+/** A question with exactly one correct answer among a few. */
+interface ChoicePayload {
+    val promptPl: String
+    val promptEs: String? get() = null
+    val choicesLanguage: Language
+    val choices: List<String>
+    val correctIndex: Int
 }
 
 /** The data an exercise type needs. Rendering and answer evaluation live elsewhere. */
@@ -95,11 +104,25 @@ sealed interface ExercisePayload {
     @Serializable
     @SerialName("multiple-choice")
     data class MultipleChoice(
-        val promptPl: String,
-        val promptEs: String? = null,
+        override val promptPl: String,
+        override val promptEs: String? = null,
         val dialogueId: String? = null,
-        val choicesLanguage: Language,
-        val choices: List<String>,
-        val correctIndex: Int,
-    ) : ExercisePayload
+        override val choicesLanguage: Language,
+        override val choices: List<String>,
+        override val correctIndex: Int,
+    ) : ExercisePayload, ChoicePayload
+
+    /**
+     * Hear a word, phrase, sentence, or dialogue and pick one answer. The text is not shown before the
+     * attempt, unless the learner asks for it because they cannot listen.
+     */
+    @Serializable
+    @SerialName("listening")
+    data class Listening(
+        val itemId: String,
+        override val promptPl: String,
+        override val choicesLanguage: Language,
+        override val choices: List<String>,
+        override val correctIndex: Int,
+    ) : ExercisePayload, ChoicePayload
 }

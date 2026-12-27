@@ -117,13 +117,15 @@ See [AGENTS.md](AGENTS.md), [docs/WORKFLOW.md](docs/WORKFLOW.md), and the [PR te
 
 The Android foundation from [Issue #1](https://github.com/SzymonKoko/SpanishPlus/issues/1) is in place: the app opens offline and switches between home, learn, review, progress, and settings. Home is still a placeholder. Settings stores one preference, the daily goal.
 
-The JSON content format and a Pre-A1/A1 starter pack from [Issue #2](https://github.com/SzymonKoko/SpanishPlus/issues/2) are bundled with the app: 14 lessons on introductions, numbers, verbs, food, everyday objects, and questions, with 98 words, 36 phrases, and 102 exercises. There are no recordings, and a native speaker has not reviewed the text. [docs/CONTENT_FORMAT.md](docs/CONTENT_FORMAT.md) describes the format and what still needs review.
+The JSON content format and a Pre-A1/A1 starter pack from [Issue #2](https://github.com/SzymonKoko/SpanishPlus/issues/2) are bundled with the app: 14 lessons on introductions, numbers, verbs, food, everyday objects, and questions, with 98 words, 36 phrases, and 116 exercises. A native speaker has not reviewed the text. [docs/CONTENT_FORMAT.md](docs/CONTENT_FORMAT.md) describes the format and what still needs review.
 
-The placement flow from [Issue #3](https://github.com/SzymonKoko/SpanishPlus/issues/3) opens on first launch: a 14-question test, or skipping it, leads to a suggested starting lesson that the learner can change. The learn tab shows the path, and the progress tab shows vocabulary, grammar, reading, and listening separately. [docs/PLACEMENT.md](docs/PLACEMENT.md) describes the rules.
+The placement flow from [Issue #3](https://github.com/SzymonKoko/SpanishPlus/issues/3) opens on first launch: a 17-question test, or skipping it, leads to a suggested starting lesson that the learner can change. The learn tab shows the path, and the progress tab shows vocabulary, grammar, reading, and listening separately. [docs/PLACEMENT.md](docs/PLACEMENT.md) describes the rules.
 
-Lessons from [Issue #4](https://github.com/SzymonKoko/SpanishPlus/issues/4) open from the learn tab. A session fits the chosen time and mixes new material, reading, writing, and recall with six exercise types. Answers get immediate feedback, and progress is stored on the device. [docs/LESSONS.md](docs/LESSONS.md) describes the rules.
+Lessons from [Issue #4](https://github.com/SzymonKoko/SpanishPlus/issues/4) open from the learn tab. A session fits the chosen time and mixes new material, listening, reading, writing, and recall with seven exercise types. Answers get immediate feedback, and progress is stored on the device. [docs/LESSONS.md](docs/LESSONS.md) describes the rules.
 
 Spaced repetition from [Issue #5](https://github.com/SzymonKoko/SpanishPlus/issues/5) brings words and phrases from lessons back at growing intervals, which depend on how well the learner recalled them. Due items open every lesson and can be reviewed on their own in the review tab. The schedule and the history of recalls are stored on the device. [docs/REVIEWS.md](docs/REVIEWS.md) describes the rules and their limitations.
+
+Listening and speaking from [Issue #6](https://github.com/SzymonKoko/SpanishPlus/issues/6) work offline: every Spanish text has a bundled synthetic clip, each lesson has a listening exercise, and the placement test checks listening. Speaking practice is optional and uses the phone's speech recognition only when there is one. Nobody has checked the clips by ear yet. [docs/AUDIO.md](docs/AUDIO.md) describes the source of the clips and the rules.
 
 The [backlog index](docs/backlog/README.md) lists the next workstreams.
 

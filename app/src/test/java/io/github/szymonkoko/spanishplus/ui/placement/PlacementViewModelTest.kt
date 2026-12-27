@@ -255,4 +255,18 @@ class PlacementViewModelTest {
             assertEquals(choiceOrder(it), choiceOrder(it))
         }
     }
+
+    @Test
+    fun `a question the learner cannot listen to does not count`() = runTest {
+        val viewModel = viewModel()
+        viewModel.onStartTest()
+        viewModel.answer(0)
+        viewModel.answer(PlacementUiState.CANNOT_LISTEN)
+        viewModel.answer(0)
+        assertEquals(
+            mapOf("exercise.1-vocabulary" to true, "exercise.3-vocabulary" to true),
+            repository.state.value.answers,
+        )
+        assertEquals(StartReason.NOT_CHECKED, viewModel.suggestion.result.reason)
+    }
 }

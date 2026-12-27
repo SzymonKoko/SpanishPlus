@@ -1,8 +1,10 @@
 package io.github.szymonkoko.spanishplus.domain.lesson
 
+import io.github.szymonkoko.spanishplus.domain.content.ChoicePayload
 import io.github.szymonkoko.spanishplus.domain.content.ContentCatalog
 import io.github.szymonkoko.spanishplus.domain.content.ExercisePayload
 import io.github.szymonkoko.spanishplus.domain.content.ExercisePayload.Cloze
+import io.github.szymonkoko.spanishplus.domain.content.ExercisePayload.Listening
 import io.github.szymonkoko.spanishplus.domain.content.ExercisePayload.Matching
 import io.github.szymonkoko.spanishplus.domain.content.ExercisePayload.MultipleChoice
 import io.github.szymonkoko.spanishplus.domain.content.ExercisePayload.RecallCard
@@ -25,10 +27,14 @@ sealed interface Answer {
     @SerialName("typed")
     data class Typed(val text: String) : Answer
 
-    /** For multiple choice: an index into the choices as they are stored. */
+    /** For multiple choice and listening: an index into the choices as they are stored. */
     @Serializable
     @SerialName("chosen")
-    data class Chosen(val index: Int) : Answer
+    data class Chosen(
+        val index: Int,
+        /** The learner read the text of a listening exercise before answering. */
+        val withTranscript: Boolean = false,
+    ) : Answer
 
     /** For sentence ordering. */
     @Serializable
@@ -58,6 +64,9 @@ enum class Outcome {
 
     /** Accepted, but the learner was shown that an accent is missing. */
     @SerialName("accent-slip") ACCENT_SLIP,
+
+    /** Right, but the text of a listening exercise was read first, so it says nothing about listening. */
+    @SerialName("with-transcript") WITH_TRANSCRIPT,
     @SerialName("wrong") WRONG,
 }
 
@@ -85,7 +94,7 @@ fun isComplete(payload: ExercisePayload, answer: Answer): Boolean = when (answer
     is Answer.Typed -> (payload is Translation || payload is Cloze) && comparable(answer.text).isNotEmpty()
     is Answer.Ordered -> payload is SentenceOrdering && answer.tokens.size == payload.tokens.size
     is Answer.Matched -> payload is Matching && answer.pairs.size == payload.itemIds.size
-    is Answer.Chosen -> payload is MultipleChoice
+    is Answer.Chosen -> payload is ChoicePayload && answer.index in payload.choices.indices
     is Answer.SelfAssessed -> payload is RecallCard
     Answer.DontKnow -> true
 }
@@ -118,10 +127,16 @@ fun evaluate(catalog: ContentCatalog, payload: ExercisePayload, answer: Answer):
             solution = Solution.Text(sentence.es, Language.SPANISH, sentence.pl),
         )
     }
-    is MultipleChoice -> Evaluation(
-        outcome = outcome(answer.asKind<Answer.Chosen>()?.index == payload.correctIndex),
-        solution = Solution.Text(payload.choices[payload.correctIndex], payload.choicesLanguage),
-    )
+    is MultipleChoice -> evaluateChoice(payload, answer)
+    is Listening -> {
+        val evaluation = evaluateChoice(payload, answer)
+        val read = answer.asKind<Answer.Chosen>()?.withTranscript == true
+        if (read && evaluation.outcome == Outcome.CORRECT) {
+            evaluation.copy(outcome = Outcome.WITH_TRANSCRIPT)
+        } else {
+            evaluation
+        }
+    }
     is Matching -> {
         val pairs = answer.asKind<Answer.Matched>()?.pairs.orEmpty()
         val wrong = payload.itemIds.filter { pairs[it] != it }.toSet()
@@ -146,6 +161,11 @@ fun evaluate(catalog: ContentCatalog, payload: ExercisePayload, answer: Answer):
 /** Nouns are shown with their article, because the gender has to be learned with the word. */
 val TextItem.esWithArticle: String
     get() = (this as? VocabularyItem)?.article?.let { "$it $es" } ?: es
+
+private fun evaluateChoice(payload: ChoicePayload, answer: Answer) = Evaluation(
+    outcome = outcome(answer.asKind<Answer.Chosen>()?.index == payload.correctIndex),
+    solution = Solution.Text(payload.choices[payload.correctIndex], payload.choicesLanguage),
+)
 
 private fun evaluateSpanish(
     answer: Answer,

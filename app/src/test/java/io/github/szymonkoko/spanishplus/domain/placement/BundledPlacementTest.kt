@@ -18,19 +18,19 @@ class BundledPlacementTest {
 
     @Test
     fun `the test is short and asks several questions about each skill that has content`() {
-        assertTrue(questions.size in 10..15)
+        assertTrue(questions.size in 10..18)
         val perSkill = questions.groupingBy { it.skill }.eachCount()
-        assertEquals(setOf(Skill.VOCABULARY, Skill.GRAMMAR, Skill.READING), perSkill.keys)
-        assertTrue(perSkill.toString(), perSkill.values.all { it >= 4 })
+        assertEquals(Skill.entries.toSet(), perSkill.keys)
+        assertTrue(perSkill.toString(), perSkill.values.all { it >= 3 })
     }
 
     @Test
-    fun `questions follow the path and cover every lesson except the one without a suitable exercise`() {
+    fun `questions follow the path and cover every lesson`() {
         val lessonOf = catalog.lessons.flatMap { lesson -> lesson.exercises.map { it to lesson } }.toMap()
         val asked = questions.map { catalog.lessons.indexOf(lessonOf.getValue(it.id)) }
         assertEquals(asked.sorted(), asked)
         assertEquals(
-            listOf("lesson.food-meals"),
+            emptyList<String>(),
             catalog.lessons.map { it.id } - asked.map { catalog.lessons[it].id }.toSet(),
         )
     }
@@ -51,14 +51,25 @@ class BundledPlacementTest {
     }
 
     @Test
-    fun `knowing every answer starts at the lesson the test does not cover`() {
+    fun `knowing every answer leaves only the end of the path`() {
         val result = suggest { true }
-        assertEquals("lesson.food-meals" to StartReason.NOT_CHECKED, result.suggestedStart.id to result.reason)
+        assertEquals(catalog.lessons.last().id to StartReason.ALL_CONFIRMED, result.suggestedStart.id to result.reason)
     }
 
     @Test
-    fun `listening is reported as not assessed`() {
-        val listening = suggest { true }.skills.single { it.skill == Skill.LISTENING }
-        assertEquals(false to false, listening.assessed to listening.hasContent)
+    fun `without the listening questions a lesson can stay unchecked`() {
+        val answers = questions.filter { it.skill != Skill.LISTENING }.associate { it.id to true }
+        val result = evaluatePlacement(catalog, answers)
+        assertEquals("lesson.food-meals" to StartReason.NOT_CHECKED, result.suggestedStart.id to result.reason)
+        val listening = result.skills.single { it.skill == Skill.LISTENING }
+        assertEquals("not assessed, and not a zero", false to true, listening.assessed to listening.hasContent)
+    }
+
+    @Test
+    fun `listening has its own result`() {
+        val listening = suggest { questions[it].id != "exercise.rice-listening" }.skills
+            .single { it.skill == Skill.LISTENING }
+        assertEquals(2 to 3, listening.correct to listening.answered)
+        assertEquals("lesson.food-meals", listening.firstGap?.id)
     }
 }

@@ -22,6 +22,7 @@
         "exercise.comer-cloze",
         "exercise.live-in-warsaw-translate",
         "exercise.vivir-form-choice",
+        "exercise.we-eat-listening",
         "exercise.speak-a-little-order"
       ]
     },
@@ -44,6 +45,7 @@
         "exercise.tired-choice",
         "exercise.tener-cloze",
         "exercise.two-brothers-translate",
+        "exercise.two-brothers-listening",
         "exercise.estar-recall"
       ]
     },
@@ -73,6 +75,7 @@
         "exercise.need-help-translate",
         "exercise.ana-wants-order",
         "exercise.to-work-order",
+        "exercise.where-ana-lives-listening",
         "exercise.plans-morning-choice",
         "exercise.today-recall"
       ]
@@ -87,7 +90,7 @@
       "cefr": "A1",
       "topics": ["verbs"],
       "examples": ["sentence.hablo-un-poco", "sentence.si-hablo-un-poco"],
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.word-hablar" }
     },
     {
       "id": "word.comer",
@@ -98,7 +101,7 @@
       "topics": ["verbs"],
       "examples": ["sentence.comemos-a-las-dos"],
       "notePl": "W Hiszpanii „comer” często znaczy po prostu „jeść obiad”.",
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.word-comer" }
     },
     {
       "id": "word.beber",
@@ -108,7 +111,7 @@
       "cefr": "A1",
       "topics": ["verbs"],
       "examples": ["sentence.bebo-mucha-agua"],
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.word-beber" }
     },
     {
       "id": "word.vivir",
@@ -118,7 +121,7 @@
       "cefr": "A1",
       "topics": ["verbs"],
       "examples": ["sentence.vivo-en-varsovia", "sentence.vivo-en-el-diecisiete"],
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.word-vivir" }
     },
     {
       "id": "word.trabajar",
@@ -128,7 +131,7 @@
       "cefr": "A1",
       "topics": ["verbs"],
       "examples": ["sentence.trabajo-en-una-oficina", "sentence.trabajo-ocho-horas"],
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.word-trabajar" }
     },
     {
       "id": "word.estudiar",
@@ -139,7 +142,7 @@
       "topics": ["verbs"],
       "examples": ["sentence.estudio-espanol"],
       "notePl": "„Uczyć kogoś” to inny czasownik: „enseñar”.",
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.word-estudiar" }
     },
     {
       "id": "word.ser",
@@ -149,7 +152,7 @@
       "cefr": "A1",
       "topics": ["verbs"],
       "examples": ["sentence.marta-es-profesora", "sentence.adam-es-polaco"],
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.word-ser" }
     },
     {
       "id": "word.estar",
@@ -159,7 +162,7 @@
       "cefr": "A1",
       "topics": ["verbs"],
       "examples": ["sentence.el-bano-esta-a-la-derecha", "sentence.estoy-cansado"],
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.word-estar" }
     },
     {
       "id": "word.tener",
@@ -169,7 +172,7 @@
       "cefr": "A1",
       "topics": ["verbs"],
       "examples": ["sentence.tengo-dos-hermanos", "sentence.tienes-un-boligrafo"],
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.word-tener" }
     },
     {
       "id": "word.querer",
@@ -180,7 +183,7 @@
       "topics": ["verbs"],
       "examples": ["sentence.quiero-un-cafe", "sentence.ana-quiere-comprar"],
       "notePl": "Z „a” i osobą znaczy „kochać”: „te quiero” to „kocham cię”.",
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.word-querer" }
     },
     {
       "id": "word.ir",
@@ -190,7 +193,7 @@
       "cefr": "A1",
       "topics": ["verbs"],
       "examples": ["sentence.vamos-a-casa", "sentence.voy-al-trabajo"],
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.word-ir" }
     },
     {
       "id": "word.hacer",
@@ -201,7 +204,7 @@
       "topics": ["verbs"],
       "examples": ["sentence.que-haces-hoy"],
       "notePl": "Forma dla „yo” jest nieregularna: „hago”.",
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.word-hacer" }
     },
     {
       "id": "word.necesitar",
@@ -211,7 +214,7 @@
       "cefr": "A1",
       "topics": ["verbs"],
       "examples": ["sentence.necesito-ayuda"],
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.word-necesitar" }
     },
     {
       "id": "word.comprar",
@@ -221,7 +224,7 @@
       "cefr": "A1",
       "topics": ["verbs"],
       "examples": ["sentence.compro-pan", "sentence.ana-quiere-comprar"],
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.word-comprar" }
     },
     {
       "id": "word.cansado",
@@ -232,7 +235,7 @@
       "cefr": "A1",
       "topics": ["verbs"],
       "examples": ["sentence.estoy-cansado"],
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.word-cansado" }
     },
     {
       "id": "word.casa",
@@ -245,7 +248,7 @@
       "topics": ["verbs"],
       "examples": ["sentence.vamos-a-casa", "sentence.mi-casa-es-pequena"],
       "notePl": "Często o miejscu, w którym się mieszka, także o mieszkaniu. „Do domu” to „a casa”, bez rodzajnika.",
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.word-casa" }
     },
     {
       "id": "word.trabajo",
@@ -258,7 +261,7 @@
       "topics": ["verbs"],
       "examples": ["sentence.voy-al-trabajo"],
       "notePl": "„Trabajo” to także „pracuję” – forma czasownika „trabajar”.",
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.word-trabajo" }
     },
     {
       "id": "word.hoy",
@@ -268,7 +271,7 @@
       "cefr": "pre-A1",
       "topics": ["verbs"],
       "examples": ["sentence.que-haces-hoy"],
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.word-hoy" }
     },
     {
       "id": "word.manana",
@@ -279,7 +282,7 @@
       "topics": ["verbs"],
       "examples": ["sentence.manana-trabajo"],
       "notePl": "Rzeczownik „la mañana” znaczy „poranek”, a „por la mañana” – „rano”.",
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.word-manana" }
     }
   ],
   "phrases": [],
@@ -290,7 +293,7 @@
       "pl": "Mówię trochę po hiszpańsku.",
       "cefr": "A1",
       "topics": ["verbs"],
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.sentence-hablo-un-poco" }
     },
     {
       "id": "sentence.ana-habla",
@@ -298,7 +301,7 @@
       "pl": "Ana mówi po hiszpańsku i po polsku.",
       "cefr": "A1",
       "topics": ["verbs"],
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.sentence-ana-habla" }
     },
     {
       "id": "sentence.comemos-a-las-dos",
@@ -306,7 +309,7 @@
       "pl": "Jemy obiad o drugiej.",
       "cefr": "A1",
       "topics": ["verbs"],
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.sentence-comemos-a-las-dos" }
     },
     {
       "id": "sentence.bebo-mucha-agua",
@@ -314,7 +317,7 @@
       "pl": "Piję dużo wody.",
       "cefr": "A1",
       "topics": ["verbs"],
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.sentence-bebo-mucha-agua" }
     },
     {
       "id": "sentence.vivo-en-varsovia",
@@ -322,7 +325,7 @@
       "pl": "Mieszkam w Warszawie.",
       "cefr": "A1",
       "topics": ["verbs"],
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.sentence-vivo-en-varsovia" }
     },
     {
       "id": "sentence.trabajo-en-una-oficina",
@@ -330,7 +333,7 @@
       "pl": "Pracuję w biurze.",
       "cefr": "A1",
       "topics": ["verbs"],
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.sentence-trabajo-en-una-oficina" }
     },
     {
       "id": "sentence.estoy-cansado",
@@ -339,7 +342,7 @@
       "cefr": "A1",
       "topics": ["verbs"],
       "notePl": "Kobieta powie „estoy cansada”.",
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.sentence-estoy-cansado" }
     },
     {
       "id": "sentence.tengo-dos-hermanos",
@@ -348,7 +351,7 @@
       "cefr": "A1",
       "topics": ["verbs"],
       "notePl": "Może też znaczyć „mam dwoje rodzeństwa”, bo „hermanos” obejmuje braci i siostry.",
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.sentence-tengo-dos-hermanos" }
     },
     {
       "id": "sentence.vamos-a-casa",
@@ -356,7 +359,7 @@
       "pl": "Idziemy do domu.",
       "cefr": "A1",
       "topics": ["verbs"],
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.sentence-vamos-a-casa" }
     },
     {
       "id": "sentence.voy-al-trabajo",
@@ -364,7 +367,7 @@
       "pl": "Jadę do pracy metrem.",
       "cefr": "A1",
       "topics": ["verbs"],
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.sentence-voy-al-trabajo" }
     },
     {
       "id": "sentence.que-haces-hoy",
@@ -372,7 +375,7 @@
       "pl": "Co dziś robisz?",
       "cefr": "A1",
       "topics": ["verbs"],
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.sentence-que-haces-hoy" }
     },
     {
       "id": "sentence.manana-trabajo",
@@ -380,7 +383,7 @@
       "pl": "Jutro pracuję.",
       "cefr": "A1",
       "topics": ["verbs"],
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.sentence-manana-trabajo" }
     },
     {
       "id": "sentence.necesito-ayuda",
@@ -388,7 +391,7 @@
       "pl": "Potrzebuję pomocy.",
       "cefr": "A1",
       "topics": ["verbs"],
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.sentence-necesito-ayuda" }
     },
     {
       "id": "sentence.ana-quiere-comprar",
@@ -396,7 +399,7 @@
       "pl": "Ana chce kupić książkę.",
       "cefr": "A1",
       "topics": ["verbs"],
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.sentence-ana-quiere-comprar" }
     }
   ],
   "grammarNotes": [
@@ -518,31 +521,31 @@
           "speaker": "Luis",
           "es": "¿Qué haces mañana?",
           "pl": "Co jutro robisz?",
-          "audio": { "type": "unavailable" }
+          "audio": { "type": "bundled", "clipId": "audio.dialogue-plans-1" }
         },
         {
           "speaker": "Marta",
           "es": "Por la mañana trabajo y por la tarde voy a casa de Ana.",
           "pl": "Rano pracuję, a po południu idę do Any.",
-          "audio": { "type": "unavailable" }
+          "audio": { "type": "bundled", "clipId": "audio.dialogue-plans-2" }
         },
         {
           "speaker": "Luis",
           "es": "¿Dónde vive Ana?",
           "pl": "Gdzie mieszka Ana?",
-          "audio": { "type": "unavailable" }
+          "audio": { "type": "bundled", "clipId": "audio.dialogue-plans-3" }
         },
         {
           "speaker": "Marta",
           "es": "Vive en el centro. ¿Quieres venir?",
           "pl": "Mieszka w centrum. Chcesz iść ze mną?",
-          "audio": { "type": "unavailable" }
+          "audio": { "type": "bundled", "clipId": "audio.dialogue-plans-4" }
         },
         {
           "speaker": "Luis",
           "es": "¡Sí, claro!",
           "pl": "Tak, jasne!",
-          "audio": { "type": "unavailable" }
+          "audio": { "type": "bundled", "clipId": "audio.dialogue-plans-5" }
         }
       ]
     }
@@ -840,6 +843,54 @@
       "skill": "vocabulary",
       "practises": ["word.hoy"],
       "payload": { "type": "recall-card", "itemId": "word.hoy", "direction": "pl-to-es" }
+    },
+    {
+      "id": "exercise.we-eat-listening",
+      "cefr": "A1",
+      "topics": ["verbs"],
+      "skill": "listening",
+      "practises": ["word.comer"],
+      "explanationPl": "Końcówka „-emos” znaczy „my”: „comemos” to „jemy”.",
+      "payload": {
+        "type": "listening",
+        "itemId": "sentence.comemos-a-las-dos",
+        "promptPl": "O kim mówi ta osoba?",
+        "choicesLanguage": "pl",
+        "choices": ["O sobie i kimś jeszcze (my)", "Tylko o sobie (ja)", "O innych ludziach (oni)"],
+        "correctIndex": 0
+      }
+    },
+    {
+      "id": "exercise.two-brothers-listening",
+      "cefr": "A1",
+      "topics": ["verbs"],
+      "skill": "listening",
+      "practises": ["word.tener"],
+      "explanationPl": "„Dos” to „dwa”, a „doce” to „dwanaście”. „Hermanos” to „bracia” albo „rodzeństwo”.",
+      "payload": {
+        "type": "listening",
+        "itemId": "sentence.tengo-dos-hermanos",
+        "promptPl": "Co mówi ta osoba?",
+        "choicesLanguage": "pl",
+        "choices": ["Mam dwóch braci.", "Mam dwanaście lat.", "Mam dwa domy."],
+        "correctIndex": 0
+      }
+    },
+    {
+      "id": "exercise.where-ana-lives-listening",
+      "cefr": "A1",
+      "topics": ["verbs"],
+      "skill": "listening",
+      "practises": ["dialogue.plans"],
+      "explanationPl": "Marta mówi: „Vive en el centro”, czyli „Mieszka w centrum”.",
+      "payload": {
+        "type": "listening",
+        "itemId": "dialogue.plans",
+        "promptPl": "Gdzie mieszka Ana?",
+        "choicesLanguage": "pl",
+        "choices": ["W centrum", "Za miastem", "Obok Marty"],
+        "correctIndex": 0
+      }
     }
   ]
 }

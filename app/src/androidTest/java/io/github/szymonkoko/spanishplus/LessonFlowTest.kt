@@ -125,6 +125,7 @@ class LessonFlowTest {
             }
             is ExercisePayload.SentenceOrdering -> payload.tokens.forEach(::clickInContent)
             is ExercisePayload.MultipleChoice -> clickInContent(payload.choices[payload.correctIndex])
+            is ExercisePayload.Listening -> clickInContent(payload.choices[payload.correctIndex])
         }
         if (activity.kind == Activity.Kind.PRACTISE) {
             clickButton(R.string.lesson_check)
@@ -143,7 +144,7 @@ class LessonFlowTest {
         val activities = plan(CAFE, minutes = 60)
         assertEquals(
             "every exercise type is on the way",
-            6,
+            7,
             activities.mapNotNull { payloadOf(catalog, it)?.javaClass }.distinct().size,
         )
         startNextLesson(minutes = 60)

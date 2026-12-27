@@ -172,6 +172,8 @@ data class AudioClip(
     val id: String,
     /** Path inside the app assets, such as "content/audio/hola.ogg". */
     val file: String,
+    /** Exactly what is said. A clip whose item was corrected later no longer matches and is reported. */
+    val es: String,
     val origin: AudioOrigin,
     /** Speaker or voice, and where the clip comes from. */
     val attribution: String,

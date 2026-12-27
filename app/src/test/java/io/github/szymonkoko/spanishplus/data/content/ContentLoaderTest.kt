@@ -299,7 +299,7 @@ class ContentLoaderTest {
     @Test
     fun `placement with another exercise type is reported`() {
         edit("manifest.json", "exercise.choice", "exercise.translate")
-        assertProblem(Kind.INVALID_EXERCISE, "manifest.json", "exercise.translate", "not multiple-choice")
+        assertProblem(Kind.INVALID_EXERCISE, "manifest.json", "exercise.translate", "has no choices")
     }
 
     @Test
@@ -318,8 +318,71 @@ class ContentLoaderTest {
 
     @Test
     fun `listening exercise without audio is reported`() {
-        edit("practice.json", "\"skill\": \"reading\"", "\"skill\": \"listening\"")
-        assertProblem(Kind.INVALID_EXERCISE, "exercise.choice", "bundled audio")
+        addListening()
+        edit("food.json", WATER_CLIP, UNAVAILABLE)
+        val problems = problems()
+        assertEquals(setOf(Kind.INVALID_EXERCISE to "exercise.choice"), problems.map { it.kind to it.location }.toSet())
+        assertTrue(problems.toString(), problems.all { "bundled audio" in it.message })
+    }
+
+    @Test
+    fun `listening exercise with a clip is valid, also in the placement test`() {
+        addListening()
+        assertEquals(LISTENING_ID, load().placementExercises.single().id)
+    }
+
+    @Test
+    fun `listening skill without anything to hear is reported`() {
+        addListening()
+        edit("practice.json", "\"type\": \"listening\", \"itemId\": \"word.agua\"", "\"type\": \"multiple-choice\"")
+        assertProblem(Kind.INVALID_EXERCISE, LISTENING_ID, "belong together")
+    }
+
+    @Test
+    fun `listening type under another skill is reported`() {
+        addListening()
+        edit("practice.json", "\"skill\": \"listening\"", "\"skill\": \"reading\"")
+        assertProblem(Kind.INVALID_EXERCISE, LISTENING_ID, "belong together")
+    }
+
+    @Test
+    fun `listening to something that cannot be said is reported`() {
+        addListening()
+        edit("practice.json", "\"itemId\": \"word.agua\", \"promptPl\"", "\"itemId\": \"word.unknown\", \"promptPl\"")
+        assertProblem(Kind.BROKEN_REFERENCE, LISTENING_ID, "word.unknown")
+    }
+
+    @Test
+    fun `listening to a word that is not practised is reported`() {
+        addListening()
+        edit("food.json", "\"examples\": [\"sentence.cafe\"], $UNAVAILABLE", "\"examples\": [\"sentence.cafe\"], $WATER_CLIP")
+        edit("practice.json", "\"skill\": \"listening\", \"practises\": [\"word.agua\"]", "\"skill\": \"listening\", \"practises\": [\"word.cafe\"]")
+        val messages = problems().map { it.message }
+        assertTrue(messages.toString(), messages.any { "\"word.agua\" is not listed in practises" in it })
+    }
+
+    @Test
+    fun `listening choices are checked like other choices`() {
+        addListening()
+        edit("practice.json", "\"choices\": [\"woda\", \"kawa\", \"mleko\"], \"correctIndex\": 0", "\"choices\": [\"woda\", \"kawa\", \"mleko\"], \"correctIndex\": 3")
+        assertProblem(Kind.INVALID_EXERCISE, LISTENING_ID, "correctIndex")
+    }
+
+    @Test
+    fun `clip that says an older version of the text is reported`() {
+        addListening()
+        edit("food.json", "\"es\": \"agua\"", "\"es\": \"aguas\"")
+        assertProblem(Kind.INVALID_VALUE, "word.agua", "says \"agua\"")
+    }
+
+    /** Turns the question about the dialogue into a question about the sound of a word. */
+    private fun addListening() {
+        addClip(license = "CC0-1.0")
+        assets["content/audio/agua.ogg"] = "sound"
+        edit("food.json", "\"examples\": [\"phrase.gracias\"], $UNAVAILABLE", "\"examples\": [\"phrase.gracias\"], $WATER_CLIP")
+        edit("practice.json", "\"skill\": \"reading\", \"practises\": [\"dialogue.cafe\"]", "\"skill\": \"listening\", \"practises\": [\"word.agua\"]")
+        edit("practice.json", "\"type\": \"multiple-choice\", \"promptPl\": \"Co proponuje Ana?\", \"dialogueId\": \"dialogue.cafe\"", "\"type\": \"listening\", \"itemId\": \"word.agua\", \"promptPl\": \"Co słyszysz?\"")
+        edit("practice.json", "\"choices\": [\"Mleko\", \"Kawę\", \"Wodę\"], \"correctIndex\": 1", "\"choices\": [\"woda\", \"kawa\", \"mleko\"], \"correctIndex\": 0")
     }
 
     @Test
@@ -352,7 +415,7 @@ class ContentLoaderTest {
         addClip(license = "CC0-1.0")
         assets["content/audio/agua.ogg"] = "sound"
         assertEquals(
-            AudioClip("audio.agua", "content/audio/agua.ogg", AudioOrigin.HUMAN_RECORDING, "Test speaker", "CC0-1.0"),
+            AudioClip("audio.agua", "content/audio/agua.ogg", "agua", AudioOrigin.HUMAN_RECORDING, "Test speaker", "CC0-1.0"),
             load().audioClip("audio.agua"),
         )
     }
@@ -361,10 +424,14 @@ class ContentLoaderTest {
         "practice.json",
         "\"schemaVersion\": 1,",
         """"schemaVersion": 1, "audioClips": [{ "id": "audio.agua", "file": "content/audio/agua.ogg",
-            "origin": "human-recording", "attribution": "Test speaker", "license": "$license" }],""",
+            "es": "agua", "origin": "human-recording", "attribution": "Test speaker", "license": "$license" }],""",
     )
 
     private companion object {
+        const val LISTENING_ID = "exercise.choice"
+        const val UNAVAILABLE = "\"audio\": { \"type\": \"unavailable\" }"
+        const val WATER_CLIP = "\"audio\": { \"type\": \"bundled\", \"clipId\": \"audio.agua\" }"
+
         const val MANIFEST = """{
   "schemaVersion": 1,
   "spanishLocale": "es-ES",

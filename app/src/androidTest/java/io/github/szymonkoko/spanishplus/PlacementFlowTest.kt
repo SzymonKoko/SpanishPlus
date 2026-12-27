@@ -14,6 +14,7 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.test.espresso.Espresso.pressBack
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import io.github.szymonkoko.spanishplus.domain.content.ChoicePayload
 import io.github.szymonkoko.spanishplus.domain.content.ContentCatalog
 import io.github.szymonkoko.spanishplus.domain.content.ExercisePayload
 import io.github.szymonkoko.spanishplus.domain.placement.PlacementState
@@ -68,7 +69,7 @@ class PlacementFlowTest {
         val unknownFrom = questions.indexOfFirst { it.id == firstUnknown }
         questions.forEachIndexed { index, exercise ->
             waitFor(hasText(text(R.string.placement_question_number, index + 1, questions.size)))
-            val question = exercise.payload as ExercisePayload.MultipleChoice
+            val question = exercise.payload as ChoicePayload
             val answer =
                 if (index < unknownFrom) question.choices[question.correctIndex] else text(R.string.placement_dont_know)
             compose.onNode(
@@ -83,7 +84,8 @@ class PlacementFlowTest {
         completeTest(firstUnknown = "exercise.vivir-form-choice")
 
         waitFor(hasText(text(R.string.placement_reason_gap, text(R.string.skill_grammar).lowercase())))
-        compose.onNodeWithText(text(R.string.skill_no_content), substring = true).performScrollTo()
+        // One of the listening questions comes before the first unknown one.
+        compose.onNodeWithText(text(R.string.skill_score, 1, 3), substring = true).performScrollTo()
         compose.onNodeWithText(text(R.string.placement_disclaimer)).performScrollTo()
         assertEquals(catalog.placementExercises.size, placement.stored().answers.size)
         assertNull(placement.stored().startLessonId)
@@ -96,7 +98,28 @@ class PlacementFlowTest {
         waitFor(hasText(text(R.string.path_next, title("lesson.verbs-regular"))))
         assertEquals("lesson.verbs-regular", placement.stored().startLessonId)
         openTab(TopLevelDestination.PROGRESS)
-        waitFor(hasText(text(R.string.skill_no_content), substring = true))
+        waitFor(hasText(text(R.string.skill_score, 1, 3), substring = true))
+    }
+
+    @Test
+    fun listeningQuestionsCanBeLeftOutWithoutLoweringTheResult() {
+        click(R.string.placement_start)
+        val questions = catalog.placementExercises
+        questions.forEachIndexed { index, exercise ->
+            waitFor(hasText(text(R.string.placement_question_number, index + 1, questions.size)))
+            val question = exercise.payload as ChoicePayload
+            val listening = exercise.payload is ExercisePayload.Listening
+            if (listening) waitFor(hasText(text(R.string.audio_play)))
+            compose.onNode(
+                SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.RadioButton) and hasText(
+                    if (listening) text(R.string.placement_cannot_listen) else question.choices[question.correctIndex],
+                ),
+            ).performScrollTo().performClick()
+            click(if (index < questions.lastIndex) R.string.placement_next else R.string.placement_finish)
+        }
+        waitFor(hasText(text(R.string.placement_reason_not_checked)))
+        compose.onNodeWithText(text(R.string.skill_not_assessed), substring = true).performScrollTo()
+        assertEquals(questions.size - 3, placement.stored().answers.size)
     }
 
     @Test

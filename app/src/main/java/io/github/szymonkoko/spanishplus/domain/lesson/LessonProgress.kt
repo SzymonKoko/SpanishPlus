@@ -47,12 +47,16 @@ fun lessonStatus(catalog: ContentCatalog, lesson: Lesson, progress: LessonProgre
 }
 
 /**
- * The new items that get their own card. A dialogue with a question is left out: it is first read
+ * The new items that get their own card. A dialogue with a question is left out: it is first read or heard
  * with the question, and its translation would give the answer away.
  */
 internal fun introductions(catalog: ContentCatalog, lesson: Lesson): List<String> {
     val askedAbout = lesson.exercises.mapNotNull {
-        ((catalog.item(it) as? Exercise)?.payload as? ExercisePayload.MultipleChoice)?.dialogueId
+        when (val payload = (catalog.item(it) as? Exercise)?.payload) {
+            is ExercisePayload.MultipleChoice -> payload.dialogueId
+            is ExercisePayload.Listening -> payload.itemId
+            else -> null
+        }
     }
     return lesson.newItems.filterNot { catalog.item(it) is Dialogue && it in askedAbout }
 }

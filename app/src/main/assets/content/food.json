@@ -26,6 +26,7 @@
         "exercise.water-article-cloze",
         "exercise.juice-order",
         "exercise.pay-choice",
+        "exercise.cafe-price-listening",
         "exercise.cafe-order-choice",
         "exercise.bill-recall"
       ]
@@ -60,6 +61,7 @@
         "exercise.hungry-translate",
         "exercise.fish-order",
         "exercise.bread-order",
+        "exercise.rice-listening",
         "exercise.thirsty-recall"
       ]
     }
@@ -80,7 +82,7 @@
         "sentence.el-agua-esta-fria"
       ],
       "notePl": "Rodzaj żeński, ale w liczbie pojedynczej z „el”, bo zaczyna się od akcentowanego „a”: „el agua fría”, „las aguas”.",
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.word-agua" }
     },
     {
       "id": "word.cafe",
@@ -92,7 +94,7 @@
       "cefr": "pre-A1",
       "topics": ["food"],
       "examples": ["sentence.quiero-un-cafe", "sentence.un-cafe-con-leche"],
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.word-cafe" }
     },
     {
       "id": "word.te",
@@ -105,7 +107,7 @@
       "topics": ["food"],
       "examples": ["sentence.un-te-con-limon"],
       "notePl": "Akcent odróżnia „té” (herbata) od zaimka „te” (cię, ci).",
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.word-te" }
     },
     {
       "id": "word.leche",
@@ -118,7 +120,7 @@
       "topics": ["food"],
       "examples": ["sentence.un-cafe-con-leche"],
       "notePl": "Rodzaj żeński, choć polskie „mleko” jest nijakie.",
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.word-leche" }
     },
     {
       "id": "word.zumo",
@@ -131,7 +133,7 @@
       "topics": ["food"],
       "examples": ["sentence.el-zumo-esta-muy-bueno"],
       "regionalVariants": [{"es": "jugo", "region": "latin-america"}],
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.word-zumo" }
     },
     {
       "id": "word.queso",
@@ -143,7 +145,7 @@
       "cefr": "pre-A1",
       "topics": ["food"],
       "examples": ["sentence.un-bocadillo-de-queso"],
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.word-queso" }
     },
     {
       "id": "word.bocadillo",
@@ -163,7 +165,7 @@
           "notePl": "Nazwy zależą od kraju. W Meksyku kanapka z bułki to „torta”."
         }
       ],
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.word-bocadillo" }
     },
     {
       "id": "word.pan",
@@ -176,7 +178,7 @@
       "topics": ["food"],
       "examples": ["sentence.compro-pan"],
       "notePl": "Fałszywy przyjaciel: „pan” to po hiszpańsku chleb, nie mężczyzna.",
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.word-pan" }
     },
     {
       "id": "word.huevo",
@@ -189,7 +191,7 @@
       "topics": ["food"],
       "examples": ["sentence.los-huevos-estan"],
       "notePl": "Litery „h” się nie wymawia.",
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.word-huevo" }
     },
     {
       "id": "word.carne",
@@ -201,7 +203,7 @@
       "cefr": "pre-A1",
       "topics": ["food"],
       "examples": ["sentence.no-como-carne"],
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.word-carne" }
     },
     {
       "id": "word.pescado",
@@ -214,7 +216,7 @@
       "topics": ["food"],
       "examples": ["sentence.no-me-gusta-el-pescado"],
       "notePl": "Żywa ryba to „el pez”.",
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.word-pescado" }
     },
     {
       "id": "word.arroz",
@@ -226,7 +228,7 @@
       "cefr": "pre-A1",
       "topics": ["food"],
       "examples": ["sentence.quiero-arroz-con-pollo"],
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.word-arroz" }
     },
     {
       "id": "word.pollo",
@@ -239,7 +241,7 @@
       "topics": ["food"],
       "examples": ["sentence.quiero-arroz-con-pollo"],
       "notePl": "Podwójne „l” wymawia się w większości krajów podobnie do polskiego „j”.",
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.word-pollo" }
     },
     {
       "id": "word.patata",
@@ -258,7 +260,7 @@
           "notePl": "Tak mówi się też na Wyspach Kanaryjskich i na południu Hiszpanii."
         }
       ],
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.word-patata" }
     },
     {
       "id": "word.manzana",
@@ -270,7 +272,7 @@
       "cefr": "pre-A1",
       "topics": ["food"],
       "examples": ["sentence.me-gustan-las-manzanas"],
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.word-manzana" }
     },
     {
       "id": "word.fruta",
@@ -283,7 +285,7 @@
       "topics": ["food"],
       "examples": ["sentence.me-gusta-la-fruta"],
       "notePl": "O owocach ogólnie mówi się zwykle w liczbie pojedynczej: „la fruta”.",
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.word-fruta" }
     }
   ],
   "phrases": [
@@ -294,7 +296,7 @@
       "cefr": "pre-A1",
       "topics": ["food"],
       "notePl": "Przydatne przy zamawianiu: „Para mí, un café”.",
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.phrase-para-mi" }
     },
     {
       "id": "phrase.la-cuenta",
@@ -302,7 +304,7 @@
       "pl": "Poproszę rachunek",
       "cefr": "pre-A1",
       "topics": ["food"],
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.phrase-la-cuenta" }
     },
     {
       "id": "phrase.cuanto-es",
@@ -311,7 +313,7 @@
       "cefr": "pre-A1",
       "topics": ["food"],
       "notePl": "Pytanie o całą kwotę przy płaceniu.",
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.phrase-cuanto-es" }
     },
     {
       "id": "phrase.me-gusta",
@@ -319,7 +321,7 @@
       "pl": "Lubię…; podoba mi się…",
       "cefr": "A1",
       "topics": ["food"],
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.phrase-me-gusta" }
     },
     {
       "id": "phrase.tengo-hambre",
@@ -328,7 +330,7 @@
       "cefr": "pre-A1",
       "topics": ["food"],
       "notePl": "Dosłownie „mam głód”. Forma jest taka sama dla obu płci.",
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.phrase-tengo-hambre" }
     },
     {
       "id": "phrase.tengo-sed",
@@ -337,7 +339,7 @@
       "cefr": "pre-A1",
       "topics": ["food"],
       "notePl": "Dosłownie „mam pragnienie”.",
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.phrase-tengo-sed" }
     },
     {
       "id": "phrase.que-aproveche",
@@ -352,7 +354,7 @@
           "notePl": "Zrozumiałe i używane także w Hiszpanii."
         }
       ],
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.phrase-que-aproveche" }
     }
   ],
   "sentences": [
@@ -362,7 +364,7 @@
       "pl": "Poproszę kawę.",
       "cefr": "pre-A1",
       "topics": ["food"],
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.sentence-quiero-un-cafe" }
     },
     {
       "id": "sentence.un-cafe-con-leche",
@@ -370,7 +372,7 @@
       "pl": "Poproszę kawę z mlekiem.",
       "cefr": "pre-A1",
       "topics": ["food"],
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.sentence-un-cafe-con-leche" }
     },
     {
       "id": "sentence.un-te-con-limon",
@@ -378,7 +380,7 @@
       "pl": "Poproszę herbatę z cytryną.",
       "cefr": "pre-A1",
       "topics": ["food"],
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.sentence-un-te-con-limon" }
     },
     {
       "id": "sentence.una-botella-de-agua",
@@ -386,7 +388,7 @@
       "pl": "Poproszę butelkę wody.",
       "cefr": "pre-A1",
       "topics": ["food"],
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.sentence-una-botella-de-agua" }
     },
     {
       "id": "sentence.el-agua-esta-fria",
@@ -395,7 +397,7 @@
       "cefr": "A1",
       "topics": ["food"],
       "notePl": "Przymiotnik jest żeński („fría”), mimo rodzajnika „el”.",
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.sentence-el-agua-esta-fria" }
     },
     {
       "id": "sentence.el-zumo-esta-muy-bueno",
@@ -404,7 +406,7 @@
       "cefr": "A1",
       "topics": ["food"],
       "notePl": "O smaku konkretnego jedzenia lub napoju mówi się z „estar”.",
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.sentence-el-zumo-esta-muy-bueno" }
     },
     {
       "id": "sentence.un-bocadillo-de-queso",
@@ -412,7 +414,7 @@
       "pl": "Poproszę kanapkę z serem.",
       "cefr": "pre-A1",
       "topics": ["food"],
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.sentence-un-bocadillo-de-queso" }
     },
     {
       "id": "sentence.compro-pan",
@@ -420,7 +422,7 @@
       "pl": "Codziennie kupuję chleb.",
       "cefr": "A1",
       "topics": ["food"],
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.sentence-compro-pan" }
     },
     {
       "id": "sentence.los-huevos-estan",
@@ -428,7 +430,7 @@
       "pl": "Jajka są w lodówce.",
       "cefr": "A1",
       "topics": ["food"],
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.sentence-los-huevos-estan" }
     },
     {
       "id": "sentence.no-como-carne",
@@ -436,7 +438,7 @@
       "pl": "Nie jem mięsa.",
       "cefr": "A1",
       "topics": ["food"],
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.sentence-no-como-carne" }
     },
     {
       "id": "sentence.no-me-gusta-el-pescado",
@@ -444,7 +446,7 @@
       "pl": "Nie lubię ryb.",
       "cefr": "A1",
       "topics": ["food"],
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.sentence-no-me-gusta-el-pescado" }
     },
     {
       "id": "sentence.quiero-arroz-con-pollo",
@@ -452,7 +454,7 @@
       "pl": "Poproszę ryż z kurczakiem.",
       "cefr": "pre-A1",
       "topics": ["food"],
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.sentence-quiero-arroz-con-pollo" }
     },
     {
       "id": "sentence.una-tortilla-de-patatas",
@@ -461,7 +463,7 @@
       "cefr": "pre-A1",
       "topics": ["food"],
       "notePl": "Hiszpańska „tortilla” to gruby omlet z ziemniakami, a nie placek z mąki jak w Meksyku.",
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.sentence-una-tortilla-de-patatas" }
     },
     {
       "id": "sentence.me-gustan-las-manzanas",
@@ -469,7 +471,7 @@
       "pl": "Lubię jabłka.",
       "cefr": "A1",
       "topics": ["food"],
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.sentence-me-gustan-las-manzanas" }
     },
     {
       "id": "sentence.me-gusta-la-fruta",
@@ -477,7 +479,7 @@
       "pl": "Lubię owoce.",
       "cefr": "A1",
       "topics": ["food"],
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.sentence-me-gusta-la-fruta" }
     }
   ],
   "grammarNotes": [
@@ -524,43 +526,43 @@
           "speaker": "Elena",
           "es": "Buenos días. ¿Qué va a tomar?",
           "pl": "Dzień dobry. Co podać?",
-          "audio": { "type": "unavailable" }
+          "audio": { "type": "bundled", "clipId": "audio.dialogue-at-the-cafe-1" }
         },
         {
           "speaker": "Adam",
           "es": "Buenos días. Un café con leche, por favor.",
           "pl": "Dzień dobry. Poproszę kawę z mlekiem.",
-          "audio": { "type": "unavailable" }
+          "audio": { "type": "bundled", "clipId": "audio.dialogue-at-the-cafe-2" }
         },
         {
           "speaker": "Elena",
           "es": "¿Algo más?",
           "pl": "Coś jeszcze?",
-          "audio": { "type": "unavailable" }
+          "audio": { "type": "bundled", "clipId": "audio.dialogue-at-the-cafe-3" }
         },
         {
           "speaker": "Adam",
           "es": "Sí, un bocadillo de queso.",
           "pl": "Tak, kanapkę z serem.",
-          "audio": { "type": "unavailable" }
+          "audio": { "type": "bundled", "clipId": "audio.dialogue-at-the-cafe-4" }
         },
         {
           "speaker": "Elena",
           "es": "Aquí tiene.",
           "pl": "Proszę bardzo.",
-          "audio": { "type": "unavailable" }
+          "audio": { "type": "bundled", "clipId": "audio.dialogue-at-the-cafe-5" }
         },
         {
           "speaker": "Adam",
           "es": "Gracias. ¿Cuánto es?",
           "pl": "Dziękuję. Ile płacę?",
-          "audio": { "type": "unavailable" }
+          "audio": { "type": "bundled", "clipId": "audio.dialogue-at-the-cafe-6" }
         },
         {
           "speaker": "Elena",
           "es": "Son seis euros.",
           "pl": "Sześć euro.",
-          "audio": { "type": "unavailable" }
+          "audio": { "type": "bundled", "clipId": "audio.dialogue-at-the-cafe-7" }
         }
       ]
     }
@@ -802,6 +804,38 @@
       "skill": "vocabulary",
       "practises": ["phrase.tengo-sed"],
       "payload": { "type": "recall-card", "itemId": "phrase.tengo-sed", "direction": "pl-to-es" }
+    },
+    {
+      "id": "exercise.cafe-price-listening",
+      "cefr": "A1",
+      "topics": ["food"],
+      "skill": "listening",
+      "practises": ["dialogue.at-the-cafe"],
+      "explanationPl": "Elena mówi: „Son seis euros”. „Seis” to 6, a „siete” to 7.",
+      "payload": {
+        "type": "listening",
+        "itemId": "dialogue.at-the-cafe",
+        "promptPl": "Ile płaci Adam?",
+        "choicesLanguage": "pl",
+        "choices": ["6 euro", "7 euro", "10 euro"],
+        "correctIndex": 0
+      }
+    },
+    {
+      "id": "exercise.rice-listening",
+      "cefr": "A1",
+      "topics": ["food"],
+      "skill": "listening",
+      "practises": ["word.arroz", "word.pollo"],
+      "explanationPl": "„Arroz con pollo” to ryż z kurczakiem. „Ll” w „pollo” brzmi podobnie do polskiego „j”.",
+      "payload": {
+        "type": "listening",
+        "itemId": "sentence.quiero-arroz-con-pollo",
+        "promptPl": "Co chce zjeść ta osoba?",
+        "choicesLanguage": "pl",
+        "choices": ["Ryż z rybą", "Ryż z kurczakiem", "Ziemniaki z kurczakiem"],
+        "correctIndex": 1
+      }
     }
   ]
 }

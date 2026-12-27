@@ -21,6 +21,7 @@ The app is one Gradle module, `:app`, with packages under `io.github.szymonkoko.
 | `data/placement/` | DataStore implementation of the placement repository | `domain`, Android |
 | `data/lesson/` | DataStore implementation of the lesson progress repository | `domain`, Android |
 | `data/review/` | Room database with the review schedule and history | `domain`, Android |
+| `data/audio/` | Clip player, text-to-speech, and speech recognition of Android | `domain`, Android |
 | `data/content/` | Read-only loading and validation of bundled JSON from `app/src/main/assets/content/` | `domain`, Android |
 
 `SpanishPlusApplication` creates the `data` implementations and `MainActivity` passes them to the UI as `domain` interfaces. They are the only classes that know both sides. Compose UI never opens assets, DataStore, or the database directly.
@@ -32,8 +33,8 @@ These boundaries are a convention checked in review, not enforced by the build. 
 | Decision | Reason |
 |---|---|
 | Single module | One small app and one developer; packages give enough separation for now. |
-| Manual constructor wiring, no DI framework | There are seven dependencies to provide. Reconsider if wiring becomes repetitive. |
-| Navigation Compose with string routes, and typed routes for a lesson and a review session | Only these two take an argument. |
+| Manual constructor wiring, no DI framework | There are nine dependencies to provide. Reconsider if wiring becomes repetitive. |
+| Navigation Compose with string routes, and typed routes for a lesson, a review session, and speaking practice | Only these three take an argument. |
 | DataStore Preferences for settings | Only the daily goal is stored. |
 | Placement as one JSON object in its own DataStore, no Room | It is small, always read as a whole, and must change atomically. |
 | Placement stores answers, not results | The rules or the content can change, and results are recalculated. See [PLACEMENT.md](PLACEMENT.md). |
@@ -48,8 +49,11 @@ These boundaries are a convention checked in review, not enforced by the build. 
 | View models save learner data through `LearnerDataSaver` | A failed write, for example on a full disk, shows a message and leaves the screen as it was. Only `IOException` is handled, so other errors stay visible as crashes. |
 | `kotlinx.serialization` for JSON | It is Kotlin-only and generates typed readers at compile time. Its version must fit the Kotlin version. |
 | Content models in `domain` carry serialization annotations | The JSON fields and the model are the same thing here; separate classes would only duplicate them. |
-| The whole catalog is loaded and validated at once, then kept in memory | It is about 150 KB. A debug build on a busy emulator needed about 1.3 s, so loading starts when the app opens. Reconsider if it becomes noticeable. |
+| The whole catalog is loaded and validated at once, then kept in memory | The JSON is about 220 KB. A debug build on a busy emulator needed about 1.3 s, so loading starts when the app opens. Reconsider if it becomes noticeable. |
 | Validation is a unit test, not a separate Gradle task | It runs with the existing checks. The asset files are declared as test inputs, so a JSON-only change runs it again. |
+| The platform `MediaPlayer`, no media library | The clips are short files in the assets. A library would add size without a feature the app needs. |
+| The speech player is a `CompositionLocal` | Spanish text can appear in any layout, and passing the player through all of them would add nothing. Other dependencies stay explicit parameters. |
+| Phone speech services are optional and checked at runtime | They differ between phones and may need a network. See [AUDIO.md](AUDIO.md). |
 | No `INTERNET` permission | The platform then blocks network access. An instrumented test fails if a dependency adds the permission. |
 | `allowBackup="false"` | Learner data is not copied to a cloud backup. The cost is that uninstalling the app or losing the phone loses progress. |
 | Polish as the default string resources | The learner speaks Polish; there is no other UI language yet. |
@@ -60,7 +64,7 @@ These boundaries are a convention checked in review, not enforced by the build. 
 
 `TopLevelDestination` lists the bottom-bar destinations and their order: home, learn, review, progress, settings. Each tab keeps its state. Back from any other tab returns to home, and Back from home leaves the app.
 
-Until a starting lesson is chosen, `SpanishPlusApp` shows the placement flow instead of the tabs. Repeating the test from the learn tab opens the same flow as a separate route without the bottom bar. A lesson and a review session are also separate routes without it. Leaving an unfinished session asks for confirmation.
+Until a starting lesson is chosen, `SpanishPlusApp` shows the placement flow instead of the tabs. Repeating the test from the learn tab opens the same flow as a separate route without the bottom bar. A lesson, a review session, and speaking practice are also separate routes without it. Leaving an unfinished session asks for confirmation.
 
 ## Content versus learner state
 
@@ -82,7 +86,7 @@ Until a starting lesson is chosen, `SpanishPlusApp` shows the placement flow ins
 
 ## Offline behavior
 
-Core lessons, review, progress, and bundled audio must work in airplane mode. Optional Android speech functionality may depend on installed language packs or device services; provide a fallback and explain availability accurately.
+Core lessons, review, progress, and bundled audio must work in airplane mode. Optional Android speech functionality may depend on installed language packs or device services; the app provides a fallback and explains availability. [AUDIO.md](AUDIO.md) describes the rules.
 
 ## Avoid premature complexity
 

@@ -25,6 +25,7 @@
         "exercise.donde-cloze",
         "exercise.por-que-cloze",
         "exercise.price-translate",
+        "exercise.class-start-listening",
         "exercise.class-question-choice",
         "exercise.why-spanish-order"
       ]
@@ -57,6 +58,7 @@
         "exercise.too-fast-choice",
         "exercise.no-english-translate",
         "exercise.metro-order",
+        "exercise.metro-listening",
         "exercise.toilet-choice",
         "exercise.how-do-you-say-recall"
       ]
@@ -72,7 +74,7 @@
       "topics": ["questions"],
       "examples": ["sentence.que-es-esto", "sentence.que-haces-hoy", "phrase.que-hora-es"],
       "notePl": "Bez akcentu „que” znaczy „że” albo „który”.",
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.word-que" }
     },
     {
       "id": "word.quien",
@@ -83,7 +85,7 @@
       "topics": ["questions"],
       "examples": ["sentence.quien-es-ella"],
       "notePl": "Ma liczbę mnogą: „¿Quiénes son?” – „Kim oni są?”.",
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.word-quien" }
     },
     {
       "id": "word.donde",
@@ -94,7 +96,7 @@
       "topics": ["questions"],
       "examples": ["sentence.donde-esta-el-bano", "sentence.donde-estan-las-llaves"],
       "notePl": "„Skąd” to „de dónde”, a „dokąd” – „adónde”.",
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.word-donde" }
     },
     {
       "id": "word.cuando",
@@ -104,7 +106,7 @@
       "cefr": "pre-A1",
       "topics": ["questions"],
       "examples": ["sentence.cuando-empieza-la-clase"],
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.word-cuando" }
     },
     {
       "id": "word.como",
@@ -115,7 +117,7 @@
       "topics": ["questions"],
       "examples": ["phrase.como-te-llamas", "phrase.como-estas"],
       "notePl": "Bez akcentu „como” znaczy „jak” w porównaniach albo „jem”.",
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.word-como" }
     },
     {
       "id": "word.cuanto",
@@ -127,7 +129,7 @@
       "topics": ["questions"],
       "examples": ["phrase.cuanto-cuesta", "phrase.cuantos-anos-tienes"],
       "notePl": "Przed rzeczownikiem odmienia się: „cuánto dinero”, „cuánta agua”, „cuántos años”, „cuántas llaves”.",
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.word-cuanto" }
     },
     {
       "id": "word.cual",
@@ -138,7 +140,7 @@
       "topics": ["questions"],
       "examples": ["sentence.cual-es-tu-numero"],
       "notePl": "Po polsku w takich pytaniach mówimy często „jaki”.",
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.word-cual" }
     },
     {
       "id": "word.por-que",
@@ -149,7 +151,7 @@
       "topics": ["questions"],
       "examples": ["sentence.por-que-estudias-espanol"],
       "notePl": "W pytaniu dwa osobne słowa i akcent. „Porque”, razem i bez akcentu, znaczy „bo”.",
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.word-por-que" }
     },
     {
       "id": "word.porque",
@@ -159,7 +161,7 @@
       "cefr": "A1",
       "topics": ["questions"],
       "examples": ["sentence.estudio-espanol-porque"],
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.word-porque" }
     },
     {
       "id": "word.si",
@@ -170,7 +172,7 @@
       "topics": ["questions"],
       "examples": ["sentence.si-hablo-un-poco"],
       "notePl": "Bez akcentu „si” znaczy „jeśli”.",
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.word-si" }
     },
     {
       "id": "word.no",
@@ -180,7 +182,7 @@
       "cefr": "pre-A1",
       "topics": ["questions"],
       "examples": ["sentence.no-hablo-ingles", "sentence.no-como-carne"],
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.word-no" }
     },
     {
       "id": "word.bano",
@@ -193,7 +195,7 @@
       "topics": ["questions"],
       "examples": ["sentence.donde-esta-el-bano", "sentence.el-bano-esta-a-la-derecha"],
       "notePl": "W miejscach publicznych w Hiszpanii zobaczysz też napisy „aseos” i „servicios”.",
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.word-bano" }
     },
     {
       "id": "word.derecha",
@@ -206,7 +208,7 @@
       "topics": ["questions"],
       "examples": ["sentence.el-bano-esta-a-la-derecha"],
       "notePl": "„A la derecha” znaczy „po prawej” albo „w prawo”. Nie myl z „derecho” lub „recto” – „prosto”.",
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.word-derecha" }
     },
     {
       "id": "word.izquierda",
@@ -219,7 +221,7 @@
       "topics": ["questions"],
       "examples": ["sentence.el-metro-esta-a-la-izquierda"],
       "notePl": "„A la izquierda” znaczy „po lewej” albo „w lewo”.",
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.word-izquierda" }
     }
   ],
   "phrases": [
@@ -230,7 +232,7 @@
       "cefr": "pre-A1",
       "topics": ["questions"],
       "notePl": "Pytanie o cenę jednej rzeczy. O kilka rzeczy zapytasz „¿Cuánto cuestan?”.",
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.phrase-cuanto-cuesta" }
     },
     {
       "id": "phrase.no-entiendo",
@@ -238,7 +240,7 @@
       "pl": "Nie rozumiem",
       "cefr": "pre-A1",
       "topics": ["questions"],
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.phrase-no-entiendo" }
     },
     {
       "id": "phrase.no-lo-se",
@@ -247,7 +249,7 @@
       "cefr": "pre-A1",
       "topics": ["questions"],
       "notePl": "Często mówi się też krócej: „no sé”.",
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.phrase-no-lo-se" }
     },
     {
       "id": "phrase.puedes-repetir",
@@ -257,7 +259,7 @@
       "cefr": "pre-A1",
       "topics": ["questions"],
       "notePl": "Grzecznie, do pana lub pani: „¿Puede repetir, por favor?”.",
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.phrase-puedes-repetir" }
     },
     {
       "id": "phrase.mas-despacio",
@@ -265,7 +267,7 @@
       "pl": "Proszę wolniej",
       "cefr": "pre-A1",
       "topics": ["questions"],
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.phrase-mas-despacio" }
     },
     {
       "id": "phrase.como-se-dice",
@@ -273,7 +275,7 @@
       "pl": "Jak się mówi … po hiszpańsku?",
       "cefr": "pre-A1",
       "topics": ["questions"],
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.phrase-como-se-dice" }
     },
     {
       "id": "phrase.hablas-ingles",
@@ -283,7 +285,7 @@
       "cefr": "pre-A1",
       "topics": ["questions"],
       "notePl": "Grzecznie, do pana lub pani: „¿Habla inglés?”.",
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.phrase-hablas-ingles" }
     }
   ],
   "sentences": [
@@ -293,7 +295,7 @@
       "pl": "Co to jest?",
       "cefr": "pre-A1",
       "topics": ["questions"],
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.sentence-que-es-esto" }
     },
     {
       "id": "sentence.quien-es-ella",
@@ -301,7 +303,7 @@
       "pl": "Kim ona jest?",
       "cefr": "pre-A1",
       "topics": ["questions"],
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.sentence-quien-es-ella" }
     },
     {
       "id": "sentence.donde-esta-el-bano",
@@ -309,7 +311,7 @@
       "pl": "Gdzie jest toaleta?",
       "cefr": "pre-A1",
       "topics": ["questions"],
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.sentence-donde-esta-el-bano" }
     },
     {
       "id": "sentence.cuando-empieza-la-clase",
@@ -317,7 +319,7 @@
       "pl": "Kiedy zaczynają się zajęcia?",
       "cefr": "A1",
       "topics": ["questions"],
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.sentence-cuando-empieza-la-clase" }
     },
     {
       "id": "sentence.cual-es-tu-numero",
@@ -325,7 +327,7 @@
       "pl": "Jaki masz numer telefonu?",
       "cefr": "A1",
       "topics": ["questions"],
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.sentence-cual-es-tu-numero" }
     },
     {
       "id": "sentence.por-que-estudias-espanol",
@@ -333,7 +335,7 @@
       "pl": "Dlaczego uczysz się hiszpańskiego?",
       "cefr": "A1",
       "topics": ["questions"],
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.sentence-por-que-estudias-espanol" }
     },
     {
       "id": "sentence.estudio-espanol-porque",
@@ -341,7 +343,7 @@
       "pl": "Uczę się hiszpańskiego, bo lubię podróżować.",
       "cefr": "A1",
       "topics": ["questions"],
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.sentence-estudio-espanol-porque" }
     },
     {
       "id": "sentence.si-hablo-un-poco",
@@ -349,7 +351,7 @@
       "pl": "Tak, mówię trochę po hiszpańsku.",
       "cefr": "A1",
       "topics": ["questions"],
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.sentence-si-hablo-un-poco" }
     },
     {
       "id": "sentence.no-hablo-ingles",
@@ -357,7 +359,7 @@
       "pl": "Nie, nie mówię po angielsku.",
       "cefr": "A1",
       "topics": ["questions"],
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.sentence-no-hablo-ingles" }
     },
     {
       "id": "sentence.el-bano-esta-a-la-derecha",
@@ -365,7 +367,7 @@
       "pl": "Toaleta jest po prawej stronie.",
       "cefr": "A1",
       "topics": ["questions"],
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.sentence-el-bano-esta-a-la-derecha" }
     },
     {
       "id": "sentence.el-metro-esta-a-la-izquierda",
@@ -373,7 +375,7 @@
       "pl": "Metro jest po lewej stronie.",
       "cefr": "A1",
       "topics": ["questions"],
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.sentence-el-metro-esta-a-la-izquierda" }
     }
   ],
   "grammarNotes": [
@@ -410,37 +412,37 @@
           "speaker": "Adam",
           "es": "Perdón, ¿dónde está el baño?",
           "pl": "Przepraszam, gdzie jest toaleta?",
-          "audio": { "type": "unavailable" }
+          "audio": { "type": "bundled", "clipId": "audio.dialogue-asking-for-the-toilet-1" }
         },
         {
           "speaker": "Elena",
           "es": "Está al fondo, a la derecha.",
           "pl": "W głębi, po prawej stronie.",
-          "audio": { "type": "unavailable" }
+          "audio": { "type": "bundled", "clipId": "audio.dialogue-asking-for-the-toilet-2" }
         },
         {
           "speaker": "Adam",
           "es": "No entiendo. ¿Puede repetir, por favor?",
           "pl": "Nie rozumiem. Czy może pani powtórzyć?",
-          "audio": { "type": "unavailable" }
+          "audio": { "type": "bundled", "clipId": "audio.dialogue-asking-for-the-toilet-3" }
         },
         {
           "speaker": "Elena",
           "es": "Al fondo, a la derecha.",
           "pl": "W głębi, po prawej stronie.",
-          "audio": { "type": "unavailable" }
+          "audio": { "type": "bundled", "clipId": "audio.dialogue-asking-for-the-toilet-4" }
         },
         {
           "speaker": "Adam",
           "es": "¡Ah, a la derecha! Muchas gracias.",
           "pl": "Ach, po prawej! Bardzo dziękuję.",
-          "audio": { "type": "unavailable" }
+          "audio": { "type": "bundled", "clipId": "audio.dialogue-asking-for-the-toilet-5" }
         },
         {
           "speaker": "Elena",
           "es": "De nada.",
           "pl": "Nie ma za co.",
-          "audio": { "type": "unavailable" }
+          "audio": { "type": "bundled", "clipId": "audio.dialogue-asking-for-the-toilet-6" }
         }
       ]
     }
@@ -682,6 +684,38 @@
       "skill": "vocabulary",
       "practises": ["phrase.como-se-dice"],
       "payload": { "type": "recall-card", "itemId": "phrase.como-se-dice", "direction": "pl-to-es" }
+    },
+    {
+      "id": "exercise.class-start-listening",
+      "cefr": "A1",
+      "topics": ["questions"],
+      "skill": "listening",
+      "practises": ["word.cuando"],
+      "explanationPl": "„Cuándo” znaczy „kiedy”, „dónde” – „gdzie”, a „quién” – „kto”.",
+      "payload": {
+        "type": "listening",
+        "itemId": "sentence.cuando-empieza-la-clase",
+        "promptPl": "O co pyta ta osoba?",
+        "choicesLanguage": "pl",
+        "choices": ["Kiedy zaczynają się zajęcia", "Gdzie są zajęcia", "Kto prowadzi zajęcia"],
+        "correctIndex": 0
+      }
+    },
+    {
+      "id": "exercise.metro-listening",
+      "cefr": "A1",
+      "topics": ["questions"],
+      "skill": "listening",
+      "practises": ["word.izquierda"],
+      "explanationPl": "„A la izquierda” to „po lewej”, a „a la derecha” – „po prawej”.",
+      "payload": {
+        "type": "listening",
+        "itemId": "sentence.el-metro-esta-a-la-izquierda",
+        "promptPl": "Gdzie jest metro?",
+        "choicesLanguage": "pl",
+        "choices": ["Po prawej stronie", "Po lewej stronie", "Na wprost"],
+        "correctIndex": 1
+      }
     }
   ]
 }

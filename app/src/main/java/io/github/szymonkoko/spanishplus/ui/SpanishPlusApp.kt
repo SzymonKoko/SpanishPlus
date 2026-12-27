@@ -19,6 +19,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.lifecycle.compose.LifecycleStartEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavDestination.Companion.hierarchy
@@ -29,6 +30,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
+import io.github.szymonkoko.spanishplus.domain.audio.SpeechRecognition
 import io.github.szymonkoko.spanishplus.domain.content.ContentRepository
 import io.github.szymonkoko.spanishplus.domain.lesson.LessonProgressRepository
 import io.github.szymonkoko.spanishplus.domain.placement.PlacementRepository
@@ -37,6 +39,7 @@ import io.github.szymonkoko.spanishplus.domain.preferences.UserPreferencesReposi
 import io.github.szymonkoko.spanishplus.domain.review.ReviewRepository
 import io.github.szymonkoko.spanishplus.domain.review.ReviewSchedule
 import io.github.szymonkoko.spanishplus.domain.review.TimeSource
+import io.github.szymonkoko.spanishplus.ui.audio.LocalSpeechPlayer
 import io.github.szymonkoko.spanishplus.ui.home.HomeScreen
 import io.github.szymonkoko.spanishplus.ui.learn.LearnRoute
 import io.github.szymonkoko.spanishplus.ui.lesson.LessonRoute
@@ -47,6 +50,7 @@ import io.github.szymonkoko.spanishplus.ui.progress.ProgressRoute
 import io.github.szymonkoko.spanishplus.ui.review.ReviewRoute
 import io.github.szymonkoko.spanishplus.ui.review.SHORT_REVIEW_MINUTES
 import io.github.szymonkoko.spanishplus.ui.settings.SettingsRoute
+import io.github.szymonkoko.spanishplus.ui.speaking.SpeakingRoute
 import kotlinx.serialization.Serializable
 
 /** Repeats the placement test from the learning path. The first run is shown before the navigation shell. */
@@ -54,6 +58,9 @@ private const val PLACEMENT_ROUTE = "placement"
 
 @Serializable
 private data class LessonDestination(val lessonId: String)
+
+@Serializable
+private data class SpeakingDestination(val lessonId: String)
 
 @Serializable
 private data class ReviewSessionDestination(val short: Boolean)
@@ -67,8 +74,13 @@ fun SpanishPlusApp(
     reviewRepository: ReviewRepository,
     reviewSchedule: ReviewSchedule,
     time: TimeSource,
+    speechRecognition: SpeechRecognition,
     navController: NavHostController = rememberNavController(),
 ) {
+    val speechPlayer = LocalSpeechPlayer.current
+    // Nothing plays in the background. A rotation also stops the sound, and the learner can play it again.
+    LifecycleStartEffect(speechPlayer) { onStopOrDispose { speechPlayer.stop() } }
+
     // The first load can take about a second, so it starts before a screen needs the content.
     LaunchedEffect(contentRepository) { contentRepository.catalog() }
 
@@ -121,7 +133,7 @@ fun SpanishPlusApp(
             composable(TopLevelDestination.PROGRESS.route) {
                 ProgressRoute(contentRepository, placementRepository)
             }
-            composable(TopLevelDestination.SETTINGS.route) { SettingsRoute(userPreferencesRepository) }
+            composable(TopLevelDestination.SETTINGS.route) { SettingsRoute(userPreferencesRepository, contentRepository) }
             composable(PLACEMENT_ROUTE) {
                 val close: () -> Unit = { navController.popBackStack(PLACEMENT_ROUTE, inclusive = true) }
                 PlacementRoute(contentRepository, placementRepository, onFinished = close, onCancel = close)
@@ -142,7 +154,21 @@ fun SpanishPlusApp(
                             popUpTo<LessonDestination> { inclusive = true }
                         }
                     },
+                    onSpeak = {
+                        navController.navigate(SpeakingDestination(entry.toRoute<LessonDestination>().lessonId)) {
+                            launchSingleTop = true
+                        }
+                    },
                     onClose = { navController.popBackStack<LessonDestination>(inclusive = true) },
+                )
+            }
+            composable<SpeakingDestination> { entry ->
+                SpeakingRoute(
+                    lessonId = entry.toRoute<SpeakingDestination>().lessonId,
+                    contentRepository = contentRepository,
+                    lessonProgressRepository = lessonProgressRepository,
+                    recognition = speechRecognition,
+                    onClose = { navController.popBackStack<SpeakingDestination>(inclusive = true) },
                 )
             }
             composable<ReviewSessionDestination> { entry ->
@@ -169,6 +195,7 @@ private fun SpanishPlusNavigationBar(navController: NavHostController) {
     if (currentDestination?.route == PLACEMENT_ROUTE) return
     if (currentDestination?.hasRoute<LessonDestination>() == true) return
     if (currentDestination?.hasRoute<ReviewSessionDestination>() == true) return
+    if (currentDestination?.hasRoute<SpeakingDestination>() == true) return
 
     NavigationBar {
         TopLevelDestination.entries.forEach { destination ->

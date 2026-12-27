@@ -30,8 +30,8 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.intl.LocaleList
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
+import io.github.szymonkoko.spanishplus.domain.content.ChoicePayload
 import io.github.szymonkoko.spanishplus.domain.content.Dialogue
-import io.github.szymonkoko.spanishplus.domain.content.ExercisePayload
 import io.github.szymonkoko.spanishplus.domain.content.Language
 
 /** Marks the language, so a screen reader can use a Spanish voice inside the Polish UI. */
@@ -102,10 +102,15 @@ fun Body(text: String) = Text(text, style = MaterialTheme.typography.bodyLarge)
 
 /** Translations are shown only when they cannot give an answer away. */
 @Composable
-fun DialogueCard(dialogue: Dialogue, spanishLocale: String, showTranslation: Boolean = false) {
+fun DialogueCard(
+    dialogue: Dialogue,
+    spanishLocale: String,
+    showTranslation: Boolean = false,
+    showSituation: Boolean = true,
+) {
     Card(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text(dialogue.situationPl, style = MaterialTheme.typography.labelLarge)
+            if (showSituation) Text(dialogue.situationPl, style = MaterialTheme.typography.labelLarge)
             dialogue.lines.forEach { line ->
                 Column {
                     Text(
@@ -125,7 +130,7 @@ fun DialogueCard(dialogue: Dialogue, spanishLocale: String, showTranslation: Boo
 /** The question with its choices. [moreChoices] can add rows that are not stored in the content. */
 @Composable
 fun ColumnScope.ChoiceQuestion(
-    question: ExercisePayload.MultipleChoice,
+    question: ChoicePayload,
     /** Indexes into the choices, in display order. */
     choiceOrder: List<Int>,
     selected: Int?,
