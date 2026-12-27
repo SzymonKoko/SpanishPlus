@@ -136,8 +136,6 @@ private fun GoalCard(goal: GoalProgress, onChangeGoal: () -> Unit) = Card(Modifi
 @Composable
 private fun TodayPlan(state: HomeUiState, actions: HomeActions) {
     val lesson = state.lesson
-    val short = state.reviewMinutes > SHORT_REVIEW_MINUTES
-    val review = { actions.onReview(if (short) SHORT_REVIEW_MINUTES else null) }
     SectionTitle(R.string.home_plan_title)
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Body(
@@ -172,10 +170,20 @@ private fun TodayPlan(state: HomeUiState, actions: HomeActions) {
                 val label = if (lesson.started) R.string.home_continue else R.string.home_start
                 // After the goal is reached, going on is an offer and not a task.
                 MainAction(label, prominent = !state.goal.reached) { actions.onOpenLesson(lesson.lesson.id) }
-                if (state.dueCount > 0) OutlinedAction(reviewLabel(short, state.reviewMinutes), review)
+                when {
+                    state.reviewMinutes > SHORT_REVIEW_MINUTES -> ShortReview(actions.onReview)
+                    state.dueCount > 0 -> OutlinedAction(
+                        label = stringResource(R.string.home_only_reviews, state.reviewMinutes),
+                        onClick = { actions.onReview(null) },
+                    )
+                }
             }
-            state.dueCount > 0 -> Button(review, Modifier.fillMaxWidth()) {
-                Text(reviewLabel(short, state.reviewMinutes))
+            state.dueCount > 0 -> {
+                val minutes = state.reviewSessionMinutes
+                Button({ actions.onReview(minutes) }, Modifier.fillMaxWidth()) {
+                    Text(stringResource(R.string.home_only_reviews, minutes))
+                }
+                if (minutes > SHORT_REVIEW_MINUTES) ShortReview(actions.onReview)
             }
             else -> MainAction(R.string.home_choose_lesson, prominent = !state.goal.reached, actions.onOpenPath)
         }
@@ -183,11 +191,8 @@ private fun TodayPlan(state: HomeUiState, actions: HomeActions) {
 }
 
 @Composable
-private fun reviewLabel(short: Boolean, minutes: Int) = if (short) {
-    stringResource(R.string.review_start_short, SHORT_REVIEW_MINUTES)
-} else {
-    stringResource(R.string.home_only_reviews, minutes)
-}
+private fun ShortReview(onReview: (Int?) -> Unit) =
+    OutlinedAction(stringResource(R.string.review_start_short, SHORT_REVIEW_MINUTES)) { onReview(SHORT_REVIEW_MINUTES) }
 
 @Composable
 private fun ColumnScope.MainAction(@StringRes labelRes: Int, prominent: Boolean, onClick: () -> Unit) {

@@ -107,8 +107,23 @@ class HomeViewModelTest {
         val viewModel = viewModel()
         assertEquals(13, viewModel.state.dueCount)
         assertFalse(viewModel.state.lesson!!.fitsToday)
+        assertEquals(4, viewModel.state.reviewSessionMinutes)
         preferences.setDailyGoalMinutes(30)
         assertTrue(viewModel.state.lesson!!.fitsToday)
+    }
+
+    @Test
+    fun `a session of reviews is as long as the goal allows`() = runTest {
+        val due = (bundledCatalog.phrases.map { it.id } + bundledCatalog.vocabulary.map { it.id }).take(48)
+        reviews.addMissing(due.map { introducedItem(it, today - 2) })
+        progress = FakeLessonProgressRepository(LessonProgress(introduced = due.toSet()))
+        preferences.setDailyGoalMinutes(10)
+        val viewModel = viewModel()
+        assertEquals(12, viewModel.state.reviewMinutes)
+        assertFalse(viewModel.state.lesson!!.fitsToday)
+        assertEquals(10, viewModel.state.reviewSessionMinutes)
+        preferences.setDailyGoalMinutes(30)
+        assertEquals(12, viewModel.state.reviewSessionMinutes)
     }
 
     @Test

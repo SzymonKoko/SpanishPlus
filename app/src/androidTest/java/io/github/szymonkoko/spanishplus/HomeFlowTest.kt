@@ -136,6 +136,21 @@ class HomeFlowTest {
     }
 
     @Test
+    fun manyReviewsFillASessionAsLongAsTheGoal() {
+        runBlocking {
+            val catalog = targetApp.contentRepository.catalog()
+            val due = (catalog.phrases.map { it.id } + catalog.vocabulary.map { it.id }).take(48)
+            targetApp.reviewRepository.addMissing(due.map { introducedItem(it, today - 3) })
+            targetApp.userPreferencesRepository.setDailyGoalMinutes(10)
+        }
+        waitForText(R.string.home_plan_reviews, 48, 12)
+        waitForText(R.string.home_plan_lesson_waits, lesson.titlePl)
+        waitForText(R.string.review_start_short, 5)
+        click(text(R.string.home_only_reviews, 10))
+        waitForText(R.string.lesson_step, text(R.string.phase_review), 1, 40)
+    }
+
+    @Test
     fun aMissedWeekIsWelcomedWithoutLosingAnything() {
         learn(answered("exercise.a", today - 8, 60), answered("exercise.a", today - 7, 60))
         waitForText(R.string.home_back_after_break)

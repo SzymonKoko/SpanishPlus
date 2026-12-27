@@ -94,6 +94,14 @@ class MotivationTest {
     }
 
     @Test
+    fun `a milestone earned with a wrong clock stays after the clock is corrected`() {
+        val days = learned(0) + (1L..6L).map { DaySummary(today + 400 + it, xp = 5) }
+        val week = milestones(days, completedLessons = 0).single { it.goal == MilestoneGoal.LEARNING_DAYS && it.target == 7 }
+        assertTrue(week.earned)
+        assertEquals(1, streak(days, today).longest)
+    }
+
+    @Test
     fun `the last week ends today and shows days without learning`() {
         val week = lastWeek(learned(0, 6, 7), today)
         assertEquals((today - 6..today).toList(), week.map { it.day })

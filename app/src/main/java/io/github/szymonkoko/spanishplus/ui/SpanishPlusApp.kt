@@ -50,7 +50,6 @@ import io.github.szymonkoko.spanishplus.ui.navigation.TopLevelDestination
 import io.github.szymonkoko.spanishplus.ui.placement.PlacementRoute
 import io.github.szymonkoko.spanishplus.ui.progress.ProgressRoute
 import io.github.szymonkoko.spanishplus.ui.review.ReviewRoute
-import io.github.szymonkoko.spanishplus.ui.review.SHORT_REVIEW_MINUTES
 import io.github.szymonkoko.spanishplus.ui.settings.SettingsRoute
 import io.github.szymonkoko.spanishplus.ui.speaking.SpeakingRoute
 import kotlinx.serialization.Serializable
@@ -65,7 +64,12 @@ private data class LessonDestination(val lessonId: String)
 private data class SpeakingDestination(val lessonId: String)
 
 @Serializable
-private data class ReviewSessionDestination(val short: Boolean)
+private data class ReviewSessionDestination(
+    /** The length, or [ALL_REVIEWS]. Routes cannot hold a nullable number. */
+    val minutes: Int,
+)
+
+private const val ALL_REVIEWS = 0
 
 @Composable
 fun SpanishPlusApp(
@@ -113,7 +117,7 @@ fun SpanishPlusApp(
         ) {
             val openLesson = { id: String -> navController.navigate(LessonDestination(id)) { launchSingleTop = true } }
             val openReviews = { minutes: Int? ->
-                navController.navigate(ReviewSessionDestination(short = minutes != null)) { launchSingleTop = true }
+                navController.navigate(ReviewSessionDestination(minutes ?: ALL_REVIEWS)) { launchSingleTop = true }
             }
             composable(TopLevelDestination.HOME.route) {
                 HomeRoute(
@@ -200,9 +204,8 @@ fun SpanishPlusApp(
                 )
             }
             composable<ReviewSessionDestination> { entry ->
-                val short = entry.toRoute<ReviewSessionDestination>().short
                 ReviewSessionRoute(
-                    minutes = if (short) SHORT_REVIEW_MINUTES else null,
+                    minutes = entry.toRoute<ReviewSessionDestination>().minutes.takeIf { it != ALL_REVIEWS },
                     contentRepository = contentRepository,
                     lessonProgressRepository = lessonProgressRepository,
                     dueReviews = reviewSchedule,

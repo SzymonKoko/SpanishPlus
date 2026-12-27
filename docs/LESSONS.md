@@ -40,7 +40,7 @@ The default is the daily goal ([MOTIVATION.md](MOTIVATION.md)). The learner can 
 | Retrieval check | 15% of the time left after reviews, at most 3 minutes | The same |
 | Extras | None | Offered if at least 2 minutes are left |
 
-A lesson that does not fit is continued in the next session. If reviews leave less than 2 minutes, the lesson is not touched. The home screen then offers only the reviews and says that the lesson comes next.
+A lesson that does not fit is continued in the next session. If reviews leave less than 2 minutes, the lesson is not touched. The home screen then offers only the reviews, for as long as the goal allows, and says that the lesson comes next.
 
 Extras are, in this order: due reviews that did not fit, exercises from other lessons whose last result was wrong, recall of this lesson's remaining words, and other exercises answered before. When these run out, the learner can go on to the next lesson. With the starter pack a single lesson is estimated at 7 to 16 minutes, so 30 minutes usually means extras or a second lesson.
 

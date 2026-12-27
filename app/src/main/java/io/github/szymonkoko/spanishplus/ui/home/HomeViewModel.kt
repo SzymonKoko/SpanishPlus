@@ -61,6 +61,9 @@ data class HomeUiState(
     val motivation: HomeMotivation?,
 ) {
     val reviewMinutes: Int get() = recallMinutes(dueCount)
+
+    /** The length of the session when reviews are all there is to do today: never longer than the goal. */
+    val reviewSessionMinutes: Int get() = minOf(reviewMinutes, goal.goalMinutes)
 }
 
 data class PlannedLesson(

@@ -56,7 +56,7 @@ A switch in the settings hides points, the streak, and milestones. The goal, the
 
 - A day is the same learning day as for reviews: local time, changing at 4:00 ([REVIEWS.md](REVIEWS.md)). It is stored with the answer and stays the same after travelling or a delayed save.
 - Travelling west can bring back a day that already has records. New answers are added to it, and an exercise is still paid once for that day.
-- Days later than tomorrow come from a wrong clock. They do not keep a streak alive.
+- Days later than tomorrow come from a wrong clock. They do not keep a streak alive. The learning on them was real, so they still count for totals and milestones: leaving them out would take back an earned milestone when the clock is corrected.
 
 ## Activity from before this feature
 
