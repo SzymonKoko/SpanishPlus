@@ -44,10 +44,16 @@ The connected tests uninstall the app when they finish, which also deletes its l
 
 ## Check offline behavior
 
-The instrumented tests assert that the app does not request `INTERNET`. To check by hand, turn on airplane mode, force-stop the app, open it again, and visit all five destinations:
+The instrumented tests assert that the app does not request `INTERNET`. To check by hand, turn on airplane mode, force-stop the app, open it again, go through or skip the placement test, and visit all five destinations:
 
 ```powershell
 adb -s emulator-5554 shell cmd connectivity airplane-mode enable
 ```
 
 Turn it off again with `disable`.
+
+To see the first launch again, clear the app's data. This deletes all progress on that device:
+
+```powershell
+adb -s emulator-5554 shell pm clear io.github.szymonkoko.spanishplus
+```

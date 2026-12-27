@@ -271,6 +271,49 @@ class ContentLoaderTest {
         assertProblem(Kind.INVALID_EXERCISE, "exercise.choice", "duplicates")
     }
 
+    // Placement
+
+    @Test
+    fun `placement exercises are resolved in order`() {
+        assertEquals(listOf("exercise.choice"), load().placementExercises.map { it.id })
+    }
+
+    @Test
+    fun `missing placement is reported`() {
+        edit("manifest.json", "\"placement\": [\"exercise.choice\"]", "\"placement\": []")
+        assertProblem(Kind.INVALID_VALUE, "manifest.json", "placement is empty")
+    }
+
+    @Test
+    fun `placement with an unknown exercise is reported`() {
+        edit("manifest.json", "exercise.choice", "exercise.gone")
+        assertProblem(Kind.BROKEN_REFERENCE, "manifest.json", "exercise.gone")
+    }
+
+    @Test
+    fun `placement with an item that is not an exercise is reported`() {
+        edit("manifest.json", "exercise.choice", "word.agua")
+        assertProblem(Kind.BROKEN_REFERENCE, "manifest.json", "word.agua", "not an exercise")
+    }
+
+    @Test
+    fun `placement with another exercise type is reported`() {
+        edit("manifest.json", "exercise.choice", "exercise.translate")
+        assertProblem(Kind.INVALID_EXERCISE, "manifest.json", "exercise.translate", "not multiple-choice")
+    }
+
+    @Test
+    fun `repeated placement exercise is reported`() {
+        edit("manifest.json", "\"exercise.choice\"", "\"exercise.choice\", \"exercise.choice\"")
+        assertProblem(Kind.INVALID_VALUE, "manifest.json", "more than once")
+    }
+
+    @Test
+    fun `placement exercise that no lesson uses is reported`() {
+        edit("practice.json", ", \"exercise.choice\"]", "]")
+        assertProblem(Kind.INVALID_VALUE, "manifest.json", "exercise.choice", "no lesson uses")
+    }
+
     // Audio
 
     @Test
@@ -326,7 +369,8 @@ class ContentLoaderTest {
   "schemaVersion": 1,
   "spanishLocale": "es-ES",
   "topics": [{ "id": "food", "titlePl": "Jedzenie" }],
-  "files": ["food.json", "practice.json"]
+  "files": ["food.json", "practice.json"],
+  "placement": ["exercise.choice"]
 }"""
 
         const val FOOD = """{

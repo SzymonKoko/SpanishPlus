@@ -1,0 +1,46 @@
+package io.github.szymonkoko.spanishplus.ui.learn
+
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.viewModelScope
+import androidx.lifecycle.viewmodel.initializer
+import androidx.lifecycle.viewmodel.viewModelFactory
+import io.github.szymonkoko.spanishplus.domain.content.ContentRepository
+import io.github.szymonkoko.spanishplus.domain.placement.LearningPath
+import io.github.szymonkoko.spanishplus.domain.placement.PlacementRepository
+import io.github.szymonkoko.spanishplus.domain.placement.learningPath
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
+
+data class LearnUiState(val path: LearningPath, val testTaken: Boolean)
+
+class LearnViewModel(
+    contentRepository: ContentRepository,
+    private val placementRepository: PlacementRepository,
+) : ViewModel() {
+
+    /** Null until the content and the stored placement are read. */
+    val uiState: StateFlow<LearnUiState?> = combine(
+        flow { emit(contentRepository.catalog()) },
+        placementRepository.state,
+    ) { catalog, placement ->
+        LearnUiState(learningPath(catalog, placement), testTaken = placement.answers.isNotEmpty())
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+
+    fun onStartFrom(lessonId: String) {
+        viewModelScope.launch { placementRepository.startFrom(lessonId) }
+    }
+
+    fun onLessonSkippedChange(lessonId: String, skipped: Boolean) {
+        viewModelScope.launch { placementRepository.setLessonSkipped(lessonId, skipped) }
+    }
+
+    companion object {
+        fun factory(content: ContentRepository, placement: PlacementRepository): ViewModelProvider.Factory =
+            viewModelFactory { initializer { LearnViewModel(content, placement) } }
+    }
+}

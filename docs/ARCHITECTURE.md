@@ -5,7 +5,7 @@
 - Kotlin + Jetpack Compose for native Android UI.
 - A small layered structure: UI/presentation, domain logic, data/content access, and local learner-state storage.
 - JSON files in app assets for immutable course content.
-- DataStore for preferences and lightweight settings.
+- DataStore for preferences, lightweight settings, and the small placement state.
 - Room only when review state/history and querying requirements justify a structured local database.
 - Android TTS and SpeechRecognizer as optional device integrations, never mandatory for core learning.
 
@@ -18,6 +18,7 @@ The app is one Gradle module, `:app`, with packages under `io.github.szymonkoko.
 | `ui/` | Compose screens (one package per destination), view models, navigation, theme, shared components | `domain` |
 | `domain/` | Plain Kotlin models, rules, and repository interfaces | Kotlin, coroutines, and `kotlinx.serialization` annotations only, no Android or AndroidX |
 | `data/preferences/` | DataStore implementation of the preferences repository | `domain`, Android |
+| `data/placement/` | DataStore implementation of the placement repository | `domain`, Android |
 | `data/content/` | Read-only loading and validation of bundled JSON from `app/src/main/assets/content/` | `domain`, Android |
 
 `SpanishPlusApplication` creates the `data` implementations and `MainActivity` passes them to the UI as `domain` interfaces. They are the only classes that know both sides. Compose UI never opens assets or DataStore directly.
@@ -29,12 +30,14 @@ These boundaries are a convention checked in review, not enforced by the build. 
 | Decision | Reason |
 |---|---|
 | Single module | One small app and one developer; packages give enough separation for now. |
-| Manual constructor wiring, no DI framework | There are two dependencies to provide. Reconsider if wiring becomes repetitive. |
-| Navigation Compose with string routes | The five top-level destinations take no arguments. Use typed routes once a destination needs arguments. |
-| DataStore Preferences for settings, no Room | Only the daily goal is stored. Issue #5 decides how review state and history are stored. |
+| Manual constructor wiring, no DI framework | There are three dependencies to provide. Reconsider if wiring becomes repetitive. |
+| Navigation Compose with string routes | No destination takes arguments. Use typed routes once a destination needs arguments. |
+| DataStore Preferences for settings | Only the daily goal is stored. |
+| Placement as one JSON object in its own DataStore, no Room | It is small, always read as a whole, and must change atomically. Issue #5 decides how review state and history are stored. |
+| Placement stores answers, not results | The rules or the content can change, and results are recalculated. See [PLACEMENT.md](PLACEMENT.md). |
 | `kotlinx.serialization` for JSON | It is Kotlin-only and generates typed readers at compile time. Its version must fit the Kotlin version. |
 | Content models in `domain` carry serialization annotations | The JSON fields and the model are the same thing here; separate classes would only duplicate them. |
-| The whole catalog is loaded and validated at once, then kept in memory | It is about 150 KB. Reconsider if loading becomes noticeable. |
+| The whole catalog is loaded and validated at once, then kept in memory | It is about 150 KB. A debug build on a busy emulator needed about 1.3 s, so loading starts when the app opens. Reconsider if it becomes noticeable. |
 | Validation is a unit test, not a separate Gradle task | It runs with the existing checks. The asset files are declared as test inputs, so a JSON-only change runs it again. |
 | No `INTERNET` permission | The platform then blocks network access. An instrumented test fails if a dependency adds the permission. |
 | `allowBackup="false"` | Learner data is not copied to a cloud backup. The cost is that uninstalling the app or losing the phone loses progress. |
@@ -45,6 +48,8 @@ These boundaries are a convention checked in review, not enforced by the build. 
 ## Navigation behavior
 
 `TopLevelDestination` lists the bottom-bar destinations and their order: home, learn, review, progress, settings. Each tab keeps its state. Back from any other tab returns to home, and Back from home leaves the app.
+
+Until a starting lesson is chosen, `SpanishPlusApp` shows the placement flow instead of the tabs. Repeating the test from the learn tab opens the same flow as a separate route without the bottom bar.
 
 ## Content versus learner state
 

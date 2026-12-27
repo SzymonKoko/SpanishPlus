@@ -1,0 +1,191 @@
+package io.github.szymonkoko.spanishplus.ui.placement
+
+import androidx.lifecycle.SavedStateHandle
+import io.github.szymonkoko.spanishplus.domain.content.Skill.GRAMMAR
+import io.github.szymonkoko.spanishplus.domain.content.Skill.VOCABULARY
+import io.github.szymonkoko.spanishplus.domain.placement.FakeContentRepository
+import io.github.szymonkoko.spanishplus.domain.placement.FakePlacementRepository
+import io.github.szymonkoko.spanishplus.domain.placement.PlacementState
+import io.github.szymonkoko.spanishplus.domain.placement.StartReason
+import io.github.szymonkoko.spanishplus.domain.placement.testCatalog
+import io.github.szymonkoko.spanishplus.ui.placement.PlacementUiState.Companion.DONT_KNOW
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.test.TestScope
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
+import kotlinx.coroutines.test.resetMain
+import kotlinx.coroutines.test.runTest
+import kotlinx.coroutines.test.setMain
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
+import org.junit.Before
+import org.junit.Test
+
+@OptIn(ExperimentalCoroutinesApi::class)
+class PlacementViewModelTest {
+    private val catalog = testCatalog(listOf(VOCABULARY), listOf(GRAMMAR), listOf(VOCABULARY))
+    private val repository = FakePlacementRepository()
+    private val savedState = SavedStateHandle()
+
+    @Before
+    fun setUp() = Dispatchers.setMain(UnconfinedTestDispatcher())
+
+    @After
+    fun tearDown() = Dispatchers.resetMain()
+
+    private fun TestScope.viewModel() =
+        PlacementViewModel(FakeContentRepository(catalog), repository, savedState).also { viewModel ->
+            backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { viewModel.uiState.collect {} }
+        }
+
+    private val PlacementViewModel.question get() = uiState.value as PlacementUiState.Question
+    private val PlacementViewModel.suggestion get() = uiState.value as PlacementUiState.Suggestion
+
+    private fun PlacementViewModel.answer(choice: Int) {
+        onChoiceSelected(question.exerciseId, choice)
+        onNext()
+    }
+
+    @Test
+    fun `completing the test saves the answers and suggests the first gap`() = runTest {
+        val viewModel = viewModel()
+        assertEquals(PlacementUiState.Intro(3), viewModel.uiState.value)
+        viewModel.onStartTest()
+        viewModel.answer(0)
+        viewModel.answer(DONT_KNOW)
+        viewModel.answer(1)
+
+        assertEquals(
+            mapOf("exercise.1-vocabulary" to true, "exercise.2-grammar" to false, "exercise.3-vocabulary" to false),
+            repository.state.value.answers,
+        )
+        assertEquals("lesson.2", viewModel.suggestion.selectedStart.id)
+        assertNull(repository.state.value.startLessonId)
+
+        viewModel.onConfirmStart()
+        assertEquals("lesson.2", repository.state.value.startLessonId)
+        assertEquals(PlacementUiState.Finished, viewModel.uiState.value)
+    }
+
+    @Test
+    fun `skipping suggests the beginning, which can be adjusted`() = runTest {
+        val viewModel = viewModel()
+        viewModel.onSkipTest()
+        assertEquals(StartReason.NO_ANSWERS, viewModel.suggestion.result.reason)
+        assertEquals("lesson.1", viewModel.suggestion.selectedStart.id)
+
+        viewModel.onStartSelected("lesson.3")
+        viewModel.onConfirmStart()
+        assertEquals(PlacementState(startLessonId = "lesson.3"), repository.state.value)
+    }
+
+    @Test
+    fun `a question needs a choice, and going back keeps it`() = runTest {
+        val viewModel = viewModel()
+        viewModel.onStartTest()
+        viewModel.onNext()
+        assertEquals(1, viewModel.question.number)
+
+        viewModel.answer(2)
+        assertEquals(2 to null, viewModel.question.number to viewModel.question.selected)
+        viewModel.onBack()
+        assertEquals(1 to 2, viewModel.question.number to viewModel.question.selected)
+        viewModel.onBack()
+        assertEquals(PlacementUiState.Intro(3), viewModel.uiState.value)
+    }
+
+    @Test
+    fun `leaving the test halfway saves nothing`() = runTest {
+        val viewModel = viewModel()
+        viewModel.onStartTest()
+        viewModel.answer(0)
+        viewModel.onSkipTest()
+        assertEquals(emptyMap<String, Boolean>(), repository.state.value.answers)
+    }
+
+    @Test
+    fun `an attempt continues after the process is recreated`() = runTest {
+        viewModel().run {
+            onStartTest()
+            answer(0)
+            onChoiceSelected(question.exerciseId, 1)
+        }
+        val recreated = viewModel()
+        assertEquals(2 to 1, recreated.question.number to recreated.question.selected)
+    }
+
+    @Test
+    fun `onboarding closed before choosing a start resumes at the suggestion`() = runTest {
+        repository.saveAnswers(mapOf("exercise.1-vocabulary" to true))
+        assertEquals("lesson.2", viewModel().suggestion.selectedStart.id)
+    }
+
+    @Test
+    fun `repeating the test starts at the introduction and keeps the start until it is confirmed`() = runTest {
+        repository.saveAnswers(mapOf("exercise.1-vocabulary" to true))
+        repository.startFrom("lesson.3")
+        val viewModel = viewModel()
+        assertEquals(PlacementUiState.Intro(3), viewModel.uiState.value)
+        viewModel.onStartTest()
+        repeat(3) { viewModel.answer(DONT_KNOW) }
+        assertEquals("lesson.1", viewModel.suggestion.selectedStart.id)
+        assertEquals("lesson.3", repository.state.value.startLessonId)
+    }
+
+    @Test
+    fun `finishing twice saves once and keeps a start picked afterwards`() = runTest {
+        val viewModel = viewModel()
+        viewModel.onStartTest()
+        repeat(2) { viewModel.answer(0) }
+        viewModel.onChoiceSelected(viewModel.question.exerciseId, 0)
+
+        repository.writes.lock()
+        viewModel.onNext()
+        viewModel.onNext()
+        repository.writes.unlock()
+
+        viewModel.onStartSelected("lesson.1")
+        assertEquals(1, repository.answersSaved)
+        assertEquals("lesson.1", viewModel.suggestion.selectedStart.id)
+    }
+
+    @Test
+    fun `confirming twice stores the chosen start and finishes only after the write`() = runTest {
+        val viewModel = viewModel()
+        viewModel.onSkipTest()
+        viewModel.onStartSelected("lesson.2")
+
+        repository.writes.lock()
+        viewModel.onConfirmStart()
+        viewModel.onConfirmStart()
+        assertEquals("lesson.2", viewModel.suggestion.selectedStart.id)
+        repository.writes.unlock()
+
+        assertEquals(PlacementState(startLessonId = "lesson.2"), repository.state.value)
+        assertEquals(PlacementUiState.Finished, viewModel.uiState.value)
+    }
+
+    @Test
+    fun `going back from the suggestion keeps the stored start and drops the unconfirmed one`() = runTest {
+        repository.startFrom("lesson.3")
+        val viewModel = viewModel()
+        viewModel.onStartTest()
+        repeat(3) { viewModel.answer(DONT_KNOW) }
+        viewModel.onStartSelected("lesson.2")
+        viewModel.onBack()
+
+        assertEquals(PlacementUiState.Intro(3), viewModel.uiState.value)
+        assertEquals("lesson.3", repository.state.value.startLessonId)
+        assertEquals(3, repository.state.value.answers.size)
+    }
+
+    @Test
+    fun `choices are shuffled in a stable order`() {
+        catalog.exercises.forEach {
+            assertEquals(listOf(0, 1, 2), choiceOrder(it).sorted())
+            assertEquals(choiceOrder(it), choiceOrder(it))
+        }
+    }
+}

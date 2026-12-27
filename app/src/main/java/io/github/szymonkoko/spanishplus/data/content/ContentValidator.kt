@@ -36,6 +36,7 @@ internal class ContentValidator(
         catalog.items.forEach(::checkItem)
         checkAudioClips()
         checkLearningPath()
+        checkPlacement()
         return problems
     }
 
@@ -324,6 +325,26 @@ internal class ContentValidator(
                 (exercise.practises - introduced).forEach {
                     report(Kind.INVALID_VALUE, exercise.id, "practises \"$it\" before a lesson introduces it")
                 }
+            }
+        }
+    }
+
+    /** The assessment compares a picked choice, so it can use only multiple-choice exercises. */
+    private fun checkPlacement() {
+        val location = MANIFEST_NAME
+        if (catalog.placement.isEmpty()) report(Kind.INVALID_VALUE, location, "placement is empty")
+        duplicates(catalog.placement).forEach {
+            report(Kind.INVALID_VALUE, location, "placement lists \"$it\" more than once")
+        }
+        val inLessons = catalog.lessons.flatMap { it.exercises }.toSet()
+        catalog.placement.distinct().forEach { id ->
+            val exercise = catalog.item(id)
+            if (exercise !is Exercise) {
+                reference(location, "placement", id, "an exercise") { false }
+            } else if (exercise.payload !is ExercisePayload.MultipleChoice) {
+                report(Kind.INVALID_EXERCISE, location, "placement lists \"$id\", which is not multiple-choice")
+            } else if (id !in inLessons) {
+                report(Kind.INVALID_VALUE, location, "placement lists \"$id\", which no lesson uses")
             }
         }
     }
