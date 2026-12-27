@@ -137,7 +137,7 @@ A failure lists each problem with its kind and the file name or item ID:
 
 | Kind | Examples |
 |---|---|
-| `UNREADABLE_FILE` | Malformed JSON, missing file, unknown or missing field, unknown exercise type |
+| `UNREADABLE_FILE` | Malformed JSON, text that is not UTF-8, missing file, unknown or missing field, unknown exercise type |
 | `UNSUPPORTED_SCHEMA_VERSION` | `schemaVersion` differs from the one the app reads |
 | `DUPLICATE_ID` | The same ID twice, in any files |
 | `BROKEN_REFERENCE` | An ID or topic that does not exist or is the wrong kind; an audio file that is not bundled |
@@ -178,7 +178,7 @@ If a file cannot be read, only file problems are reported; fix them first to see
 
 ## Review status of the starter pack
 
-The Spanish and Polish text was written by an AI assistant (Claude) in December 2026 and reread by it item by item. The rule for `el agua` and the regional notes for `patata`, `ordenador`, `bolígrafo`, `coche`, `gafas`, `bocadillo`, and `¿Qué hora es?` were compared with web sources, mostly search summaries of RAE pages and language blogs. **No native speaker has reviewed it, and no spell checker was run.**
+The Spanish and Polish text was written by an AI assistant (Claude) in December 2026 and reread by it item by item. The rule for `el agua` and the regional notes for `patata`, `ordenador`, `bolígrafo`, `coche`, `gafas`, `bocadillo`, and `¿Qué hora es?` were compared with web sources, mostly search summaries of RAE pages and language blogs. ChatGPT also reviewed the text for PR #11 and found one imprecise grammar note, which was corrected. **No native speaker has reviewed it, and no spell checker was run.**
 
 A native or fluent speaker of Spanish from Spain should confirm these items first:
 

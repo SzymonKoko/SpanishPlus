@@ -60,6 +60,17 @@ class ContentLoaderTest {
     }
 
     @Test
+    fun `file that is not UTF-8 is reported`() {
+        edit("food.json", "\"speaker\": \"Ana\"", "\"speaker\": \"José\"")
+        val loader = ContentLoader { path ->
+            val saved = if (path == "content/food.json") Charsets.ISO_8859_1 else Charsets.UTF_8
+            assets.getValue(path).byteInputStream(saved)
+        }
+        val problem = assertThrows(InvalidContentException::class.java) { loader.load() }.problems.single()
+        assertEquals(Kind.UNREADABLE_FILE to "food.json", problem.kind to problem.location)
+    }
+
+    @Test
     fun `missing file is reported`() {
         assets -= "content/practice.json"
         assertProblem(Kind.UNREADABLE_FILE, "practice.json", "cannot be opened")

@@ -403,7 +403,7 @@
     {
       "id": "grammar.present-regular",
       "titlePl": "Czas teraźniejszy: czasowniki na „-ar”, „-er”, „-ir”",
-      "bodyPl": "Od bezokolicznika odetnij „-ar”, „-er” lub „-ir” i dodaj końcówkę osoby. Czasowniki na „-er” i „-ir” różnią się tylko w formach dla „nosotros” i „vosotros”. W tabeli stoją kolejno: „hablar”, „comer” i „vivir”.",
+      "bodyPl": "Od bezokolicznika odetnij „-ar”, „-er” lub „-ir” i dodaj końcówkę osoby. Końcówki czasowników na „-er” i „-ir” są takie same, z wyjątkiem form dla „nosotros” i „vosotros”. W tabeli stoją kolejno: „hablar”, „comer” i „vivir”.",
       "table": [
         { "label": "yo", "es": "hablo, como, vivo", "pl": "mówię, jem, mieszkam" },
         { "label": "tú", "es": "hablas, comes, vives", "pl": "mówisz, jesz, mieszkasz" },

@@ -44,7 +44,10 @@ internal class ContentLoader(private val openAsset: (String) -> InputStream) {
 
     private inline fun <reified T> read(name: String): T? {
         val problem = try {
-            val text = openAsset("$CONTENT_DIRECTORY/$name").use { it.reader().readText() }
+            val text = openAsset("$CONTENT_DIRECTORY/$name").use {
+                // Fails on invalid UTF-8, which a reader would silently replace.
+                it.readBytes().decodeToString(throwOnInvalidSequence = true)
+            }
             // Decoding to a class tolerates a missing comma between fields; parsing to a tree does not.
             val tree = Json.parseToJsonElement(text)
             val version = headerJson.decodeFromJsonElement<SchemaHeader>(tree).schemaVersion
