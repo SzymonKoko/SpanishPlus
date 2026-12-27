@@ -9,6 +9,7 @@ import io.github.szymonkoko.spanishplus.domain.placement.PlacementState
 import io.github.szymonkoko.spanishplus.domain.placement.StartReason
 import io.github.szymonkoko.spanishplus.domain.placement.testCatalog
 import io.github.szymonkoko.spanishplus.ui.placement.PlacementUiState.Companion.DONT_KNOW
+import java.io.IOException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.launch
@@ -19,6 +20,7 @@ import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Before
 import org.junit.Test
@@ -179,6 +181,54 @@ class PlacementViewModelTest {
         assertEquals(PlacementUiState.Intro(3), viewModel.uiState.value)
         assertEquals("lesson.3", repository.state.value.startLessonId)
         assertEquals(3, repository.state.value.answers.size)
+    }
+
+    @Test
+    fun `a failed save of the answers stays on the last question and can be retried`() = runTest {
+        val viewModel = viewModel()
+        viewModel.onStartTest()
+        repeat(2) { viewModel.answer(0) }
+
+        repository.writeError = IOException("No space left on device")
+        viewModel.answer(1)
+        assertEquals(3 to 1, viewModel.question.number to viewModel.question.selected)
+        assertNotNull(viewModel.saveFailure.value)
+
+        repository.writeError = null
+        viewModel.onNext()
+        assertEquals(listOf(true, true, false), repository.state.value.answers.values.toList())
+        assertEquals("lesson.3", viewModel.suggestion.selectedStart.id)
+        assertNull(viewModel.saveFailure.value)
+    }
+
+    @Test
+    fun `a failed save of the start keeps the selected lesson and can be retried`() = runTest {
+        val viewModel = viewModel()
+        viewModel.onSkipTest()
+        viewModel.onStartSelected("lesson.2")
+
+        repository.writeError = IOException("No space left on device")
+        viewModel.onConfirmStart()
+        assertEquals("lesson.2", viewModel.suggestion.selectedStart.id)
+        assertNull(repository.state.value.startLessonId)
+        assertNotNull(viewModel.saveFailure.value)
+
+        repository.writeError = null
+        viewModel.onConfirmStart()
+        assertEquals("lesson.2", repository.state.value.startLessonId)
+        assertEquals(PlacementUiState.Finished, viewModel.uiState.value)
+    }
+
+    @Test
+    fun `the message about a failed save goes away when the learner does something else`() = runTest {
+        val viewModel = viewModel()
+        viewModel.onSkipTest()
+        repository.writeError = IOException("No space left on device")
+        viewModel.onConfirmStart()
+        assertNotNull(viewModel.saveFailure.value)
+
+        viewModel.onStartSelected("lesson.3")
+        assertNull(viewModel.saveFailure.value)
     }
 
     @Test

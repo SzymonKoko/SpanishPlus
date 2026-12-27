@@ -62,15 +62,20 @@ internal class FakePlacementRepository(initial: PlacementState = PlacementState(
     /** Unlocked by default. Lock it to hold writes back, like a slow disk. */
     val writes = Mutex()
 
+    /** Thrown by every write while it is set, like a full disk. */
+    var writeError: Exception? = null
+
     var answersSaved = 0
         private set
 
     override suspend fun saveAnswers(answers: Map<String, Boolean>) = writes.withLock {
+        writeError?.let { throw it }
         answersSaved++
         state.value = state.value.copy(answers = answers)
     }
 
     override suspend fun startFrom(lessonId: String) = writes.withLock {
+        writeError?.let { throw it }
         state.value = state.value.copy(
             startLessonId = lessonId,
             skippedLessonIds = state.value.skippedLessonIds - lessonId,
@@ -78,6 +83,7 @@ internal class FakePlacementRepository(initial: PlacementState = PlacementState(
     }
 
     override suspend fun setLessonSkipped(lessonId: String, skipped: Boolean) {
+        writeError?.let { throw it }
         val current = state.value.skippedLessonIds
         state.value = state.value.copy(skippedLessonIds = if (skipped) current + lessonId else current - lessonId)
     }

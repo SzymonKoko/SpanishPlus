@@ -17,6 +17,8 @@ import io.github.szymonkoko.spanishplus.domain.placement.PlacementRepository
 import io.github.szymonkoko.spanishplus.domain.placement.PlacementResult
 import io.github.szymonkoko.spanishplus.domain.placement.PlacementState
 import io.github.szymonkoko.spanishplus.domain.placement.evaluatePlacement
+import io.github.szymonkoko.spanishplus.ui.components.LearnerDataSaver
+import io.github.szymonkoko.spanishplus.ui.components.SaveFailure
 import java.io.Serializable
 import kotlin.random.Random
 import kotlinx.coroutines.Job
@@ -81,6 +83,9 @@ class PlacementViewModel(
 
     private var saving: Job? = null
 
+    private val saver = LearnerDataSaver()
+    val saveFailure: StateFlow<SaveFailure?> = saver.failure
+
     val uiState: StateFlow<PlacementUiState> = combine(
         catalog,
         placementRepository.state,
@@ -130,8 +135,8 @@ class PlacementViewModel(
     fun onConfirmStart() {
         val state = uiState.value as? PlacementUiState.Suggestion ?: return
         viewModelScope.launch {
-            placementRepository.startFrom(state.selectedStart.id)
-            update { it.copy(step = Step.FINISHED) }
+            val saved = saver.save { placementRepository.startFrom(state.selectedStart.id) }
+            if (saved) update { it.copy(step = Step.FINISHED) }
         }
     }
 
@@ -142,14 +147,15 @@ class PlacementViewModel(
         if (saving?.isActive == true) return
         saving = viewModelScope.launch {
             val questions = catalog.first().placementExercises
-            placementRepository.saveAnswers(
-                questions.associate { it.id to (selections[it.id] == it.question.correctIndex) },
-            )
-            update { Attempt(Step.SUGGESTION) }
+            val answers = questions.associate { it.id to (selections[it.id] == it.question.correctIndex) }
+            val saved = saver.save { placementRepository.saveAnswers(answers) }
+            if (saved) update { Attempt(Step.SUGGESTION) }
         }
     }
 
     private fun update(change: (Attempt) -> Attempt) {
+        // The learner moved on, so the message would no longer describe the last action.
+        saver.clearFailure()
         attempt.value?.let { savedState[ATTEMPT] = change(it) }
     }
 

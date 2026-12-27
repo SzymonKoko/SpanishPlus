@@ -53,6 +53,8 @@ import io.github.szymonkoko.spanishplus.domain.placement.PlacementRepository
 import io.github.szymonkoko.spanishplus.domain.placement.PlacementResult
 import io.github.szymonkoko.spanishplus.domain.placement.StartReason
 import io.github.szymonkoko.spanishplus.ui.components.LoadingText
+import io.github.szymonkoko.spanishplus.ui.components.SaveFailure
+import io.github.szymonkoko.spanishplus.ui.components.SaveFailureMessage
 import io.github.szymonkoko.spanishplus.ui.components.SkillResults
 import io.github.szymonkoko.spanishplus.ui.components.labelRes
 
@@ -70,6 +72,7 @@ fun PlacementRoute(
     val viewModel: PlacementViewModel =
         viewModel(factory = PlacementViewModel.factory(contentRepository, placementRepository))
     val state by viewModel.uiState.collectAsStateWithLifecycle()
+    val saveFailure by viewModel.saveFailure.collectAsStateWithLifecycle()
 
     BackHandler(
         enabled = state is PlacementUiState.Question || state is PlacementUiState.Suggestion,
@@ -86,6 +89,7 @@ fun PlacementRoute(
         )
         is PlacementUiState.Question -> PlacementQuestion(
             state = current,
+            saveFailure = saveFailure,
             onSelect = { viewModel.onChoiceSelected(current.exerciseId, it) },
             onNext = viewModel::onNext,
             leaveLabelRes = if (onCancel == null) R.string.placement_skip else R.string.placement_cancel,
@@ -93,6 +97,7 @@ fun PlacementRoute(
         )
         is PlacementUiState.Suggestion -> PlacementSuggestion(
             state = current,
+            saveFailure = saveFailure,
             onSelect = viewModel::onStartSelected,
             onConfirm = viewModel::onConfirmStart,
             onKeepCurrent = onCancel,
@@ -124,6 +129,7 @@ private fun PlacementIntro(
 @Composable
 private fun PlacementQuestion(
     state: PlacementUiState.Question,
+    saveFailure: SaveFailure?,
     onSelect: (Int) -> Unit,
     onNext: () -> Unit,
     @StringRes leaveLabelRes: Int,
@@ -132,6 +138,7 @@ private fun PlacementQuestion(
     val question = state.question
     PlacementLayout(
         actions = {
+            SaveFailureMessage(saveFailure)
             Button(onNext, Modifier.fillMaxWidth(), enabled = state.selected != null) {
                 Text(
                     stringResource(
@@ -202,6 +209,7 @@ private fun PlacementQuestion(
 @Composable
 private fun PlacementSuggestion(
     state: PlacementUiState.Suggestion,
+    saveFailure: SaveFailure?,
     onSelect: (String) -> Unit,
     onConfirm: () -> Unit,
     onKeepCurrent: (() -> Unit)?,
@@ -210,6 +218,7 @@ private fun PlacementSuggestion(
     val suggested = state.result.suggestedStart
     PlacementLayout(
         actions = {
+            SaveFailureMessage(saveFailure)
             Button(onConfirm, Modifier.fillMaxWidth()) {
                 Text(stringResource(R.string.placement_confirm, state.selectedStart.titlePl))
             }

@@ -35,6 +35,7 @@ These boundaries are a convention checked in review, not enforced by the build. 
 | DataStore Preferences for settings | Only the daily goal is stored. |
 | Placement as one JSON object in its own DataStore, no Room | It is small, always read as a whole, and must change atomically. Issue #5 decides how review state and history are stored. |
 | Placement stores answers, not results | The rules or the content can change, and results are recalculated. See [PLACEMENT.md](PLACEMENT.md). |
+| View models save learner data through `LearnerDataSaver` | A failed write, for example on a full disk, shows a message and leaves the screen as it was. Only `IOException` is handled, so other errors stay visible as crashes. |
 | `kotlinx.serialization` for JSON | It is Kotlin-only and generates typed readers at compile time. Its version must fit the Kotlin version. |
 | Content models in `domain` carry serialization annotations | The JSON fields and the model are the same thing here; separate classes would only duplicate them. |
 | The whole catalog is loaded and validated at once, then kept in memory | It is about 150 KB. A debug build on a busy emulator needed about 1.3 s, so loading starts when the app opens. Reconsider if it becomes noticeable. |
