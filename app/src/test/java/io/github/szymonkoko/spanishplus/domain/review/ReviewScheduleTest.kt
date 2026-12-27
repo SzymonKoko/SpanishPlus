@@ -80,6 +80,18 @@ class ReviewScheduleTest {
     }
 
     @Test
+    fun `a later retry plans every item from its own day, without a pile of overdue ones`() = runTest {
+        reviews.writeError = IOException("No space left on device")
+        val schedule = schedule(everything)
+        schedule.dueItemIds()
+        time.plusDays(3)
+        reviews.writeError = null
+        assertEquals(LEARNED_BEFORE_PER_DAY, schedule.dueItemIds().size)
+        assertEquals(reviewable.toSet(), reviews.items.value.map { it.itemId }.toSet())
+        assertEquals(time.today(), reviews.items.value.minOf { it.dueDay })
+    }
+
+    @Test
     fun `IDs that no longer exist or cannot be reviewed are ignored but kept`() = runTest {
         reviews.addMissing(listOf("word.removed", "grammar.articles", "word.agua").map { introducedItem(it, time.today() - 5) })
         val schedule = schedule(LessonProgress(introduced = setOf("word.removed-too")))

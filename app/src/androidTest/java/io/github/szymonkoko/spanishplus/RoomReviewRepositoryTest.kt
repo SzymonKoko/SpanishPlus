@@ -121,6 +121,18 @@ class RoomReviewRepositoryTest {
         assertEquals(2, repository.history(0L..200L).size)
     }
 
+    @Test
+    fun anUnreadableDatabaseIsEmptyForTheScheduleAndAnErrorForTheHistory() = withRepository { repository ->
+        repository.record(listOf(recalled("word.agua", 101, RecallRating.GOOD)))
+        repository.database.openHelper.writableDatabase.run {
+            execSQL("ALTER TABLE review_item RENAME TO moved_item")
+            execSQL("ALTER TABLE review_history RENAME TO moved_history")
+        }
+        assertEquals(emptyMap<String, ReviewItem>(), repository.stored())
+        assertThrows(IOException::class.java) { runBlocking { repository.history(0L..200L) } }
+        Unit
+    }
+
     /** The names are in the learner's database, so renaming a rating or a column needs a migration. */
     @Test
     fun theStoredNamesAreStable() {

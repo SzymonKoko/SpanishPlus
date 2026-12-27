@@ -25,21 +25,23 @@ class RoomReviewRepository internal constructor(internal val database: ReviewDat
         // The same as for the other learner data: unreadable means empty, not a crash.
         .catch { error -> if (error is SQLException) emit(emptyList()) else throw error }
 
-    override suspend fun record(events: List<ReviewEvent>) = writing { dao.record(events) }
+    override suspend fun record(events: List<ReviewEvent>) = storageErrors("Reviews cannot be stored") { dao.record(events) }
 
     override suspend fun addMissing(items: List<ReviewItem>) =
-        writing { dao.addMissing(items.map { it.toRow() }) }
+        storageErrors("Schedules cannot be stored") { dao.addMissing(items.map { it.toRow() }) }
 
     override suspend fun history(days: LongRange): List<RecordedReview> =
-        dao.history(days.first, days.last).map {
-            RecordedReview(it.itemId, it.atMillis, it.day, it.rating, it.wasDue)
+        storageErrors("The history cannot be read") {
+            dao.history(days.first, days.last).map {
+                RecordedReview(it.itemId, it.atMillis, it.day, it.rating, it.wasDue)
+            }
         }
 
     /** The rest of the app handles storage errors as [IOException], like those from DataStore. */
-    private suspend fun writing(write: suspend () -> Unit) = try {
-        write()
+    private suspend fun <T> storageErrors(message: String, access: suspend () -> T): T = try {
+        access()
     } catch (error: SQLException) {
-        throw IOException("Reviews cannot be stored", error)
+        throw IOException(message, error)
     }
 }
 

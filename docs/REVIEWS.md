@@ -42,6 +42,7 @@ The Room database `reviews.db` has two tables, written in one transaction:
 
 - Storing the same recall twice changes nothing, so a failed save is simply sent again.
 - After a failed save the learner can go on. Unsaved ratings are kept with the day on which they were given.
+- When the database cannot be read, the due list is built from the lesson progress, as for items learned before the scheduler. Stored schedules are never overwritten this way. Android replaces a damaged database with an empty one; the lesson progress is kept in another file.
 - The schema of each version is in `app/schemas/`. A change needs a new version and a migration.
 
 ## Limitations

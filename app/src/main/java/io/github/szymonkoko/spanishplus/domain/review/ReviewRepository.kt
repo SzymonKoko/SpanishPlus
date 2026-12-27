@@ -30,7 +30,7 @@ data class RecordedReview(
 )
 
 interface ReviewRepository {
-    /** The schedule of every item that has one. */
+    /** The schedule of every item that has one. Empty when the database cannot be read. */
     val items: Flow<List<ReviewItem>>
 
     /**
@@ -48,6 +48,10 @@ interface ReviewRepository {
      */
     suspend fun addMissing(items: List<ReviewItem>)
 
-    /** All recalls on [days], the oldest first. */
+    /**
+     * All recalls on [days], the oldest first.
+     *
+     * @throws java.io.IOException if the history cannot be read.
+     */
     suspend fun history(days: LongRange): List<RecordedReview>
 }
