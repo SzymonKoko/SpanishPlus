@@ -22,6 +22,7 @@ internal fun correctAnswer(payload: ExercisePayload): Answer = when (payload) {
     is ExercisePayload.Matching -> Answer.Matched(payload.itemIds.associateWith { it })
     is ExercisePayload.SentenceOrdering -> Answer.Ordered(payload.tokens)
     is ExercisePayload.MultipleChoice -> Answer.Chosen(payload.correctIndex)
+    is ExercisePayload.Listening -> Answer.Chosen(payload.correctIndex)
 }
 
 /** Everything in [lessons] shown and answered with [outcome]. */

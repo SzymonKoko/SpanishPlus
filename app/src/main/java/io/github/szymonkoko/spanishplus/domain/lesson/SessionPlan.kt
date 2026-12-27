@@ -227,6 +227,7 @@ private class SessionAssembler(
         is ExercisePayload.Translation -> 40
         is ExercisePayload.SentenceOrdering -> 35
         is ExercisePayload.MultipleChoice -> if (payload.dialogueId == null) 25 else 70
+        is ExercisePayload.Listening -> if (catalog.item(payload.itemId) is Dialogue) 70 else 30
     }
 }
 
@@ -238,9 +239,6 @@ private fun phaseOf(exercise: Exercise): SessionPhase = when (val payload = exer
         TranslationDirection.SPANISH_TO_POLISH -> SessionPhase.INPUT
     }
     is ExercisePayload.MultipleChoice, is ExercisePayload.Cloze, is ExercisePayload.Matching ->
-        if (exercise.skill == Skill.READING || exercise.skill == Skill.LISTENING) {
-            SessionPhase.INPUT
-        } else {
-            SessionPhase.NEW_MATERIAL
-        }
+        if (exercise.skill == Skill.READING) SessionPhase.INPUT else SessionPhase.NEW_MATERIAL
+    is ExercisePayload.Listening -> SessionPhase.INPUT
 }

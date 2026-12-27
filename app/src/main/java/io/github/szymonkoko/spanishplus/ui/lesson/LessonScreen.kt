@@ -86,6 +86,7 @@ fun LessonRoute(
     reviewRepository: ReviewRepository,
     time: TimeSource,
     onOpenLesson: (String) -> Unit,
+    onSpeak: () -> Unit,
     onClose: () -> Unit,
 ) {
     val viewModel: LessonViewModel = viewModel(
@@ -124,7 +125,13 @@ fun LessonRoute(
     }
     when (val current = state) {
         LessonUiState.Loading -> LoadingText(Modifier.padding(24.dp))
-        is LessonUiState.Start -> LessonStart(current, viewModel::onMinutesSelected, viewModel::onStart, onClose)
+        is LessonUiState.Start -> LessonStart(
+            state = current,
+            onMinutesSelected = viewModel::onMinutesSelected,
+            onStart = viewModel::onStart,
+            onSpeak = onSpeak,
+            onClose = onClose,
+        )
         is LessonUiState.Step -> LessonStep(
             state = current,
             saveFailure = saveFailure,
@@ -138,6 +145,7 @@ fun LessonRoute(
             onSaveAgain = viewModel::saveProgress,
             onExtras = viewModel::onExtras,
             onOpenLesson = ::askToLeave,
+            onSpeak = onSpeak,
             onClose = { askToLeave(TO_PATH) },
         )
     }
@@ -164,6 +172,7 @@ private fun LessonStart(
     state: LessonUiState.Start,
     onMinutesSelected: (Int) -> Unit,
     onStart: () -> Unit,
+    onSpeak: () -> Unit,
     onClose: () -> Unit,
 ) {
     val plan = state.plan
@@ -211,6 +220,7 @@ private fun LessonStart(
         if (plan.extras.isNotEmpty()) {
             Body(stringResource(R.string.lesson_plan_extras, minutesFrom(plan.extraSeconds)))
         }
+        if (state.status != LessonStatus.NOT_STARTED) SpeakingOffer(onSpeak)
     }
 }
 
@@ -334,6 +344,7 @@ private fun Feedback(evaluation: Evaluation, explanationPl: String?, spanishLoca
                     when (evaluation.outcome) {
                         Outcome.CORRECT -> R.string.feedback_correct
                         Outcome.ACCENT_SLIP -> R.string.feedback_accent_slip
+                        Outcome.WITH_TRANSCRIPT -> R.string.feedback_with_transcript
                         Outcome.WRONG -> R.string.feedback_wrong
                     },
                 ),
@@ -381,6 +392,7 @@ private fun LessonFinished(
     onSaveAgain: () -> Unit,
     onExtras: () -> Unit,
     onOpenLesson: (String) -> Unit,
+    onSpeak: () -> Unit,
     onClose: () -> Unit,
 ) {
     ScreenWithActions(
@@ -422,6 +434,16 @@ private fun LessonFinished(
                 }
             }
         }
+        SpeakingOffer(onSpeak)
+    }
+}
+
+/** Opens on top of the lesson, which stays as it is. */
+@Composable
+private fun SpeakingOffer(onSpeak: () -> Unit) = Card(Modifier.fillMaxWidth()) {
+    Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Body(stringResource(R.string.speaking_offer))
+        OutlinedButton(onSpeak) { Text(stringResource(R.string.speaking_start)) }
     }
 }
 

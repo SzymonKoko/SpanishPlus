@@ -15,7 +15,8 @@
     "verbs.json",
     "food.json",
     "objects.json",
-    "questions.json"
+    "questions.json",
+    "audio.json"
   ],
   "placement": [
     "exercise.greeting-morning-choice",
@@ -23,14 +24,17 @@
     "exercise.first-meeting-ana-choice",
     "exercise.formal-name-choice",
     "exercise.sum-choice",
+    "exercise.sixteen-listening",
     "exercise.one-oclock-choice",
     "exercise.vivir-form-choice",
     "exercise.tired-choice",
     "exercise.plans-morning-choice",
     "exercise.pay-choice",
+    "exercise.rice-listening",
     "exercise.gender-choice",
     "exercise.lost-keys-choice",
     "exercise.class-question-choice",
+    "exercise.metro-listening",
     "exercise.too-fast-choice"
   ]
 }

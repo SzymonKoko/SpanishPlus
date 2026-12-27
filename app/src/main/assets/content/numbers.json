@@ -29,6 +29,7 @@
         "exercise.un-before-noun-cloze",
         "exercise.euros-plural-cloze",
         "exercise.book-price-order",
+        "exercise.book-price-listening",
         "exercise.nine-recall"
       ]
     },
@@ -64,6 +65,7 @@
         "exercise.age-question-translate",
         "exercise.time-cloze",
         "exercise.one-oclock-choice",
+        "exercise.sixteen-listening",
         "exercise.brother-age-order"
       ]
     }
@@ -77,7 +79,7 @@
       "cefr": "pre-A1",
       "topics": ["numbers"],
       "examples": ["sentence.el-codigo-es"],
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.word-cero" }
     },
     {
       "id": "word.uno",
@@ -89,7 +91,7 @@
       "topics": ["numbers"],
       "examples": ["sentence.el-codigo-es", "sentence.quiero-un-cafe"],
       "notePl": "Przed rzeczownikiem męskim skraca się do „un”, a przed żeńskim ma formę „una”: „un café”, „una mesa”.",
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.word-uno" }
     },
     {
       "id": "word.dos",
@@ -100,7 +102,7 @@
       "topics": ["numbers"],
       "examples": ["sentence.el-codigo-es", "sentence.tengo-dos-hermanos"],
       "notePl": "Nie odmienia się przez rodzaje: „dos libros”, „dos mesas”.",
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.word-dos" }
     },
     {
       "id": "word.tres",
@@ -110,7 +112,7 @@
       "cefr": "pre-A1",
       "topics": ["numbers"],
       "examples": ["sentence.el-codigo-es"],
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.word-tres" }
     },
     {
       "id": "word.cuatro",
@@ -120,7 +122,7 @@
       "cefr": "pre-A1",
       "topics": ["numbers"],
       "examples": ["sentence.somos-cuatro"],
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.word-cuatro" }
     },
     {
       "id": "word.cinco",
@@ -130,7 +132,7 @@
       "cefr": "pre-A1",
       "topics": ["numbers"],
       "examples": ["sentence.cinco-euros"],
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.word-cinco" }
     },
     {
       "id": "word.seis",
@@ -140,7 +142,7 @@
       "cefr": "pre-A1",
       "topics": ["numbers"],
       "examples": ["sentence.tengo-seis-libros"],
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.word-seis" }
     },
     {
       "id": "word.siete",
@@ -150,7 +152,7 @@
       "cefr": "pre-A1",
       "topics": ["numbers"],
       "examples": ["sentence.son-las-siete"],
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.word-siete" }
     },
     {
       "id": "word.ocho",
@@ -160,7 +162,7 @@
       "cefr": "pre-A1",
       "topics": ["numbers"],
       "examples": ["sentence.trabajo-ocho-horas"],
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.word-ocho" }
     },
     {
       "id": "word.nueve",
@@ -171,7 +173,7 @@
       "topics": ["numbers"],
       "examples": ["sentence.la-clase-es-a-las-nueve"],
       "notePl": "Łatwo pomylić z „nuevo” – nowy.",
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.word-nueve" }
     },
     {
       "id": "word.diez",
@@ -181,7 +183,7 @@
       "cefr": "pre-A1",
       "topics": ["numbers"],
       "examples": ["sentence.el-libro-cuesta-diez-euros"],
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.word-diez" }
     },
     {
       "id": "word.once",
@@ -191,7 +193,7 @@
       "cefr": "pre-A1",
       "topics": ["numbers"],
       "examples": ["sentence.somos-once"],
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.word-once" }
     },
     {
       "id": "word.doce",
@@ -201,7 +203,7 @@
       "cefr": "pre-A1",
       "topics": ["numbers"],
       "examples": ["sentence.son-las-doce"],
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.word-doce" }
     },
     {
       "id": "word.trece",
@@ -211,7 +213,7 @@
       "cefr": "pre-A1",
       "topics": ["numbers"],
       "examples": ["sentence.el-autobus-trece"],
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.word-trece" }
     },
     {
       "id": "word.catorce",
@@ -221,7 +223,7 @@
       "cefr": "pre-A1",
       "topics": ["numbers"],
       "examples": ["sentence.mi-hija-tiene-catorce"],
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.word-catorce" }
     },
     {
       "id": "word.quince",
@@ -231,7 +233,7 @@
       "cefr": "pre-A1",
       "topics": ["numbers"],
       "examples": ["sentence.el-tren-sale"],
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.word-quince" }
     },
     {
       "id": "word.dieciseis",
@@ -242,7 +244,7 @@
       "topics": ["numbers"],
       "examples": ["sentence.mi-hermano-tiene-dieciseis"],
       "notePl": "Powstało z „diez y seis”, tak jak liczby 17–19. W tej grupie tylko „dieciséis” ma akcent graficzny.",
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.word-dieciseis" }
     },
     {
       "id": "word.diecisiete",
@@ -252,7 +254,7 @@
       "cefr": "pre-A1",
       "topics": ["numbers"],
       "examples": ["sentence.vivo-en-el-diecisiete"],
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.word-diecisiete" }
     },
     {
       "id": "word.dieciocho",
@@ -262,7 +264,7 @@
       "cefr": "pre-A1",
       "topics": ["numbers"],
       "examples": ["sentence.la-entrada-cuesta"],
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.word-dieciocho" }
     },
     {
       "id": "word.diecinueve",
@@ -272,7 +274,7 @@
       "cefr": "pre-A1",
       "topics": ["numbers"],
       "examples": ["sentence.tengo-diecinueve-anos"],
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.word-diecinueve" }
     },
     {
       "id": "word.veinte",
@@ -282,7 +284,7 @@
       "cefr": "pre-A1",
       "topics": ["numbers"],
       "examples": ["sentence.tengo-veinte-euros"],
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.word-veinte" }
     },
     {
       "id": "word.numero",
@@ -294,7 +296,7 @@
       "cefr": "pre-A1",
       "topics": ["numbers"],
       "examples": ["sentence.el-autobus-trece", "sentence.vivo-en-el-diecisiete"],
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.word-numero" }
     },
     {
       "id": "word.euro",
@@ -307,7 +309,7 @@
       "topics": ["numbers"],
       "examples": ["sentence.cinco-euros", "sentence.tengo-veinte-euros"],
       "notePl": "Po hiszpańsku ma liczbę mnogą: „un euro”, „dos euros”.",
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.word-euro" }
     },
     {
       "id": "word.ano",
@@ -320,7 +322,7 @@
       "topics": ["numbers"],
       "examples": ["sentence.tengo-diecinueve-anos", "sentence.mi-hija-tiene-catorce"],
       "notePl": "Litera „ñ” jest ważna: „ano” bez tyldy to zupełnie inne słowo (odbyt).",
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.word-ano" }
     }
   ],
   "phrases": [
@@ -331,7 +333,7 @@
       "register": "informal",
       "cefr": "pre-A1",
       "topics": ["numbers"],
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.phrase-cuantos-anos-tienes" }
     },
     {
       "id": "phrase.tengo-anos",
@@ -339,7 +341,7 @@
       "pl": "Mam … lat",
       "cefr": "pre-A1",
       "topics": ["numbers"],
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.phrase-tengo-anos" }
     },
     {
       "id": "phrase.que-hora-es",
@@ -354,7 +356,7 @@
           "notePl": "W mowie potocznej w części krajów. Wszędzie poprawne jest „¿Qué hora es?”."
         }
       ],
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.phrase-que-hora-es" }
     }
   ],
   "sentences": [
@@ -364,7 +366,7 @@
       "pl": "Kod to zero, jeden, dwa, trzy.",
       "cefr": "pre-A1",
       "topics": ["numbers"],
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.sentence-el-codigo-es" }
     },
     {
       "id": "sentence.somos-cuatro",
@@ -373,7 +375,7 @@
       "cefr": "pre-A1",
       "topics": ["numbers"],
       "notePl": "Przyda się w restauracji. Czasownik jest w formie „my”.",
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.sentence-somos-cuatro" }
     },
     {
       "id": "sentence.cinco-euros",
@@ -381,7 +383,7 @@
       "pl": "Pięć euro, proszę.",
       "cefr": "pre-A1",
       "topics": ["numbers"],
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.sentence-cinco-euros" }
     },
     {
       "id": "sentence.tengo-seis-libros",
@@ -389,7 +391,7 @@
       "pl": "Mam sześć książek.",
       "cefr": "pre-A1",
       "topics": ["numbers"],
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.sentence-tengo-seis-libros" }
     },
     {
       "id": "sentence.son-las-siete",
@@ -397,7 +399,7 @@
       "pl": "Jest siódma.",
       "cefr": "pre-A1",
       "topics": ["numbers"],
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.sentence-son-las-siete" }
     },
     {
       "id": "sentence.trabajo-ocho-horas",
@@ -405,7 +407,7 @@
       "pl": "Pracuję osiem godzin dziennie.",
       "cefr": "pre-A1",
       "topics": ["numbers"],
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.sentence-trabajo-ocho-horas" }
     },
     {
       "id": "sentence.la-clase-es-a-las-nueve",
@@ -413,7 +415,7 @@
       "pl": "Zajęcia są o dziewiątej.",
       "cefr": "pre-A1",
       "topics": ["numbers"],
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.sentence-la-clase-es-a-las-nueve" }
     },
     {
       "id": "sentence.el-libro-cuesta-diez-euros",
@@ -421,7 +423,7 @@
       "pl": "Książka kosztuje dziesięć euro.",
       "cefr": "pre-A1",
       "topics": ["numbers"],
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.sentence-el-libro-cuesta-diez-euros" }
     },
     {
       "id": "sentence.somos-once",
@@ -429,7 +431,7 @@
       "pl": "W grupie na zajęciach jest nas jedenaścioro.",
       "cefr": "pre-A1",
       "topics": ["numbers"],
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.sentence-somos-once" }
     },
     {
       "id": "sentence.son-las-doce",
@@ -437,7 +439,7 @@
       "pl": "Jest dwunasta.",
       "cefr": "pre-A1",
       "topics": ["numbers"],
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.sentence-son-las-doce" }
     },
     {
       "id": "sentence.es-la-una",
@@ -445,7 +447,7 @@
       "pl": "Jest pierwsza.",
       "cefr": "pre-A1",
       "topics": ["numbers"],
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.sentence-es-la-una" }
     },
     {
       "id": "sentence.el-autobus-trece",
@@ -453,7 +455,7 @@
       "pl": "Autobus numer trzynaście jedzie do centrum.",
       "cefr": "A1",
       "topics": ["numbers"],
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.sentence-el-autobus-trece" }
     },
     {
       "id": "sentence.mi-hija-tiene-catorce",
@@ -461,7 +463,7 @@
       "pl": "Moja córka ma czternaście lat.",
       "cefr": "pre-A1",
       "topics": ["numbers"],
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.sentence-mi-hija-tiene-catorce" }
     },
     {
       "id": "sentence.el-tren-sale",
@@ -469,7 +471,7 @@
       "pl": "Pociąg odjeżdża za piętnaście minut.",
       "cefr": "A1",
       "topics": ["numbers"],
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.sentence-el-tren-sale" }
     },
     {
       "id": "sentence.mi-hermano-tiene-dieciseis",
@@ -477,7 +479,7 @@
       "pl": "Mój brat ma szesnaście lat.",
       "cefr": "pre-A1",
       "topics": ["numbers"],
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.sentence-mi-hermano-tiene-dieciseis" }
     },
     {
       "id": "sentence.vivo-en-el-diecisiete",
@@ -485,7 +487,7 @@
       "pl": "Mieszkam pod numerem siedemnastym.",
       "cefr": "pre-A1",
       "topics": ["numbers"],
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.sentence-vivo-en-el-diecisiete" }
     },
     {
       "id": "sentence.la-entrada-cuesta",
@@ -493,7 +495,7 @@
       "pl": "Bilet wstępu kosztuje osiemnaście euro.",
       "cefr": "pre-A1",
       "topics": ["numbers"],
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.sentence-la-entrada-cuesta" }
     },
     {
       "id": "sentence.tengo-diecinueve-anos",
@@ -501,7 +503,7 @@
       "pl": "Mam dziewiętnaście lat.",
       "cefr": "pre-A1",
       "topics": ["numbers"],
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.sentence-tengo-diecinueve-anos" }
     },
     {
       "id": "sentence.tengo-veinte-euros",
@@ -509,7 +511,7 @@
       "pl": "Mam dwadzieścia euro.",
       "cefr": "pre-A1",
       "topics": ["numbers"],
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.sentence-tengo-veinte-euros" }
     }
   ],
   "grammarNotes": [
@@ -784,6 +786,38 @@
         "type": "sentence-ordering",
         "sentenceId": "sentence.mi-hermano-tiene-dieciseis",
         "tokens": ["mi", "hermano", "tiene", "dieciséis", "años"]
+      }
+    },
+    {
+      "id": "exercise.book-price-listening",
+      "cefr": "pre-A1",
+      "topics": ["numbers"],
+      "skill": "listening",
+      "practises": ["word.diez", "word.euro"],
+      "explanationPl": "„Diez” to 10, „dos” to 2, a „seis” to 6. Końcowe „z” brzmi w Hiszpanii jak angielskie „th” w „think”.",
+      "payload": {
+        "type": "listening",
+        "itemId": "sentence.el-libro-cuesta-diez-euros",
+        "promptPl": "Ile kosztuje książka?",
+        "choicesLanguage": "pl",
+        "choices": ["2 euro", "6 euro", "10 euro"],
+        "correctIndex": 2
+      }
+    },
+    {
+      "id": "exercise.sixteen-listening",
+      "cefr": "pre-A1",
+      "topics": ["numbers"],
+      "skill": "listening",
+      "practises": ["word.dieciseis", "word.ano"],
+      "explanationPl": "„Dieciséis” to 16. Akcent pada na koniec: „-séis”.",
+      "payload": {
+        "type": "listening",
+        "itemId": "sentence.mi-hermano-tiene-dieciseis",
+        "promptPl": "Ile lat ma brat tej osoby?",
+        "choicesLanguage": "pl",
+        "choices": ["6 lat", "16 lat", "17 lat"],
+        "correctIndex": 1
       }
     }
   ]

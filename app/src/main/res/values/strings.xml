@@ -54,15 +54,16 @@
 
     <string name="placement_intro_title">Znajdź swój punkt startowy</string>
     <!-- Not a plural: Android would pick the form by the device language, which may not be Polish. -->
-    <string name="placement_intro_body">Krótki test (liczba pytań: %1$d) sprawdzi słownictwo, podstawową gramatykę i czytanie. Dzięki temu nie zaczniesz od materiału, który już znasz.</string>
+    <string name="placement_intro_body">Krótki test (liczba pytań: %1$d) sprawdzi słownictwo, podstawową gramatykę, czytanie i słuchanie. Dzięki temu nie zaczniesz od materiału, który już znasz.</string>
     <string name="placement_intro_guessing">Nie zgaduj: gdy nie znasz odpowiedzi, wybierz „Nie wiem”. Propozycję startu możesz potem zmienić.</string>
-    <string name="placement_intro_listening">Słuchania na razie nie sprawdzamy, bo aplikacja nie ma jeszcze nagrań.</string>
+    <string name="placement_intro_listening">W kilku pytaniach trzeba czegoś posłuchać. Jeśli teraz nie możesz, pominiemy te pytania i nie wpłyną na wynik.</string>
     <string name="placement_disclaimer">To pomoc w wyborze lekcji, a nie egzamin. Wynik nie jest oficjalną oceną ani certyfikatem poziomu CEFR (ESOKJ).</string>
     <string name="placement_start">Rozpocznij test</string>
     <string name="placement_skip">Pomiń test</string>
     <string name="placement_cancel">Przerwij i wróć</string>
     <string name="placement_question_number">Pytanie %1$d z %2$d</string>
     <string name="placement_dont_know">Nie wiem</string>
+    <string name="placement_cannot_listen">Nie mogę teraz słuchać</string>
     <string name="placement_next">Dalej</string>
     <string name="placement_finish">Zobacz wynik</string>
     <string name="placement_result_title">Proponowany start</string>
@@ -117,7 +118,7 @@
 
     <string name="phase_review">Powtórki</string>
     <string name="phase_new_material">Nowy materiał</string>
-    <string name="phase_input">Czytanie i rozumienie</string>
+    <string name="phase_input">Czytanie i słuchanie</string>
     <string name="phase_output">Pisanie i układanie zdań</string>
     <string name="phase_check">Szybkie sprawdzenie</string>
     <string name="phase_extra">Dodatkowe ćwiczenia</string>
@@ -168,8 +169,49 @@
     <string name="exercise_ordering_add">dodaj do zdania</string>
     <string name="exercise_ordering_remove">usuń ze zdania</string>
 
+    <string name="exercise_listening">Posłuchaj i odpowiedz</string>
+    <string name="exercise_listening_show_transcript">Nie mogę słuchać, pokaż tekst</string>
+    <string name="exercise_listening_transcript_note">Z tekstem to ćwiczenie czytania, więc odpowiedź nie liczy się do słuchania.</string>
+
+    <string name="audio_play">Posłuchaj</string>
+    <string name="audio_play_slowly">Wolniej</string>
+    <string name="audio_stop">Zatrzymaj</string>
+    <string name="audio_device_voice">Czyta syntetyczny głos z twojego telefonu.</string>
+    <string name="audio_failed">Nie udało się odtworzyć dźwięku. Spróbuj ponownie albo skorzystaj z tekstu.</string>
+
+    <string name="speaking_title">Mówienie</string>
+    <string name="speaking_offer">Chcesz poćwiczyć mówienie? To nieobowiązkowe i nie wpływa na postęp lekcji.</string>
+    <string name="speaking_start">Ćwicz mówienie</string>
+    <string name="speaking_step">Mówienie: %1$d z %2$d</string>
+    <string name="speaking_instruction">Powiedz to na głos po hiszpańsku</string>
+    <string name="speaking_show_model">Pokaż wzór</string>
+    <string name="speaking_compare">Powtórz i porównaj ze wzorem.</string>
+    <string name="speaking_close">Zakończ ćwiczenie</string>
+    <string name="speaking_empty">Najpierw poznaj kilka słów z tej lekcji. Potem przećwiczysz je tutaj na głos.</string>
+    <string name="speaking_finished_title">To już wszystko</string>
+    <string name="speaking_finished">Wszystkie zdania z tej lekcji są powiedziane na głos.</string>
+    <string name="speaking_microphone_title">Sprawdzenie mikrofonem (opcjonalne)</string>
+    <string name="speaking_support_checking">Sprawdzamy, co potrafi twój telefon…</string>
+    <string name="speaking_support_on_device">Telefon rozpoznaje hiszpański bez internetu, a twój głos go nie opuszcza.</string>
+    <string name="speaking_support_network">Mowę rozpoznaje usługa z twojego telefonu, nie SpanishPlus. Może potrzebować internetu albo pakietu języka hiszpańskiego i może wysłać twój głos do swojego dostawcy.</string>
+    <string name="speaking_support_unavailable">Ten telefon nie ma usługi rozpoznawania mowy. Mów na głos i porównuj ze wzorem.</string>
+    <string name="speaking_listen">Włącz mikrofon i mów</string>
+    <string name="speaking_stop_listening">Wyłącz mikrofon</string>
+    <string name="speaking_listening">Słucham…</string>
+    <string name="speaking_heard">Telefon usłyszał:</string>
+    <string name="speaking_understood">To samo co we wzorze. Telefon cię zrozumiał.</string>
+    <string name="speaking_heard_differently">To różni się od wzoru. Rozpoznawanie też się myli, więc nie jest to ocena twojej wymowy.</string>
+    <string name="speaking_failed_nothing">Telefon nic nie rozpoznał. Spróbuj powiedzieć to jeszcze raz.</string>
+    <string name="speaking_failed_network">Usługa rozpoznawania potrzebuje teraz internetu. Możesz ćwiczyć dalej bez mikrofonu.</string>
+    <string name="speaking_failed_language">W telefonie brakuje języka hiszpańskiego do rozpoznawania mowy. Pobierzesz go w ustawieniach telefonu. Możesz ćwiczyć dalej bez mikrofonu.</string>
+    <string name="speaking_failed_other">Rozpoznawanie mowy nie zadziałało. Możesz ćwiczyć dalej bez mikrofonu.</string>
+    <string name="speaking_denied">Bez zgody na mikrofon telefon nie sprawdzi, co mówisz. Możesz ćwiczyć dalej bez niego.</string>
+    <string name="speaking_blocked">Aplikacja nie ma zgody na mikrofon. Jeśli Android już o nią nie pyta, włączysz ją w ustawieniach. Możesz też ćwiczyć dalej bez mikrofonu.</string>
+    <string name="speaking_open_settings">Otwórz ustawienia aplikacji</string>
+
     <string name="feedback_correct">Dobrze!</string>
     <string name="feedback_accent_slip">Dobrze, ale brakuje akcentu</string>
+    <string name="feedback_with_transcript">Dobrze, z pomocą tekstu</string>
     <string name="feedback_wrong">Jeszcze nie tym razem</string>
     <string name="feedback_solution">Poprawna odpowiedź:</string>
     <string name="feedback_pairs">Poprawne pary:</string>
@@ -189,4 +231,16 @@
     <string name="settings_title">Ustawienia</string>
     <string name="settings_daily_goal">Dzienny cel nauki</string>
     <string name="settings_daily_goal_minutes">%1$d min</string>
+    <string name="settings_audio">Dźwięk w lekcjach</string>
+    <string name="settings_audio_synthetic">Słowa i zdania czyta głos syntetyczny, a nie człowiek. Działa bez internetu.</string>
+    <string name="settings_audio_human">Słowa i zdania czyta człowiek. Nagrania działają bez internetu.</string>
+    <string name="settings_audio_credit">Źródło: %1$s. Licencja: %2$s.</string>
+    <string name="settings_voice">Hiszpański głos telefonu</string>
+    <string name="settings_voice_checking">Sprawdzamy, jakie głosy ma twój telefon…</string>
+    <string name="settings_voice_ready">Zainstalowany i działa bez internetu. Czyta teksty, które nie mają własnego dźwięku w aplikacji.</string>
+    <string name="settings_voice_network">Głos z Hiszpanii w tym telefonie wymaga internetu, więc go nie używamy. Możesz pobrać wersję offline. Lekcje działają też bez niej.</string>
+    <string name="settings_voice_missing">Telefon nie ma zainstalowanego głosu z Hiszpanii. Możesz go pobrać, do czego potrzebny jest internet. Lekcje działają też bez niego.</string>
+    <string name="settings_voice_no_engine">Telefon nie ma działającej syntezy mowy. Lekcje działają też bez niej.</string>
+    <string name="settings_voice_install">Pobierz głos</string>
+    <string name="settings_voice_install_failed">Ten telefon nie ma ekranu pobierania głosów. Poszukaj syntezy mowy w ustawieniach telefonu.</string>
 </resources>

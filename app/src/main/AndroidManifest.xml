@@ -3,6 +3,20 @@
 
     <!-- Offline-first: do not add android.permission.INTERNET. See docs/ARCHITECTURE.md. -->
 
+    <!-- Asked for only in the optional speaking practice. -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-feature android:name="android.hardware.microphone" android:required="false" />
+
+    <!-- Without these, Android 11 and newer hide the speech services of the phone from the app. -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE" />
+        </intent>
+        <intent>
+            <action android:name="android.speech.RecognitionService" />
+        </intent>
+    </queries>
+
     <application
         android:name=".SpanishPlusApplication"
         android:allowBackup="false"

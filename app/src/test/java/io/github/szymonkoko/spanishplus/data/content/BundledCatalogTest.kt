@@ -1,11 +1,14 @@
 package io.github.szymonkoko.spanishplus.data.content
 
+import io.github.szymonkoko.spanishplus.SPANISH_LOCALE
+import io.github.szymonkoko.spanishplus.domain.content.AudioOrigin
 import io.github.szymonkoko.spanishplus.domain.content.AudioReference
 import io.github.szymonkoko.spanishplus.domain.content.ContentCatalog
 import io.github.szymonkoko.spanishplus.domain.content.Exercise
 import io.github.szymonkoko.spanishplus.domain.content.ExercisePayload
 import io.github.szymonkoko.spanishplus.domain.content.GrammarNote
 import io.github.szymonkoko.spanishplus.domain.content.Sentence
+import io.github.szymonkoko.spanishplus.domain.content.Skill
 import java.io.File
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -42,6 +45,7 @@ class BundledCatalogTest {
                 ExercisePayload.Matching::class,
                 ExercisePayload.SentenceOrdering::class,
                 ExercisePayload.MultipleChoice::class,
+                ExercisePayload.Listening::class,
             ),
             catalog.exercises.map { it.payload::class }.toSet(),
         )
@@ -74,12 +78,31 @@ class BundledCatalogTest {
         completed.forEach { (sentence, cloze) -> assertEquals(sentence!!.pl, cloze.pl) }
     }
 
-    /** No recordings exist yet. Replace this once issue #6 adds clips with a source and a license. */
+    /** The content validator already checks that a clip exists and says the text it is attached to. */
     @Test
-    fun `audio is marked unavailable until recordings are added`() {
-        assertTrue(catalog.audioClips.isEmpty())
+    fun `everything in Spanish can be heard offline, and no clip is left over`() {
         val spoken = (catalog.vocabulary + catalog.phrases + catalog.sentences).map { it.audio } +
             catalog.dialogues.flatMap { it.lines }.map { it.audio }
-        assertEquals(setOf(AudioReference.Unavailable), spoken.toSet())
+        val used = spoken.map { (it as AudioReference.Bundled).clipId }.toSet()
+        assertEquals(catalog.audioClips.map { it.id }.toSet(), used)
+        val files = File(assets, "content/audio").listFiles().orEmpty().map { "content/audio/${it.name}" }
+        assertEquals(catalog.audioClips.map { it.file }.sorted(), files.sorted())
     }
+
+    /** All clips come from a speech synthesizer. Calling one a recording would mislead the learner. */
+    @Test
+    fun `synthetic clips are labelled as synthetic`() {
+        assertEquals(setOf(AudioOrigin.SYNTHETIC), catalog.audioClips.map { it.origin }.toSet())
+    }
+
+    @Test
+    fun `every lesson has listening practice`() {
+        val withoutListening = catalog.lessons.filter { lesson ->
+            lesson.exercises.none { (catalog.item(it) as Exercise).skill == Skill.LISTENING }
+        }
+        assertEquals(emptyList<String>(), withoutListening.map { it.id })
+    }
+
+    @Test
+    fun `speech recognition uses the variety of the catalog`() = assertEquals(catalog.spanishLocale, SPANISH_LOCALE)
 }

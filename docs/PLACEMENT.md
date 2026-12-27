@@ -6,16 +6,16 @@ The rules are in `domain/placement/`: `evaluatePlacement` and `learningPath` are
 
 ## The test
 
-`placement` in `manifest.json` lists the questions: 14 existing multiple-choice exercises in path order. Multiple choice is used because it is quick and needs no typing.
+`placement` in `manifest.json` lists the questions: 17 existing exercises in path order, 14 with multiple choice and 3 with listening. Choices are used because they are quick and need no typing.
 
 | Skill | Questions |
 |---|---|
 | Vocabulary | 5 |
 | Grammar | 4 |
 | Reading | 5 |
-| Listening | 0, because there are no recordings yet (issue #6) |
+| Listening | 3 |
 
-Every question has an "I don't know" choice, which counts as a wrong answer. Correct answers are not shown during the test. Every lesson has a question except `lesson.food-meals`, which has no multiple-choice exercise.
+Every question has an "I don't know" choice, which counts as a wrong answer. A listening question also has "I can't listen now": it is then left out, as if it had not been asked. Correct answers and the text of what was heard are not shown during the test. Every lesson has a question. The only one about `lesson.food-meals` is a listening question, so without listening that lesson stays not checked.
 
 ## Skills
 
@@ -71,6 +71,5 @@ Only facts are stored. Results are recalculated from them, and IDs that are not 
 
 ## Extending
 
-- **More questions or A2:** add multiple-choice exercises to lessons and list them in `placement` in path order. Rules need no change. A new CEFR level needs a value in `CefrLevel` and its label in `LearningLabels.kt`.
-- **Listening:** the placement screen has no player. Add one before listing a listening exercise.
+- **More questions or A2:** add multiple-choice or listening exercises to lessons and list them in `placement` in path order. Rules need no change. A new CEFR level needs a value in `CefrLevel` and its label in `LearningLabels.kt`.
 - **Reviews:** the test does not change the review schedule. Lesson results and reviews are stored separately, by the same IDs; see [LESSONS.md](LESSONS.md) and [REVIEWS.md](REVIEWS.md).

@@ -228,4 +228,30 @@ class AnswerEvaluationTest {
             assertTrue("$plain: $result", result.outcome != CORRECT && result.note != null)
         }
     }
+
+    // Listening
+
+    private val listening = ExercisePayload.Listening(
+        itemId = "phrase.hola",
+        promptPl = "Co słyszysz?",
+        choicesLanguage = Language.POLISH,
+        choices = listOf("Cześć", "Dziękuję", "Przepraszam"),
+        correctIndex = 0,
+    )
+
+    @Test
+    fun `a listening answer counts as listening only without the text`() {
+        assertEquals(Outcome.CORRECT, check(listening, Answer.Chosen(0)).outcome)
+        assertEquals(Outcome.WITH_TRANSCRIPT, check(listening, Answer.Chosen(0, withTranscript = true)).outcome)
+        assertEquals(Outcome.WRONG, check(listening, Answer.Chosen(1, withTranscript = true)).outcome)
+        assertEquals(Outcome.WRONG, check(listening, Answer.DontKnow).outcome)
+        assertEquals(Solution.Text("Cześć", Language.POLISH), check(listening, Answer.DontKnow).solution)
+    }
+
+    @Test
+    fun `a listening answer must be one of the choices`() {
+        assertTrue(isComplete(listening, Answer.Chosen(2)))
+        assertFalse(isComplete(listening, Answer.Chosen(3)))
+        assertFalse(isComplete(listening, Answer.Typed("Cześć")))
+    }
 }

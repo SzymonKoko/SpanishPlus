@@ -17,6 +17,8 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.unit.dp
 import io.github.szymonkoko.spanishplus.R
+import io.github.szymonkoko.spanishplus.domain.audio.utterance
+import io.github.szymonkoko.spanishplus.domain.audio.utterances
 import io.github.szymonkoko.spanishplus.domain.content.Dialogue
 import io.github.szymonkoko.spanishplus.domain.content.GrammarNote
 import io.github.szymonkoko.spanishplus.domain.content.GrammaticalGender
@@ -27,6 +29,7 @@ import io.github.szymonkoko.spanishplus.domain.content.Register
 import io.github.szymonkoko.spanishplus.domain.content.TextItem
 import io.github.szymonkoko.spanishplus.domain.content.VocabularyItem
 import io.github.szymonkoko.spanishplus.domain.lesson.esWithArticle
+import io.github.szymonkoko.spanishplus.ui.audio.PlayButtons
 import io.github.szymonkoko.spanishplus.ui.components.Body
 import io.github.szymonkoko.spanishplus.ui.components.DialogueCard
 import io.github.szymonkoko.spanishplus.ui.components.spanish
@@ -67,6 +70,7 @@ fun NewItemContent(content: StepContent.NewItem, spanishLocale: String) {
         is Dialogue -> {
             Title(item.titlePl)
             DialogueCard(item, spanishLocale, showTranslation = true)
+            PlayButtons(item.utterances, spokenLabel = item.titlePl)
         }
         // Lessons, exercises, and example sentences are never introduced on their own.
         else -> Unit
@@ -82,6 +86,7 @@ fun NewItemContent(content: StepContent.NewItem, spanishLocale: String) {
                 Text(spanish(example.es, spanishLocale), style = MaterialTheme.typography.bodyLarge)
                 Text(example.pl, style = MaterialTheme.typography.bodyMedium)
             }
+            PlayButtons(listOf(example.utterance), spokenLabel = example.es)
         }
     }
 }
@@ -101,6 +106,7 @@ private fun SpanishTitle(item: TextItem, spanishLocale: String) {
         modifier = Modifier.semantics { heading() },
     )
     Text(item.pl, style = MaterialTheme.typography.titleLarge)
+    PlayButtons(listOf(item.utterance), spokenLabel = item.es)
 }
 
 @Composable

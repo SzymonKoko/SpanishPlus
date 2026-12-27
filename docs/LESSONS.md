@@ -16,13 +16,14 @@ A lesson from the learning path opens as a session that fits the time the learne
 |---|---|
 | Due review | Recall cards for due words and phrases |
 | New material | Cards for new words, phrases, and grammar, mixed with matching, cloze, and multiple choice about them |
-| Input | Reading questions, dialogues, and translation into Polish |
+| Input | Listening and reading questions, dialogues, and translation into Polish |
 | Output | Translation into Spanish and sentence ordering |
 | Retrieval check | The lesson's recall cards, then recall cards for its other words and phrases, starting with those not yet produced |
 | Extra | Optional, offered when the session is finished |
 
 - An exercise appears only after everything it practises was shown.
-- A dialogue with a question is first read together with the question. Its translation appears after the answer.
+- A dialogue with a listening question is heard before it is read.
+- A dialogue with a reading question is first read together with the question. Its translation appears after the answer.
 - A wrong answer brings the exercise back once, at the end of the session.
 - "I don't know" is available for every exercise with an answer to check, so nobody has to guess.
 
@@ -55,7 +56,7 @@ Every attempt shows the correct answer, and an explanation when the content has 
 | Translation, cloze | The text matches an accepted answer by the rules below |
 | Matching | Every pair is right. The wrong pairs are named |
 | Sentence ordering | The order is the stored one or one of `alternativeOrders` |
-| Multiple choice | The chosen answer is the correct one |
+| Multiple choice, listening | The chosen answer is the correct one. If the text of a listening exercise was shown first, a right answer is stored as `with-transcript` |
 
 ### Typed Spanish
 
@@ -85,7 +86,7 @@ Case, spaces, and punctuation are ignored, and so are missing Polish letters: `s
 | Field | Meaning |
 |---|---|
 | `introduced` | IDs of new items that were shown |
-| `results` | The first answer in the latest session: `correct`, `accent-slip`, or `wrong`. The key is the exercise ID, or the word or phrase ID for a recall card made for that item |
+| `results` | The first answer in the latest session: `correct`, `accent-slip`, `with-transcript`, or `wrong`. The key is the exercise ID, or the word or phrase ID for a recall card made for that item |
 
 - Every step is saved at once. After closing the app in the middle, the lesson continues with what is left.
 - A repeated attempt within a session is not stored, because the solution was just shown.
@@ -101,7 +102,7 @@ There are no dates or attempt counts here. Shown words and phrases and every rec
 ## Limitations
 
 - Recall cards depend on an honest self-assessment.
-- There is no listening or speaking yet (issue #6).
+- The clips are synthetic and nobody has checked them by ear. Speaking practice is separate and optional. See [AUDIO.md](AUDIO.md).
 - Time estimates do not adapt to the learner.
 - The Spanish text has not been reviewed by a native speaker. See [CONTENT_FORMAT.md](CONTENT_FORMAT.md).
 

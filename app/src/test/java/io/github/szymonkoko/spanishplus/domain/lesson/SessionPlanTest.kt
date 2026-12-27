@@ -150,10 +150,10 @@ class SessionPlanTest {
     }
 
     @Test
-    fun `a dialogue is first read with its question, not shown with a translation`() {
+    fun `a dialogue is first heard, then read with its question, and not shown with a translation`() {
         val plan = plan(cafe, 30)
         assertTrue(plan.activities.none { it.contentId == "dialogue.at-the-cafe" })
-        assertEquals(listOf("exercise.cafe-order-choice"), plan.ids(INPUT))
+        assertEquals(listOf("exercise.cafe-price-listening", "exercise.cafe-order-choice"), plan.ids(INPUT))
     }
 
     @Test

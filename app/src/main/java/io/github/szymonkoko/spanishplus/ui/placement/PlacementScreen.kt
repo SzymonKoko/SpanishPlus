@@ -47,6 +47,7 @@ import io.github.szymonkoko.spanishplus.ui.components.SaveFailureMessage
 import io.github.szymonkoko.spanishplus.ui.components.ScreenWithActions
 import io.github.szymonkoko.spanishplus.ui.components.SkillResults
 import io.github.szymonkoko.spanishplus.ui.components.labelRes
+import io.github.szymonkoko.spanishplus.ui.lesson.ListeningControls
 
 /**
  * The placement flow. With [onCancel] it repeats the test from the learning path and can be left
@@ -149,6 +150,7 @@ private fun PlacementQuestion(
             modifier = Modifier.fillMaxWidth().clearAndSetSemantics {},
         )
         state.dialogue?.let { DialogueCard(it, state.spanishLocale) }
+        state.heard?.let { ListeningControls(it) }
         ChoiceQuestion(
             question = state.question,
             choiceOrder = state.choiceOrder,
@@ -161,6 +163,12 @@ private fun PlacementQuestion(
                 onClick = { onSelect(PlacementUiState.DONT_KNOW) },
             ) {
                 Text(stringResource(R.string.placement_dont_know), style = MaterialTheme.typography.bodyLarge)
+            }
+            if (state.heard != null) {
+                RadioRow(
+                    selected = state.selected == PlacementUiState.CANNOT_LISTEN,
+                    onClick = { onSelect(PlacementUiState.CANNOT_LISTEN) },
+                ) { Body(stringResource(R.string.placement_cannot_listen)) }
             }
         }
     }

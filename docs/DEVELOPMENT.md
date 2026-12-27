@@ -44,13 +44,29 @@ The connected tests uninstall the app when they finish, which also deletes its l
 
 ## Check offline behavior
 
-The instrumented tests assert that the app does not request `INTERNET`. To check by hand, turn on airplane mode, force-stop the app, open it again, go through or skip the placement test, visit all five destinations, and do part of a lesson. Then force-stop the app and check that the lesson can be continued:
+The instrumented tests assert that the app does not request `INTERNET`. To check by hand, turn on airplane mode, force-stop the app, open it again, go through or skip the placement test, visit all five destinations, and do part of a lesson, including a listening exercise. Then force-stop the app and check that the lesson can be continued:
 
 ```powershell
 adb -s emulator-5554 shell cmd connectivity airplane-mode enable
 ```
 
 Turn it off again with `disable`.
+
+## Check speech by hand
+
+The tests cannot tell how a clip sounds, whether a recognition service understands anyone, or how a permission dialog looks on a given phone. [AUDIO.md](AUDIO.md) describes the expected behavior. On a phone, check:
+
+1. Clips at both speeds, through the speaker and headphones. Unplug the headphones and receive a call while a dialogue plays.
+2. TalkBack on a listening exercise: the play button must not read the hidden text.
+3. Speaking practice: refuse the microphone once, refuse it again, open the settings, and allow it.
+4. Recognition with Spanish installed offline, and without it in airplane mode.
+5. A phone without a Spanish voice: settings must say so, and lessons must work the same.
+
+To see the permission dialog again on the emulator:
+
+```powershell
+adb -s emulator-5554 shell "pm revoke io.github.szymonkoko.spanishplus android.permission.RECORD_AUDIO; pm clear-permission-flags io.github.szymonkoko.spanishplus android.permission.RECORD_AUDIO user-set user-fixed"
+```
 
 To see reviews that become due later, finish a part of a lesson and move the emulator's date forward. Only do this on an emulator:
 

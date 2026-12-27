@@ -2,6 +2,7 @@ package io.github.szymonkoko.spanishplus.data.content
 
 import io.github.szymonkoko.spanishplus.data.content.ContentProblem.Kind
 import io.github.szymonkoko.spanishplus.domain.content.AudioReference
+import io.github.szymonkoko.spanishplus.domain.content.ChoicePayload
 import io.github.szymonkoko.spanishplus.domain.content.ContentCatalog
 import io.github.szymonkoko.spanishplus.domain.content.ContentItem
 import io.github.szymonkoko.spanishplus.domain.content.Dialogue
@@ -78,7 +79,7 @@ internal class ContentValidator(
         if (item is TextItem) {
             spanish(item.id, "es", item.es)
             polish(item.id, "pl", item.pl)
-            checkAudioReference(item.id, item.audio)
+            checkAudioReference(item.id, item.es, item.audio)
         }
         when (item) {
             is VocabularyItem -> checkVocabulary(item)
@@ -177,15 +178,19 @@ internal class ContentValidator(
             if (line.speaker.isBlank()) report(Kind.INVALID_VALUE, dialogue.id, "lines[$index].speaker is blank")
             spanish(dialogue.id, "lines[$index].es", line.es)
             polish(dialogue.id, "lines[$index].pl", line.pl)
-            checkAudioReference(dialogue.id, line.audio)
+            checkAudioReference(dialogue.id, line.es, line.audio)
         }
     }
 
     // Audio
 
-    private fun checkAudioReference(id: String, audio: AudioReference) {
-        if (audio is AudioReference.Bundled && catalog.audioClip(audio.clipId) == null) {
+    private fun checkAudioReference(id: String, text: String, audio: AudioReference) {
+        if (audio !is AudioReference.Bundled) return
+        val clip = catalog.audioClip(audio.clipId)
+        if (clip == null) {
             report(Kind.BROKEN_REFERENCE, id, "audio clip \"${audio.clipId}\" does not exist")
+        } else if (clip.es != text) {
+            report(Kind.INVALID_VALUE, id, "audio clip \"${clip.id}\" says \"${clip.es}\", not \"$text\"")
         }
     }
 
@@ -215,6 +220,10 @@ internal class ContentValidator(
         if (exercise.skill == Skill.LISTENING && !exercise.practises.all { hasBundledAudio(catalog.item(it)) }) {
             invalid(exercise, "a listening exercise needs bundled audio for everything it practises")
         }
+        // Otherwise a result would say something about listening although nothing was played, or the opposite.
+        if ((exercise.skill == Skill.LISTENING) != (exercise.payload is ExercisePayload.Listening)) {
+            invalid(exercise, "the listening skill and the listening type belong together")
+        }
         when (val payload = exercise.payload) {
             is ExercisePayload.RecallCard -> checkPractisedItem(exercise, payload.itemId)
             is ExercisePayload.Translation -> {
@@ -228,7 +237,13 @@ internal class ContentValidator(
             is ExercisePayload.Cloze -> checkCloze(exercise, payload)
             is ExercisePayload.Matching -> checkMatching(exercise, payload)
             is ExercisePayload.SentenceOrdering -> checkOrdering(exercise, payload)
-            is ExercisePayload.MultipleChoice -> checkMultipleChoice(exercise, payload)
+            is ExercisePayload.MultipleChoice -> {
+                payload.dialogueId?.let {
+                    reference(exercise.id, "dialogueId", it, "a dialogue") { item -> item is Dialogue }
+                }
+                checkChoices(exercise, payload)
+            }
+            is ExercisePayload.Listening -> checkListening(exercise, payload)
         }
     }
 
@@ -285,12 +300,23 @@ internal class ContentValidator(
         }
     }
 
-    private fun checkMultipleChoice(exercise: Exercise, question: ExercisePayload.MultipleChoice) {
+    /** Without a clip the exercise could not be done on a phone that has no Spanish voice. */
+    private fun checkListening(exercise: Exercise, listening: ExercisePayload.Listening) {
+        reference(exercise.id, "itemId", listening.itemId, "a word, phrase, sentence, or dialogue") {
+            it is TextItem || it is Dialogue
+        }
+        val item = catalog.item(listening.itemId)
+        if (item != null && !hasBundledAudio(item)) invalid(exercise, "\"${item.id}\" has no bundled audio")
+        // A sentence is never introduced, so it cannot be listed there.
+        if (item != null && isTeachable(item) && item.id !in exercise.practises) {
+            invalid(exercise, "\"${item.id}\" is not listed in practises")
+        }
+        checkChoices(exercise, listening)
+    }
+
+    private fun checkChoices(exercise: Exercise, question: ChoicePayload) {
         polish(exercise.id, "promptPl", question.promptPl)
         question.promptEs?.let { text(exercise, "promptEs", it, Language.SPANISH) }
-        question.dialogueId?.let {
-            reference(exercise.id, "dialogueId", it, "a dialogue") { item -> item is Dialogue }
-        }
         question.choices.forEach { text(exercise, "choices", it, question.choicesLanguage) }
         if (question.choices.size < MIN_CHOICES) invalid(exercise, "a question needs at least $MIN_CHOICES choices")
         if (duplicates(question.choices.map(::comparable)).isNotEmpty()) {
@@ -329,7 +355,7 @@ internal class ContentValidator(
         }
     }
 
-    /** The assessment compares a picked choice, so it can use only multiple-choice exercises. */
+    /** The assessment compares a picked choice, so it can use only exercises with choices. */
     private fun checkPlacement() {
         val location = MANIFEST_NAME
         if (catalog.placement.isEmpty()) report(Kind.INVALID_VALUE, location, "placement is empty")
@@ -341,8 +367,8 @@ internal class ContentValidator(
             val exercise = catalog.item(id)
             if (exercise !is Exercise) {
                 reference(location, "placement", id, "an exercise") { false }
-            } else if (exercise.payload !is ExercisePayload.MultipleChoice) {
-                report(Kind.INVALID_EXERCISE, location, "placement lists \"$id\", which is not multiple-choice")
+            } else if (exercise.payload !is ChoicePayload) {
+                report(Kind.INVALID_EXERCISE, location, "placement lists \"$id\", which has no choices")
             } else if (id !in inLessons) {
                 report(Kind.INVALID_VALUE, location, "placement lists \"$id\", which no lesson uses")
             }

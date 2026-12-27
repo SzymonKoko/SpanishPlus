@@ -41,10 +41,13 @@ import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.dp
 import io.github.szymonkoko.spanishplus.R
+import io.github.szymonkoko.spanishplus.domain.audio.utterance
+import io.github.szymonkoko.spanishplus.domain.audio.utterances
 import io.github.szymonkoko.spanishplus.domain.content.Language
 import io.github.szymonkoko.spanishplus.domain.content.TranslationDirection
 import io.github.szymonkoko.spanishplus.domain.lesson.Answer
 import io.github.szymonkoko.spanishplus.domain.lesson.esWithArticle
+import io.github.szymonkoko.spanishplus.ui.audio.PlayButtons
 import io.github.szymonkoko.spanishplus.ui.components.Body
 import io.github.szymonkoko.spanishplus.ui.components.ChoiceQuestion
 import io.github.szymonkoko.spanishplus.ui.components.DialogueCard
@@ -100,15 +103,21 @@ fun ColumnScope.ExerciseContent(
             enabled = !checked,
             spanishLocale = spanishLocale,
         )
-        is StepContent.Ordering -> OrderingContent(
-            content = content,
-            picked = (answer as? Answer.Ordered)?.tokens.orEmpty(),
-            onPickedChange = { onAnswerChange(Answer.Ordered(it)) },
-            enabled = !checked,
-            spanishLocale = spanishLocale,
-        )
+        is StepContent.Ordering -> {
+            OrderingContent(
+                content = content,
+                picked = (answer as? Answer.Ordered)?.tokens.orEmpty(),
+                onPickedChange = { onAnswerChange(Answer.Ordered(it)) },
+                enabled = !checked,
+                spanishLocale = spanishLocale,
+            )
+            if (checked) PlayButtons(listOf(content.sentence.utterance), spokenLabel = content.sentence.es)
+        }
         is StepContent.Choice -> {
-            content.dialogue?.let { DialogueCard(it, spanishLocale, showTranslation = checked) }
+            content.dialogue?.let {
+                DialogueCard(it, spanishLocale, showTranslation = checked)
+                if (checked) PlayButtons(it.utterances)
+            }
             ChoiceQuestion(
                 question = content.payload,
                 choiceOrder = content.order,
@@ -118,6 +127,8 @@ fun ColumnScope.ExerciseContent(
                 enabled = !checked,
             )
         }
+        is StepContent.Listening ->
+            ListeningContent(content, answer as? Answer.Chosen, onAnswerChange, checked, spanishLocale)
         // They have no answer to check, so the step screen draws them on its own.
         is StepContent.NewItem, is StepContent.Recall -> Unit
     }
@@ -130,15 +141,17 @@ fun RecallContent(content: StepContent.Recall, revealed: Boolean, explanationPl:
     val pl = AnnotatedString(content.item.pl)
     Instruction(if (toSpanish) R.string.exercise_recall_es else R.string.exercise_recall_pl)
     Prompt(if (toSpanish) pl else es)
+    if (!toSpanish) PlayButtons(listOf(content.item.utterance), spokenLabel = content.item.es)
     if (revealed) {
         HorizontalDivider()
         Prompt(if (toSpanish) es else pl)
+        if (toSpanish) PlayButtons(listOf(content.item.utterance), spokenLabel = content.item.es)
         explanationPl?.let { Body(it) }
     }
 }
 
 @Composable
-private fun Instruction(@StringRes textRes: Int) = Text(
+internal fun Instruction(@StringRes textRes: Int) = Text(
     text = stringResource(textRes),
     style = MaterialTheme.typography.titleMedium,
     modifier = Modifier.semantics { heading() },

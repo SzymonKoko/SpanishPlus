@@ -20,7 +20,7 @@ The files are read-only at runtime. Learner progress, review scheduling, and pla
 
 The learning path follows the order of `files`, and then the order of `lessons` inside each file.
 
-`placement` lists the exercises asked in the placement test, in path order. They must be `multiple-choice` and belong to a lesson. [PLACEMENT.md](PLACEMENT.md) explains how the answers are used.
+`placement` lists the exercises asked in the placement test, in path order. They must be `multiple-choice` or `listening` and belong to a lesson. [PLACEMENT.md](PLACEMENT.md) explains how the answers are used.
 
 Each content file has a `schemaVersion` and any of these lists. The starter pack uses one file per topic, but an item may refer to items in any file.
 
@@ -57,7 +57,7 @@ Each content file has a `schemaVersion` and any of these lists. The starter pack
   "topics": ["food"],
   "examples": ["sentence.el-agua-esta-fria"],
   "notePl": "Rodzaj żeński, ale w liczbie pojedynczej z „el”.",
-  "audio": { "type": "unavailable" }
+  "audio": { "type": "bundled", "clipId": "audio.word-agua" }
 }
 ```
 
@@ -96,21 +96,24 @@ Each content file has a `schemaVersion` and any of these lists. The starter pack
 | `cloze` | `textEs`, `pl`, `acceptedAnswers`, optional `baseFormEs` | Fill the single `___` |
 | `matching` | `itemIds` (3 or more) | Match Spanish and Polish sides |
 | `sentence-ordering` | `sentenceId`, `tokens`, optional `alternativeOrders` | Rebuild a sentence |
+| `listening` | `itemId`, `promptPl`, `choicesLanguage`, `choices` (3 or more), `correctIndex` | Hear a word, phrase, sentence, or dialogue and pick one answer |
 | `multiple-choice` | `promptPl`, optional `promptEs` and `dialogueId`, `choicesLanguage`, `choices` (3 or more), `correctIndex` | Pick one answer |
 
 - `direction` is `pl-to-es` or `es-to-pl`.
 - The first accepted answer is the one to show as correct. List every natural answer. Leave out variants that differ only in case or punctuation, because answer checking ignores those. [LESSONS.md](LESSONS.md) has the rules.
+- The `listening` type and the `listening` skill always go together. The question must not repeat what is heard, and the item needs a clip. A heard word, phrase, or dialogue is listed in `practises`; a sentence cannot be.
 - `tokens` are stored in the correct order. The app shuffles them, as well as `choices` and matching pairs.
 
 ## Audio
 
-No recordings are bundled yet, so everything is marked `unavailable`. To add one, put the file under `assets/content/audio/`, describe it, and refer to it:
+Every Spanish text in the starter pack has a synthetic clip. `audio.json` describes the clips; it is generated together with the files in `assets/content/audio/`. [AUDIO.md](AUDIO.md) says where they come from and how to make them. An item without a clip is marked `{ "type": "unavailable" }`.
 
 ```json
 "audioClips": [
   {
     "id": "audio.hola",
     "file": "content/audio/hola.ogg",
+    "es": "¡Hola!",
     "origin": "human-recording",
     "attribution": "Speaker or voice, and where the clip comes from",
     "license": "CC-BY-4.0"
@@ -124,7 +127,7 @@ No recordings are bundled yet, so everything is marked `unavailable`. To add one
 
 - `origin` is `human-recording` or `synthetic`. Never label generated speech as a recording.
 - Add a clip only when its source and license are known and allow bundling. Attribution and license are required.
-- The clip must say exactly the text it is attached to, in the Spanish variety of the catalog.
+- `es` is exactly what the clip says, in the Spanish variety of the catalog. It must equal the text of the item, so a corrected text also needs a new clip. In a phrase with a slot (`…`) the slot is a pause.
 - On-device text-to-speech is a runtime fallback, not content. The item stays `unavailable`.
 
 ## What validation checks
@@ -144,18 +147,18 @@ A failure lists each problem with its kind and the file name or item ID:
 | `DUPLICATE_ID` | The same ID twice, in any files |
 | `BROKEN_REFERENCE` | An ID or topic that does not exist or is the wrong kind; an audio file that is not bundled |
 | `MISSING_TRANSLATION` | An absent or blank Polish field |
-| `INVALID_EXERCISE` | No accepted answers, no `___`, wrong `correctIndex`, tokens that do not form the sentence, ambiguous matching, a placement exercise that is not multiple-choice |
-| `INVALID_VALUE` | Bad ID format, noun without gender, article that does not fit, unpaired `¿?`, Polish letters in Spanish text, text that is not NFC-normalized, an item practised before it is introduced, an empty or repeated `placement` list |
+| `INVALID_EXERCISE` | No accepted answers, no `___`, wrong `correctIndex`, tokens that do not form the sentence, ambiguous matching, a placement exercise without choices, a listening exercise without a clip |
+| `INVALID_VALUE` | Bad ID format, noun without gender, article that does not fit, unpaired `¿?`, Polish letters in Spanish text, text that is not NFC-normalized, a clip that says another text, an item practised before it is introduced, an empty or repeated `placement` list |
 
 If a file cannot be read, only file problems are reported; fix them first to see the rest. Validation cannot tell whether a sentence is correct or natural. That is a human review.
 
 ## Extending the content
 
-- **New words or sentences:** add them to the topic file, list the words in a lesson's `newItems`, and add an exercise that practises them.
+- **New words or sentences:** add them to the topic file, list the words in a lesson's `newItems`, and add an exercise that practises them. Then generate their clips as described in [AUDIO.md](AUDIO.md).
 - **New lesson:** add a multiple-choice exercise about it to `placement`. Without one, the placement test treats the lesson as not checked. `BundledPlacementTest` lists the lessons without a question.
 - **New topic:** add it to `topics` in the manifest, create the file, and add its name to `files`. Update the expected topics in `BundledCatalogTest`.
 - **New level, part of speech, or region:** add the value to the enum in `ContentModels.kt`.
-- **New exercise type:** add a subclass of `ExercisePayload` with a `@SerialName`, its checks in `ContentValidator`, tests with broken input, and a row in the table above. [LESSONS.md](LESSONS.md) lists what the lesson screens need. Listening exercises (issue #6) can be added this way. An exercise with the `listening` skill is rejected unless everything it practises has bundled audio.
+- **New exercise type:** add a subclass of `ExercisePayload` with a `@SerialName`, its checks in `ContentValidator`, tests with broken input, and a row in the table above. [LESSONS.md](LESSONS.md) lists what the lesson screens need.
 - **New optional field:** add a property with a default value. The schema version stays the same.
 - **Incompatible change:** increase `SUPPORTED_SCHEMA_VERSION` and `schemaVersion` in all files together. Content ships inside the app, so old versions do not need to be read.
 
@@ -197,4 +200,4 @@ A native or fluent speaker of Spanish from Spain should confirm these items firs
 | `regionalVariants` in all files | Are the countries named in the notes right? |
 | `alternativeOrders` in all files | Are the listed orders natural, and is any missing? |
 
-Update this section after such a review.
+Update this section after such a review. A corrected text also needs a new clip. Nobody has listened to the clips yet; see [AUDIO.md](AUDIO.md).

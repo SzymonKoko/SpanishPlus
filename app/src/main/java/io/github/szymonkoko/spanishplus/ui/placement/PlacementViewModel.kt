@@ -7,7 +7,9 @@ import androidx.lifecycle.createSavedStateHandle
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
+import io.github.szymonkoko.spanishplus.domain.content.ChoicePayload
 import io.github.szymonkoko.spanishplus.domain.content.ContentCatalog
+import io.github.szymonkoko.spanishplus.domain.content.ContentItem
 import io.github.szymonkoko.spanishplus.domain.content.ContentRepository
 import io.github.szymonkoko.spanishplus.domain.content.Dialogue
 import io.github.szymonkoko.spanishplus.domain.content.Exercise
@@ -39,11 +41,14 @@ sealed interface PlacementUiState {
         val number: Int,
         val total: Int,
         val exerciseId: String,
-        val question: ExercisePayload.MultipleChoice,
+        val question: ChoicePayload,
+        /** Shown above the question. */
         val dialogue: Dialogue?,
+        /** Played instead of shown. */
+        val heard: ContentItem?,
         /** Indexes into the choices of [question], in display order. */
         val choiceOrder: List<Int>,
-        /** An index into the choices, [DONT_KNOW], or null before the learner picks something. */
+        /** An index into the choices, [DONT_KNOW], [CANNOT_LISTEN], or null before the learner picks something. */
         val selected: Int?,
         val spanishLocale: String,
     ) : PlacementUiState
@@ -58,6 +63,9 @@ sealed interface PlacementUiState {
 
     companion object {
         const val DONT_KNOW = -1
+
+        /** The question is left out of the result, because it says nothing about the learner. */
+        const val CANNOT_LISTEN = -2
     }
 }
 
@@ -153,7 +161,8 @@ class PlacementViewModel(
         if (isSaving) return
         saving = viewModelScope.launch {
             val questions = catalog.first().placementExercises
-            val answers = questions.associate { it.id to (selections[it.id] == it.question.correctIndex) }
+            val answers = questions.filter { selections[it.id] != PlacementUiState.CANNOT_LISTEN }
+                .associate { it.id to (selections[it.id] == it.question.correctIndex) }
             val saved = saver.save { placementRepository.saveAnswers(answers) }
             if (saved) update { Attempt(Step.SUGGESTION) }
         }
@@ -179,7 +188,9 @@ class PlacementViewModel(
                 total = catalog.placementExercises.size,
                 exerciseId = exercise.id,
                 question = exercise.question,
-                dialogue = exercise.question.dialogueId?.let { catalog.item(it) as? Dialogue },
+                dialogue = (exercise.payload as? ExercisePayload.MultipleChoice)?.dialogueId
+                    ?.let { catalog.item(it) as? Dialogue },
+                heard = (exercise.payload as? ExercisePayload.Listening)?.itemId?.let(catalog::item),
                 choiceOrder = choiceOrder(exercise),
                 selected = attempt.selections[exercise.id],
                 spanishLocale = catalog.spanishLocale,
@@ -204,8 +215,8 @@ class PlacementViewModel(
     }
 }
 
-/** Content validation guarantees that placement uses only multiple-choice exercises. */
-private val Exercise.question get() = payload as ExercisePayload.MultipleChoice
+/** Content validation guarantees that placement uses only exercises with choices. */
+private val Exercise.question get() = payload as ChoicePayload
 
 /** Shuffled, but always the same for one exercise, so the choices do not move after a rotation. */
 internal fun choiceOrder(exercise: Exercise): List<Int> =

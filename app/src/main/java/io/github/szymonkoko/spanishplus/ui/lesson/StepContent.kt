@@ -44,6 +44,14 @@ sealed interface StepContent {
         /** Indexes into the choices, in display order. */
         val order: List<Int>,
     ) : StepContent
+
+    data class Listening(
+        val payload: ExercisePayload.Listening,
+        /** The word, phrase, sentence, or dialogue to hear. */
+        val item: ContentItem,
+        /** Indexes into the choices, in display order. */
+        val order: List<Int>,
+    ) : StepContent
 }
 
 /** The same [seed] always gives the same order, so nothing moves after a rotation. */
@@ -73,6 +81,11 @@ fun stepContent(catalog: ContentCatalog, activity: Activity, seed: Int): StepCon
             dialogue = payload.dialogueId?.let { catalog.item(it) as? Dialogue },
             order = payload.choices.indices.shuffled(random),
         )
+        is ExercisePayload.Listening -> StepContent.Listening(
+            payload = payload,
+            item = checkNotNull(catalog.item(payload.itemId)),
+            order = payload.choices.indices.shuffled(random),
+        )
     }
 }
 
@@ -100,5 +113,6 @@ fun isComplete(content: StepContent, answer: Answer): Boolean = when (content) {
     is StepContent.Matching -> isComplete(content.payload, answer)
     is StepContent.Ordering -> isComplete(content.payload, answer)
     is StepContent.Choice -> isComplete(content.payload, answer)
+    is StepContent.Listening -> isComplete(content.payload, answer)
     is StepContent.NewItem, is StepContent.Recall -> false
 }

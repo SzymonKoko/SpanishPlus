@@ -20,6 +20,7 @@
         "exercise.greetings-match",
         "exercise.greeting-morning-choice",
         "exercise.name-cloze",
+        "exercise.afternoon-listening",
         "exercise.name-question-translate",
         "exercise.nice-to-meet-you-recall"
       ]
@@ -50,6 +51,7 @@
         "exercise.ser-singular-cloze",
         "exercise.ser-plural-cloze",
         "exercise.friend-madrid-order",
+        "exercise.first-meeting-adam-listening",
         "exercise.first-meeting-ana-choice"
       ]
     },
@@ -73,6 +75,7 @@
         "exercise.thanks-reply-choice",
         "exercise.formal-name-choice",
         "exercise.formal-origin-translate",
+        "exercise.goodbye-listening",
         "exercise.see-you-recall"
       ]
     }
@@ -89,7 +92,7 @@
       "topics": ["introductions"],
       "examples": ["sentence.mi-nombre-es-ana"],
       "notePl": "Nazwisko to „el apellido”.",
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.word-nombre" }
     },
     {
       "id": "word.amigo",
@@ -103,7 +106,7 @@
       "topics": ["introductions"],
       "examples": ["sentence.pablo-es-mi-amigo", "sentence.mi-amiga-es-de-madrid"],
       "notePl": "Słowo szersze niż polski „przyjaciel”: tak mówi się też o dobrym koledze.",
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.word-amigo" }
     },
     {
       "id": "word.profesor",
@@ -117,7 +120,7 @@
       "topics": ["introductions"],
       "examples": ["sentence.marta-es-profesora"],
       "notePl": "W Hiszpanii w szkole podstawowej uczy „maestro” lub „maestra”.",
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.word-profesor" }
     },
     {
       "id": "word.polaco",
@@ -129,7 +132,7 @@
       "topics": ["introductions"],
       "examples": ["sentence.adam-es-polaco"],
       "notePl": "„Soy polaco” mówi Polak, „soy polaca” – Polka. Nazwy narodowości i języków pisze się po hiszpańsku małą literą.",
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.word-polaco" }
     },
     {
       "id": "word.espanol",
@@ -142,7 +145,7 @@
       "topics": ["introductions"],
       "examples": ["sentence.estudio-espanol"],
       "notePl": "Ten sam wyraz jako przymiotnik znaczy „hiszpański”; forma żeńska to „española”.",
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.word-espanol" }
     },
     {
       "id": "word.usted",
@@ -153,7 +156,7 @@
       "topics": ["introductions"],
       "examples": ["sentence.de-donde-es-usted"],
       "notePl": "Grzeczna forma dla obu płci. Łączy się z tą samą formą czasownika co „él” i „ella”.",
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.word-usted" }
     }
   ],
   "phrases": [
@@ -164,7 +167,7 @@
       "cefr": "pre-A1",
       "topics": ["introductions"],
       "notePl": "Pasuje także do osób, do których zwracasz się per pan lub pani.",
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.phrase-hola" }
     },
     {
       "id": "phrase.buenos-dias",
@@ -173,7 +176,7 @@
       "cefr": "pre-A1",
       "topics": ["introductions"],
       "notePl": "Mówi się tak rano i przed południem, mniej więcej do obiadu, który w Hiszpanii je się około 14:00.",
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.phrase-buenos-dias" }
     },
     {
       "id": "phrase.buenas-tardes",
@@ -182,7 +185,7 @@
       "cefr": "pre-A1",
       "topics": ["introductions"],
       "notePl": "Od obiadu mniej więcej do zmroku. Polski nie ma osobnego powitania na tę porę.",
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.phrase-buenas-tardes" }
     },
     {
       "id": "phrase.buenas-noches",
@@ -191,7 +194,7 @@
       "cefr": "pre-A1",
       "topics": ["introductions"],
       "notePl": "Służy i do powitania wieczorem, i do pożegnania przed snem.",
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.phrase-buenas-noches" }
     },
     {
       "id": "phrase.como-te-llamas",
@@ -200,7 +203,7 @@
       "register": "informal",
       "cefr": "pre-A1",
       "topics": ["introductions"],
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.phrase-como-te-llamas" }
     },
     {
       "id": "phrase.como-se-llama",
@@ -210,7 +213,7 @@
       "cefr": "pre-A1",
       "topics": ["introductions"],
       "notePl": "Tak zapytasz osobę, do której zwracasz się per pan lub pani. Możesz też powiedzieć „¿Cómo se llama usted?”.",
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.phrase-como-se-llama" }
     },
     {
       "id": "phrase.me-llamo",
@@ -219,7 +222,7 @@
       "cefr": "pre-A1",
       "topics": ["introductions"],
       "notePl": "Dosłownie „nazywam się”. Możesz podać samo imię albo imię i nazwisko.",
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.phrase-me-llamo" }
     },
     {
       "id": "phrase.mucho-gusto",
@@ -228,7 +231,7 @@
       "cefr": "pre-A1",
       "topics": ["introductions"],
       "notePl": "W Hiszpanii często usłyszysz też „encantado” (mówi mężczyzna) lub „encantada” (mówi kobieta).",
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.phrase-mucho-gusto" }
     },
     {
       "id": "phrase.como-estas",
@@ -238,7 +241,7 @@
       "cefr": "pre-A1",
       "topics": ["introductions"],
       "notePl": "Grzecznie, do pana lub pani: „¿Cómo está?”.",
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.phrase-como-estas" }
     },
     {
       "id": "phrase.muy-bien-gracias",
@@ -246,7 +249,7 @@
       "pl": "Bardzo dobrze, dziękuję",
       "cefr": "pre-A1",
       "topics": ["introductions"],
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.phrase-muy-bien-gracias" }
     },
     {
       "id": "phrase.y-tu",
@@ -256,7 +259,7 @@
       "cefr": "pre-A1",
       "topics": ["introductions"],
       "notePl": "Grzecznie, do pana lub pani: „¿Y usted?”.",
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.phrase-y-tu" }
     },
     {
       "id": "phrase.de-donde-eres",
@@ -265,7 +268,7 @@
       "register": "informal",
       "cefr": "pre-A1",
       "topics": ["introductions"],
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.phrase-de-donde-eres" }
     },
     {
       "id": "phrase.soy-de",
@@ -274,7 +277,7 @@
       "cefr": "pre-A1",
       "topics": ["introductions"],
       "notePl": "Po „soy de” podaj kraj albo miasto, na przykład „Soy de Polonia”.",
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.phrase-soy-de" }
     },
     {
       "id": "phrase.por-favor",
@@ -283,7 +286,7 @@
       "cefr": "pre-A1",
       "topics": ["introductions"],
       "notePl": "Tylko przy prośbie. Gdy coś podajesz, powiedz „aquí tienes”, a na „dziękuję” odpowiedz „de nada”.",
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.phrase-por-favor" }
     },
     {
       "id": "phrase.gracias",
@@ -292,7 +295,7 @@
       "cefr": "pre-A1",
       "topics": ["introductions"],
       "notePl": "Mocniej: „muchas gracias” – bardzo dziękuję.",
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.phrase-gracias" }
     },
     {
       "id": "phrase.de-nada",
@@ -300,7 +303,7 @@
       "pl": "Nie ma za co",
       "cefr": "pre-A1",
       "topics": ["introductions"],
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.phrase-de-nada" }
     },
     {
       "id": "phrase.perdon",
@@ -309,7 +312,7 @@
       "cefr": "pre-A1",
       "topics": ["introductions"],
       "notePl": "Pasuje i do przeprosin, i do zaczepienia kogoś z pytaniem.",
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.phrase-perdon" }
     },
     {
       "id": "phrase.adios",
@@ -317,7 +320,7 @@
       "pl": "Do widzenia",
       "cefr": "pre-A1",
       "topics": ["introductions"],
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.phrase-adios" }
     },
     {
       "id": "phrase.hasta-luego",
@@ -326,7 +329,7 @@
       "cefr": "pre-A1",
       "topics": ["introductions"],
       "notePl": "W Hiszpanii to zwykłe pożegnanie, nawet jeśli nie planujecie kolejnego spotkania.",
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.phrase-hasta-luego" }
     }
   ],
   "sentences": [
@@ -337,7 +340,7 @@
       "cefr": "pre-A1",
       "topics": ["introductions"],
       "notePl": "Brzmi trochę bardziej oficjalnie niż „me llamo Ana”.",
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.sentence-mi-nombre-es-ana" }
     },
     {
       "id": "sentence.pablo-es-mi-amigo",
@@ -345,7 +348,7 @@
       "pl": "Pablo jest moim przyjacielem.",
       "cefr": "pre-A1",
       "topics": ["introductions"],
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.sentence-pablo-es-mi-amigo" }
     },
     {
       "id": "sentence.mi-amiga-es-de-madrid",
@@ -353,7 +356,7 @@
       "pl": "Moja przyjaciółka jest z Madrytu.",
       "cefr": "pre-A1",
       "topics": ["introductions"],
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.sentence-mi-amiga-es-de-madrid" }
     },
     {
       "id": "sentence.marta-es-profesora",
@@ -362,7 +365,7 @@
       "cefr": "pre-A1",
       "topics": ["introductions"],
       "notePl": "Przed nazwą zawodu po „ser” nie stawia się zwykle rodzajnika.",
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.sentence-marta-es-profesora" }
     },
     {
       "id": "sentence.adam-es-polaco",
@@ -370,7 +373,7 @@
       "pl": "Adam jest Polakiem.",
       "cefr": "pre-A1",
       "topics": ["introductions"],
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.sentence-adam-es-polaco" }
     },
     {
       "id": "sentence.estudio-espanol",
@@ -378,7 +381,7 @@
       "pl": "Uczę się hiszpańskiego.",
       "cefr": "pre-A1",
       "topics": ["introductions"],
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.sentence-estudio-espanol" }
     },
     {
       "id": "sentence.somos-de-polonia",
@@ -386,7 +389,7 @@
       "pl": "Jesteśmy z Polski.",
       "cefr": "pre-A1",
       "topics": ["introductions"],
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.sentence-somos-de-polonia" }
     },
     {
       "id": "sentence.de-donde-es-usted",
@@ -394,7 +397,7 @@
       "pl": "Skąd pan jest? / Skąd pani jest?",
       "cefr": "pre-A1",
       "topics": ["introductions"],
-      "audio": { "type": "unavailable" }
+      "audio": { "type": "bundled", "clipId": "audio.sentence-de-donde-es-usted" }
     }
   ],
   "grammarNotes": [
@@ -431,37 +434,37 @@
           "speaker": "Ana",
           "es": "¡Hola! ¿Cómo te llamas?",
           "pl": "Cześć! Jak masz na imię?",
-          "audio": { "type": "unavailable" }
+          "audio": { "type": "bundled", "clipId": "audio.dialogue-first-meeting-1" }
         },
         {
           "speaker": "Adam",
           "es": "Hola, me llamo Adam. ¿Y tú?",
           "pl": "Cześć, mam na imię Adam. A ty?",
-          "audio": { "type": "unavailable" }
+          "audio": { "type": "bundled", "clipId": "audio.dialogue-first-meeting-2" }
         },
         {
           "speaker": "Ana",
           "es": "Me llamo Ana. ¿De dónde eres?",
           "pl": "Mam na imię Ana. Skąd jesteś?",
-          "audio": { "type": "unavailable" }
+          "audio": { "type": "bundled", "clipId": "audio.dialogue-first-meeting-3" }
         },
         {
           "speaker": "Adam",
           "es": "Soy de Polonia. ¿Y tú?",
           "pl": "Jestem z Polski. A ty?",
-          "audio": { "type": "unavailable" }
+          "audio": { "type": "bundled", "clipId": "audio.dialogue-first-meeting-4" }
         },
         {
           "speaker": "Ana",
           "es": "Soy de Sevilla. Mucho gusto, Adam.",
           "pl": "Jestem z Sewilli. Miło mi, Adamie.",
-          "audio": { "type": "unavailable" }
+          "audio": { "type": "bundled", "clipId": "audio.dialogue-first-meeting-5" }
         },
         {
           "speaker": "Adam",
           "es": "Mucho gusto.",
           "pl": "Miło mi.",
-          "audio": { "type": "unavailable" }
+          "audio": { "type": "bundled", "clipId": "audio.dialogue-first-meeting-6" }
         }
       ]
     }
@@ -741,6 +744,54 @@
       "skill": "vocabulary",
       "practises": ["phrase.hasta-luego"],
       "payload": { "type": "recall-card", "itemId": "phrase.hasta-luego", "direction": "pl-to-es" }
+    },
+    {
+      "id": "exercise.afternoon-listening",
+      "cefr": "pre-A1",
+      "topics": ["introductions"],
+      "skill": "listening",
+      "practises": ["phrase.buenas-tardes"],
+      "explanationPl": "„Tardes” to popołudnie: „buenas tardes”. Rano mówi się „buenos días”, a w nocy „buenas noches”.",
+      "payload": {
+        "type": "listening",
+        "itemId": "phrase.buenas-tardes",
+        "promptPl": "Kiedy ktoś tak się wita?",
+        "choicesLanguage": "pl",
+        "choices": ["Rano", "Po południu", "W nocy"],
+        "correctIndex": 1
+      }
+    },
+    {
+      "id": "exercise.first-meeting-adam-listening",
+      "cefr": "pre-A1",
+      "topics": ["introductions"],
+      "skill": "listening",
+      "practises": ["dialogue.first-meeting"],
+      "explanationPl": "Adam mówi „Soy de Polonia”, czyli „Jestem z Polski”.",
+      "payload": {
+        "type": "listening",
+        "itemId": "dialogue.first-meeting",
+        "promptPl": "Skąd jest Adam?",
+        "choicesLanguage": "pl",
+        "choices": ["Z Polski", "Z Hiszpanii", "Z Niemiec"],
+        "correctIndex": 0
+      }
+    },
+    {
+      "id": "exercise.goodbye-listening",
+      "cefr": "pre-A1",
+      "topics": ["introductions"],
+      "skill": "listening",
+      "practises": ["phrase.hasta-luego"],
+      "explanationPl": "„Hasta luego” mówi się na pożegnanie. „H” jest nieme.",
+      "payload": {
+        "type": "listening",
+        "itemId": "phrase.hasta-luego",
+        "promptPl": "Co robi ta osoba?",
+        "choicesLanguage": "pl",
+        "choices": ["Dziękuje", "Żegna się", "Przeprasza"],
+        "correctIndex": 1
+      }
     }
   ]
 }
