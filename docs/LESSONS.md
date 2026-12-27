@@ -31,7 +31,7 @@ The due items come from the review scheduler, the most urgent first. When nothin
 
 ## Time
 
-The default is the daily goal. The learner can choose from 5 to 60 minutes for each session. Durations are rough estimates per activity, such as 20 seconds for a new word and 40 for a translation. Exercises repeated after a wrong answer are not counted.
+The default is the daily goal ([MOTIVATION.md](MOTIVATION.md)). The learner can choose from 5 to 60 minutes for each session. Durations are rough estimates per activity, such as 20 seconds for a new word and 40 for a translation. Exercises repeated after a wrong answer are not counted.
 
 | | Up to 10 minutes | Longer |
 |---|---|---|
@@ -40,7 +40,7 @@ The default is the daily goal. The learner can choose from 5 to 60 minutes for e
 | Retrieval check | 15% of the time left after reviews, at most 3 minutes | The same |
 | Extras | None | Offered if at least 2 minutes are left |
 
-A lesson that does not fit is continued in the next session. If reviews leave less than 2 minutes, the lesson is not touched.
+A lesson that does not fit is continued in the next session. If reviews leave less than 2 minutes, the lesson is not touched. The home screen then offers only the reviews and says that the lesson comes next.
 
 Extras are, in this order: due reviews that did not fit, exercises from other lessons whose last result was wrong, recall of this lesson's remaining words, and other exercises answered before. When these run out, the learner can go on to the next lesson. With the starter pack a single lesson is estimated at 7 to 16 minutes, so 30 minutes usually means extras or a second lesson.
 
@@ -87,17 +87,18 @@ Case, spaces, and punctuation are ignored, and so are missing Polish letters: `s
 |---|---|
 | `introduced` | IDs of new items that were shown |
 | `results` | The first answer in the latest session: `correct`, `accent-slip`, `with-transcript`, or `wrong`. The key is the exercise ID, or the word or phrase ID for a recall card made for that item |
+| `completed` | Lessons that were completed at least once |
 
 - Every step is saved at once. After closing the app in the middle, the lesson continues with what is left.
-- A repeated attempt within a session is not stored, because the solution was just shown.
-- A lesson is completed when everything was shown and every exercise was answered, right or wrong. The status is calculated, not stored. If an update adds exercises to a lesson, it is open again until they are done.
+- A repeated attempt within a session does not change the result, because the solution was just shown.
+- A lesson is completed when everything was shown and every exercise was answered, right or wrong. The status is calculated, not stored. If an update adds exercises to a lesson, it is open again until they are done. `completed` keeps what the learner achieved.
 - The next lesson in the path is the first one that is planned and not completed.
 - Repeating a completed lesson asks its exercises again, starting with those that went wrong.
 - **When saving fails,** the learner can go on. Unsaved results are kept and sent again with the next step, the last screen has a button to try again, and leaving asks for confirmation first.
 - Rotation and Android closing the app in the background also keep the current step, a half-finished answer, and unsaved results.
 - If an app update makes that kept session unreadable, the lesson starts again from the stored progress. Unsaved results are recovered separately when they can still be read.
 
-There are no dates or attempt counts here. Shown words and phrases and every recall also go to the review database; see [REVIEWS.md](REVIEWS.md).
+There are no dates or attempt counts here. Shown words and phrases and every recall also go to the review database; see [REVIEWS.md](REVIEWS.md). Everything the learner does goes to the learning log with its date; see [MOTIVATION.md](MOTIVATION.md).
 
 ## Limitations
 

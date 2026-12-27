@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.datastore.core.DataStore
 import androidx.datastore.core.handlers.ReplaceFileCorruptionHandler
 import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.intPreferencesKey
@@ -29,7 +30,10 @@ class DataStoreUserPreferencesRepository(
         .map { stored ->
             // A stored value can stop being valid when the options change between app versions.
             val goal = stored[DAILY_GOAL_MINUTES]?.takeIf { it in UserPreferences.DAILY_GOAL_OPTIONS }
-            if (goal == null) UserPreferences() else UserPreferences(dailyGoalMinutes = goal)
+            UserPreferences(
+                dailyGoalMinutes = goal ?: UserPreferences.DEFAULT_DAILY_GOAL_MINUTES,
+                showsMotivation = stored[SHOWS_MOTIVATION] ?: true,
+            )
         }
 
     override suspend fun setDailyGoalMinutes(minutes: Int) {
@@ -37,7 +41,12 @@ class DataStoreUserPreferencesRepository(
         dataStore.edit { it[DAILY_GOAL_MINUTES] = validated.dailyGoalMinutes }
     }
 
+    override suspend fun setShowsMotivation(shown: Boolean) {
+        dataStore.edit { it[SHOWS_MOTIVATION] = shown }
+    }
+
     internal companion object {
         val DAILY_GOAL_MINUTES = intPreferencesKey("daily_goal_minutes")
+        val SHOWS_MOTIVATION = booleanPreferencesKey("shows_motivation")
     }
 }

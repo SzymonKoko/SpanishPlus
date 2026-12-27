@@ -6,7 +6,7 @@
 - A small layered structure: UI/presentation, domain logic, data/content access, and local learner-state storage.
 - JSON files in app assets for immutable course content.
 - DataStore for preferences, lightweight settings, and the small placement state and lesson progress.
-- Room for the review schedule and the learning history only.
+- Room for the review schedule, the review history, and the learning log only.
 - Android TTS and SpeechRecognizer as optional device integrations, never mandatory for core learning.
 
 ## Code structure
@@ -20,7 +20,7 @@ The app is one Gradle module, `:app`, with packages under `io.github.szymonkoko.
 | `data/preferences/` | DataStore implementation of the preferences repository | `domain`, Android |
 | `data/placement/` | DataStore implementation of the placement repository | `domain`, Android |
 | `data/lesson/` | DataStore implementation of the lesson progress repository | `domain`, Android |
-| `data/review/` | Room database with the review schedule and history | `domain`, Android |
+| `data/review/` | Room database with the review schedule and history, and the learning log | `domain`, Android |
 | `data/audio/` | Clip player, text-to-speech, and speech recognition of Android | `domain`, Android |
 | `data/content/` | Read-only loading and validation of bundled JSON from `app/src/main/assets/content/` | `domain`, Android |
 
@@ -33,13 +33,15 @@ These boundaries are a convention checked in review, not enforced by the build. 
 | Decision | Reason |
 |---|---|
 | Single module | One small app and one developer; packages give enough separation for now. |
-| Manual constructor wiring, no DI framework | There are nine dependencies to provide. Reconsider if wiring becomes repetitive. |
+| Manual constructor wiring, no DI framework | There are ten dependencies to provide. Reconsider if wiring becomes repetitive. |
 | Navigation Compose with string routes, and typed routes for a lesson, a review session, and speaking practice | Only these three take an argument. |
-| DataStore Preferences for settings | Only the daily goal is stored. |
+| DataStore Preferences for settings | Only the daily goal and the switch for motivational elements are stored. |
 | Placement as one JSON object in its own DataStore, no Room | It is small, always read as a whole, and must change atomically. |
 | Placement stores answers, not results | The rules or the content can change, and results are recalculated. See [PLACEMENT.md](PLACEMENT.md). |
 | Lesson progress as one JSON object in its own DataStore, no Room | It holds at most one short entry per exercise and item in the starter pack, a few hundred in total, and is always read as a whole. |
-| Room for the review schedule and history | The history grows with every recall, and a JSON file would be rewritten as a whole each time. A recall must change the schedule and the history together, which needs a transaction. Statistics (issue #7) read ranges of days. The cost is one library, KSP for its compiler, and database tests that need a device. |
+| Room for the review schedule and history | The history grows with every recall, and a JSON file would be rewritten as a whole each time. A recall must change the schedule and the history together, which needs a transaction. Statistics sum up days. The cost is one library, KSP for its compiler, and database tests that need a device. |
+| The learning log shares the review database | Statistics need to know which recalls were due, and one file means one migration path. It stores what each answer was worth, so changed rules never change the past. See [MOTIVATION.md](MOTIVATION.md). |
+| Streak and milestones are calculated, not stored | They follow from the log, so they cannot be awarded twice or get out of step with it. |
 | Due items are selected in Kotlin, not in SQL | The rule stays in one tested place. There is one short row per word or phrase, so all of them can be read at once. |
 | The current time comes from a `TimeSource` | Tests set the date and the time zone. The app reads the zone again each time, so a change while it runs has an effect. |
 | Database errors are reported as `IOException` | Screens handle a full disk in the same way for DataStore and Room. |

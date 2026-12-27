@@ -33,7 +33,7 @@ The model is inspired by SM-2. An item has an interval, an ease (starts at 250%,
 
 ## Stored data
 
-The Room database `reviews.db` has two tables, written in one transaction:
+The Room database `reviews.db` has two tables for reviews, written in one transaction:
 
 | Table | Contents |
 |---|---|
@@ -43,6 +43,7 @@ The Room database `reviews.db` has two tables, written in one transaction:
 - Storing the same recall twice changes nothing, so a failed save is simply sent again.
 - After a failed save the learner can go on. Unsaved ratings are kept with the day on which they were given.
 - When the database cannot be read, the due list is built from the lesson progress, as for items learned before the scheduler. Stored schedules are never overwritten this way. Android replaces a damaged database with an empty one; the lesson progress is kept in another file.
+- A third table, `learning_log`, holds the daily goal, points, and statistics; see [MOTIVATION.md](MOTIVATION.md).
 - The schema of each version is in `app/schemas/`. A change needs a new version and a migration.
 
 ## Limitations

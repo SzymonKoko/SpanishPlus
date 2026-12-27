@@ -20,16 +20,24 @@ data class LessonProgress(
      * that item alone. A repeated attempt within a session is not stored: the solution was just shown.
      */
     val results: Map<String, Outcome> = emptyMap(),
+    /**
+     * Lessons that were completed at least once. An update can add an exercise to a lesson and so open it
+     * again, but what the learner achieved must stay.
+     */
+    val completed: Set<String> = emptySet(),
 ) {
-    val isEmpty: Boolean get() = introduced.isEmpty() && results.isEmpty()
+    val isEmpty: Boolean get() = introduced.isEmpty() && results.isEmpty() && completed.isEmpty()
 
     /** Newer results replace older ones. */
     operator fun plus(newer: LessonProgress) =
-        LessonProgress(introduced + newer.introduced, results + newer.results)
+        LessonProgress(introduced + newer.introduced, results + newer.results, completed + newer.completed)
 
     /** Removes what [saved] already contains. A result that has changed since stays. */
-    operator fun minus(saved: LessonProgress) =
-        LessonProgress(introduced - saved.introduced, results.filter { (id, outcome) -> saved.results[id] != outcome })
+    operator fun minus(saved: LessonProgress) = LessonProgress(
+        introduced = introduced - saved.introduced,
+        results = results.filter { (id, outcome) -> saved.results[id] != outcome },
+        completed = completed - saved.completed,
+    )
 }
 
 enum class LessonStatus { NOT_STARTED, STARTED, COMPLETED }
@@ -45,6 +53,12 @@ fun lessonStatus(catalog: ContentCatalog, lesson: Lesson, progress: LessonProgre
         else -> LessonStatus.NOT_STARTED
     }
 }
+
+/** Every lesson completed now or before, also when an update has opened it again. */
+fun completedLessons(catalog: ContentCatalog, progress: LessonProgress): Set<String> =
+    progress.completed + catalog.lessons
+        .filter { it.id !in progress.completed && lessonStatus(catalog, it, progress) == LessonStatus.COMPLETED }
+        .map { it.id }
 
 /**
  * The new items that get their own card. A dialogue with a question is left out: it is first read or heard

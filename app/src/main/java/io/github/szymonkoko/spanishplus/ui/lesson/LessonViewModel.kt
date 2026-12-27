@@ -20,6 +20,7 @@ import io.github.szymonkoko.spanishplus.domain.lesson.Session
 import io.github.szymonkoko.spanishplus.domain.lesson.SessionPlan
 import io.github.szymonkoko.spanishplus.domain.lesson.assembleSession
 import io.github.szymonkoko.spanishplus.domain.lesson.lessonStatus
+import io.github.szymonkoko.spanishplus.domain.motivation.LearningLogRepository
 import io.github.szymonkoko.spanishplus.domain.placement.PlacementRepository
 import io.github.szymonkoko.spanishplus.domain.placement.PlacementState
 import io.github.szymonkoko.spanishplus.domain.placement.learningPath
@@ -82,9 +83,10 @@ class LessonViewModel(
     preferencesRepository: UserPreferencesRepository,
     dueReviews: DueReviewSource,
     reviewRepository: ReviewRepository,
+    learningLog: LearningLogRepository,
     time: TimeSource,
     savedState: SavedStateHandle,
-) : SessionViewModel(progressRepository, reviewRepository, time, savedState) {
+) : SessionViewModel(progressRepository, reviewRepository, learningLog, time, savedState) {
 
     private class Stored(
         val catalog: ContentCatalog,
@@ -149,8 +151,7 @@ class LessonViewModel(
     }
 
     companion object {
-        /** One choice shorter than the daily goals, for a day with only a few minutes. */
-        val MINUTES_OPTIONS = listOf(5) + UserPreferences.DAILY_GOAL_OPTIONS
+        val MINUTES_OPTIONS = UserPreferences.DAILY_GOAL_OPTIONS
 
         fun factory(
             lessonId: String,
@@ -160,11 +161,12 @@ class LessonViewModel(
             preferences: UserPreferencesRepository,
             dueReviews: DueReviewSource,
             reviews: ReviewRepository,
+            learningLog: LearningLogRepository,
             time: TimeSource,
         ): ViewModelProvider.Factory = viewModelFactory {
             initializer {
                 LessonViewModel(
-                    lessonId, content, placement, progress, preferences, dueReviews, reviews, time,
+                    lessonId, content, placement, progress, preferences, dueReviews, reviews, learningLog, time,
                     createSavedStateHandle(),
                 )
             }

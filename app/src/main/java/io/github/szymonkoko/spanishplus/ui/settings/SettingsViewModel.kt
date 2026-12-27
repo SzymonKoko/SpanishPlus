@@ -29,6 +29,10 @@ class SettingsViewModel(
         viewModelScope.launch { saver.save { repository.setDailyGoalMinutes(minutes) } }
     }
 
+    fun onShowsMotivationChange(shown: Boolean) {
+        viewModelScope.launch { saver.save { repository.setShowsMotivation(shown) } }
+    }
+
     companion object {
         fun factory(repository: UserPreferencesRepository): ViewModelProvider.Factory =
             viewModelFactory { initializer { SettingsViewModel(repository) } }

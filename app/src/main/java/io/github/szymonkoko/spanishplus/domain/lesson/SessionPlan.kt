@@ -83,6 +83,9 @@ fun reviewSession(dueItemIds: List<String>, minutes: Int?, seed: Int): Session {
 /** A rough estimate for one recall card. */
 const val RECALL_SECONDS = 15
 
+/** The estimated time for [count] recall cards, rounded up. */
+fun recallMinutes(count: Int): Int = (count * RECALL_SECONDS + 59) / 60
+
 /** Deterministic: the same input always gives the same plan. The rules are in docs/LESSONS.md. */
 fun assembleSession(
     catalog: ContentCatalog,
@@ -207,28 +210,12 @@ private class SessionAssembler(
     private fun List<Activity>.within(limit: Int): List<Activity> {
         var total = 0
         return takeWhile { activity ->
-            total += secondsFor(activity)
+            total += estimatedSeconds(catalog, activity)
             total <= limit
         }
     }
 
-    private fun secondsOf(activities: List<Activity>) = activities.sumOf(::secondsFor)
-
-    /** Rough estimates for a beginner, including reading the feedback. */
-    private fun secondsFor(activity: Activity): Int = when (val payload = payloadOf(catalog, activity)) {
-        null -> when (catalog.item(activity.contentId)) {
-            is GrammarNote -> 75
-            is Dialogue -> 60
-            else -> 20
-        }
-        is ExercisePayload.RecallCard -> RECALL_SECONDS
-        is ExercisePayload.Matching -> 10 * payload.itemIds.size
-        is ExercisePayload.Cloze -> 25
-        is ExercisePayload.Translation -> 40
-        is ExercisePayload.SentenceOrdering -> 35
-        is ExercisePayload.MultipleChoice -> if (payload.dialogueId == null) 25 else 70
-        is ExercisePayload.Listening -> if (catalog.item(payload.itemId) is Dialogue) 70 else 30
-    }
+    private fun secondsOf(activities: List<Activity>) = activities.sumOf { estimatedSeconds(catalog, it) }
 }
 
 private fun phaseOf(exercise: Exercise): SessionPhase = when (val payload = exercise.payload) {
@@ -241,4 +228,20 @@ private fun phaseOf(exercise: Exercise): SessionPhase = when (val payload = exer
     is ExercisePayload.MultipleChoice, is ExercisePayload.Cloze, is ExercisePayload.Matching ->
         if (exercise.skill == Skill.READING) SessionPhase.INPUT else SessionPhase.NEW_MATERIAL
     is ExercisePayload.Listening -> SessionPhase.INPUT
+}
+
+/** Rough estimates for a beginner, including reading the feedback. */
+fun estimatedSeconds(catalog: ContentCatalog, activity: Activity): Int = when (val payload = payloadOf(catalog, activity)) {
+    null -> when (catalog.item(activity.contentId)) {
+        is GrammarNote -> 75
+        is Dialogue -> 60
+        else -> 20
+    }
+    is ExercisePayload.RecallCard -> RECALL_SECONDS
+    is ExercisePayload.Matching -> 10 * payload.itemIds.size
+    is ExercisePayload.Cloze -> 25
+    is ExercisePayload.Translation -> 40
+    is ExercisePayload.SentenceOrdering -> 35
+    is ExercisePayload.MultipleChoice -> if (payload.dialogueId == null) 25 else 70
+    is ExercisePayload.Listening -> if (catalog.item(payload.itemId) is Dialogue) 70 else 30
 }

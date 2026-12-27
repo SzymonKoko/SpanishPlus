@@ -12,6 +12,10 @@ import io.github.szymonkoko.spanishplus.domain.lesson.Activity
 import io.github.szymonkoko.spanishplus.domain.lesson.Answer
 import io.github.szymonkoko.spanishplus.domain.lesson.LessonProgress
 import io.github.szymonkoko.spanishplus.domain.lesson.LessonProgressRepository
+import io.github.szymonkoko.spanishplus.domain.lesson.completedLessons
+import io.github.szymonkoko.spanishplus.domain.motivation.LearningLogRepository
+import io.github.szymonkoko.spanishplus.domain.motivation.LearningRecord
+import io.github.szymonkoko.spanishplus.domain.motivation.learningRecord
 import io.github.szymonkoko.spanishplus.domain.lesson.Outcome
 import io.github.szymonkoko.spanishplus.domain.lesson.Session
 import io.github.szymonkoko.spanishplus.domain.lesson.evaluate
@@ -29,6 +33,7 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -45,6 +50,7 @@ import kotlinx.serialization.json.jsonObject
 abstract class SessionViewModel(
     private val progressRepository: LessonProgressRepository,
     private val reviewRepository: ReviewRepository,
+    private val learningLog: LearningLogRepository,
     private val time: TimeSource,
     private val savedState: SavedStateHandle,
 ) : ViewModel() {
@@ -60,8 +66,11 @@ abstract class SessionViewModel(
         val unsaved: LessonProgress = LessonProgress(),
         /** The same for the review schedule. */
         val unsavedReviews: List<ReviewEvent> = emptyList(),
+        /** The same for the daily goal, points, and statistics. */
+        val unsavedRecords: List<LearningRecord> = emptyList(),
     ) {
-        val hasUnsaved: Boolean get() = !unsaved.isEmpty || unsavedReviews.isNotEmpty()
+        val hasUnsaved: Boolean
+            get() = !unsaved.isEmpty || unsavedReviews.isNotEmpty() || unsavedRecords.isNotEmpty()
     }
 
     private val saver = LearnerDataSaver()
@@ -95,12 +104,18 @@ abstract class SessionViewModel(
         val outcome = evaluate(catalog, payload, answer).outcome
         val answered = session.answered(answer, outcome)
         state = state.copy(session = if (payload is ExercisePayload.RecallCard) answered.next() else answered)
-        if (activity.retry) return
+        val now = time.now()
+        val record = learningRecord(catalog, activity, outcome, now)
+        if (activity.retry) {
+            // Only the correction counts, and only for the daily goal. The solution was just shown.
+            if (record.correct) save(record = record)
+            return
+        }
         val recall = (payload as? ExercisePayload.RecallCard)?.let {
             val rating = (answer as? Answer.SelfAssessed)?.rating ?: RecallRating.AGAIN
-            reviewEvent(it.itemId, time.now(), rating)
+            reviewEvent(it.itemId, now, rating)
         }
-        save(LessonProgress(results = mapOf(activity.contentId to outcome)), recall)
+        save(record, LessonProgress(results = mapOf(activity.contentId to outcome)), recall)
     }
 
     /** Leaves a new item or the feedback on an answer. */
@@ -111,10 +126,12 @@ abstract class SessionViewModel(
         if (!introduction && session.answer == null) return
         state = state.copy(session = session.next())
         if (!introduction) return
-        val reviewed = catalog?.canBeReviewed(activity.contentId) == true
+        val catalog = catalog ?: return
+        val now = time.now()
         save(
+            learningRecord(catalog, activity, outcome = null, now),
             LessonProgress(introduced = setOf(activity.contentId)),
-            if (reviewed) reviewEvent(activity.contentId, time.now()) else null,
+            if (catalog.canBeReviewed(activity.contentId)) reviewEvent(activity.contentId, now) else null,
         )
     }
 
@@ -133,26 +150,37 @@ abstract class SessionViewModel(
                 while (state.hasUnsaved) {
                     val progress = state.unsaved
                     val reviews = state.unsavedReviews
-                    // Both can be repeated safely. Reviews go first: an item that is only in the lesson
-                    // progress would look like one learned before the scheduler.
+                    val records = state.unsavedRecords
+                    val stored = progressRepository.progress.first()
+                    // All of them can be repeated safely. The lesson progress goes last: an item that is only
+                    // there would look like one learned before the scheduler and the learning log.
                     val saved = saver.save {
                         if (reviews.isNotEmpty()) reviewRepository.record(reviews)
-                        if (!progress.isEmpty) progressRepository.add(progress)
+                        val new = records.filterNot { it.kind.isNew && it.contentId in stored.introduced }
+                        if (new.isNotEmpty()) learningLog.record(new)
+                        if (!progress.isEmpty) progressRepository.add(withCompletedLessons(stored, progress))
                     }
                     if (!saved) break
                     state = state.copy(
                         unsaved = state.unsaved - progress,
                         unsavedReviews = state.unsavedReviews - reviews.toSet(),
+                        unsavedRecords = state.unsavedRecords - records.toSet(),
                     )
                 }
             }
         }
     }
 
-    private fun save(new: LessonProgress, review: ReviewEvent?) {
+    private fun withCompletedLessons(stored: LessonProgress, new: LessonProgress): LessonProgress {
+        val catalog = catalog ?: return new
+        return new.copy(completed = completedLessons(catalog, stored + new) - stored.completed)
+    }
+
+    private fun save(record: LearningRecord, new: LessonProgress = LessonProgress(), review: ReviewEvent? = null) {
         state = state.copy(
             unsaved = state.unsaved + new,
             unsavedReviews = state.unsavedReviews + listOfNotNull(review),
+            unsavedRecords = state.unsavedRecords + record,
         )
         saveProgress()
     }
@@ -197,6 +225,7 @@ abstract class SessionViewModel(
             State(
                 unsaved = part(saved, "unsaved") ?: LessonProgress(),
                 unsavedReviews = part(saved, "unsavedReviews") ?: emptyList(),
+                unsavedRecords = part(saved, "unsavedRecords") ?: emptyList(),
             )
         }
     }

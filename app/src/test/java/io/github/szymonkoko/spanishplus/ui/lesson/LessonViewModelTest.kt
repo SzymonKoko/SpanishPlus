@@ -15,20 +15,22 @@ import io.github.szymonkoko.spanishplus.domain.lesson.completed
 import io.github.szymonkoko.spanishplus.domain.lesson.correctAnswer
 import io.github.szymonkoko.spanishplus.domain.lesson.lesson
 import io.github.szymonkoko.spanishplus.domain.lesson.payloadOf
+import io.github.szymonkoko.spanishplus.domain.motivation.FakeLearningLogRepository
+import io.github.szymonkoko.spanishplus.domain.motivation.LearningKind
 import io.github.szymonkoko.spanishplus.domain.placement.FakeContentRepository
 import io.github.szymonkoko.spanishplus.domain.placement.FakePlacementRepository
 import io.github.szymonkoko.spanishplus.domain.placement.PlacementState
+import io.github.szymonkoko.spanishplus.domain.preferences.FakeUserPreferencesRepository
 import io.github.szymonkoko.spanishplus.domain.preferences.UserPreferences
-import io.github.szymonkoko.spanishplus.domain.preferences.UserPreferencesRepository
 import io.github.szymonkoko.spanishplus.domain.review.FakeReviewRepository
 import io.github.szymonkoko.spanishplus.domain.review.FakeTime
 import io.github.szymonkoko.spanishplus.domain.review.RecallRating
 import io.github.szymonkoko.spanishplus.domain.review.canBeReviewed
 import io.github.szymonkoko.spanishplus.domain.review.today
 import java.io.IOException
+import java.time.Duration
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
@@ -52,10 +54,8 @@ class LessonViewModelTest {
     private val reviews = FakeReviewRepository()
     private val time = FakeTime()
     private val savedState = SavedStateHandle()
-    private val preferences = object : UserPreferencesRepository {
-        override val preferences = flowOf(UserPreferences(dailyGoalMinutes = 20))
-        override suspend fun setDailyGoalMinutes(minutes: Int) = error("not used")
-    }
+    private val log = FakeLearningLogRepository(reviews)
+    private val preferences = FakeUserPreferencesRepository(UserPreferences(dailyGoalMinutes = 20))
 
     @Before
     fun setUp() = Dispatchers.setMain(UnconfinedTestDispatcher())
@@ -75,6 +75,7 @@ class LessonViewModelTest {
         preferences,
         due,
         reviews,
+        log,
         time,
         state,
     ).also { viewModel ->
@@ -373,6 +374,93 @@ class LessonViewModelTest {
             repository.progress.value.results.keys.filter { it.startsWith("exercise.") }.toSet(),
         )
         assertTrue(catalog.exercises.any { it.payload is ExercisePayload.Matching })
+    }
+
+    @Test
+    fun `a lesson fills the goal with its planned time and remembers that it was completed`() = runTest {
+        time.ticks = Duration.ofSeconds(10)
+        val viewModel = viewModel()
+        val planned = viewModel.start.plan.estimatedSeconds
+        viewModel.onStart()
+        viewModel.finish()
+        val today = log.days.value.single()
+        assertEquals(planned, today.goalSeconds)
+        assertEquals(greetings.newItems.count(catalog::canBeReviewed), today.newItems)
+        assertEquals("nothing was due", 0, today.reviews)
+        assertEquals(viewModel.finished.answered, today.practice)
+        assertEquals(today.practice, today.practiceCorrect)
+        assertTrue(today.listeningCorrect > 0 && today.productionCorrect > 0)
+        assertEquals(setOf(greetings.id), repository.progress.value.completed)
+    }
+
+    @Test
+    fun `answering with I don't know until the end earns nothing but the new material`() = runTest {
+        time.ticks = Duration.ofSeconds(10)
+        val viewModel = viewModel()
+        viewModel.onStart()
+        while (viewModel.uiState.value is LessonUiState.Step) viewModel.doStep(Answer.DontKnow)
+        assertEquals(0, log.xp)
+        assertTrue(log.stored.all { (record, award) -> record.kind.isNew || award.goalSeconds == 0 })
+    }
+
+    @Test
+    fun `a correction counts for the goal and not for points`() = runTest {
+        time.ticks = Duration.ofSeconds(10)
+        val viewModel = viewModel()
+        viewModel.onStart()
+        viewModel.goTo("exercise.name-cloze")
+        viewModel.doStep(Answer.DontKnow)
+        viewModel.finish()
+        val awards = log.stored.filter { (record, _) -> record.contentId == "exercise.name-cloze" }.map { it.second }
+        assertEquals(listOf(0, 25), awards.map { it.goalSeconds })
+        assertEquals(listOf(0, 0), awards.map { it.xp })
+    }
+
+    @Test
+    fun `material learned before the log existed is not new when it is shown again`() = runTest {
+        val withNote = catalog.lessons.first { lesson -> lesson.newItems.any { !catalog.canBeReviewed(it) } }
+        repository.add(completed(withNote))
+        val viewModel = viewModel(withNote.id)
+        viewModel.onMinutesSelected(30)
+        viewModel.onStart()
+        assertEquals(Activity.Kind.INTRODUCE, viewModel.step.activity.kind)
+        viewModel.doStep()
+        assertTrue(log.stored.none { (record, _) -> record.kind == LearningKind.NEW_NOTE })
+    }
+
+    @Test
+    fun `when only the last store fails nothing is awarded twice`() = runTest {
+        time.ticks = Duration.ofSeconds(10)
+        val viewModel = viewModel()
+        viewModel.onStart()
+        viewModel.goTo("exercise.name-cloze")
+        repository.writeError = IOException("No space left on device")
+        viewModel.doStep()
+        assertTrue(viewModel.step.unsaved)
+        val earned = log.xp to log.goalSeconds
+        repository.writeError = null
+        viewModel.saveProgress()
+        assertFalse(viewModel.step.unsaved)
+        assertEquals(earned, log.xp to log.goalSeconds)
+    }
+
+    @Test
+    fun `an award that could not be stored keeps its day and is not lost`() = runTest {
+        val viewModel = viewModel()
+        viewModel.onStart()
+        viewModel.goTo("exercise.name-cloze")
+        val today = time.today()
+        val before = log.xp
+        log.writeError = IOException("No space left on device")
+        viewModel.doStep()
+        assertTrue(viewModel.step.unsaved)
+        time.plusDays(2)
+        log.writeError = null
+        val restored = viewModel()
+        assertFalse(restored.step.unsaved)
+        assertEquals(before + 10, log.xp)
+        assertEquals(listOf(today), log.days.value.map { it.day })
+        assertEquals(Outcome.CORRECT, repository.progress.value.results["exercise.name-cloze"])
     }
 
     @Test

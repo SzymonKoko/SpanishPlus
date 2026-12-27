@@ -5,6 +5,8 @@ import io.github.szymonkoko.spanishplus.domain.lesson.Answer
 import io.github.szymonkoko.spanishplus.domain.lesson.FakeLessonProgressRepository
 import io.github.szymonkoko.spanishplus.domain.lesson.SessionPhase
 import io.github.szymonkoko.spanishplus.domain.lesson.bundledCatalog
+import io.github.szymonkoko.spanishplus.domain.motivation.DaySummary
+import io.github.szymonkoko.spanishplus.domain.motivation.FakeLearningLogRepository
 import io.github.szymonkoko.spanishplus.domain.placement.FakeContentRepository
 import io.github.szymonkoko.spanishplus.domain.review.FakeReviewRepository
 import io.github.szymonkoko.spanishplus.domain.review.FakeTime
@@ -43,6 +45,8 @@ class ReviewSessionViewModelTest {
         *due.mapIndexed { index, id -> introducedItem(id, today - 9 + index) }.toTypedArray(),
     )
 
+    private val log = FakeLearningLogRepository(reviews)
+
     @Before
     fun setUp() = Dispatchers.setMain(UnconfinedTestDispatcher())
 
@@ -52,7 +56,7 @@ class ReviewSessionViewModelTest {
     private fun TestScope.viewModel(minutes: Int? = null, state: SavedStateHandle = savedState): ReviewSessionViewModel {
         val content = FakeContentRepository(bundledCatalog)
         val schedule = ReviewSchedule(content, progress, reviews, time)
-        return ReviewSessionViewModel(minutes, content, progress, schedule, reviews, time, state).also { viewModel ->
+        return ReviewSessionViewModel(minutes, content, progress, schedule, reviews, log, time, state).also { viewModel ->
             backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { viewModel.uiState.collect {} }
         }
     }
@@ -73,6 +77,10 @@ class ReviewSessionViewModelTest {
         assertEquals(ReviewSessionUiState.Finished(correct = 3, answered = 3, leftCount = 0, unsaved = false), viewModel.finished)
         assertTrue(due.map { reviews.item(it)!! }.none { it.isDue(today) })
         assertEquals(due, reviews.recorded.map { it.itemId })
+        assertEquals(
+            DaySummary(today, goalSeconds = 45, xp = 15, reviews = 3, reviewsCorrect = 3),
+            log.days.value.single(),
+        )
         assertTrue(reviews.recorded.all { it.wasDue && it.day == today })
         assertEquals(0, viewModel(state = SavedStateHandle()).finished.answered)
     }
@@ -137,6 +145,7 @@ class ReviewSessionViewModelTest {
         viewModel.saveProgress()
         assertFalse(viewModel.step.unsaved)
         assertEquals(1, reviews.recorded.size)
+        assertEquals(5, log.xp)
         assertEquals(scheduled, reviews.item("word.agua"))
         assertEquals(setOf("word.agua"), progress.progress.value.results.keys)
     }
@@ -163,6 +172,7 @@ class ReviewSessionViewModelTest {
         reviews.writeError = null
         val restored = viewModel()
         assertEquals(listOf("word.agua"), reviews.recorded.map { it.itemId })
+        assertEquals(5, log.xp)
         assertEquals("the rest is planned again", due.drop(1).first(), restored.step.activity.contentId)
     }
 }

@@ -19,6 +19,7 @@ import io.github.szymonkoko.spanishplus.R
 import io.github.szymonkoko.spanishplus.domain.content.ContentRepository
 import io.github.szymonkoko.spanishplus.domain.lesson.DueReviewSource
 import io.github.szymonkoko.spanishplus.domain.lesson.LessonProgressRepository
+import io.github.szymonkoko.spanishplus.domain.motivation.LearningLogRepository
 import io.github.szymonkoko.spanishplus.domain.review.ReviewRepository
 import io.github.szymonkoko.spanishplus.domain.review.TimeSource
 import io.github.szymonkoko.spanishplus.ui.components.Body
@@ -35,12 +36,14 @@ fun ReviewSessionRoute(
     lessonProgressRepository: LessonProgressRepository,
     dueReviews: DueReviewSource,
     reviewRepository: ReviewRepository,
+    learningLogRepository: LearningLogRepository,
     time: TimeSource,
     onClose: () -> Unit,
 ) {
     val viewModel: ReviewSessionViewModel = viewModel(
         factory = ReviewSessionViewModel.factory(
-            minutes, contentRepository, lessonProgressRepository, dueReviews, reviewRepository, time,
+            minutes, contentRepository, lessonProgressRepository, dueReviews, reviewRepository,
+            learningLogRepository, time,
         ),
     )
     val state by viewModel.uiState.collectAsStateWithLifecycle()

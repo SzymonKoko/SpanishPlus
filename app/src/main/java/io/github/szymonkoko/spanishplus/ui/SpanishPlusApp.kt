@@ -33,6 +33,7 @@ import androidx.navigation.toRoute
 import io.github.szymonkoko.spanishplus.domain.audio.SpeechRecognition
 import io.github.szymonkoko.spanishplus.domain.content.ContentRepository
 import io.github.szymonkoko.spanishplus.domain.lesson.LessonProgressRepository
+import io.github.szymonkoko.spanishplus.domain.motivation.LearningLogRepository
 import io.github.szymonkoko.spanishplus.domain.placement.PlacementRepository
 import io.github.szymonkoko.spanishplus.domain.placement.PlacementState
 import io.github.szymonkoko.spanishplus.domain.preferences.UserPreferencesRepository
@@ -40,7 +41,8 @@ import io.github.szymonkoko.spanishplus.domain.review.ReviewRepository
 import io.github.szymonkoko.spanishplus.domain.review.ReviewSchedule
 import io.github.szymonkoko.spanishplus.domain.review.TimeSource
 import io.github.szymonkoko.spanishplus.ui.audio.LocalSpeechPlayer
-import io.github.szymonkoko.spanishplus.ui.home.HomeScreen
+import io.github.szymonkoko.spanishplus.ui.home.HomeActions
+import io.github.szymonkoko.spanishplus.ui.home.HomeRoute
 import io.github.szymonkoko.spanishplus.ui.learn.LearnRoute
 import io.github.szymonkoko.spanishplus.ui.lesson.LessonRoute
 import io.github.szymonkoko.spanishplus.ui.lesson.ReviewSessionRoute
@@ -73,6 +75,7 @@ fun SpanishPlusApp(
     lessonProgressRepository: LessonProgressRepository,
     reviewRepository: ReviewRepository,
     reviewSchedule: ReviewSchedule,
+    learningLogRepository: LearningLogRepository,
     time: TimeSource,
     speechRecognition: SpeechRecognition,
     navController: NavHostController = rememberNavController(),
@@ -108,13 +111,34 @@ fun SpanishPlusApp(
                 .padding(innerPadding)
                 .consumeWindowInsets(innerPadding),
         ) {
-            composable(TopLevelDestination.HOME.route) { HomeScreen() }
+            val openLesson = { id: String -> navController.navigate(LessonDestination(id)) { launchSingleTop = true } }
+            val openReviews = { minutes: Int? ->
+                navController.navigate(ReviewSessionDestination(short = minutes != null)) { launchSingleTop = true }
+            }
+            composable(TopLevelDestination.HOME.route) {
+                HomeRoute(
+                    contentRepository = contentRepository,
+                    placementRepository = placementRepository,
+                    lessonProgressRepository = lessonProgressRepository,
+                    schedule = reviewSchedule,
+                    learningLogRepository = learningLogRepository,
+                    userPreferencesRepository = userPreferencesRepository,
+                    time = time,
+                    actions = HomeActions(
+                        onOpenLesson = openLesson,
+                        onReview = openReviews,
+                        onOpenPath = { navController.navigateToTopLevel(TopLevelDestination.LEARN) },
+                        onOpenProgress = { navController.navigateToTopLevel(TopLevelDestination.PROGRESS) },
+                        onChangeGoal = { navController.navigateToTopLevel(TopLevelDestination.SETTINGS) },
+                    ),
+                )
+            }
             composable(TopLevelDestination.LEARN.route) {
                 LearnRoute(
                     contentRepository = contentRepository,
                     placementRepository = placementRepository,
                     lessonProgressRepository = lessonProgressRepository,
-                    onOpenLesson = { navController.navigate(LessonDestination(it)) { launchSingleTop = true } },
+                    onOpenLesson = openLesson,
                     onTakeTest = { navController.navigate(PLACEMENT_ROUTE) { launchSingleTop = true } },
                 )
             }
@@ -123,15 +147,18 @@ fun SpanishPlusApp(
                     contentRepository = contentRepository,
                     schedule = reviewSchedule,
                     time = time,
-                    onStart = { minutes ->
-                        navController.navigate(ReviewSessionDestination(short = minutes != null)) {
-                            launchSingleTop = true
-                        }
-                    },
+                    onStart = openReviews,
                 )
             }
             composable(TopLevelDestination.PROGRESS.route) {
-                ProgressRoute(contentRepository, placementRepository)
+                ProgressRoute(
+                    contentRepository = contentRepository,
+                    placementRepository = placementRepository,
+                    lessonProgressRepository = lessonProgressRepository,
+                    learningLogRepository = learningLogRepository,
+                    userPreferencesRepository = userPreferencesRepository,
+                    time = time,
+                )
             }
             composable(TopLevelDestination.SETTINGS.route) { SettingsRoute(userPreferencesRepository, contentRepository) }
             composable(PLACEMENT_ROUTE) {
@@ -147,8 +174,9 @@ fun SpanishPlusApp(
                     userPreferencesRepository = userPreferencesRepository,
                     dueReviews = reviewSchedule,
                     reviewRepository = reviewRepository,
+                    learningLogRepository = learningLogRepository,
                     time = time,
-                    // Replaces the finished lesson, so Back leads to the learning path.
+                    // Replaces the finished lesson, so Back leads to the screen it was opened from.
                     onOpenLesson = {
                         navController.navigate(LessonDestination(it)) {
                             popUpTo<LessonDestination> { inclusive = true }
@@ -179,6 +207,7 @@ fun SpanishPlusApp(
                     lessonProgressRepository = lessonProgressRepository,
                     dueReviews = reviewSchedule,
                     reviewRepository = reviewRepository,
+                    learningLogRepository = learningLogRepository,
                     time = time,
                     onClose = { navController.popBackStack<ReviewSessionDestination>(inclusive = true) },
                 )

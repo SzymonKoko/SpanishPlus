@@ -54,6 +54,7 @@ import io.github.szymonkoko.spanishplus.domain.lesson.Outcome
 import io.github.szymonkoko.spanishplus.domain.lesson.SessionPhase
 import io.github.szymonkoko.spanishplus.domain.lesson.Solution
 import io.github.szymonkoko.spanishplus.domain.lesson.esWithArticle
+import io.github.szymonkoko.spanishplus.domain.motivation.LearningLogRepository
 import io.github.szymonkoko.spanishplus.domain.placement.PlacementRepository
 import io.github.szymonkoko.spanishplus.domain.preferences.UserPreferencesRepository
 import io.github.szymonkoko.spanishplus.domain.review.RecallRating
@@ -66,6 +67,7 @@ import io.github.szymonkoko.spanishplus.ui.components.RadioRow
 import io.github.szymonkoko.spanishplus.ui.components.SaveFailure
 import io.github.szymonkoko.spanishplus.ui.components.SaveFailureMessage
 import io.github.szymonkoko.spanishplus.ui.components.ScreenWithActions
+import io.github.szymonkoko.spanishplus.ui.components.SectionTitle
 import io.github.szymonkoko.spanishplus.ui.components.inLanguage
 import io.github.szymonkoko.spanishplus.ui.components.labelRes
 import io.github.szymonkoko.spanishplus.ui.components.spanish
@@ -84,6 +86,7 @@ fun LessonRoute(
     userPreferencesRepository: UserPreferencesRepository,
     dueReviews: DueReviewSource,
     reviewRepository: ReviewRepository,
+    learningLogRepository: LearningLogRepository,
     time: TimeSource,
     onOpenLesson: (String) -> Unit,
     onSpeak: () -> Unit,
@@ -98,6 +101,7 @@ fun LessonRoute(
             userPreferencesRepository,
             dueReviews,
             reviewRepository,
+            learningLogRepository,
             time,
         ),
     )
@@ -189,7 +193,7 @@ private fun LessonStart(
                     ),
                 )
             }
-            TextButton(onClose, Modifier.fillMaxWidth()) { Text(stringResource(R.string.lesson_back_to_path)) }
+            TextButton(onClose, Modifier.fillMaxWidth()) { Text(stringResource(R.string.lesson_close)) }
         },
     ) {
         Heading(state.lesson.titlePl)
@@ -411,7 +415,7 @@ private fun LessonFinished(
                     onClick = { onOpenLesson(next.id) },
                 )
             }
-            TextButton(onClose, Modifier.fillMaxWidth()) { Text(stringResource(R.string.lesson_back_to_path)) }
+            TextButton(onClose, Modifier.fillMaxWidth()) { Text(stringResource(R.string.lesson_close)) }
         },
     ) {
         Heading(stringResource(R.string.finish_title))
@@ -450,13 +454,6 @@ private fun SpeakingOffer(onSpeak: () -> Unit) = Card(Modifier.fillMaxWidth()) {
 @Composable
 private fun PrimaryAction(label: String, onClick: () -> Unit) =
     Button(onClick, Modifier.fillMaxWidth()) { Text(label) }
-
-@Composable
-private fun SectionTitle(@StringRes textRes: Int) = Text(
-    text = stringResource(textRes),
-    style = MaterialTheme.typography.titleMedium,
-    modifier = Modifier.semantics { heading() },
-)
 
 @get:StringRes
 private val SessionPhase.labelRes: Int

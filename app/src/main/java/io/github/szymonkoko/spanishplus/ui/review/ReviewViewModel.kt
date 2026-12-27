@@ -8,7 +8,7 @@ import androidx.lifecycle.viewmodel.viewModelFactory
 import io.github.szymonkoko.spanishplus.domain.content.ContentCatalog
 import io.github.szymonkoko.spanishplus.domain.content.ContentRepository
 import io.github.szymonkoko.spanishplus.domain.content.TextItem
-import io.github.szymonkoko.spanishplus.domain.lesson.RECALL_SECONDS
+import io.github.szymonkoko.spanishplus.domain.lesson.recallMinutes
 import io.github.szymonkoko.spanishplus.domain.review.ReviewItem
 import io.github.szymonkoko.spanishplus.domain.review.ReviewSchedule
 import io.github.szymonkoko.spanishplus.domain.review.TimeSource
@@ -28,7 +28,7 @@ data class ReviewUiState(
     /** Null when nothing is planned after today. */
     val next: NextReview?,
 ) {
-    val minutes: Int get() = (due.size * RECALL_SECONDS + 59) / 60
+    val minutes: Int get() = recallMinutes(due.size)
 
     /** Whether it makes sense to offer a shorter session with only the most urgent items. */
     val takesLong: Boolean get() = minutes > SHORT_REVIEW_MINUTES

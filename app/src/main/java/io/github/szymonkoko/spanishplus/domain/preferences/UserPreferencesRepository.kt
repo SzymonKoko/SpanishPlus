@@ -7,4 +7,6 @@ interface UserPreferencesRepository {
 
     /** @throws IllegalArgumentException if [minutes] is not one of [UserPreferences.DAILY_GOAL_OPTIONS]. */
     suspend fun setDailyGoalMinutes(minutes: Int)
+
+    suspend fun setShowsMotivation(shown: Boolean)
 }
