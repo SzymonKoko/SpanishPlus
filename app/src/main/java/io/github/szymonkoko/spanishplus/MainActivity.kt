@@ -19,7 +19,9 @@ class MainActivity : ComponentActivity() {
                     contentRepository = app.contentRepository,
                     placementRepository = app.placementRepository,
                     lessonProgressRepository = app.lessonProgressRepository,
-                    dueReviews = app.dueReviews,
+                    reviewRepository = app.reviewRepository,
+                    reviewSchedule = app.reviewSchedule,
+                    time = app.time,
                 )
             }
         }

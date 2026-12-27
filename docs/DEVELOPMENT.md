@@ -52,6 +52,18 @@ adb -s emulator-5554 shell cmd connectivity airplane-mode enable
 
 Turn it off again with `disable`.
 
+To see reviews that become due later, finish a part of a lesson and move the emulator's date forward. Only do this on an emulator:
+
+```powershell
+adb -s emulator-5554 shell "settings put global auto_time 0; cmd alarm set-time $([DateTimeOffset]::Now.AddDays(1).ToUnixTimeMilliseconds())"
+```
+
+Afterwards return to the real time:
+
+```powershell
+adb -s emulator-5554 shell "cmd alarm set-time $([DateTimeOffset]::Now.ToUnixTimeMilliseconds()); settings put global auto_time 1"
+```
+
 To see the first launch again, clear the app's data. This deletes all progress on that device:
 
 ```powershell

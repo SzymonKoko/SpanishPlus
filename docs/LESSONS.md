@@ -26,7 +26,7 @@ A lesson from the learning path opens as a session that fits the time the learne
 - A wrong answer brings the exercise back once, at the end of the session.
 - "I don't know" is available for every exercise with an answer to check, so nobody has to guess.
 
-**There is no review step yet.** Issue #5 adds the scheduler. Until then `NoDueReviews` reports nothing as due, the start screen says that nothing is waiting, and the lesson gets the whole time. Issue #5 replaces it with its own `DueReviewSource`, which returns the IDs of due words and phrases, the most urgent first. Unknown IDs and items without a recall card are ignored.
+The due items come from the review scheduler, the most urgent first. When nothing is due, there is no review step and the lesson gets the whole time. [REVIEWS.md](REVIEWS.md) describes the schedule and the review tab, which uses the same steps without a lesson.
 
 ## Time
 
@@ -51,7 +51,7 @@ Every attempt shows the correct answer, and an explanation when the content has 
 
 | Type | Correct when |
 |---|---|
-| Recall card | The learner says that they recalled it |
+| Recall card | The learner rates the recall as hard, good, or easy, not as forgotten |
 | Translation, cloze | The text matches an accepted answer by the rules below |
 | Matching | Every pair is right. The wrong pairs are named |
 | Sentence ordering | The order is the stored one or one of `alternativeOrders` |
@@ -96,7 +96,7 @@ Case, spaces, and punctuation are ignored, and so are missing Polish letters: `s
 - Rotation and Android closing the app in the background also keep the current step, a half-finished answer, and unsaved results.
 - If an app update makes that kept session unreadable, the lesson starts again from the stored progress. Unsaved results are recovered separately when they can still be read.
 
-There are no dates, attempt counts, or review history. Issue #5 decides how to store them.
+There are no dates or attempt counts here. Shown words and phrases and every recall also go to the review database; see [REVIEWS.md](REVIEWS.md).
 
 ## Limitations
 
@@ -108,4 +108,4 @@ There are no dates, attempt counts, or review history. Issue #5 decides how to s
 ## Extending
 
 - **New exercise type:** add the payload as described in [CONTENT_FORMAT.md](CONTENT_FORMAT.md). The compiler then points to the places that need a case: `evaluate`, `phaseOf`, `secondsFor`, and `stepContent` with its layout. Add an `Answer` subclass only if none of the existing ones fits.
-- **More recall ratings (issue #5):** extend `Answer.SelfAssessed`. Keep the serial names of `Outcome`, because they are in stored files.
+- **Stored names:** keep the serial names of `Outcome` and the names of `RecallRating`, because they are in stored data.

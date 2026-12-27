@@ -10,6 +10,7 @@ import io.github.szymonkoko.spanishplus.domain.content.Phrase
 import io.github.szymonkoko.spanishplus.domain.content.Skill
 import io.github.szymonkoko.spanishplus.domain.content.TranslationDirection
 import io.github.szymonkoko.spanishplus.domain.content.VocabularyItem
+import io.github.szymonkoko.spanishplus.domain.review.canBeReviewed
 import kotlinx.serialization.Serializable
 
 /** The steps of a session, in order. */
@@ -69,6 +70,19 @@ fun payloadOf(catalog: ContentCatalog, activity: Activity): ExercisePayload? {
     }
 }
 
+/**
+ * A session of reviews only. With [minutes] it takes the beginning of [dueItemIds] that fits, and offers
+ * the rest when the learner is finished.
+ */
+fun reviewSession(dueItemIds: List<String>, minutes: Int?, seed: Int): Session {
+    val reviews = dueItemIds.distinct().map { Activity(it, SessionPhase.REVIEW, Activity.Kind.PRACTISE) }
+    val count = if (minutes == null) reviews.size else minutes * 60 / RECALL_SECONDS
+    return Session(queue = reviews.take(count), extras = reviews.drop(count), seed = seed)
+}
+
+/** A rough estimate for one recall card. */
+const val RECALL_SECONDS = 15
+
 /** Deterministic: the same input always gives the same plan. The rules are in docs/LESSONS.md. */
 fun assembleSession(
     catalog: ContentCatalog,
@@ -91,7 +105,7 @@ private class SessionAssembler(
     private val repeated = lessonStatus(catalog, lesson, progress) == LessonStatus.COMPLETED
 
     fun assemble(dueItemIds: List<String>): SessionPlan {
-        val due = dueItemIds.distinct().filter(::canBeRecalled).map { practise(it, SessionPhase.REVIEW) }
+        val due = dueItemIds.distinct().filter(catalog::canBeReviewed).map { practise(it, SessionPhase.REVIEW) }
         val review = due.within(if (short) seconds else (seconds * config.reviewShare).toInt())
 
         val left = seconds - secondsOf(review)
@@ -151,7 +165,7 @@ private class SessionAssembler(
         val onRecallCards = exercises.mapNotNull { (it.payload as? ExercisePayload.RecallCard)?.itemId }
         val produced = exercises.filter { phaseOf(it) == SessionPhase.OUTPUT }.flatMap { it.practises }
         return lesson.newItems
-            .filter { canBeRecalled(it) && it in shown }
+            .filter { catalog.canBeReviewed(it) && it in shown }
             .filter { repeated || it !in progress.results }
             .filterNot { id -> id in onRecallCards || except.any { it.contentId == id } }
             .sortedWith(compareBy({ !wentWrong(it) }, { it in produced }))
@@ -181,8 +195,6 @@ private class SessionAssembler(
 
     private fun wentWrong(id: String) = progress.results[id] == Outcome.WRONG
 
-    private fun canBeRecalled(id: String) = catalog.item(id).let { it is VocabularyItem || it is Phrase }
-
     private fun introduce(id: String) = Activity(
         contentId = id,
         phase = if (catalog.item(id) is Dialogue) SessionPhase.INPUT else SessionPhase.NEW_MATERIAL,
@@ -209,7 +221,7 @@ private class SessionAssembler(
             is Dialogue -> 60
             else -> 20
         }
-        is ExercisePayload.RecallCard -> 15
+        is ExercisePayload.RecallCard -> RECALL_SECONDS
         is ExercisePayload.Matching -> 10 * payload.itemIds.size
         is ExercisePayload.Cloze -> 25
         is ExercisePayload.Translation -> 40

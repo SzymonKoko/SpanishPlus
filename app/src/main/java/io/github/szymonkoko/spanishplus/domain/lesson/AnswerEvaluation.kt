@@ -13,6 +13,7 @@ import io.github.szymonkoko.spanishplus.domain.content.Sentence
 import io.github.szymonkoko.spanishplus.domain.content.TextItem
 import io.github.szymonkoko.spanishplus.domain.content.TranslationDirection
 import io.github.szymonkoko.spanishplus.domain.content.VocabularyItem
+import io.github.szymonkoko.spanishplus.domain.review.RecallRating
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
@@ -42,7 +43,7 @@ sealed interface Answer {
     /** For recall cards. Only the learner knows what they recalled. */
     @Serializable
     @SerialName("self-assessed")
-    data class SelfAssessed(val remembered: Boolean) : Answer
+    data class SelfAssessed(val rating: RecallRating) : Answer
 
     /** Shows the solution without guessing. Works for every exercise type. */
     @Serializable
@@ -131,8 +132,9 @@ fun evaluate(catalog: ContentCatalog, payload: ExercisePayload, answer: Answer):
     }
     is RecallCard -> {
         val item = catalog.item(payload.itemId) as TextItem
+        val rating = answer.asKind<Answer.SelfAssessed>()?.rating ?: RecallRating.AGAIN
         Evaluation(
-            outcome = outcome(answer.asKind<Answer.SelfAssessed>()?.remembered == true),
+            outcome = outcome(rating != RecallRating.AGAIN),
             solution = when (payload.direction) {
                 TranslationDirection.POLISH_TO_SPANISH -> Solution.Text(item.esWithArticle, Language.SPANISH)
                 TranslationDirection.SPANISH_TO_POLISH -> Solution.Text(item.pl, Language.POLISH)

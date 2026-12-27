@@ -8,12 +8,15 @@ import io.github.szymonkoko.spanishplus.data.placement.DataStorePlacementReposit
 import io.github.szymonkoko.spanishplus.data.placement.placementDataStore
 import io.github.szymonkoko.spanishplus.data.preferences.DataStoreUserPreferencesRepository
 import io.github.szymonkoko.spanishplus.data.preferences.userPreferencesDataStore
+import io.github.szymonkoko.spanishplus.data.review.RoomReviewRepository
 import io.github.szymonkoko.spanishplus.domain.content.ContentRepository
-import io.github.szymonkoko.spanishplus.domain.lesson.DueReviewSource
 import io.github.szymonkoko.spanishplus.domain.lesson.LessonProgressRepository
-import io.github.szymonkoko.spanishplus.domain.lesson.NoDueReviews
 import io.github.szymonkoko.spanishplus.domain.placement.PlacementRepository
 import io.github.szymonkoko.spanishplus.domain.preferences.UserPreferencesRepository
+import io.github.szymonkoko.spanishplus.domain.review.DeviceTime
+import io.github.szymonkoko.spanishplus.domain.review.ReviewRepository
+import io.github.szymonkoko.spanishplus.domain.review.ReviewSchedule
+import io.github.szymonkoko.spanishplus.domain.review.TimeSource
 
 /** Owns the app-wide dependencies. Plain constructor wiring is enough at this size. */
 class SpanishPlusApplication : Application() {
@@ -29,8 +32,13 @@ class SpanishPlusApplication : Application() {
         DataStoreLessonProgressRepository(lessonProgressDataStore)
     }
 
-    /** Issue #5 replaces it with the review scheduler. */
-    val dueReviews: DueReviewSource = NoDueReviews
-
     val contentRepository: ContentRepository by lazy { AssetContentRepository(assets) }
+
+    val time: TimeSource = DeviceTime
+
+    val reviewRepository: ReviewRepository by lazy { RoomReviewRepository(this) }
+
+    val reviewSchedule: ReviewSchedule by lazy {
+        ReviewSchedule(contentRepository, lessonProgressRepository, reviewRepository, time)
+    }
 }

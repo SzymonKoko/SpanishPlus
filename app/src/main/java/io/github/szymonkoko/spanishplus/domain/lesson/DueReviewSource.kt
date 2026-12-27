@@ -5,6 +5,3 @@ fun interface DueReviewSource {
     /** IDs of due words and phrases, the most urgent first. */
     suspend fun dueItemIds(): List<String>
 }
-
-/** Used until issue #5 adds a scheduler: nothing is ever due, so sessions have no review step. */
-val NoDueReviews = DueReviewSource { emptyList() }

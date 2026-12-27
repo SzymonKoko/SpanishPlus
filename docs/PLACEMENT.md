@@ -73,4 +73,4 @@ Only facts are stored. Results are recalculated from them, and IDs that are not 
 
 - **More questions or A2:** add multiple-choice exercises to lessons and list them in `placement` in path order. Rules need no change. A new CEFR level needs a value in `CefrLevel` and its label in `LearningLabels.kt`.
 - **Listening:** the placement screen has no player. Add one before listing a listening exercise.
-- **Reviews (issue #5):** store them separately from the placement answers, keyed by the same IDs. Lesson results already are; see [LESSONS.md](LESSONS.md).
+- **Reviews:** the test does not change the review schedule. Lesson results and reviews are stored separately, by the same IDs; see [LESSONS.md](LESSONS.md) and [REVIEWS.md](REVIEWS.md).

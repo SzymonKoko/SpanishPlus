@@ -50,6 +50,10 @@ class LessonFlowTest {
     @get:Rule(order = 0)
     val progress = LessonProgressRule()
 
+    /** Due items would add a review step to every lesson. */
+    @get:Rule(order = 0)
+    val reviews = ReviewStateRule()
+
     @get:Rule(order = 1)
     val compose = createAndroidComposeRule<MainActivity>()
 
@@ -110,7 +114,7 @@ class LessonFlowTest {
             null -> Unit
             is ExercisePayload.RecallCard -> {
                 clickButton(R.string.exercise_recall_show)
-                clickButton(R.string.exercise_recall_yes)
+                clickButton(R.string.exercise_recall_good)
                 return
             }
             is ExercisePayload.Translation -> type(payload.acceptedAnswers.first())
