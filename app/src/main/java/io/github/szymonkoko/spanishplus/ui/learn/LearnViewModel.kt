@@ -9,6 +9,8 @@ import io.github.szymonkoko.spanishplus.domain.content.ContentRepository
 import io.github.szymonkoko.spanishplus.domain.placement.LearningPath
 import io.github.szymonkoko.spanishplus.domain.placement.PlacementRepository
 import io.github.szymonkoko.spanishplus.domain.placement.learningPath
+import io.github.szymonkoko.spanishplus.ui.components.LearnerDataSaver
+import io.github.szymonkoko.spanishplus.ui.components.SaveFailure
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
@@ -23,6 +25,9 @@ class LearnViewModel(
     private val placementRepository: PlacementRepository,
 ) : ViewModel() {
 
+    private val saver = LearnerDataSaver()
+    val saveFailure: StateFlow<SaveFailure?> = saver.failure
+
     /** Null until the content and the stored placement are read. */
     val uiState: StateFlow<LearnUiState?> = combine(
         flow { emit(contentRepository.catalog()) },
@@ -32,11 +37,11 @@ class LearnViewModel(
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
     fun onStartFrom(lessonId: String) {
-        viewModelScope.launch { placementRepository.startFrom(lessonId) }
+        viewModelScope.launch { saver.save { placementRepository.startFrom(lessonId) } }
     }
 
     fun onLessonSkippedChange(lessonId: String, skipped: Boolean) {
-        viewModelScope.launch { placementRepository.setLessonSkipped(lessonId, skipped) }
+        viewModelScope.launch { saver.save { placementRepository.setLessonSkipped(lessonId, skipped) } }
     }
 
     companion object {

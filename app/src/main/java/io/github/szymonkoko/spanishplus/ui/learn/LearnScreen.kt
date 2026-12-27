@@ -29,6 +29,7 @@ import io.github.szymonkoko.spanishplus.domain.placement.PathStatus
 import io.github.szymonkoko.spanishplus.domain.placement.PathStep
 import io.github.szymonkoko.spanishplus.domain.placement.PlacementRepository
 import io.github.szymonkoko.spanishplus.ui.components.LoadingText
+import io.github.szymonkoko.spanishplus.ui.components.SaveFailure
 import io.github.szymonkoko.spanishplus.ui.components.ScreenScaffold
 import io.github.szymonkoko.spanishplus.ui.components.labelRes
 
@@ -41,8 +42,10 @@ fun LearnRoute(
     val viewModel: LearnViewModel =
         viewModel(factory = LearnViewModel.factory(contentRepository, placementRepository))
     val state by viewModel.uiState.collectAsStateWithLifecycle()
+    val saveFailure by viewModel.saveFailure.collectAsStateWithLifecycle()
     LearnScreen(
         state = state,
+        saveFailure = saveFailure,
         onStartFrom = viewModel::onStartFrom,
         onLessonSkippedChange = viewModel::onLessonSkippedChange,
         onTakeTest = onTakeTest,
@@ -52,11 +55,12 @@ fun LearnRoute(
 @Composable
 fun LearnScreen(
     state: LearnUiState?,
+    saveFailure: SaveFailure?,
     onStartFrom: (String) -> Unit,
     onLessonSkippedChange: (String, Boolean) -> Unit,
     onTakeTest: () -> Unit,
 ) {
-    ScreenScaffold(titleRes = R.string.learn_title) {
+    ScreenScaffold(titleRes = R.string.learn_title, saveFailure = saveFailure) {
         if (state == null) {
             LoadingText()
             return@ScreenScaffold

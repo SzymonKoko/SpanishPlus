@@ -22,14 +22,17 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import io.github.szymonkoko.spanishplus.R
 import io.github.szymonkoko.spanishplus.domain.preferences.UserPreferences
 import io.github.szymonkoko.spanishplus.domain.preferences.UserPreferencesRepository
+import io.github.szymonkoko.spanishplus.ui.components.SaveFailure
 import io.github.szymonkoko.spanishplus.ui.components.ScreenScaffold
 
 @Composable
 fun SettingsRoute(repository: UserPreferencesRepository) {
     val viewModel: SettingsViewModel = viewModel(factory = SettingsViewModel.factory(repository))
     val preferences by viewModel.preferences.collectAsStateWithLifecycle()
+    val saveFailure by viewModel.saveFailure.collectAsStateWithLifecycle()
     SettingsScreen(
         selectedDailyGoalMinutes = preferences?.dailyGoalMinutes,
+        saveFailure = saveFailure,
         onDailyGoalSelected = viewModel::onDailyGoalSelected,
     )
 }
@@ -37,9 +40,10 @@ fun SettingsRoute(repository: UserPreferencesRepository) {
 @Composable
 fun SettingsScreen(
     selectedDailyGoalMinutes: Int?,
+    saveFailure: SaveFailure?,
     onDailyGoalSelected: (Int) -> Unit,
 ) {
-    ScreenScaffold(titleRes = R.string.settings_title) {
+    ScreenScaffold(titleRes = R.string.settings_title, saveFailure = saveFailure) {
         Text(stringResource(R.string.settings_daily_goal), style = MaterialTheme.typography.titleMedium)
         Column(Modifier.selectableGroup()) {
             UserPreferences.DAILY_GOAL_OPTIONS.forEach { minutes ->

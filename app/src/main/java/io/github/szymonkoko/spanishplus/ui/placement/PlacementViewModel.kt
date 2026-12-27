@@ -17,6 +17,8 @@ import io.github.szymonkoko.spanishplus.domain.placement.PlacementRepository
 import io.github.szymonkoko.spanishplus.domain.placement.PlacementResult
 import io.github.szymonkoko.spanishplus.domain.placement.PlacementState
 import io.github.szymonkoko.spanishplus.domain.placement.evaluatePlacement
+import io.github.szymonkoko.spanishplus.ui.components.LearnerDataSaver
+import io.github.szymonkoko.spanishplus.ui.components.SaveFailure
 import java.io.Serializable
 import kotlin.random.Random
 import kotlinx.coroutines.Job
@@ -80,6 +82,10 @@ class PlacementViewModel(
     private val attempt: StateFlow<Attempt?> = savedState.getStateFlow(ATTEMPT, null)
 
     private var saving: Job? = null
+    private val isSaving get() = saving?.isActive == true
+
+    private val saver = LearnerDataSaver()
+    val saveFailure: StateFlow<SaveFailure?> = saver.failure
 
     val uiState: StateFlow<PlacementUiState> = combine(
         catalog,
@@ -125,13 +131,18 @@ class PlacementViewModel(
         }
     }
 
-    fun onStartSelected(lessonId: String) = update { it.copy(selectedStartId = lessonId) }
+    fun onStartSelected(lessonId: String) {
+        // The flow ends when the confirmed start is saved, so a change made meanwhile would be lost.
+        if (isSaving) return
+        update { it.copy(selectedStartId = lessonId) }
+    }
 
     fun onConfirmStart() {
         val state = uiState.value as? PlacementUiState.Suggestion ?: return
-        viewModelScope.launch {
-            placementRepository.startFrom(state.selectedStart.id)
-            update { it.copy(step = Step.FINISHED) }
+        if (isSaving) return
+        saving = viewModelScope.launch {
+            val saved = saver.save { placementRepository.startFrom(state.selectedStart.id) }
+            if (saved) update { it.copy(step = Step.FINISHED) }
         }
     }
 
@@ -139,17 +150,18 @@ class PlacementViewModel(
         // The UI state can lag behind: a second tap must not save the answers of the reset attempt.
         val selections = attempt.value?.takeIf { it.step == Step.QUESTIONS }?.selections ?: return
         // A second save would also reset a start picked right after the first one.
-        if (saving?.isActive == true) return
+        if (isSaving) return
         saving = viewModelScope.launch {
             val questions = catalog.first().placementExercises
-            placementRepository.saveAnswers(
-                questions.associate { it.id to (selections[it.id] == it.question.correctIndex) },
-            )
-            update { Attempt(Step.SUGGESTION) }
+            val answers = questions.associate { it.id to (selections[it.id] == it.question.correctIndex) }
+            val saved = saver.save { placementRepository.saveAnswers(answers) }
+            if (saved) update { Attempt(Step.SUGGESTION) }
         }
     }
 
     private fun update(change: (Attempt) -> Attempt) {
+        // The learner moved on, so the message would no longer describe the last action.
+        saver.clearFailure()
         attempt.value?.let { savedState[ATTEMPT] = change(it) }
     }
 
