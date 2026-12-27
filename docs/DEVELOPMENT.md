@@ -20,6 +20,8 @@ The commands below are for PowerShell. On macOS or Linux use `./gradlew`.
 .\gradlew.bat :app:testDebugUnitTest :app:lintDebug
 ```
 
+The unit tests also validate the bundled learning content; [CONTENT_FORMAT.md](CONTENT_FORMAT.md) explains the reported problems.
+
 The APK is written to `app/build/outputs/apk/debug/`. Reports are in `app/build/reports/`.
 
 ## Install and test on an emulator

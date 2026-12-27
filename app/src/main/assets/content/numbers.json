@@ -1,0 +1,790 @@
+{
+  "schemaVersion": 1,
+  "lessons": [
+    {
+      "id": "lesson.numbers-0-10",
+      "titlePl": "Liczby od 0 do 10",
+      "cefr": "pre-A1",
+      "topics": ["numbers"],
+      "newItems": [
+        "word.cero",
+        "word.uno",
+        "word.dos",
+        "word.tres",
+        "word.cuatro",
+        "word.cinco",
+        "word.seis",
+        "word.siete",
+        "word.ocho",
+        "word.nueve",
+        "word.diez",
+        "word.numero",
+        "word.euro"
+      ],
+      "exercises": [
+        "exercise.numbers-0-10-match",
+        "exercise.numbers-more-match",
+        "exercise.seven-translate",
+        "exercise.sum-choice",
+        "exercise.un-before-noun-cloze",
+        "exercise.euros-plural-cloze",
+        "exercise.book-price-order",
+        "exercise.nine-recall"
+      ]
+    },
+    {
+      "id": "lesson.numbers-11-20",
+      "titlePl": "Liczby od 11 do 20, wiek i godzina",
+      "cefr": "pre-A1",
+      "topics": ["numbers"],
+      "newItems": [
+        "word.once",
+        "word.doce",
+        "word.trece",
+        "word.catorce",
+        "word.quince",
+        "word.dieciseis",
+        "word.diecisiete",
+        "word.dieciocho",
+        "word.diecinueve",
+        "word.veinte",
+        "word.ano",
+        "phrase.cuantos-anos-tienes",
+        "phrase.tengo-anos",
+        "phrase.que-hora-es",
+        "grammar.age-with-tener",
+        "grammar.telling-time"
+      ],
+      "exercises": [
+        "exercise.numbers-11-20-match",
+        "exercise.teens-match",
+        "exercise.sixteen-translate",
+        "exercise.age-cloze",
+        "exercise.age-translate",
+        "exercise.age-question-translate",
+        "exercise.time-cloze",
+        "exercise.one-oclock-choice",
+        "exercise.brother-age-order"
+      ]
+    }
+  ],
+  "vocabulary": [
+    {
+      "id": "word.cero",
+      "es": "cero",
+      "pl": "zero",
+      "partOfSpeech": "numeral",
+      "cefr": "pre-A1",
+      "topics": ["numbers"],
+      "examples": ["sentence.el-codigo-es"],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "word.uno",
+      "es": "uno",
+      "pl": "jeden",
+      "partOfSpeech": "numeral",
+      "feminineEs": "una",
+      "cefr": "pre-A1",
+      "topics": ["numbers"],
+      "examples": ["sentence.el-codigo-es", "sentence.quiero-un-cafe"],
+      "notePl": "Przed rzeczownikiem męskim skraca się do „un”, a przed żeńskim ma formę „una”: „un café”, „una mesa”.",
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "word.dos",
+      "es": "dos",
+      "pl": "dwa",
+      "partOfSpeech": "numeral",
+      "cefr": "pre-A1",
+      "topics": ["numbers"],
+      "examples": ["sentence.el-codigo-es", "sentence.tengo-dos-hermanos"],
+      "notePl": "Nie odmienia się przez rodzaje: „dos libros”, „dos mesas”.",
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "word.tres",
+      "es": "tres",
+      "pl": "trzy",
+      "partOfSpeech": "numeral",
+      "cefr": "pre-A1",
+      "topics": ["numbers"],
+      "examples": ["sentence.el-codigo-es"],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "word.cuatro",
+      "es": "cuatro",
+      "pl": "cztery",
+      "partOfSpeech": "numeral",
+      "cefr": "pre-A1",
+      "topics": ["numbers"],
+      "examples": ["sentence.somos-cuatro"],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "word.cinco",
+      "es": "cinco",
+      "pl": "pięć",
+      "partOfSpeech": "numeral",
+      "cefr": "pre-A1",
+      "topics": ["numbers"],
+      "examples": ["sentence.cinco-euros"],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "word.seis",
+      "es": "seis",
+      "pl": "sześć",
+      "partOfSpeech": "numeral",
+      "cefr": "pre-A1",
+      "topics": ["numbers"],
+      "examples": ["sentence.tengo-seis-libros"],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "word.siete",
+      "es": "siete",
+      "pl": "siedem",
+      "partOfSpeech": "numeral",
+      "cefr": "pre-A1",
+      "topics": ["numbers"],
+      "examples": ["sentence.son-las-siete"],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "word.ocho",
+      "es": "ocho",
+      "pl": "osiem",
+      "partOfSpeech": "numeral",
+      "cefr": "pre-A1",
+      "topics": ["numbers"],
+      "examples": ["sentence.trabajo-ocho-horas"],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "word.nueve",
+      "es": "nueve",
+      "pl": "dziewięć",
+      "partOfSpeech": "numeral",
+      "cefr": "pre-A1",
+      "topics": ["numbers"],
+      "examples": ["sentence.la-clase-es-a-las-nueve"],
+      "notePl": "Łatwo pomylić z „nuevo” – nowy.",
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "word.diez",
+      "es": "diez",
+      "pl": "dziesięć",
+      "partOfSpeech": "numeral",
+      "cefr": "pre-A1",
+      "topics": ["numbers"],
+      "examples": ["sentence.el-libro-cuesta-diez-euros"],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "word.once",
+      "es": "once",
+      "pl": "jedenaście",
+      "partOfSpeech": "numeral",
+      "cefr": "pre-A1",
+      "topics": ["numbers"],
+      "examples": ["sentence.somos-once"],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "word.doce",
+      "es": "doce",
+      "pl": "dwanaście",
+      "partOfSpeech": "numeral",
+      "cefr": "pre-A1",
+      "topics": ["numbers"],
+      "examples": ["sentence.son-las-doce"],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "word.trece",
+      "es": "trece",
+      "pl": "trzynaście",
+      "partOfSpeech": "numeral",
+      "cefr": "pre-A1",
+      "topics": ["numbers"],
+      "examples": ["sentence.el-autobus-trece"],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "word.catorce",
+      "es": "catorce",
+      "pl": "czternaście",
+      "partOfSpeech": "numeral",
+      "cefr": "pre-A1",
+      "topics": ["numbers"],
+      "examples": ["sentence.mi-hija-tiene-catorce"],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "word.quince",
+      "es": "quince",
+      "pl": "piętnaście",
+      "partOfSpeech": "numeral",
+      "cefr": "pre-A1",
+      "topics": ["numbers"],
+      "examples": ["sentence.el-tren-sale"],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "word.dieciseis",
+      "es": "dieciséis",
+      "pl": "szesnaście",
+      "partOfSpeech": "numeral",
+      "cefr": "pre-A1",
+      "topics": ["numbers"],
+      "examples": ["sentence.mi-hermano-tiene-dieciseis"],
+      "notePl": "Powstało z „diez y seis”, tak jak liczby 17–19. W tej grupie tylko „dieciséis” ma akcent graficzny.",
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "word.diecisiete",
+      "es": "diecisiete",
+      "pl": "siedemnaście",
+      "partOfSpeech": "numeral",
+      "cefr": "pre-A1",
+      "topics": ["numbers"],
+      "examples": ["sentence.vivo-en-el-diecisiete"],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "word.dieciocho",
+      "es": "dieciocho",
+      "pl": "osiemnaście",
+      "partOfSpeech": "numeral",
+      "cefr": "pre-A1",
+      "topics": ["numbers"],
+      "examples": ["sentence.la-entrada-cuesta"],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "word.diecinueve",
+      "es": "diecinueve",
+      "pl": "dziewiętnaście",
+      "partOfSpeech": "numeral",
+      "cefr": "pre-A1",
+      "topics": ["numbers"],
+      "examples": ["sentence.tengo-diecinueve-anos"],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "word.veinte",
+      "es": "veinte",
+      "pl": "dwadzieścia",
+      "partOfSpeech": "numeral",
+      "cefr": "pre-A1",
+      "topics": ["numbers"],
+      "examples": ["sentence.tengo-veinte-euros"],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "word.numero",
+      "es": "número",
+      "pl": "numer",
+      "partOfSpeech": "noun",
+      "gender": "masculine",
+      "article": "el",
+      "cefr": "pre-A1",
+      "topics": ["numbers"],
+      "examples": ["sentence.el-autobus-trece", "sentence.vivo-en-el-diecisiete"],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "word.euro",
+      "es": "euro",
+      "pl": "euro",
+      "partOfSpeech": "noun",
+      "gender": "masculine",
+      "article": "el",
+      "cefr": "pre-A1",
+      "topics": ["numbers"],
+      "examples": ["sentence.cinco-euros", "sentence.tengo-veinte-euros"],
+      "notePl": "Po hiszpańsku ma liczbę mnogą: „un euro”, „dos euros”.",
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "word.ano",
+      "es": "año",
+      "pl": "rok",
+      "partOfSpeech": "noun",
+      "gender": "masculine",
+      "article": "el",
+      "cefr": "pre-A1",
+      "topics": ["numbers"],
+      "examples": ["sentence.tengo-diecinueve-anos", "sentence.mi-hija-tiene-catorce"],
+      "notePl": "Litera „ñ” jest ważna: „ano” bez tyldy to zupełnie inne słowo (odbyt).",
+      "audio": { "type": "unavailable" }
+    }
+  ],
+  "phrases": [
+    {
+      "id": "phrase.cuantos-anos-tienes",
+      "es": "¿Cuántos años tienes?",
+      "pl": "Ile masz lat?",
+      "register": "informal",
+      "cefr": "pre-A1",
+      "topics": ["numbers"],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "phrase.tengo-anos",
+      "es": "Tengo … años",
+      "pl": "Mam … lat",
+      "cefr": "pre-A1",
+      "topics": ["numbers"],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "phrase.que-hora-es",
+      "es": "¿Qué hora es?",
+      "pl": "Która godzina?",
+      "cefr": "pre-A1",
+      "topics": ["numbers"],
+      "regionalVariants": [
+        {
+          "es": "¿Qué horas son?",
+          "region": "latin-america",
+          "notePl": "W mowie potocznej w części krajów. Wszędzie poprawne jest „¿Qué hora es?”."
+        }
+      ],
+      "audio": { "type": "unavailable" }
+    }
+  ],
+  "sentences": [
+    {
+      "id": "sentence.el-codigo-es",
+      "es": "El código es cero, uno, dos, tres.",
+      "pl": "Kod to zero, jeden, dwa, trzy.",
+      "cefr": "pre-A1",
+      "topics": ["numbers"],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "sentence.somos-cuatro",
+      "es": "Somos cuatro.",
+      "pl": "Jest nas czworo.",
+      "cefr": "pre-A1",
+      "topics": ["numbers"],
+      "notePl": "Przyda się w restauracji. Czasownik jest w formie „my”.",
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "sentence.cinco-euros",
+      "es": "Cinco euros, por favor.",
+      "pl": "Pięć euro, proszę.",
+      "cefr": "pre-A1",
+      "topics": ["numbers"],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "sentence.tengo-seis-libros",
+      "es": "Tengo seis libros.",
+      "pl": "Mam sześć książek.",
+      "cefr": "pre-A1",
+      "topics": ["numbers"],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "sentence.son-las-siete",
+      "es": "Son las siete.",
+      "pl": "Jest siódma.",
+      "cefr": "pre-A1",
+      "topics": ["numbers"],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "sentence.trabajo-ocho-horas",
+      "es": "Trabajo ocho horas al día.",
+      "pl": "Pracuję osiem godzin dziennie.",
+      "cefr": "pre-A1",
+      "topics": ["numbers"],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "sentence.la-clase-es-a-las-nueve",
+      "es": "La clase es a las nueve.",
+      "pl": "Zajęcia są o dziewiątej.",
+      "cefr": "pre-A1",
+      "topics": ["numbers"],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "sentence.el-libro-cuesta-diez-euros",
+      "es": "El libro cuesta diez euros.",
+      "pl": "Książka kosztuje dziesięć euro.",
+      "cefr": "pre-A1",
+      "topics": ["numbers"],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "sentence.somos-once",
+      "es": "Somos once en clase.",
+      "pl": "W grupie na zajęciach jest nas jedenaścioro.",
+      "cefr": "pre-A1",
+      "topics": ["numbers"],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "sentence.son-las-doce",
+      "es": "Son las doce.",
+      "pl": "Jest dwunasta.",
+      "cefr": "pre-A1",
+      "topics": ["numbers"],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "sentence.es-la-una",
+      "es": "Es la una.",
+      "pl": "Jest pierwsza.",
+      "cefr": "pre-A1",
+      "topics": ["numbers"],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "sentence.el-autobus-trece",
+      "es": "El autobús número trece va al centro.",
+      "pl": "Autobus numer trzynaście jedzie do centrum.",
+      "cefr": "A1",
+      "topics": ["numbers"],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "sentence.mi-hija-tiene-catorce",
+      "es": "Mi hija tiene catorce años.",
+      "pl": "Moja córka ma czternaście lat.",
+      "cefr": "pre-A1",
+      "topics": ["numbers"],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "sentence.el-tren-sale",
+      "es": "El tren sale dentro de quince minutos.",
+      "pl": "Pociąg odjeżdża za piętnaście minut.",
+      "cefr": "A1",
+      "topics": ["numbers"],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "sentence.mi-hermano-tiene-dieciseis",
+      "es": "Mi hermano tiene dieciséis años.",
+      "pl": "Mój brat ma szesnaście lat.",
+      "cefr": "pre-A1",
+      "topics": ["numbers"],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "sentence.vivo-en-el-diecisiete",
+      "es": "Vivo en el número diecisiete.",
+      "pl": "Mieszkam pod numerem siedemnastym.",
+      "cefr": "pre-A1",
+      "topics": ["numbers"],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "sentence.la-entrada-cuesta",
+      "es": "La entrada cuesta dieciocho euros.",
+      "pl": "Bilet wstępu kosztuje osiemnaście euro.",
+      "cefr": "pre-A1",
+      "topics": ["numbers"],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "sentence.tengo-diecinueve-anos",
+      "es": "Tengo diecinueve años.",
+      "pl": "Mam dziewiętnaście lat.",
+      "cefr": "pre-A1",
+      "topics": ["numbers"],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "sentence.tengo-veinte-euros",
+      "es": "Tengo veinte euros.",
+      "pl": "Mam dwadzieścia euro.",
+      "cefr": "pre-A1",
+      "topics": ["numbers"],
+      "audio": { "type": "unavailable" }
+    }
+  ],
+  "grammarNotes": [
+    {
+      "id": "grammar.age-with-tener",
+      "titlePl": "Wiek z czasownikiem „tener”",
+      "bodyPl": "Wiek po hiszpańsku się „ma”, tak samo jak po polsku: „Tengo veinte años” to „Mam dwadzieścia lat”. Nie używaj tu czasownika „ser”. Słowa „años” zwykle się nie pomija, chyba że odpowiadasz na pytanie o wiek: „Veinte”.",
+      "cefr": "pre-A1",
+      "topics": ["numbers"],
+      "examples": ["sentence.tengo-diecinueve-anos", "sentence.mi-hermano-tiene-dieciseis"]
+    },
+    {
+      "id": "grammar.telling-time",
+      "titlePl": "Która godzina i o której",
+      "bodyPl": "Godzinę podaje się czasownikiem „ser” i rodzajnikiem żeńskim. O pierwszej mówi się w liczbie pojedynczej: „es la una”, a od drugiej w mnogiej: „son las dos”, „son las tres”. „O której” wyraża się przyimkiem „a”: „a la una” to „o pierwszej”, a „a las nueve” to „o dziewiątej”.",
+      "cefr": "pre-A1",
+      "topics": ["numbers"],
+      "examples": [
+        "sentence.es-la-una",
+        "sentence.son-las-siete",
+        "sentence.la-clase-es-a-las-nueve"
+      ]
+    }
+  ],
+  "dialogues": [],
+  "exercises": [
+    {
+      "id": "exercise.numbers-0-10-match",
+      "cefr": "pre-A1",
+      "topics": ["numbers"],
+      "skill": "vocabulary",
+      "practises": ["word.cero", "word.cuatro", "word.cinco", "word.siete", "word.nueve"],
+      "payload": {
+        "type": "matching",
+        "itemIds": ["word.cero", "word.cuatro", "word.cinco", "word.siete", "word.nueve"]
+      }
+    },
+    {
+      "id": "exercise.numbers-more-match",
+      "cefr": "pre-A1",
+      "topics": ["numbers"],
+      "skill": "vocabulary",
+      "practises": ["word.dos", "word.seis", "word.ocho", "word.diez", "word.numero"],
+      "payload": {
+        "type": "matching",
+        "itemIds": ["word.dos", "word.seis", "word.ocho", "word.diez", "word.numero"]
+      }
+    },
+    {
+      "id": "exercise.seven-translate",
+      "cefr": "pre-A1",
+      "topics": ["numbers"],
+      "skill": "vocabulary",
+      "practises": ["word.siete"],
+      "explanationPl": "„Seis” to sześć, a „siete” – siedem.",
+      "payload": {
+        "type": "translation",
+        "direction": "pl-to-es",
+        "prompt": "siedem",
+        "acceptedAnswers": ["siete"]
+      }
+    },
+    {
+      "id": "exercise.sum-choice",
+      "cefr": "pre-A1",
+      "topics": ["numbers"],
+      "skill": "vocabulary",
+      "practises": ["word.dos", "word.tres", "word.cinco"],
+      "explanationPl": "Dwa dodać trzy to pięć: „dos más tres son cinco”.",
+      "payload": {
+        "type": "multiple-choice",
+        "promptPl": "Ile to jest?",
+        "promptEs": "dos + tres",
+        "choicesLanguage": "es",
+        "choices": ["cuatro", "cinco", "seis"],
+        "correctIndex": 1
+      }
+    },
+    {
+      "id": "exercise.un-before-noun-cloze",
+      "cefr": "A1",
+      "topics": ["numbers"],
+      "skill": "grammar",
+      "practises": ["word.uno"],
+      "explanationPl": "Przed rzeczownikiem rodzaju męskiego „uno” skraca się do „un”.",
+      "payload": {
+        "type": "cloze",
+        "textEs": "Tengo ___ libro.",
+        "pl": "Mam jedną książkę.",
+        "acceptedAnswers": ["un"],
+        "baseFormEs": "uno"
+      }
+    },
+    {
+      "id": "exercise.euros-plural-cloze",
+      "cefr": "A1",
+      "topics": ["numbers"],
+      "skill": "grammar",
+      "practises": ["word.euro", "word.cinco"],
+      "explanationPl": "Po liczbie większej niż jeden rzeczownik stoi w liczbie mnogiej, a „euro” się odmienia.",
+      "payload": {
+        "type": "cloze",
+        "textEs": "Cinco ___, por favor.",
+        "pl": "Pięć euro, proszę.",
+        "acceptedAnswers": ["euros"],
+        "baseFormEs": "euro"
+      }
+    },
+    {
+      "id": "exercise.book-price-order",
+      "cefr": "pre-A1",
+      "topics": ["numbers"],
+      "skill": "grammar",
+      "practises": ["word.diez", "word.euro"],
+      "payload": {
+        "type": "sentence-ordering",
+        "sentenceId": "sentence.el-libro-cuesta-diez-euros",
+        "tokens": ["el", "libro", "cuesta", "diez", "euros"]
+      }
+    },
+    {
+      "id": "exercise.nine-recall",
+      "cefr": "pre-A1",
+      "topics": ["numbers"],
+      "skill": "vocabulary",
+      "practises": ["word.nueve"],
+      "payload": { "type": "recall-card", "itemId": "word.nueve", "direction": "pl-to-es" }
+    },
+    {
+      "id": "exercise.numbers-11-20-match",
+      "cefr": "pre-A1",
+      "topics": ["numbers"],
+      "skill": "vocabulary",
+      "practises": [
+        "word.once",
+        "word.doce",
+        "word.catorce",
+        "word.quince",
+        "word.dieciocho",
+        "word.veinte"
+      ],
+      "payload": {
+        "type": "matching",
+        "itemIds": [
+          "word.once",
+          "word.doce",
+          "word.catorce",
+          "word.quince",
+          "word.dieciocho",
+          "word.veinte"
+        ]
+      }
+    },
+    {
+      "id": "exercise.teens-match",
+      "cefr": "pre-A1",
+      "topics": ["numbers"],
+      "skill": "vocabulary",
+      "practises": [
+        "word.trece",
+        "word.dieciseis",
+        "word.diecisiete",
+        "word.diecinueve",
+        "word.ano"
+      ],
+      "payload": {
+        "type": "matching",
+        "itemIds": [
+          "word.trece",
+          "word.dieciseis",
+          "word.diecisiete",
+          "word.diecinueve",
+          "word.ano"
+        ]
+      }
+    },
+    {
+      "id": "exercise.sixteen-translate",
+      "cefr": "pre-A1",
+      "topics": ["numbers"],
+      "skill": "vocabulary",
+      "practises": ["word.dieciseis"],
+      "explanationPl": "Pisze się łącznie i z akcentem: „dieciséis”.",
+      "payload": {
+        "type": "translation",
+        "direction": "pl-to-es",
+        "prompt": "szesnaście",
+        "acceptedAnswers": ["dieciséis"]
+      }
+    },
+    {
+      "id": "exercise.age-cloze",
+      "cefr": "A1",
+      "topics": ["numbers"],
+      "skill": "grammar",
+      "practises": ["phrase.tengo-anos", "grammar.age-with-tener"],
+      "explanationPl": "Wiek podaje się czasownikiem „tener”, nie „ser”.",
+      "payload": {
+        "type": "cloze",
+        "textEs": "___ veinte años.",
+        "pl": "Mam dwadzieścia lat.",
+        "acceptedAnswers": ["Tengo"],
+        "baseFormEs": "tener"
+      }
+    },
+    {
+      "id": "exercise.age-translate",
+      "cefr": "pre-A1",
+      "topics": ["numbers"],
+      "skill": "vocabulary",
+      "practises": ["word.diecinueve", "phrase.tengo-anos"],
+      "explanationPl": "Wiek podaje się czasownikiem „tener”, a „años” pisze się przez „ñ”.",
+      "payload": {
+        "type": "translation",
+        "direction": "pl-to-es",
+        "prompt": "Mam dziewiętnaście lat.",
+        "acceptedAnswers": ["Tengo diecinueve años.", "Yo tengo diecinueve años."]
+      }
+    },
+    {
+      "id": "exercise.age-question-translate",
+      "cefr": "pre-A1",
+      "topics": ["numbers"],
+      "skill": "vocabulary",
+      "practises": ["phrase.cuantos-anos-tienes", "word.ano"],
+      "explanationPl": "Dosłownie też „ile lat masz”: „cuántos años” i forma „tienes” od „tener”.",
+      "payload": {
+        "type": "translation",
+        "direction": "pl-to-es",
+        "prompt": "Ile masz lat?",
+        "acceptedAnswers": ["¿Cuántos años tienes?", "¿Qué edad tienes?"]
+      }
+    },
+    {
+      "id": "exercise.time-cloze",
+      "cefr": "A1",
+      "topics": ["numbers"],
+      "skill": "grammar",
+      "practises": ["grammar.telling-time", "word.doce"],
+      "explanationPl": "Od drugiej do dwunastej używa się liczby mnogiej „son las”. Tylko o pierwszej mówi się „es la una”.",
+      "payload": {
+        "type": "cloze",
+        "textEs": "___ las doce.",
+        "pl": "Jest dwunasta.",
+        "acceptedAnswers": ["Son"],
+        "baseFormEs": "ser"
+      }
+    },
+    {
+      "id": "exercise.one-oclock-choice",
+      "cefr": "pre-A1",
+      "topics": ["numbers"],
+      "skill": "reading",
+      "practises": ["grammar.telling-time", "phrase.que-hora-es"],
+      "explanationPl": "„Es la una” to „jest pierwsza”. Jedenasta to „son las once”.",
+      "payload": {
+        "type": "multiple-choice",
+        "promptPl": "Pytasz: „¿Qué hora es?”. Co znaczy ta odpowiedź?",
+        "promptEs": "Es la una.",
+        "choicesLanguage": "pl",
+        "choices": ["Jest pierwsza.", "Jest dwunasta.", "Jest jedenasta."],
+        "correctIndex": 0
+      }
+    },
+    {
+      "id": "exercise.brother-age-order",
+      "cefr": "pre-A1",
+      "topics": ["numbers"],
+      "skill": "grammar",
+      "practises": ["word.dieciseis", "grammar.age-with-tener"],
+      "payload": {
+        "type": "sentence-ordering",
+        "sentenceId": "sentence.mi-hermano-tiene-dieciseis",
+        "tokens": ["mi", "hermano", "tiene", "dieciséis", "años"]
+      }
+    }
+  ]
+}

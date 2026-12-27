@@ -1,0 +1,807 @@
+{
+  "schemaVersion": 1,
+  "lessons": [
+    {
+      "id": "lesson.food-cafe",
+      "titlePl": "W kawiarni",
+      "cefr": "A1",
+      "topics": ["food"],
+      "newItems": [
+        "word.agua",
+        "word.cafe",
+        "word.te",
+        "word.leche",
+        "word.zumo",
+        "word.queso",
+        "word.bocadillo",
+        "phrase.para-mi",
+        "phrase.la-cuenta",
+        "phrase.cuanto-es",
+        "grammar.articles",
+        "dialogue.at-the-cafe"
+      ],
+      "exercises": [
+        "exercise.cafe-match",
+        "exercise.coffee-with-milk-translate",
+        "exercise.water-article-cloze",
+        "exercise.juice-order",
+        "exercise.pay-choice",
+        "exercise.cafe-order-choice",
+        "exercise.bill-recall"
+      ]
+    },
+    {
+      "id": "lesson.food-meals",
+      "titlePl": "Jedzenie na co dzień",
+      "cefr": "A1",
+      "topics": ["food"],
+      "newItems": [
+        "word.pan",
+        "word.huevo",
+        "word.carne",
+        "word.pescado",
+        "word.arroz",
+        "word.pollo",
+        "word.patata",
+        "word.manzana",
+        "word.fruta",
+        "phrase.me-gusta",
+        "phrase.tengo-hambre",
+        "phrase.tengo-sed",
+        "phrase.que-aproveche",
+        "grammar.gustar"
+      ],
+      "exercises": [
+        "exercise.meals-match",
+        "exercise.table-match",
+        "exercise.gusta-cloze",
+        "exercise.gustan-cloze",
+        "exercise.no-meat-translate",
+        "exercise.hungry-translate",
+        "exercise.fish-order",
+        "exercise.bread-order",
+        "exercise.thirsty-recall"
+      ]
+    }
+  ],
+  "vocabulary": [
+    {
+      "id": "word.agua",
+      "es": "agua",
+      "pl": "woda",
+      "partOfSpeech": "noun",
+      "gender": "feminine",
+      "article": "el",
+      "cefr": "pre-A1",
+      "topics": ["food"],
+      "examples": [
+        "sentence.bebo-mucha-agua",
+        "sentence.una-botella-de-agua",
+        "sentence.el-agua-esta-fria"
+      ],
+      "notePl": "Rodzaj żeński, ale w liczbie pojedynczej z „el”, bo zaczyna się od akcentowanego „a”: „el agua fría”, „las aguas”.",
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "word.cafe",
+      "es": "café",
+      "pl": "kawa",
+      "partOfSpeech": "noun",
+      "gender": "masculine",
+      "article": "el",
+      "cefr": "pre-A1",
+      "topics": ["food"],
+      "examples": ["sentence.quiero-un-cafe", "sentence.un-cafe-con-leche"],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "word.te",
+      "es": "té",
+      "pl": "herbata",
+      "partOfSpeech": "noun",
+      "gender": "masculine",
+      "article": "el",
+      "cefr": "pre-A1",
+      "topics": ["food"],
+      "examples": ["sentence.un-te-con-limon"],
+      "notePl": "Akcent odróżnia „té” (herbata) od zaimka „te” (cię, ci).",
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "word.leche",
+      "es": "leche",
+      "pl": "mleko",
+      "partOfSpeech": "noun",
+      "gender": "feminine",
+      "article": "la",
+      "cefr": "pre-A1",
+      "topics": ["food"],
+      "examples": ["sentence.un-cafe-con-leche"],
+      "notePl": "Rodzaj żeński, choć polskie „mleko” jest nijakie.",
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "word.zumo",
+      "es": "zumo",
+      "pl": "sok",
+      "partOfSpeech": "noun",
+      "gender": "masculine",
+      "article": "el",
+      "cefr": "pre-A1",
+      "topics": ["food"],
+      "examples": ["sentence.el-zumo-esta-muy-bueno"],
+      "regionalVariants": [{"es": "jugo", "region": "latin-america"}],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "word.queso",
+      "es": "queso",
+      "pl": "ser",
+      "partOfSpeech": "noun",
+      "gender": "masculine",
+      "article": "el",
+      "cefr": "pre-A1",
+      "topics": ["food"],
+      "examples": ["sentence.un-bocadillo-de-queso"],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "word.bocadillo",
+      "es": "bocadillo",
+      "pl": "kanapka (z bagietki)",
+      "partOfSpeech": "noun",
+      "gender": "masculine",
+      "article": "el",
+      "cefr": "pre-A1",
+      "topics": ["food"],
+      "examples": ["sentence.un-bocadillo-de-queso"],
+      "notePl": "W Hiszpanii „sándwich” to zwykle kanapka z chleba tostowego.",
+      "regionalVariants": [
+        {
+          "es": "sándwich",
+          "region": "latin-america",
+          "notePl": "Nazwy zależą od kraju. W Meksyku kanapka z bułki to „torta”."
+        }
+      ],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "word.pan",
+      "es": "pan",
+      "pl": "chleb",
+      "partOfSpeech": "noun",
+      "gender": "masculine",
+      "article": "el",
+      "cefr": "pre-A1",
+      "topics": ["food"],
+      "examples": ["sentence.compro-pan"],
+      "notePl": "Fałszywy przyjaciel: „pan” to po hiszpańsku chleb, nie mężczyzna.",
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "word.huevo",
+      "es": "huevo",
+      "pl": "jajko",
+      "partOfSpeech": "noun",
+      "gender": "masculine",
+      "article": "el",
+      "cefr": "pre-A1",
+      "topics": ["food"],
+      "examples": ["sentence.los-huevos-estan"],
+      "notePl": "Litery „h” się nie wymawia.",
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "word.carne",
+      "es": "carne",
+      "pl": "mięso",
+      "partOfSpeech": "noun",
+      "gender": "feminine",
+      "article": "la",
+      "cefr": "pre-A1",
+      "topics": ["food"],
+      "examples": ["sentence.no-como-carne"],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "word.pescado",
+      "es": "pescado",
+      "pl": "ryba (do jedzenia)",
+      "partOfSpeech": "noun",
+      "gender": "masculine",
+      "article": "el",
+      "cefr": "pre-A1",
+      "topics": ["food"],
+      "examples": ["sentence.no-me-gusta-el-pescado"],
+      "notePl": "Żywa ryba to „el pez”.",
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "word.arroz",
+      "es": "arroz",
+      "pl": "ryż",
+      "partOfSpeech": "noun",
+      "gender": "masculine",
+      "article": "el",
+      "cefr": "pre-A1",
+      "topics": ["food"],
+      "examples": ["sentence.quiero-arroz-con-pollo"],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "word.pollo",
+      "es": "pollo",
+      "pl": "kurczak",
+      "partOfSpeech": "noun",
+      "gender": "masculine",
+      "article": "el",
+      "cefr": "pre-A1",
+      "topics": ["food"],
+      "examples": ["sentence.quiero-arroz-con-pollo"],
+      "notePl": "Podwójne „l” wymawia się w większości krajów podobnie do polskiego „j”.",
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "word.patata",
+      "es": "patata",
+      "pl": "ziemniak",
+      "partOfSpeech": "noun",
+      "gender": "feminine",
+      "article": "la",
+      "cefr": "pre-A1",
+      "topics": ["food"],
+      "examples": ["sentence.una-tortilla-de-patatas"],
+      "regionalVariants": [
+        {
+          "es": "papa",
+          "region": "latin-america",
+          "notePl": "Tak mówi się też na Wyspach Kanaryjskich i na południu Hiszpanii."
+        }
+      ],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "word.manzana",
+      "es": "manzana",
+      "pl": "jabłko",
+      "partOfSpeech": "noun",
+      "gender": "feminine",
+      "article": "la",
+      "cefr": "pre-A1",
+      "topics": ["food"],
+      "examples": ["sentence.me-gustan-las-manzanas"],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "word.fruta",
+      "es": "fruta",
+      "pl": "owoce",
+      "partOfSpeech": "noun",
+      "gender": "feminine",
+      "article": "la",
+      "cefr": "pre-A1",
+      "topics": ["food"],
+      "examples": ["sentence.me-gusta-la-fruta"],
+      "notePl": "O owocach ogólnie mówi się zwykle w liczbie pojedynczej: „la fruta”.",
+      "audio": { "type": "unavailable" }
+    }
+  ],
+  "phrases": [
+    {
+      "id": "phrase.para-mi",
+      "es": "Para mí, …",
+      "pl": "Dla mnie…",
+      "cefr": "pre-A1",
+      "topics": ["food"],
+      "notePl": "Przydatne przy zamawianiu: „Para mí, un café”.",
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "phrase.la-cuenta",
+      "es": "La cuenta, por favor",
+      "pl": "Poproszę rachunek",
+      "cefr": "pre-A1",
+      "topics": ["food"],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "phrase.cuanto-es",
+      "es": "¿Cuánto es?",
+      "pl": "Ile płacę?",
+      "cefr": "pre-A1",
+      "topics": ["food"],
+      "notePl": "Pytanie o całą kwotę przy płaceniu.",
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "phrase.me-gusta",
+      "es": "Me gusta…",
+      "pl": "Lubię…; podoba mi się…",
+      "cefr": "A1",
+      "topics": ["food"],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "phrase.tengo-hambre",
+      "es": "Tengo hambre",
+      "pl": "Jestem głodny / głodna",
+      "cefr": "pre-A1",
+      "topics": ["food"],
+      "notePl": "Dosłownie „mam głód”. Forma jest taka sama dla obu płci.",
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "phrase.tengo-sed",
+      "es": "Tengo sed",
+      "pl": "Chce mi się pić",
+      "cefr": "pre-A1",
+      "topics": ["food"],
+      "notePl": "Dosłownie „mam pragnienie”.",
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "phrase.que-aproveche",
+      "es": "¡Que aproveche!",
+      "pl": "Smacznego!",
+      "cefr": "pre-A1",
+      "topics": ["food"],
+      "regionalVariants": [
+        {
+          "es": "¡Buen provecho!",
+          "region": "latin-america",
+          "notePl": "Zrozumiałe i używane także w Hiszpanii."
+        }
+      ],
+      "audio": { "type": "unavailable" }
+    }
+  ],
+  "sentences": [
+    {
+      "id": "sentence.quiero-un-cafe",
+      "es": "Quiero un café, por favor.",
+      "pl": "Poproszę kawę.",
+      "cefr": "pre-A1",
+      "topics": ["food"],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "sentence.un-cafe-con-leche",
+      "es": "Un café con leche, por favor.",
+      "pl": "Poproszę kawę z mlekiem.",
+      "cefr": "pre-A1",
+      "topics": ["food"],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "sentence.un-te-con-limon",
+      "es": "Un té con limón, por favor.",
+      "pl": "Poproszę herbatę z cytryną.",
+      "cefr": "pre-A1",
+      "topics": ["food"],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "sentence.una-botella-de-agua",
+      "es": "Una botella de agua, por favor.",
+      "pl": "Poproszę butelkę wody.",
+      "cefr": "pre-A1",
+      "topics": ["food"],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "sentence.el-agua-esta-fria",
+      "es": "El agua está fría.",
+      "pl": "Woda jest zimna.",
+      "cefr": "A1",
+      "topics": ["food"],
+      "notePl": "Przymiotnik jest żeński („fría”), mimo rodzajnika „el”.",
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "sentence.el-zumo-esta-muy-bueno",
+      "es": "El zumo de naranja está muy bueno.",
+      "pl": "Sok pomarańczowy jest bardzo dobry.",
+      "cefr": "A1",
+      "topics": ["food"],
+      "notePl": "O smaku konkretnego jedzenia lub napoju mówi się z „estar”.",
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "sentence.un-bocadillo-de-queso",
+      "es": "Un bocadillo de queso, por favor.",
+      "pl": "Poproszę kanapkę z serem.",
+      "cefr": "pre-A1",
+      "topics": ["food"],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "sentence.compro-pan",
+      "es": "Compro pan todos los días.",
+      "pl": "Codziennie kupuję chleb.",
+      "cefr": "A1",
+      "topics": ["food"],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "sentence.los-huevos-estan",
+      "es": "Los huevos están en la nevera.",
+      "pl": "Jajka są w lodówce.",
+      "cefr": "A1",
+      "topics": ["food"],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "sentence.no-como-carne",
+      "es": "No como carne.",
+      "pl": "Nie jem mięsa.",
+      "cefr": "A1",
+      "topics": ["food"],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "sentence.no-me-gusta-el-pescado",
+      "es": "No me gusta el pescado.",
+      "pl": "Nie lubię ryb.",
+      "cefr": "A1",
+      "topics": ["food"],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "sentence.quiero-arroz-con-pollo",
+      "es": "Quiero arroz con pollo.",
+      "pl": "Poproszę ryż z kurczakiem.",
+      "cefr": "pre-A1",
+      "topics": ["food"],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "sentence.una-tortilla-de-patatas",
+      "es": "Una tortilla de patatas, por favor.",
+      "pl": "Poproszę tortillę ziemniaczaną.",
+      "cefr": "pre-A1",
+      "topics": ["food"],
+      "notePl": "Hiszpańska „tortilla” to gruby omlet z ziemniakami, a nie placek z mąki jak w Meksyku.",
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "sentence.me-gustan-las-manzanas",
+      "es": "Me gustan las manzanas.",
+      "pl": "Lubię jabłka.",
+      "cefr": "A1",
+      "topics": ["food"],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "sentence.me-gusta-la-fruta",
+      "es": "Me gusta la fruta.",
+      "pl": "Lubię owoce.",
+      "cefr": "A1",
+      "topics": ["food"],
+      "audio": { "type": "unavailable" }
+    }
+  ],
+  "grammarNotes": [
+    {
+      "id": "grammar.articles",
+      "titlePl": "Rodzajniki: „el”, „la”, „un”, „una”",
+      "bodyPl": "Polski nie ma rodzajników. „Un” i „una” wprowadzają coś nowego lub jednego z wielu: „un café” to „jakaś, jedna kawa”. „El” i „la” wskazują coś znanego albo mówią o czymś ogólnie: „Me gusta el café”. Rodzajnika najlepiej uczyć się razem z rzeczownikiem.",
+      "table": [
+        { "label": "męski", "es": "un bocadillo, el bocadillo", "pl": "kanapka" },
+        { "label": "żeński", "es": "una manzana, la manzana", "pl": "jabłko" },
+        { "label": "męski, liczba mnoga", "es": "los bocadillos", "pl": "kanapki" },
+        { "label": "żeński, liczba mnoga", "es": "las manzanas", "pl": "jabłka" }
+      ],
+      "cefr": "A1",
+      "topics": ["food"],
+      "examples": [
+        "sentence.quiero-un-cafe",
+        "sentence.una-botella-de-agua",
+        "sentence.me-gusta-la-fruta"
+      ]
+    },
+    {
+      "id": "grammar.gustar",
+      "titlePl": "„Me gusta” i „me gustan”",
+      "bodyPl": "„Me gusta” działa jak polskie „podoba mi się”: podmiotem jest to, co się lubi. Dlatego przy jednej rzeczy lub czynności mówi się „me gusta”, a przy wielu rzeczach „me gustan”. Przed rzeczownikiem stawia się rodzajnik: „me gusta el café”. Przeczenie: „no me gusta”.",
+      "cefr": "A1",
+      "topics": ["food"],
+      "examples": [
+        "sentence.me-gusta-la-fruta",
+        "sentence.me-gustan-las-manzanas",
+        "sentence.no-me-gusta-el-pescado"
+      ]
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "dialogue.at-the-cafe",
+      "titlePl": "Śniadanie w kawiarni",
+      "situationPl": "Adam zamawia śniadanie. Elena jest kelnerką.",
+      "cefr": "A1",
+      "topics": ["food"],
+      "lines": [
+        {
+          "speaker": "Elena",
+          "es": "Buenos días. ¿Qué va a tomar?",
+          "pl": "Dzień dobry. Co podać?",
+          "audio": { "type": "unavailable" }
+        },
+        {
+          "speaker": "Adam",
+          "es": "Buenos días. Un café con leche, por favor.",
+          "pl": "Dzień dobry. Poproszę kawę z mlekiem.",
+          "audio": { "type": "unavailable" }
+        },
+        {
+          "speaker": "Elena",
+          "es": "¿Algo más?",
+          "pl": "Coś jeszcze?",
+          "audio": { "type": "unavailable" }
+        },
+        {
+          "speaker": "Adam",
+          "es": "Sí, un bocadillo de queso.",
+          "pl": "Tak, kanapkę z serem.",
+          "audio": { "type": "unavailable" }
+        },
+        {
+          "speaker": "Elena",
+          "es": "Aquí tiene.",
+          "pl": "Proszę bardzo.",
+          "audio": { "type": "unavailable" }
+        },
+        {
+          "speaker": "Adam",
+          "es": "Gracias. ¿Cuánto es?",
+          "pl": "Dziękuję. Ile płacę?",
+          "audio": { "type": "unavailable" }
+        },
+        {
+          "speaker": "Elena",
+          "es": "Son seis euros.",
+          "pl": "Sześć euro.",
+          "audio": { "type": "unavailable" }
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "id": "exercise.cafe-match",
+      "cefr": "pre-A1",
+      "topics": ["food"],
+      "skill": "vocabulary",
+      "practises": ["word.agua", "word.cafe", "word.te", "word.leche", "word.zumo", "word.queso"],
+      "payload": {
+        "type": "matching",
+        "itemIds": ["word.agua", "word.cafe", "word.te", "word.leche", "word.zumo", "word.queso"]
+      }
+    },
+    {
+      "id": "exercise.coffee-with-milk-translate",
+      "cefr": "A1",
+      "topics": ["food"],
+      "skill": "vocabulary",
+      "practises": ["word.cafe", "word.leche"],
+      "explanationPl": "W kawiarni wystarczy nazwa i „por favor”. „Quería” brzmi uprzejmiej niż „quiero”.",
+      "payload": {
+        "type": "translation",
+        "direction": "pl-to-es",
+        "prompt": "Poproszę kawę z mlekiem.",
+        "acceptedAnswers": [
+          "Un café con leche, por favor.",
+          "Quiero un café con leche, por favor.",
+          "Quería un café con leche, por favor.",
+          "Quiero un café con leche.",
+          "Para mí, un café con leche, por favor.",
+          "Para mí, un café con leche."
+        ]
+      }
+    },
+    {
+      "id": "exercise.water-article-cloze",
+      "cefr": "A1",
+      "topics": ["food"],
+      "skill": "grammar",
+      "practises": ["word.agua", "grammar.articles"],
+      "explanationPl": "„Agua” jest rodzaju żeńskiego, ale zaczyna się od akcentowanego „a”, więc w liczbie pojedynczej dostaje „el”.",
+      "payload": {
+        "type": "cloze",
+        "textEs": "___ agua está fría.",
+        "pl": "Woda jest zimna.",
+        "acceptedAnswers": ["El"]
+      }
+    },
+    {
+      "id": "exercise.juice-order",
+      "cefr": "A1",
+      "topics": ["food"],
+      "skill": "grammar",
+      "practises": ["word.zumo"],
+      "payload": {
+        "type": "sentence-ordering",
+        "sentenceId": "sentence.el-zumo-esta-muy-bueno",
+        "tokens": ["el", "zumo", "de", "naranja", "está", "muy", "bueno"],
+        "alternativeOrders": [["está", "muy", "bueno", "el", "zumo", "de", "naranja"]]
+      }
+    },
+    {
+      "id": "exercise.pay-choice",
+      "cefr": "pre-A1",
+      "topics": ["food"],
+      "skill": "vocabulary",
+      "practises": ["phrase.la-cuenta", "phrase.para-mi", "phrase.cuanto-es"],
+      "payload": {
+        "type": "multiple-choice",
+        "promptPl": "Kończysz śniadanie i chcesz, żeby kelner przyniósł rachunek. Co powiesz?",
+        "choicesLanguage": "es",
+        "choices": ["La cuenta, por favor.", "Para mí, un café.", "Buenas noches."],
+        "correctIndex": 0
+      }
+    },
+    {
+      "id": "exercise.cafe-order-choice",
+      "cefr": "A1",
+      "topics": ["food"],
+      "skill": "reading",
+      "practises": ["dialogue.at-the-cafe", "word.bocadillo"],
+      "explanationPl": "Adam prosi o „un bocadillo de queso”.",
+      "payload": {
+        "type": "multiple-choice",
+        "promptPl": "Co Adam zamawia do kawy?",
+        "dialogueId": "dialogue.at-the-cafe",
+        "choicesLanguage": "pl",
+        "choices": ["Sok pomarańczowy", "Chleb z jajkiem", "Kanapkę z serem"],
+        "correctIndex": 2
+      }
+    },
+    {
+      "id": "exercise.bill-recall",
+      "cefr": "pre-A1",
+      "topics": ["food"],
+      "skill": "vocabulary",
+      "practises": ["phrase.la-cuenta"],
+      "payload": { "type": "recall-card", "itemId": "phrase.la-cuenta", "direction": "pl-to-es" }
+    },
+    {
+      "id": "exercise.meals-match",
+      "cefr": "pre-A1",
+      "topics": ["food"],
+      "skill": "vocabulary",
+      "practises": [
+        "word.pan",
+        "word.huevo",
+        "word.carne",
+        "word.pescado",
+        "word.arroz",
+        "word.pollo"
+      ],
+      "payload": {
+        "type": "matching",
+        "itemIds": [
+          "word.pan",
+          "word.huevo",
+          "word.carne",
+          "word.pescado",
+          "word.arroz",
+          "word.pollo"
+        ]
+      }
+    },
+    {
+      "id": "exercise.table-match",
+      "cefr": "pre-A1",
+      "topics": ["food"],
+      "skill": "vocabulary",
+      "practises": [
+        "word.patata",
+        "word.manzana",
+        "word.fruta",
+        "phrase.que-aproveche",
+        "phrase.tengo-hambre"
+      ],
+      "payload": {
+        "type": "matching",
+        "itemIds": [
+          "word.patata",
+          "word.manzana",
+          "word.fruta",
+          "phrase.que-aproveche",
+          "phrase.tengo-hambre"
+        ]
+      }
+    },
+    {
+      "id": "exercise.gusta-cloze",
+      "cefr": "A1",
+      "topics": ["food"],
+      "skill": "grammar",
+      "practises": ["phrase.me-gusta", "grammar.gustar", "word.cafe"],
+      "explanationPl": "„El café” to jedna rzecz, więc „gusta” jest w liczbie pojedynczej.",
+      "payload": {
+        "type": "cloze",
+        "textEs": "Me ___ el café.",
+        "pl": "Lubię kawę.",
+        "acceptedAnswers": ["gusta"],
+        "baseFormEs": "gustar"
+      }
+    },
+    {
+      "id": "exercise.gustan-cloze",
+      "cefr": "A1",
+      "topics": ["food"],
+      "skill": "grammar",
+      "practises": ["grammar.gustar", "word.manzana"],
+      "explanationPl": "„Las manzanas” to liczba mnoga, więc mówi się „gustan”.",
+      "payload": {
+        "type": "cloze",
+        "textEs": "Me ___ las manzanas.",
+        "pl": "Lubię jabłka.",
+        "acceptedAnswers": ["gustan"],
+        "baseFormEs": "gustar"
+      }
+    },
+    {
+      "id": "exercise.no-meat-translate",
+      "cefr": "A1",
+      "topics": ["food"],
+      "skill": "vocabulary",
+      "practises": ["word.carne"],
+      "explanationPl": "Przeczenie „no” stoi tuż przed czasownikiem.",
+      "payload": {
+        "type": "translation",
+        "direction": "pl-to-es",
+        "prompt": "Nie jem mięsa.",
+        "acceptedAnswers": ["No como carne.", "Yo no como carne."]
+      }
+    },
+    {
+      "id": "exercise.hungry-translate",
+      "cefr": "pre-A1",
+      "topics": ["food"],
+      "skill": "vocabulary",
+      "practises": ["phrase.tengo-hambre"],
+      "explanationPl": "Po hiszpańsku głód się „ma”, więc używa się „tener”, a nie „ser” ani „estar”.",
+      "payload": {
+        "type": "translation",
+        "direction": "pl-to-es",
+        "prompt": "Jestem głodny.",
+        "acceptedAnswers": ["Tengo hambre.", "Yo tengo hambre."]
+      }
+    },
+    {
+      "id": "exercise.fish-order",
+      "cefr": "A1",
+      "topics": ["food"],
+      "skill": "grammar",
+      "practises": ["word.pescado", "grammar.gustar"],
+      "payload": {
+        "type": "sentence-ordering",
+        "sentenceId": "sentence.no-me-gusta-el-pescado",
+        "tokens": ["no", "me", "gusta", "el", "pescado"],
+        "alternativeOrders": [["el", "pescado", "no", "me", "gusta"]]
+      }
+    },
+    {
+      "id": "exercise.bread-order",
+      "cefr": "A1",
+      "topics": ["food"],
+      "skill": "grammar",
+      "practises": ["word.pan", "word.comprar"],
+      "payload": {
+        "type": "sentence-ordering",
+        "sentenceId": "sentence.compro-pan",
+        "tokens": ["compro", "pan", "todos", "los", "días"],
+        "alternativeOrders": [["todos", "los", "días", "compro", "pan"]]
+      }
+    },
+    {
+      "id": "exercise.thirsty-recall",
+      "cefr": "pre-A1",
+      "topics": ["food"],
+      "skill": "vocabulary",
+      "practises": ["phrase.tengo-sed"],
+      "payload": { "type": "recall-card", "itemId": "phrase.tengo-sed", "direction": "pl-to-es" }
+    }
+  ]
+}

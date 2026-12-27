@@ -1,0 +1,786 @@
+{
+  "schemaVersion": 1,
+  "lessons": [
+    {
+      "id": "lesson.objects-at-home",
+      "titlePl": "W domu",
+      "cefr": "A1",
+      "topics": ["objects"],
+      "newItems": [
+        "word.mesa",
+        "word.silla",
+        "word.puerta",
+        "word.ventana",
+        "word.cama",
+        "word.llave",
+        "word.libro",
+        "word.en",
+        "grammar.gender",
+        "grammar.hay-or-esta"
+      ],
+      "exercises": [
+        "exercise.home-match",
+        "exercise.gender-choice",
+        "exercise.door-article-cloze",
+        "exercise.hay-cloze",
+        "exercise.book-on-table-translate",
+        "exercise.where-keys-order"
+      ]
+    },
+    {
+      "id": "lesson.objects-with-me",
+      "titlePl": "Rzeczy, które mam przy sobie",
+      "cefr": "A1",
+      "topics": ["objects"],
+      "newItems": [
+        "word.boligrafo",
+        "word.movil",
+        "word.ordenador",
+        "word.mochila",
+        "word.gafas",
+        "word.dinero",
+        "word.reloj",
+        "word.coche",
+        "word.grande",
+        "word.pequeno",
+        "word.nuevo",
+        "grammar.plural",
+        "grammar.adjective-agreement",
+        "dialogue.lost-keys"
+      ],
+      "exercises": [
+        "exercise.with-me-match",
+        "exercise.new-backpack-cloze",
+        "exercise.big-car-cloze",
+        "exercise.two-watches-cloze",
+        "exercise.phone-broken-translate",
+        "exercise.small-house-translate",
+        "exercise.lost-keys-choice",
+        "exercise.money-recall"
+      ]
+    }
+  ],
+  "vocabulary": [
+    {
+      "id": "word.mesa",
+      "es": "mesa",
+      "pl": "stół",
+      "partOfSpeech": "noun",
+      "gender": "feminine",
+      "article": "la",
+      "cefr": "pre-A1",
+      "topics": ["objects"],
+      "examples": ["sentence.el-libro-esta-en-la-mesa"],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "word.silla",
+      "es": "silla",
+      "pl": "krzesło",
+      "partOfSpeech": "noun",
+      "gender": "feminine",
+      "article": "la",
+      "cefr": "pre-A1",
+      "topics": ["objects"],
+      "examples": ["sentence.hay-cuatro-sillas"],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "word.puerta",
+      "es": "puerta",
+      "pl": "drzwi",
+      "partOfSpeech": "noun",
+      "gender": "feminine",
+      "article": "la",
+      "cefr": "pre-A1",
+      "topics": ["objects"],
+      "examples": ["sentence.la-puerta-esta-abierta"],
+      "notePl": "Inaczej niż w polskim ma liczbę pojedynczą: „la puerta” to jedne drzwi.",
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "word.ventana",
+      "es": "ventana",
+      "pl": "okno",
+      "partOfSpeech": "noun",
+      "gender": "feminine",
+      "article": "la",
+      "cefr": "pre-A1",
+      "topics": ["objects"],
+      "examples": ["sentence.puedes-cerrar-la-ventana"],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "word.cama",
+      "es": "cama",
+      "pl": "łóżko",
+      "partOfSpeech": "noun",
+      "gender": "feminine",
+      "article": "la",
+      "cefr": "pre-A1",
+      "topics": ["objects"],
+      "examples": ["sentence.mi-cama-es-comoda"],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "word.llave",
+      "es": "llave",
+      "pl": "klucz",
+      "partOfSpeech": "noun",
+      "gender": "feminine",
+      "article": "la",
+      "cefr": "pre-A1",
+      "topics": ["objects"],
+      "examples": ["sentence.donde-estan-las-llaves"],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "word.libro",
+      "es": "libro",
+      "pl": "książka",
+      "partOfSpeech": "noun",
+      "gender": "masculine",
+      "article": "el",
+      "cefr": "pre-A1",
+      "topics": ["objects"],
+      "examples": ["sentence.el-libro-esta-en-la-mesa", "sentence.tengo-seis-libros"],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "word.en",
+      "es": "en",
+      "pl": "w; na",
+      "partOfSpeech": "preposition",
+      "cefr": "A1",
+      "topics": ["objects"],
+      "examples": ["sentence.el-libro-esta-en-la-mesa", "sentence.vivo-en-varsovia"],
+      "notePl": "„En la mesa” znaczy „na stole”, a „en la cocina” – „w kuchni”. Gdy chcesz podkreślić „na wierzchu”, powiedz „encima de”.",
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "word.boligrafo",
+      "es": "bolígrafo",
+      "pl": "długopis",
+      "partOfSpeech": "noun",
+      "gender": "masculine",
+      "article": "el",
+      "cefr": "pre-A1",
+      "topics": ["objects"],
+      "examples": ["sentence.tienes-un-boligrafo"],
+      "notePl": "Potocznie w Hiszpanii: „el boli”.",
+      "regionalVariants": [
+        {
+          "es": "lapicera",
+          "region": "latin-america",
+          "notePl": "Między innymi w Argentynie i Urugwaju. W Meksyku mówi się „pluma”."
+        }
+      ],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "word.movil",
+      "es": "móvil",
+      "pl": "telefon komórkowy",
+      "partOfSpeech": "noun",
+      "gender": "masculine",
+      "article": "el",
+      "cefr": "pre-A1",
+      "topics": ["objects"],
+      "examples": ["sentence.mi-movil-no-funciona"],
+      "regionalVariants": [{"es": "celular", "region": "latin-america"}],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "word.ordenador",
+      "es": "ordenador",
+      "pl": "komputer",
+      "partOfSpeech": "noun",
+      "gender": "masculine",
+      "article": "el",
+      "cefr": "pre-A1",
+      "topics": ["objects"],
+      "examples": ["sentence.trabajo-con-el-ordenador"],
+      "regionalVariants": [
+        {
+          "es": "computadora",
+          "region": "latin-america",
+          "notePl": "W Chile i Kolumbii częściej „computador”."
+        }
+      ],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "word.mochila",
+      "es": "mochila",
+      "pl": "plecak",
+      "partOfSpeech": "noun",
+      "gender": "feminine",
+      "article": "la",
+      "cefr": "pre-A1",
+      "topics": ["objects"],
+      "examples": ["sentence.mi-mochila-es-nueva"],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "word.gafas",
+      "es": "gafas",
+      "pl": "okulary",
+      "partOfSpeech": "noun",
+      "gender": "feminine",
+      "article": "las",
+      "cefr": "pre-A1",
+      "topics": ["objects"],
+      "examples": ["sentence.no-encuentro-mis-gafas"],
+      "notePl": "Tak jak po polsku używa się zwykle liczby mnogiej.",
+      "regionalVariants": [
+        { "es": "lentes", "region": "latin-america", "notePl": "W części krajów także „anteojos”." }
+      ],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "word.dinero",
+      "es": "dinero",
+      "pl": "pieniądze",
+      "partOfSpeech": "noun",
+      "gender": "masculine",
+      "article": "el",
+      "cefr": "pre-A1",
+      "topics": ["objects"],
+      "examples": ["sentence.no-tengo-mucho-dinero"],
+      "notePl": "Liczba pojedyncza: „mucho dinero” to „dużo pieniędzy”.",
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "word.reloj",
+      "es": "reloj",
+      "pl": "zegarek, zegar",
+      "partOfSpeech": "noun",
+      "gender": "masculine",
+      "article": "el",
+      "cefr": "pre-A1",
+      "topics": ["objects"],
+      "examples": ["sentence.este-reloj-es-bonito", "sentence.tengo-dos-relojes"],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "word.coche",
+      "es": "coche",
+      "pl": "samochód",
+      "partOfSpeech": "noun",
+      "gender": "masculine",
+      "article": "el",
+      "cefr": "pre-A1",
+      "topics": ["objects"],
+      "examples": ["sentence.el-coche-de-pablo"],
+      "regionalVariants": [
+        {
+          "es": "carro",
+          "region": "latin-america",
+          "notePl": "Na przykład w Kolumbii, a w Meksyku obok „coche”. W Argentynie i Chile mówi się „auto”."
+        }
+      ],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "word.grande",
+      "es": "grande",
+      "pl": "duży",
+      "partOfSpeech": "adjective",
+      "cefr": "A1",
+      "topics": ["objects"],
+      "examples": ["sentence.el-coche-de-pablo"],
+      "notePl": "Ta sama forma dla rodzaju męskiego i żeńskiego. Przed rzeczownikiem skraca się do „gran” i znaczy raczej „wielki, wspaniały”.",
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "word.pequeno",
+      "es": "pequeño",
+      "pl": "mały",
+      "partOfSpeech": "adjective",
+      "feminineEs": "pequeña",
+      "cefr": "A1",
+      "topics": ["objects"],
+      "examples": ["sentence.mi-casa-es-pequena"],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "word.nuevo",
+      "es": "nuevo",
+      "pl": "nowy",
+      "partOfSpeech": "adjective",
+      "feminineEs": "nueva",
+      "cefr": "A1",
+      "topics": ["objects"],
+      "examples": ["sentence.mi-mochila-es-nueva"],
+      "audio": { "type": "unavailable" }
+    }
+  ],
+  "phrases": [],
+  "sentences": [
+    {
+      "id": "sentence.el-libro-esta-en-la-mesa",
+      "es": "El libro está en la mesa.",
+      "pl": "Książka leży na stole.",
+      "cefr": "A1",
+      "topics": ["objects"],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "sentence.hay-cuatro-sillas",
+      "es": "En la cocina hay cuatro sillas.",
+      "pl": "W kuchni są cztery krzesła.",
+      "cefr": "A1",
+      "topics": ["objects"],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "sentence.hay-un-libro",
+      "es": "Hay un libro en la mesa.",
+      "pl": "Na stole leży książka.",
+      "cefr": "A1",
+      "topics": ["objects"],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "sentence.la-puerta-esta-abierta",
+      "es": "La puerta está abierta.",
+      "pl": "Drzwi są otwarte.",
+      "cefr": "A1",
+      "topics": ["objects"],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "sentence.puedes-cerrar-la-ventana",
+      "es": "¿Puedes cerrar la ventana, por favor?",
+      "pl": "Możesz zamknąć okno, proszę?",
+      "cefr": "A1",
+      "topics": ["objects"],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "sentence.mi-cama-es-comoda",
+      "es": "Mi cama es muy cómoda.",
+      "pl": "Moje łóżko jest bardzo wygodne.",
+      "cefr": "A1",
+      "topics": ["objects"],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "sentence.donde-estan-las-llaves",
+      "es": "¿Dónde están las llaves?",
+      "pl": "Gdzie są klucze?",
+      "cefr": "A1",
+      "topics": ["objects"],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "sentence.tienes-un-boligrafo",
+      "es": "¿Tienes un bolígrafo?",
+      "pl": "Masz długopis?",
+      "cefr": "A1",
+      "topics": ["objects"],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "sentence.mi-movil-no-funciona",
+      "es": "Mi móvil no funciona.",
+      "pl": "Mój telefon nie działa.",
+      "cefr": "A1",
+      "topics": ["objects"],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "sentence.trabajo-con-el-ordenador",
+      "es": "Trabajo con el ordenador.",
+      "pl": "Pracuję przy komputerze.",
+      "cefr": "A1",
+      "topics": ["objects"],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "sentence.mi-mochila-es-nueva",
+      "es": "Mi mochila es nueva.",
+      "pl": "Mój plecak jest nowy.",
+      "cefr": "A1",
+      "topics": ["objects"],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "sentence.no-encuentro-mis-gafas",
+      "es": "No encuentro mis gafas.",
+      "pl": "Nie mogę znaleźć okularów.",
+      "cefr": "A1",
+      "topics": ["objects"],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "sentence.no-tengo-mucho-dinero",
+      "es": "No tengo mucho dinero.",
+      "pl": "Nie mam dużo pieniędzy.",
+      "cefr": "A1",
+      "topics": ["objects"],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "sentence.este-reloj-es-bonito",
+      "es": "Este reloj es muy bonito.",
+      "pl": "Ten zegarek jest bardzo ładny.",
+      "cefr": "A1",
+      "topics": ["objects"],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "sentence.tengo-dos-relojes",
+      "es": "Tengo dos relojes.",
+      "pl": "Mam dwa zegarki.",
+      "cefr": "A1",
+      "topics": ["objects"],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "sentence.el-coche-de-pablo",
+      "es": "El coche de Pablo es muy grande.",
+      "pl": "Samochód Pabla jest bardzo duży.",
+      "cefr": "A1",
+      "topics": ["objects"],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "sentence.mi-casa-es-pequena",
+      "es": "Mi casa es pequeña.",
+      "pl": "Mój dom jest mały.",
+      "cefr": "A1",
+      "topics": ["objects"],
+      "audio": { "type": "unavailable" }
+    }
+  ],
+  "grammarNotes": [
+    {
+      "id": "grammar.gender",
+      "titlePl": "Rodzaj rzeczownika",
+      "bodyPl": "Po hiszpańsku są tylko dwa rodzaje: męski i żeński. Nie muszą zgadzać się z polskim: „stół” jest męski, ale „la mesa” – żeńska. Rzeczowniki na „-o” są zwykle męskie, a na „-a” zwykle żeńskie. Są wyjątki, na przykład „la mano” (ręka), „el día” (dzień) i „el problema” (problem). Przy innych końcówkach rodzaju trzeba się nauczyć: „la llave”, ale „el coche”.",
+      "table": [
+        { "label": "męski", "es": "el libro", "pl": "książka" },
+        { "label": "żeński", "es": "la mesa", "pl": "stół" },
+        { "label": "wyjątek: męski na „-a”", "es": "el día", "pl": "dzień" },
+        { "label": "wyjątek: żeński na „-o”", "es": "la mano", "pl": "ręka" }
+      ],
+      "cefr": "A1",
+      "topics": ["objects"],
+      "examples": [
+        "sentence.la-puerta-esta-abierta",
+        "sentence.el-libro-esta-en-la-mesa",
+        "sentence.donde-estan-las-llaves"
+      ]
+    },
+    {
+      "id": "grammar.hay-or-esta",
+      "titlePl": "„Hay” czy „está”?",
+      "bodyPl": "„Hay” mówi, że coś gdzieś jest lub istnieje, i ma jedną formę dla liczby pojedynczej i mnogiej: „hay un libro”, „hay cuatro sillas”. Po „hay” nie stawia się „el” ani „la”. „Está” i „están” mówią, gdzie znajduje się konkretna, znana rzecz: „el libro está en la mesa”.",
+      "cefr": "A1",
+      "topics": ["objects"],
+      "examples": [
+        "sentence.hay-un-libro",
+        "sentence.hay-cuatro-sillas",
+        "sentence.el-libro-esta-en-la-mesa"
+      ]
+    },
+    {
+      "id": "grammar.plural",
+      "titlePl": "Liczba mnoga",
+      "bodyPl": "Po samogłosce dodaje się „-s”, a po spółgłosce „-es”. Końcowe „z” zmienia się przy tym w „c”: „lápiz” (ołówek) – „lápices”.",
+      "table": [
+        { "label": "po samogłosce", "es": "la mesa, las mesas", "pl": "stół, stoły" },
+        { "label": "po spółgłosce", "es": "el reloj, los relojes", "pl": "zegarek, zegarki" },
+        { "label": "po „z”", "es": "el lápiz, los lápices", "pl": "ołówek, ołówki" }
+      ],
+      "cefr": "A1",
+      "topics": ["objects"],
+      "examples": ["sentence.tengo-dos-relojes", "sentence.hay-cuatro-sillas"]
+    },
+    {
+      "id": "grammar.adjective-agreement",
+      "titlePl": "Przymiotnik zgadza się z rzeczownikiem",
+      "bodyPl": "Przymiotnik przyjmuje rodzaj i liczbę rzeczownika i zwykle stoi po nim: „un libro nuevo”. Przymiotniki na „-o” mają cztery formy. Przymiotniki na „-e”, takie jak „grande”, zmieniają się tylko przez liczbę: „grande”, „grandes”.",
+      "table": [
+        { "label": "męski", "es": "el libro nuevo", "pl": "nowa książka" },
+        { "label": "żeński", "es": "la mochila nueva", "pl": "nowy plecak" },
+        { "label": "męski, liczba mnoga", "es": "los libros nuevos", "pl": "nowe książki" },
+        { "label": "żeński, liczba mnoga", "es": "las mochilas nuevas", "pl": "nowe plecaki" }
+      ],
+      "cefr": "A1",
+      "topics": ["objects"],
+      "examples": [
+        "sentence.mi-mochila-es-nueva",
+        "sentence.mi-casa-es-pequena",
+        "sentence.el-coche-de-pablo"
+      ]
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "dialogue.lost-keys",
+      "titlePl": "Gdzie są klucze?",
+      "situationPl": "Pablo szuka kluczy przed wyjściem z domu.",
+      "cefr": "A1",
+      "topics": ["objects"],
+      "lines": [
+        {
+          "speaker": "Pablo",
+          "es": "¿Dónde están las llaves?",
+          "pl": "Gdzie są klucze?",
+          "audio": { "type": "unavailable" }
+        },
+        {
+          "speaker": "Marta",
+          "es": "¿Las llaves de casa?",
+          "pl": "Klucze do domu?",
+          "audio": { "type": "unavailable" }
+        },
+        {
+          "speaker": "Pablo",
+          "es": "Sí, no las encuentro.",
+          "pl": "Tak, nie mogę ich znaleźć.",
+          "audio": { "type": "unavailable" }
+        },
+        {
+          "speaker": "Marta",
+          "es": "Están en la mesa, al lado del ordenador.",
+          "pl": "Są na stole, obok komputera.",
+          "audio": { "type": "unavailable" }
+        },
+        {
+          "speaker": "Pablo",
+          "es": "¡Es verdad! Gracias.",
+          "pl": "Rzeczywiście! Dzięki.",
+          "audio": { "type": "unavailable" }
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "id": "exercise.home-match",
+      "cefr": "pre-A1",
+      "topics": ["objects"],
+      "skill": "vocabulary",
+      "practises": [
+        "word.mesa",
+        "word.silla",
+        "word.puerta",
+        "word.ventana",
+        "word.cama",
+        "word.llave"
+      ],
+      "payload": {
+        "type": "matching",
+        "itemIds": [
+          "word.mesa",
+          "word.silla",
+          "word.puerta",
+          "word.ventana",
+          "word.cama",
+          "word.llave"
+        ]
+      }
+    },
+    {
+      "id": "exercise.gender-choice",
+      "cefr": "A1",
+      "topics": ["objects"],
+      "skill": "grammar",
+      "practises": ["grammar.gender", "word.libro", "word.mesa", "word.llave"],
+      "explanationPl": "Mówi się „el libro”, ale „la mesa” i „la llave”.",
+      "payload": {
+        "type": "multiple-choice",
+        "promptPl": "Które słowo jest rodzaju męskiego?",
+        "choicesLanguage": "es",
+        "choices": ["mesa", "llave", "libro"],
+        "correctIndex": 2
+      }
+    },
+    {
+      "id": "exercise.door-article-cloze",
+      "cefr": "A1",
+      "topics": ["objects"],
+      "skill": "grammar",
+      "practises": ["word.puerta", "grammar.gender"],
+      "explanationPl": "„Puerta” jest rodzaju żeńskiego.",
+      "payload": {
+        "type": "cloze",
+        "textEs": "___ puerta está abierta.",
+        "pl": "Drzwi są otwarte.",
+        "acceptedAnswers": ["La"]
+      }
+    },
+    {
+      "id": "exercise.hay-cloze",
+      "cefr": "A1",
+      "topics": ["objects"],
+      "skill": "grammar",
+      "practises": ["grammar.hay-or-esta", "word.silla"],
+      "explanationPl": "Mówisz, że coś gdzieś jest, a po czasowniku stoi liczba, więc potrzebne jest „hay”.",
+      "payload": {
+        "type": "cloze",
+        "textEs": "En la cocina ___ cuatro sillas.",
+        "pl": "W kuchni są cztery krzesła.",
+        "acceptedAnswers": ["hay"]
+      }
+    },
+    {
+      "id": "exercise.book-on-table-translate",
+      "cefr": "A1",
+      "topics": ["objects"],
+      "skill": "grammar",
+      "practises": ["word.libro", "word.mesa", "word.en", "grammar.hay-or-esta"],
+      "explanationPl": "Chodzi o konkretną książkę, więc mówi się „el libro está”, a nie „hay”.",
+      "payload": {
+        "type": "translation",
+        "direction": "pl-to-es",
+        "prompt": "Książka leży na stole.",
+        "acceptedAnswers": [
+          "El libro está en la mesa.",
+          "El libro está sobre la mesa.",
+          "El libro está encima de la mesa."
+        ]
+      }
+    },
+    {
+      "id": "exercise.where-keys-order",
+      "cefr": "A1",
+      "topics": ["objects"],
+      "skill": "grammar",
+      "practises": ["word.llave"],
+      "payload": {
+        "type": "sentence-ordering",
+        "sentenceId": "sentence.donde-estan-las-llaves",
+        "tokens": ["dónde", "están", "las", "llaves"]
+      }
+    },
+    {
+      "id": "exercise.with-me-match",
+      "cefr": "pre-A1",
+      "topics": ["objects"],
+      "skill": "vocabulary",
+      "practises": [
+        "word.boligrafo",
+        "word.movil",
+        "word.ordenador",
+        "word.mochila",
+        "word.gafas",
+        "word.reloj"
+      ],
+      "payload": {
+        "type": "matching",
+        "itemIds": [
+          "word.boligrafo",
+          "word.movil",
+          "word.ordenador",
+          "word.mochila",
+          "word.gafas",
+          "word.reloj"
+        ]
+      }
+    },
+    {
+      "id": "exercise.new-backpack-cloze",
+      "cefr": "A1",
+      "topics": ["objects"],
+      "skill": "grammar",
+      "practises": ["word.nuevo", "word.mochila", "grammar.adjective-agreement"],
+      "explanationPl": "„La mochila” jest rodzaju żeńskiego, więc przymiotnik też: „nueva”.",
+      "payload": {
+        "type": "cloze",
+        "textEs": "Mi mochila es ___.",
+        "pl": "Mój plecak jest nowy.",
+        "acceptedAnswers": ["nueva"],
+        "baseFormEs": "nuevo"
+      }
+    },
+    {
+      "id": "exercise.big-car-cloze",
+      "cefr": "A1",
+      "topics": ["objects"],
+      "skill": "grammar",
+      "practises": ["word.grande", "word.coche", "grammar.adjective-agreement"],
+      "explanationPl": "„Grande” ma jedną formę dla obu rodzajów.",
+      "payload": {
+        "type": "cloze",
+        "textEs": "El coche de Pablo es muy ___.",
+        "pl": "Samochód Pabla jest bardzo duży.",
+        "acceptedAnswers": ["grande"],
+        "baseFormEs": "grande"
+      }
+    },
+    {
+      "id": "exercise.two-watches-cloze",
+      "cefr": "A1",
+      "topics": ["objects"],
+      "skill": "grammar",
+      "practises": ["word.reloj", "grammar.plural"],
+      "explanationPl": "„Reloj” kończy się na spółgłoskę, więc dodaje się „-es”.",
+      "payload": {
+        "type": "cloze",
+        "textEs": "Tengo dos ___.",
+        "pl": "Mam dwa zegarki.",
+        "acceptedAnswers": ["relojes"],
+        "baseFormEs": "reloj"
+      }
+    },
+    {
+      "id": "exercise.phone-broken-translate",
+      "cefr": "A1",
+      "topics": ["objects"],
+      "skill": "vocabulary",
+      "practises": ["word.movil"],
+      "explanationPl": "W Hiszpanii telefon komórkowy to „móvil”, a w Ameryce Łacińskiej „celular”.",
+      "payload": {
+        "type": "translation",
+        "direction": "pl-to-es",
+        "prompt": "Mój telefon nie działa.",
+        "acceptedAnswers": [
+          "Mi móvil no funciona.",
+          "Mi teléfono no funciona.",
+          "Mi celular no funciona."
+        ]
+      }
+    },
+    {
+      "id": "exercise.small-house-translate",
+      "cefr": "A1",
+      "topics": ["objects"],
+      "skill": "vocabulary",
+      "practises": ["word.pequeno", "word.casa"],
+      "payload": {
+        "type": "translation",
+        "direction": "es-to-pl",
+        "prompt": "Mi casa es pequeña.",
+        "acceptedAnswers": ["Mój dom jest mały.", "Moje mieszkanie jest małe.", "Mam mały dom."]
+      }
+    },
+    {
+      "id": "exercise.lost-keys-choice",
+      "cefr": "A1",
+      "topics": ["objects"],
+      "skill": "reading",
+      "practises": ["dialogue.lost-keys", "word.ordenador", "word.en"],
+      "explanationPl": "Marta mówi: „Están en la mesa, al lado del ordenador”.",
+      "payload": {
+        "type": "multiple-choice",
+        "promptPl": "Gdzie są klucze?",
+        "dialogueId": "dialogue.lost-keys",
+        "choicesLanguage": "pl",
+        "choices": ["Na stole", "W plecaku", "W drzwiach"],
+        "correctIndex": 0
+      }
+    },
+    {
+      "id": "exercise.money-recall",
+      "cefr": "pre-A1",
+      "topics": ["objects"],
+      "skill": "vocabulary",
+      "practises": ["word.dinero"],
+      "payload": { "type": "recall-card", "itemId": "word.dinero", "direction": "pl-to-es" }
+    }
+  ]
+}

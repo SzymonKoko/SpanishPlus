@@ -1,0 +1,687 @@
+{
+  "schemaVersion": 1,
+  "lessons": [
+    {
+      "id": "lesson.questions-words",
+      "titlePl": "Słowa pytające",
+      "cefr": "A1",
+      "topics": ["questions"],
+      "newItems": [
+        "word.que",
+        "word.quien",
+        "word.donde",
+        "word.cuando",
+        "word.como",
+        "word.cuanto",
+        "word.cual",
+        "word.por-que",
+        "word.porque",
+        "phrase.cuanto-cuesta",
+        "grammar.questions"
+      ],
+      "exercises": [
+        "exercise.question-words-match",
+        "exercise.how-much-match",
+        "exercise.donde-cloze",
+        "exercise.por-que-cloze",
+        "exercise.price-translate",
+        "exercise.class-question-choice",
+        "exercise.why-spanish-order"
+      ]
+    },
+    {
+      "id": "lesson.questions-help",
+      "titlePl": "Gdy nie rozumiesz albo pytasz o drogę",
+      "cefr": "A1",
+      "topics": ["questions"],
+      "newItems": [
+        "word.si",
+        "word.no",
+        "word.bano",
+        "word.derecha",
+        "word.izquierda",
+        "phrase.no-entiendo",
+        "phrase.no-lo-se",
+        "phrase.puedes-repetir",
+        "phrase.mas-despacio",
+        "phrase.como-se-dice",
+        "phrase.hablas-ingles",
+        "grammar.negation",
+        "dialogue.asking-for-the-toilet"
+      ],
+      "exercises": [
+        "exercise.help-match",
+        "exercise.help-phrases-match",
+        "exercise.no-entiendo-translate",
+        "exercise.right-cloze",
+        "exercise.too-fast-choice",
+        "exercise.no-english-translate",
+        "exercise.metro-order",
+        "exercise.toilet-choice",
+        "exercise.how-do-you-say-recall"
+      ]
+    }
+  ],
+  "vocabulary": [
+    {
+      "id": "word.que",
+      "es": "qué",
+      "pl": "co; jaki",
+      "partOfSpeech": "interrogative",
+      "cefr": "pre-A1",
+      "topics": ["questions"],
+      "examples": ["sentence.que-es-esto", "sentence.que-haces-hoy", "phrase.que-hora-es"],
+      "notePl": "Bez akcentu „que” znaczy „że” albo „który”.",
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "word.quien",
+      "es": "quién",
+      "pl": "kto",
+      "partOfSpeech": "interrogative",
+      "cefr": "pre-A1",
+      "topics": ["questions"],
+      "examples": ["sentence.quien-es-ella"],
+      "notePl": "Ma liczbę mnogą: „¿Quiénes son?” – „Kim oni są?”.",
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "word.donde",
+      "es": "dónde",
+      "pl": "gdzie",
+      "partOfSpeech": "interrogative",
+      "cefr": "pre-A1",
+      "topics": ["questions"],
+      "examples": ["sentence.donde-esta-el-bano", "sentence.donde-estan-las-llaves"],
+      "notePl": "„Skąd” to „de dónde”, a „dokąd” – „adónde”.",
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "word.cuando",
+      "es": "cuándo",
+      "pl": "kiedy",
+      "partOfSpeech": "interrogative",
+      "cefr": "pre-A1",
+      "topics": ["questions"],
+      "examples": ["sentence.cuando-empieza-la-clase"],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "word.como",
+      "es": "cómo",
+      "pl": "jak",
+      "partOfSpeech": "interrogative",
+      "cefr": "pre-A1",
+      "topics": ["questions"],
+      "examples": ["phrase.como-te-llamas", "phrase.como-estas"],
+      "notePl": "Bez akcentu „como” znaczy „jak” w porównaniach albo „jem”.",
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "word.cuanto",
+      "es": "cuánto",
+      "pl": "ile",
+      "partOfSpeech": "interrogative",
+      "feminineEs": "cuánta",
+      "cefr": "pre-A1",
+      "topics": ["questions"],
+      "examples": ["phrase.cuanto-cuesta", "phrase.cuantos-anos-tienes"],
+      "notePl": "Przed rzeczownikiem odmienia się: „cuánto dinero”, „cuánta agua”, „cuántos años”, „cuántas llaves”.",
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "word.cual",
+      "es": "cuál",
+      "pl": "który",
+      "partOfSpeech": "interrogative",
+      "cefr": "A1",
+      "topics": ["questions"],
+      "examples": ["sentence.cual-es-tu-numero"],
+      "notePl": "Po polsku w takich pytaniach mówimy często „jaki”.",
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "word.por-que",
+      "es": "por qué",
+      "pl": "dlaczego",
+      "partOfSpeech": "interrogative",
+      "cefr": "A1",
+      "topics": ["questions"],
+      "examples": ["sentence.por-que-estudias-espanol"],
+      "notePl": "W pytaniu dwa osobne słowa i akcent. „Porque”, razem i bez akcentu, znaczy „bo”.",
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "word.porque",
+      "es": "porque",
+      "pl": "bo, ponieważ",
+      "partOfSpeech": "conjunction",
+      "cefr": "A1",
+      "topics": ["questions"],
+      "examples": ["sentence.estudio-espanol-porque"],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "word.si",
+      "es": "sí",
+      "pl": "tak",
+      "partOfSpeech": "adverb",
+      "cefr": "pre-A1",
+      "topics": ["questions"],
+      "examples": ["sentence.si-hablo-un-poco"],
+      "notePl": "Bez akcentu „si” znaczy „jeśli”.",
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "word.no",
+      "es": "no",
+      "pl": "nie",
+      "partOfSpeech": "adverb",
+      "cefr": "pre-A1",
+      "topics": ["questions"],
+      "examples": ["sentence.no-hablo-ingles", "sentence.no-como-carne"],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "word.bano",
+      "es": "baño",
+      "pl": "łazienka, toaleta",
+      "partOfSpeech": "noun",
+      "gender": "masculine",
+      "article": "el",
+      "cefr": "pre-A1",
+      "topics": ["questions"],
+      "examples": ["sentence.donde-esta-el-bano", "sentence.el-bano-esta-a-la-derecha"],
+      "notePl": "W miejscach publicznych w Hiszpanii zobaczysz też napisy „aseos” i „servicios”.",
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "word.derecha",
+      "es": "derecha",
+      "pl": "prawa strona",
+      "partOfSpeech": "noun",
+      "gender": "feminine",
+      "article": "la",
+      "cefr": "pre-A1",
+      "topics": ["questions"],
+      "examples": ["sentence.el-bano-esta-a-la-derecha"],
+      "notePl": "„A la derecha” znaczy „po prawej” albo „w prawo”. Nie myl z „derecho” lub „recto” – „prosto”.",
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "word.izquierda",
+      "es": "izquierda",
+      "pl": "lewa strona",
+      "partOfSpeech": "noun",
+      "gender": "feminine",
+      "article": "la",
+      "cefr": "pre-A1",
+      "topics": ["questions"],
+      "examples": ["sentence.el-metro-esta-a-la-izquierda"],
+      "notePl": "„A la izquierda” znaczy „po lewej” albo „w lewo”.",
+      "audio": { "type": "unavailable" }
+    }
+  ],
+  "phrases": [
+    {
+      "id": "phrase.cuanto-cuesta",
+      "es": "¿Cuánto cuesta?",
+      "pl": "Ile to kosztuje?",
+      "cefr": "pre-A1",
+      "topics": ["questions"],
+      "notePl": "Pytanie o cenę jednej rzeczy. O kilka rzeczy zapytasz „¿Cuánto cuestan?”.",
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "phrase.no-entiendo",
+      "es": "No entiendo",
+      "pl": "Nie rozumiem",
+      "cefr": "pre-A1",
+      "topics": ["questions"],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "phrase.no-lo-se",
+      "es": "No lo sé",
+      "pl": "Nie wiem",
+      "cefr": "pre-A1",
+      "topics": ["questions"],
+      "notePl": "Często mówi się też krócej: „no sé”.",
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "phrase.puedes-repetir",
+      "es": "¿Puedes repetir, por favor?",
+      "pl": "Możesz powtórzyć, proszę?",
+      "register": "informal",
+      "cefr": "pre-A1",
+      "topics": ["questions"],
+      "notePl": "Grzecznie, do pana lub pani: „¿Puede repetir, por favor?”.",
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "phrase.mas-despacio",
+      "es": "Más despacio, por favor",
+      "pl": "Proszę wolniej",
+      "cefr": "pre-A1",
+      "topics": ["questions"],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "phrase.como-se-dice",
+      "es": "¿Cómo se dice … en español?",
+      "pl": "Jak się mówi … po hiszpańsku?",
+      "cefr": "pre-A1",
+      "topics": ["questions"],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "phrase.hablas-ingles",
+      "es": "¿Hablas inglés?",
+      "pl": "Mówisz po angielsku?",
+      "register": "informal",
+      "cefr": "pre-A1",
+      "topics": ["questions"],
+      "notePl": "Grzecznie, do pana lub pani: „¿Habla inglés?”.",
+      "audio": { "type": "unavailable" }
+    }
+  ],
+  "sentences": [
+    {
+      "id": "sentence.que-es-esto",
+      "es": "¿Qué es esto?",
+      "pl": "Co to jest?",
+      "cefr": "pre-A1",
+      "topics": ["questions"],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "sentence.quien-es-ella",
+      "es": "¿Quién es ella?",
+      "pl": "Kim ona jest?",
+      "cefr": "pre-A1",
+      "topics": ["questions"],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "sentence.donde-esta-el-bano",
+      "es": "¿Dónde está el baño?",
+      "pl": "Gdzie jest toaleta?",
+      "cefr": "pre-A1",
+      "topics": ["questions"],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "sentence.cuando-empieza-la-clase",
+      "es": "¿Cuándo empieza la clase?",
+      "pl": "Kiedy zaczynają się zajęcia?",
+      "cefr": "A1",
+      "topics": ["questions"],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "sentence.cual-es-tu-numero",
+      "es": "¿Cuál es tu número de teléfono?",
+      "pl": "Jaki masz numer telefonu?",
+      "cefr": "A1",
+      "topics": ["questions"],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "sentence.por-que-estudias-espanol",
+      "es": "¿Por qué estudias español?",
+      "pl": "Dlaczego uczysz się hiszpańskiego?",
+      "cefr": "A1",
+      "topics": ["questions"],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "sentence.estudio-espanol-porque",
+      "es": "Estudio español porque me gusta viajar.",
+      "pl": "Uczę się hiszpańskiego, bo lubię podróżować.",
+      "cefr": "A1",
+      "topics": ["questions"],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "sentence.si-hablo-un-poco",
+      "es": "Sí, hablo un poco de español.",
+      "pl": "Tak, mówię trochę po hiszpańsku.",
+      "cefr": "A1",
+      "topics": ["questions"],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "sentence.no-hablo-ingles",
+      "es": "No, no hablo inglés.",
+      "pl": "Nie, nie mówię po angielsku.",
+      "cefr": "A1",
+      "topics": ["questions"],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "sentence.el-bano-esta-a-la-derecha",
+      "es": "El baño está a la derecha.",
+      "pl": "Toaleta jest po prawej stronie.",
+      "cefr": "A1",
+      "topics": ["questions"],
+      "audio": { "type": "unavailable" }
+    },
+    {
+      "id": "sentence.el-metro-esta-a-la-izquierda",
+      "es": "El metro está a la izquierda.",
+      "pl": "Metro jest po lewej stronie.",
+      "cefr": "A1",
+      "topics": ["questions"],
+      "audio": { "type": "unavailable" }
+    }
+  ],
+  "grammarNotes": [
+    {
+      "id": "grammar.questions",
+      "titlePl": "Jak zadać pytanie",
+      "bodyPl": "Pytanie zaczyna się znakiem „¿”, a kończy „?”. Słowa pytające mają zawsze akcent graficzny: „qué”, „dónde”, „cuándo”. Czasownik stoi zwykle zaraz po słowie pytającym: „¿Dónde está el baño?”. Hiszpański nie ma odpowiednika „czy”: pytanie, na które odpowiada się „tak” lub „nie”, poznaje się po intonacji i znakach zapytania: „¿Hablas inglés?”.",
+      "cefr": "pre-A1",
+      "topics": ["questions"],
+      "examples": ["sentence.donde-esta-el-bano", "sentence.que-es-esto", "phrase.hablas-ingles"]
+    },
+    {
+      "id": "grammar.negation",
+      "titlePl": "Przeczenie z „no”",
+      "bodyPl": "„No” stoi przed czasownikiem: „no hablo inglés”. Jeśli przed czasownikiem jest krótki zaimek, „no” stoi przed zaimkiem: „no me gusta”, „no lo sé”. „No” znaczy też „nie” jako odpowiedź, dlatego w zdaniu może wystąpić dwa razy: „No, no hablo inglés”.",
+      "cefr": "pre-A1",
+      "topics": ["questions"],
+      "examples": [
+        "sentence.no-hablo-ingles",
+        "sentence.no-como-carne",
+        "sentence.no-me-gusta-el-pescado"
+      ]
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "dialogue.asking-for-the-toilet",
+      "titlePl": "Pytanie o toaletę",
+      "situationPl": "Adam pyta kelnerkę Elenę o drogę do toalety.",
+      "cefr": "A1",
+      "topics": ["questions"],
+      "lines": [
+        {
+          "speaker": "Adam",
+          "es": "Perdón, ¿dónde está el baño?",
+          "pl": "Przepraszam, gdzie jest toaleta?",
+          "audio": { "type": "unavailable" }
+        },
+        {
+          "speaker": "Elena",
+          "es": "Está al fondo, a la derecha.",
+          "pl": "W głębi, po prawej stronie.",
+          "audio": { "type": "unavailable" }
+        },
+        {
+          "speaker": "Adam",
+          "es": "No entiendo. ¿Puede repetir, por favor?",
+          "pl": "Nie rozumiem. Czy może pani powtórzyć?",
+          "audio": { "type": "unavailable" }
+        },
+        {
+          "speaker": "Elena",
+          "es": "Al fondo, a la derecha.",
+          "pl": "W głębi, po prawej stronie.",
+          "audio": { "type": "unavailable" }
+        },
+        {
+          "speaker": "Adam",
+          "es": "¡Ah, a la derecha! Muchas gracias.",
+          "pl": "Ach, po prawej! Bardzo dziękuję.",
+          "audio": { "type": "unavailable" }
+        },
+        {
+          "speaker": "Elena",
+          "es": "De nada.",
+          "pl": "Nie ma za co.",
+          "audio": { "type": "unavailable" }
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "id": "exercise.question-words-match",
+      "cefr": "pre-A1",
+      "topics": ["questions"],
+      "skill": "vocabulary",
+      "practises": [
+        "word.que",
+        "word.quien",
+        "word.donde",
+        "word.cuando",
+        "word.por-que",
+        "word.porque"
+      ],
+      "payload": {
+        "type": "matching",
+        "itemIds": [
+          "word.que",
+          "word.quien",
+          "word.donde",
+          "word.cuando",
+          "word.por-que",
+          "word.porque"
+        ]
+      }
+    },
+    {
+      "id": "exercise.how-much-match",
+      "cefr": "pre-A1",
+      "topics": ["questions"],
+      "skill": "vocabulary",
+      "practises": ["word.como", "word.cuanto", "word.cual", "word.cuando", "phrase.cuanto-cuesta"],
+      "payload": {
+        "type": "matching",
+        "itemIds": ["word.como", "word.cuanto", "word.cual", "word.cuando", "phrase.cuanto-cuesta"]
+      }
+    },
+    {
+      "id": "exercise.donde-cloze",
+      "cefr": "pre-A1",
+      "topics": ["questions"],
+      "skill": "vocabulary",
+      "practises": ["word.donde", "grammar.questions"],
+      "explanationPl": "„Dónde” w pytaniu ma akcent nad „o”.",
+      "payload": {
+        "type": "cloze",
+        "textEs": "¿___ está el baño?",
+        "pl": "Gdzie jest toaleta?",
+        "acceptedAnswers": ["Dónde"]
+      }
+    },
+    {
+      "id": "exercise.por-que-cloze",
+      "cefr": "A1",
+      "topics": ["questions"],
+      "skill": "vocabulary",
+      "practises": ["word.por-que", "word.porque"],
+      "explanationPl": "Pytanie: „por qué”, dwa słowa i akcent. Odpowiedź: „porque”, jedno słowo bez akcentu.",
+      "payload": {
+        "type": "cloze",
+        "textEs": "¿___ estudias español? Porque me gusta viajar.",
+        "pl": "Dlaczego uczysz się hiszpańskiego? Bo lubię podróżować.",
+        "acceptedAnswers": ["Por qué"]
+      }
+    },
+    {
+      "id": "exercise.price-translate",
+      "cefr": "pre-A1",
+      "topics": ["questions"],
+      "skill": "vocabulary",
+      "practises": ["phrase.cuanto-cuesta", "word.cuanto"],
+      "explanationPl": "Najprościej: „¿Cuánto cuesta?”. Przy płaceniu za całość pyta się „¿Cuánto es?”.",
+      "payload": {
+        "type": "translation",
+        "direction": "pl-to-es",
+        "prompt": "Ile to kosztuje?",
+        "acceptedAnswers": [
+          "¿Cuánto cuesta?",
+          "¿Cuánto cuesta esto?",
+          "¿Cuánto vale?",
+          "¿Cuánto vale esto?",
+          "¿Cuánto es?"
+        ]
+      }
+    },
+    {
+      "id": "exercise.class-question-choice",
+      "cefr": "A1",
+      "topics": ["questions"],
+      "skill": "reading",
+      "practises": ["word.cuando", "word.donde", "word.quien"],
+      "explanationPl": "„A las nueve” to godzina, więc pytanie dotyczy czasu: „¿cuándo?”.",
+      "payload": {
+        "type": "multiple-choice",
+        "promptPl": "Jakie pytanie pasuje do tej odpowiedzi?",
+        "promptEs": "Empieza a las nueve.",
+        "choicesLanguage": "es",
+        "choices": ["¿Dónde está la clase?", "¿Quién es ella?", "¿Cuándo empieza la clase?"],
+        "correctIndex": 2
+      }
+    },
+    {
+      "id": "exercise.why-spanish-order",
+      "cefr": "A1",
+      "topics": ["questions"],
+      "skill": "grammar",
+      "practises": ["word.por-que", "word.estudiar"],
+      "payload": {
+        "type": "sentence-ordering",
+        "sentenceId": "sentence.por-que-estudias-espanol",
+        "tokens": ["por qué", "estudias", "español"]
+      }
+    },
+    {
+      "id": "exercise.help-match",
+      "cefr": "pre-A1",
+      "topics": ["questions"],
+      "skill": "vocabulary",
+      "practises": ["word.si", "word.no", "word.bano", "word.derecha", "word.izquierda"],
+      "payload": {
+        "type": "matching",
+        "itemIds": ["word.si", "word.no", "word.bano", "word.derecha", "word.izquierda"]
+      }
+    },
+    {
+      "id": "exercise.help-phrases-match",
+      "cefr": "pre-A1",
+      "topics": ["questions"],
+      "skill": "vocabulary",
+      "practises": [
+        "phrase.no-entiendo",
+        "phrase.no-lo-se",
+        "phrase.puedes-repetir",
+        "phrase.mas-despacio",
+        "phrase.hablas-ingles"
+      ],
+      "payload": {
+        "type": "matching",
+        "itemIds": [
+          "phrase.no-entiendo",
+          "phrase.no-lo-se",
+          "phrase.puedes-repetir",
+          "phrase.mas-despacio",
+          "phrase.hablas-ingles"
+        ]
+      }
+    },
+    {
+      "id": "exercise.no-entiendo-translate",
+      "cefr": "pre-A1",
+      "topics": ["questions"],
+      "skill": "vocabulary",
+      "practises": ["phrase.no-entiendo"],
+      "payload": {
+        "type": "translation",
+        "direction": "pl-to-es",
+        "prompt": "Nie rozumiem.",
+        "acceptedAnswers": ["No entiendo.", "Yo no entiendo.", "No lo entiendo.", "No comprendo."]
+      }
+    },
+    {
+      "id": "exercise.right-cloze",
+      "cefr": "A1",
+      "topics": ["questions"],
+      "skill": "vocabulary",
+      "practises": ["word.derecha"],
+      "payload": {
+        "type": "cloze",
+        "textEs": "El baño está a la ___.",
+        "pl": "Toaleta jest po prawej stronie.",
+        "acceptedAnswers": ["derecha"]
+      }
+    },
+    {
+      "id": "exercise.too-fast-choice",
+      "cefr": "pre-A1",
+      "topics": ["questions"],
+      "skill": "vocabulary",
+      "practises": ["phrase.mas-despacio"],
+      "payload": {
+        "type": "multiple-choice",
+        "promptPl": "Ktoś mówi za szybko. O co poprosisz?",
+        "choicesLanguage": "es",
+        "choices": ["La cuenta, por favor.", "Más despacio, por favor.", "Hasta luego."],
+        "correctIndex": 1
+      }
+    },
+    {
+      "id": "exercise.no-english-translate",
+      "cefr": "A1",
+      "topics": ["questions"],
+      "skill": "grammar",
+      "practises": ["word.no", "word.hablar", "grammar.negation"],
+      "explanationPl": "„No” stoi tuż przed czasownikiem, a nazwę języka pisze się małą literą.",
+      "payload": {
+        "type": "translation",
+        "direction": "pl-to-es",
+        "prompt": "Nie mówię po angielsku.",
+        "acceptedAnswers": ["No hablo inglés.", "Yo no hablo inglés."]
+      }
+    },
+    {
+      "id": "exercise.metro-order",
+      "cefr": "A1",
+      "topics": ["questions"],
+      "skill": "grammar",
+      "practises": ["word.izquierda"],
+      "payload": {
+        "type": "sentence-ordering",
+        "sentenceId": "sentence.el-metro-esta-a-la-izquierda",
+        "tokens": ["el", "metro", "está", "a", "la", "izquierda"],
+        "alternativeOrders": [["a", "la", "izquierda", "está", "el", "metro"]]
+      }
+    },
+    {
+      "id": "exercise.toilet-choice",
+      "cefr": "A1",
+      "topics": ["questions"],
+      "skill": "reading",
+      "practises": ["dialogue.asking-for-the-toilet", "word.derecha"],
+      "explanationPl": "„Al fondo” znaczy „w głębi”, a „a la derecha” – „po prawej”.",
+      "payload": {
+        "type": "multiple-choice",
+        "promptPl": "Gdzie jest toaleta?",
+        "dialogueId": "dialogue.asking-for-the-toilet",
+        "choicesLanguage": "pl",
+        "choices": ["Przy wejściu, po lewej", "W głębi, po lewej", "W głębi, po prawej"],
+        "correctIndex": 2
+      }
+    },
+    {
+      "id": "exercise.how-do-you-say-recall",
+      "cefr": "pre-A1",
+      "topics": ["questions"],
+      "skill": "vocabulary",
+      "practises": ["phrase.como-se-dice"],
+      "payload": { "type": "recall-card", "itemId": "phrase.como-se-dice", "direction": "pl-to-es" }
+    }
+  ]
+}
