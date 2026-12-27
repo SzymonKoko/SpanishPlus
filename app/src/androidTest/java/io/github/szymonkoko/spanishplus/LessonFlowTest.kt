@@ -157,7 +157,7 @@ class LessonFlowTest {
         assertEquals(LessonStatus.COMPLETED, lessonStatus(catalog, lesson(CAFE), progress.stored()))
         assertTrue(progress.stored().results.values.all { it == Outcome.CORRECT })
 
-        clickButton(R.string.lesson_back_to_path)
+        clickButton(R.string.lesson_close)
         waitFor(hasText(text(R.string.path_status_completed)))
         waitFor(hasText(text(R.string.path_next, lesson("lesson.food-meals").titlePl)))
     }

@@ -12,8 +12,59 @@
     <string name="destination_progress">Postępy</string>
     <string name="destination_settings">Opcje</string>
 
-    <string name="home_title">Witaj w SpanishPlus</string>
-    <string name="home_placeholder">Tutaj pojawi się plan na dziś.</string>
+    <string name="home_title">Dzisiejsza nauka</string>
+    <string name="home_back_after_break">Dobrze, że wracasz. Wszystkie dotychczasowe postępy nadal tu są. Na początek wystarczy kilka minut.</string>
+    <string name="home_goal_title">Cel na dziś</string>
+    <string name="home_goal_progress">%1$d z %2$d min</string>
+    <string name="home_goal_left">Do celu: około %1$d min.</string>
+    <string name="home_goal_reached">Cel osiągnięty. Na dziś możesz skończyć.</string>
+    <string name="home_change_goal">Zmień cel</string>
+    <string name="home_plan_title">Plan na dziś</string>
+    <string name="home_plan_reviews">Do powtórki: %1$d (około %2$d min).</string>
+    <string name="home_plan_no_reviews">Powtórki: na dziś nic nie czeka.</string>
+    <string name="home_plan_lesson_new">Nowa lekcja: %1$s</string>
+    <string name="home_plan_lesson_started">Rozpoczęta lekcja: %1$s</string>
+    <string name="home_plan_lesson_waits">Najpierw powtórki, bo wypełnią całą sesję. Potem lekcja: %1$s</string>
+    <string name="home_plan_time_with_reviews">Szacowany czas razem z powtórkami: około %1$d min.</string>
+    <string name="home_start">Zacznij naukę</string>
+    <string name="home_continue">Kontynuuj naukę</string>
+    <string name="home_only_reviews">Tylko powtórki (około %1$d min)</string>
+    <string name="home_choose_lesson">Wybierz lekcję do powtórzenia</string>
+    <string name="home_motivation_title">Seria i punkty</string>
+    <string name="home_xp">Punkty (XP) dziś: %1$d, razem: %2$d.</string>
+    <string name="home_next_milestone">Najbliższa odznaka: %1$s (%2$d z %3$d).</string>
+    <string name="home_open_progress">Zobacz postępy</string>
+
+    <!-- Numbers come after a colon, so that the Polish word form never depends on them. -->
+    <string name="streak_current">Dni nauki w serii: %1$d.</string>
+    <string name="streak_none">Seria zacznie się od pierwszej dobrej odpowiedzi.</string>
+    <string name="streak_longest">Najdłuższa seria: %1$d.</string>
+    <string name="streak_rule">Seria liczy dni z co najmniej jedną dobrą odpowiedzią. Do dwóch dni przerwy z rzędu jej nie przerywa.</string>
+    <string name="week_title">Ostatnie 7 dni</string>
+    <string name="week_days">Dni nauki: %1$d z 7.</string>
+    <string name="week_minutes">Szacowany czas: %1$d min.</string>
+    <string name="week_new_items">Nowe słowa i zwroty: %1$d.</string>
+    <string name="week_reviews">Powtórki: %1$d, w tym udane: %2$d.</string>
+    <string name="week_practice">Ćwiczenia: %1$d, w tym dobrze za pierwszym razem: %2$d.</string>
+    <string name="week_listening">Zrozumiane ze słuchu: %1$d.</string>
+    <string name="week_production">Napisane lub ułożone po hiszpańsku: %1$d.</string>
+    <string name="week_day">%1$s: %2$d min</string>
+    <string name="week_day_done">%1$s: %2$d min, dzień nauki</string>
+    <string name="total_title">Od początku</string>
+    <string name="total_learning_days">Dni nauki: %1$d.</string>
+    <string name="total_items">Poznane słowa i zwroty: %1$d.</string>
+    <string name="total_lessons">Lekcje ukończone co najmniej raz: %1$d z %2$d.</string>
+    <string name="total_xp">Punkty (XP): %1$d.</string>
+    <string name="total_undated">Część materiału jest z czasu, gdy aplikacja nie zapisywała dat. Liczy się tutaj, ale nie w statystykach dni ani w punktach.</string>
+    <string name="milestones_title">Odznaki</string>
+    <string name="milestone_learning_days">Dni nauki: %1$d</string>
+    <string name="milestone_lessons">Ukończone lekcje: %1$d</string>
+    <string name="milestone_reviews">Udane powtórki: %1$d</string>
+    <string name="milestone_listening">Zrozumiane ze słuchu: %1$d</string>
+    <string name="milestone_production">Napisane lub ułożone po hiszpańsku: %1$d</string>
+    <string name="milestone_earned">Zdobyta</string>
+    <string name="milestone_progress">Na razie: %1$d z %2$d</string>
+
     <string name="learn_title">Ścieżka nauki</string>
     <string name="review_title">Materiał do powtórki</string>
     <string name="review_empty">Nie masz jeszcze nic do powtórki. Słowa i zwroty z lekcji trafią tu następnego dnia.</string>
@@ -35,7 +86,6 @@
     <string name="review_go_on">Powtarzaj dalej</string>
     <string name="review_close">Zakończ</string>
     <string name="progress_title">Twoje postępy</string>
-    <string name="progress_placeholder">Tutaj pojawi się też podsumowanie lekcji i powtórek.</string>
 
     <string name="cefr_pre_a1" translatable="false">Pre-A1</string>
     <string name="cefr_a1" translatable="false">A1</string>
@@ -114,7 +164,7 @@
     <string name="lesson_start">Rozpocznij</string>
     <string name="lesson_continue">Kontynuuj</string>
     <string name="lesson_repeat">Powtórz lekcję</string>
-    <string name="lesson_back_to_path">Wróć do ścieżki</string>
+    <string name="lesson_close">Wróć</string>
 
     <string name="phase_review">Powtórki</string>
     <string name="phase_new_material">Nowy materiał</string>
@@ -231,6 +281,10 @@
     <string name="settings_title">Ustawienia</string>
     <string name="settings_daily_goal">Dzienny cel nauki</string>
     <string name="settings_daily_goal_minutes">%1$d min</string>
+    <string name="settings_daily_goal_rule">Liczymy szacowany czas zrobionych ćwiczeń, a nie czas z otwartą aplikacją. Cel możesz zmienić w każdej chwili, na przykład w dniu, w którym masz mniej czasu.</string>
+    <string name="settings_motivation">Motywacja</string>
+    <string name="settings_motivation_show">Pokazuj punkty, serię i odznaki</string>
+    <string name="settings_motivation_note">Bez nich zostają cel na dziś i statystyki. Punkty liczą się dalej, więc nic nie przepadnie.</string>
     <string name="settings_audio">Dźwięk w lekcjach</string>
     <string name="settings_audio_synthetic">Słowa i zdania czyta głos syntetyczny, a nie człowiek. Działa bez internetu.</string>
     <string name="settings_audio_human">Słowa i zdania czyta człowiek. Nagrania działają bez internetu.</string>

@@ -11,11 +11,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.heading
-import androidx.compose.ui.semantics.semantics
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.szymonkoko.spanishplus.R
@@ -24,6 +21,7 @@ import io.github.szymonkoko.spanishplus.domain.content.AudioClip
 import io.github.szymonkoko.spanishplus.domain.content.AudioOrigin
 import io.github.szymonkoko.spanishplus.ui.audio.LocalSpeechPlayer
 import io.github.szymonkoko.spanishplus.ui.components.Body
+import io.github.szymonkoko.spanishplus.ui.components.SectionTitle
 
 /** Says who speaks in the lessons, with the credits that licenses ask for, and what the phone's own voice can do. */
 @Composable
@@ -36,7 +34,7 @@ fun AudioSettings(clips: List<AudioClip>) {
         onPauseOrDispose {}
     }
 
-    SectionTitle(stringResource(R.string.settings_audio))
+    SectionTitle(R.string.settings_audio)
     clips.distinctBy { Triple(it.origin, it.attribution, it.license) }.forEach { clip ->
         Body(
             stringResource(
@@ -52,7 +50,7 @@ fun AudioSettings(clips: List<AudioClip>) {
         )
     }
 
-    SectionTitle(stringResource(R.string.settings_voice))
+    SectionTitle(R.string.settings_voice)
     Body(
         stringResource(
             when (voice) {
@@ -84,10 +82,3 @@ private fun InstallVoiceButton() {
         }
     }) { Text(stringResource(R.string.settings_voice_install)) }
 }
-
-@Composable
-private fun SectionTitle(text: String) = Text(
-    text = text,
-    style = MaterialTheme.typography.titleMedium,
-    modifier = Modifier.semantics { heading() },
-)

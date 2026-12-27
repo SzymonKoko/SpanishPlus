@@ -1,5 +1,7 @@
 package io.github.szymonkoko.spanishplus.data.review
 
+import android.content.Context
+import android.database.SQLException
 import androidx.room.ColumnInfo
 import androidx.room.Dao
 import androidx.room.Database
@@ -9,6 +11,7 @@ import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.PrimaryKey
 import androidx.room.Query
+import androidx.room.Room
 import androidx.room.RoomDatabase
 import androidx.room.Transaction
 import androidx.room.Upsert
@@ -16,6 +19,7 @@ import io.github.szymonkoko.spanishplus.domain.review.RecallRating
 import io.github.szymonkoko.spanishplus.domain.review.ReviewEvent
 import io.github.szymonkoko.spanishplus.domain.review.introducedItem
 import io.github.szymonkoko.spanishplus.domain.review.rated
+import java.io.IOException
 import kotlinx.coroutines.flow.Flow
 
 /** The current schedule of one word or phrase. */
@@ -82,7 +86,19 @@ internal abstract class ReviewDao {
     }
 }
 
-@Database(entities = [ReviewItemRow::class, ReviewHistoryRow::class], version = 1)
+@Database(entities = [ReviewItemRow::class, ReviewHistoryRow::class, LearningLogRow::class], version = 2)
 internal abstract class ReviewDatabase : RoomDatabase() {
     abstract fun reviews(): ReviewDao
+
+    abstract fun learningLog(): LearningLogDao
+}
+
+internal fun openReviewDatabase(context: Context, fileName: String = "reviews.db"): ReviewDatabase =
+    Room.databaseBuilder(context, ReviewDatabase::class.java, fileName).addMigrations(MIGRATION_1_2).build()
+
+/** The rest of the app handles storage errors as [IOException], like those from DataStore. */
+internal suspend fun <T> storageErrors(message: String, access: suspend () -> T): T = try {
+    access()
+} catch (error: SQLException) {
+    throw IOException(message, error)
 }

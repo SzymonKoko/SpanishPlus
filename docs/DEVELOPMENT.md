@@ -42,6 +42,8 @@ $env:ANDROID_SERIAL = "emulator-5554"
 
 The connected tests uninstall the app when they finish, which also deletes its local data on that device.
 
+If Gradle loses the device, it can end with `BUILD SUCCESSFUL` without running any test. Check the number of tests in `app/build/reports/androidTests/connected/`. This happens when the emulator is connected only to an adb server on another port (`ANDROID_ADB_SERVER_PORT`), because the test runner uses the default one.
+
 ## Check offline behavior
 
 The instrumented tests assert that the app does not request `INTERNET`. To check by hand, turn on airplane mode, force-stop the app, open it again, go through or skip the placement test, visit all five destinations, and do part of a lesson, including a listening exercise. Then force-stop the app and check that the lesson can be continued:
@@ -68,7 +70,7 @@ To see the permission dialog again on the emulator:
 adb -s emulator-5554 shell "pm revoke io.github.szymonkoko.spanishplus android.permission.RECORD_AUDIO; pm clear-permission-flags io.github.szymonkoko.spanishplus android.permission.RECORD_AUDIO user-set user-fixed"
 ```
 
-To see reviews that become due later, finish a part of a lesson and move the emulator's date forward. Only do this on an emulator:
+To see reviews that become due later, a new daily goal, or the return after a break ([MOTIVATION.md](MOTIVATION.md)), finish a part of a lesson and move the emulator's date forward. Only do this on an emulator:
 
 ```powershell
 adb -s emulator-5554 shell "settings put global auto_time 0; cmd alarm set-time $([DateTimeOffset]::Now.AddDays(1).ToUnixTimeMilliseconds())"

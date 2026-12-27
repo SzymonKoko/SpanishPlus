@@ -10,6 +10,7 @@ import io.github.szymonkoko.spanishplus.domain.content.ContentRepository
 import io.github.szymonkoko.spanishplus.domain.lesson.DueReviewSource
 import io.github.szymonkoko.spanishplus.domain.lesson.LessonProgressRepository
 import io.github.szymonkoko.spanishplus.domain.lesson.reviewSession
+import io.github.szymonkoko.spanishplus.domain.motivation.LearningLogRepository
 import io.github.szymonkoko.spanishplus.domain.review.ReviewRepository
 import io.github.szymonkoko.spanishplus.domain.review.TimeSource
 import kotlin.random.Random
@@ -43,9 +44,10 @@ class ReviewSessionViewModel(
     progressRepository: LessonProgressRepository,
     dueReviews: DueReviewSource,
     reviewRepository: ReviewRepository,
+    learningLog: LearningLogRepository,
     time: TimeSource,
     savedState: SavedStateHandle,
-) : SessionViewModel(progressRepository, reviewRepository, time, savedState) {
+) : SessionViewModel(progressRepository, reviewRepository, learningLog, time, savedState) {
 
     val uiState: StateFlow<ReviewSessionUiState> =
         combine(flow { emit(contentRepository.catalog()) }, states) { catalog, state ->
@@ -78,11 +80,12 @@ class ReviewSessionViewModel(
             progress: LessonProgressRepository,
             dueReviews: DueReviewSource,
             reviews: ReviewRepository,
+            learningLog: LearningLogRepository,
             time: TimeSource,
         ): ViewModelProvider.Factory = viewModelFactory {
             initializer {
                 ReviewSessionViewModel(
-                    minutes, content, progress, dueReviews, reviews, time, createSavedStateHandle(),
+                    minutes, content, progress, dueReviews, reviews, learningLog, time, createSavedStateHandle(),
                 )
             }
         }

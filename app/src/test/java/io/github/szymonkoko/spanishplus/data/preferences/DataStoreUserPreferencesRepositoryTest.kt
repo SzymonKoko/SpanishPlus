@@ -52,6 +52,14 @@ class DataStoreUserPreferencesRepositoryTest {
     }
 
     @Test
+    fun `motivational elements are shown until they are turned off`() = runTest {
+        assertEquals(true, withStore { DataStoreUserPreferencesRepository(it).preferences.first() }.showsMotivation)
+        withStore { DataStoreUserPreferencesRepository(it).setShowsMotivation(false) }
+        val reopened = withStore { DataStoreUserPreferencesRepository(it).preferences.first() }
+        assertEquals(UserPreferences(showsMotivation = false), reopened)
+    }
+
+    @Test
     fun `stored value that is no longer offered falls back to the default`() = runTest {
         val preferences = withStore { store ->
             store.edit { it[DataStoreUserPreferencesRepository.DAILY_GOAL_MINUTES] = 7 }

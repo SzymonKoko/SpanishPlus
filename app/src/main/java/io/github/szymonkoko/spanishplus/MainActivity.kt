@@ -27,6 +27,7 @@ class MainActivity : ComponentActivity() {
                         lessonProgressRepository = app.lessonProgressRepository,
                         reviewRepository = app.reviewRepository,
                         reviewSchedule = app.reviewSchedule,
+                        learningLogRepository = app.learningLogRepository,
                         time = app.time,
                         speechRecognition = app.speechRecognition,
                     )

@@ -104,6 +104,7 @@ See [AGENTS.md](AGENTS.md), [docs/WORKFLOW.md](docs/WORKFLOW.md), and the [PR te
 │   ├── PLACEMENT.md          # Placement test and learning path rules
 │   ├── LESSONS.md            # Session steps, answer checking, and stored progress
 │   ├── REVIEWS.md            # Spaced repetition rules and review history
+│   ├── MOTIVATION.md         # Daily goal, points, streak, and statistics
 │   ├── DEVELOPMENT.md        # Build, run, and test instructions
 │   ├── WORKFLOW.md
 │   └── backlog/              # Backlog index and issue references
@@ -115,7 +116,7 @@ See [AGENTS.md](AGENTS.md), [docs/WORKFLOW.md](docs/WORKFLOW.md), and the [PR te
 
 ## Current status
 
-The Android foundation from [Issue #1](https://github.com/SzymonKoko/SpanishPlus/issues/1) is in place: the app opens offline and switches between home, learn, review, progress, and settings. Home is still a placeholder. Settings stores one preference, the daily goal.
+The Android foundation from [Issue #1](https://github.com/SzymonKoko/SpanishPlus/issues/1) is in place: the app opens offline and switches between home, learn, review, progress, and settings. Settings stores the learner's preferences, such as the daily goal.
 
 The JSON content format and a Pre-A1/A1 starter pack from [Issue #2](https://github.com/SzymonKoko/SpanishPlus/issues/2) are bundled with the app: 14 lessons on introductions, numbers, verbs, food, everyday objects, and questions, with 98 words, 36 phrases, and 116 exercises. A native speaker has not reviewed the text. [docs/CONTENT_FORMAT.md](docs/CONTENT_FORMAT.md) describes the format and what still needs review.
 
@@ -126,6 +127,8 @@ Lessons from [Issue #4](https://github.com/SzymonKoko/SpanishPlus/issues/4) open
 Spaced repetition from [Issue #5](https://github.com/SzymonKoko/SpanishPlus/issues/5) brings words and phrases from lessons back at growing intervals, which depend on how well the learner recalled them. Due items open every lesson and can be reviewed on their own in the review tab. The schedule and the history of recalls are stored on the device. [docs/REVIEWS.md](docs/REVIEWS.md) describes the rules and their limitations.
 
 Listening and speaking from [Issue #6](https://github.com/SzymonKoko/SpanishPlus/issues/6) work offline: every Spanish text has a bundled synthetic clip, each lesson has a listening exercise, and the placement test checks listening. Speaking practice is optional and uses the phone's speech recognition only when there is one. Nobody has checked the clips by ear yet. [docs/AUDIO.md](docs/AUDIO.md) describes the source of the clips and the rules.
+
+The home dashboard from [Issue #7](https://github.com/SzymonKoko/SpanishPlus/issues/7) shows today's plan, due reviews, and the daily goal, with one button to go on. Points, a streak that allows days off, and milestones reward right answers and can be turned off. The progress tab shows the last seven days, with new material and reviews apart. [docs/MOTIVATION.md](docs/MOTIVATION.md) describes the rules.
 
 The [backlog index](docs/backlog/README.md) lists the next workstreams.
 

@@ -1,22 +1,15 @@
 package io.github.szymonkoko.spanishplus.data.review
 
-import android.content.Context
 import android.database.SQLException
-import androidx.room.Room
 import io.github.szymonkoko.spanishplus.domain.review.RecordedReview
 import io.github.szymonkoko.spanishplus.domain.review.ReviewEvent
 import io.github.szymonkoko.spanishplus.domain.review.ReviewItem
 import io.github.szymonkoko.spanishplus.domain.review.ReviewRepository
-import java.io.IOException
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.map
 
 class RoomReviewRepository internal constructor(internal val database: ReviewDatabase) : ReviewRepository {
-
-    constructor(context: Context, fileName: String = "reviews.db") : this(
-        Room.databaseBuilder(context, ReviewDatabase::class.java, fileName).build(),
-    )
 
     private val dao get() = database.reviews()
 
@@ -36,13 +29,6 @@ class RoomReviewRepository internal constructor(internal val database: ReviewDat
                 RecordedReview(it.itemId, it.atMillis, it.day, it.rating, it.wasDue)
             }
         }
-
-    /** The rest of the app handles storage errors as [IOException], like those from DataStore. */
-    private suspend fun <T> storageErrors(message: String, access: suspend () -> T): T = try {
-        access()
-    } catch (error: SQLException) {
-        throw IOException(message, error)
-    }
 }
 
 internal fun ReviewItemRow.toItem() = ReviewItem(

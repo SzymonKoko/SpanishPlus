@@ -1,5 +1,6 @@
 package io.github.szymonkoko.spanishplus.domain.review
 
+import java.time.Duration
 import java.time.LocalDate
 import java.time.ZonedDateTime
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -10,7 +11,10 @@ internal fun day(date: String): Long = LocalDate.parse(date).toEpochDay()
 internal class FakeTime(text: String = "2026-03-10T18:00+01:00[Europe/Warsaw]") : TimeSource {
     var moment: ZonedDateTime = ZonedDateTime.parse(text)
 
-    override fun now() = moment
+    /** Moves the clock after every reading, for tests where moments must differ. */
+    var ticks: Duration = Duration.ZERO
+
+    override fun now() = moment.also { moment = it + ticks }
 
     fun plusDays(days: Long) {
         moment = moment.plusDays(days)

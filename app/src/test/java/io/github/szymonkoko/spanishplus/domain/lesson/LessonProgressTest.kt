@@ -51,4 +51,15 @@ class LessonProgressTest {
         assertEquals(LessonStatus.COMPLETED, path.steps.first().lessonStatus)
         assertNull(learningPath(catalog, placement, completed(*catalog.lessons.toTypedArray())).next)
     }
+
+    @Test
+    fun `a completed lesson stays completed for the learner when new exercises open it again`() {
+        val done = completed(greetings)
+        assertEquals(setOf(greetings.id), completedLessons(catalog, done))
+        val reopened = done.copy(results = emptyMap(), completed = completedLessons(catalog, done))
+        assertEquals(LessonStatus.STARTED, lessonStatus(catalog, greetings, reopened))
+        assertEquals(setOf(greetings.id), completedLessons(catalog, reopened))
+        assertEquals(reopened.completed, (reopened + LessonProgress()).completed)
+        assertTrue((reopened - reopened).isEmpty)
+    }
 }

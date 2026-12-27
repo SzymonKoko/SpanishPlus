@@ -5,6 +5,7 @@ import android.database.sqlite.SQLiteDatabase
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import io.github.szymonkoko.spanishplus.data.review.RoomReviewRepository
+import io.github.szymonkoko.spanishplus.data.review.openReviewDatabase
 import io.github.szymonkoko.spanishplus.domain.review.RecallRating
 import io.github.szymonkoko.spanishplus.domain.review.RecordedReview
 import io.github.szymonkoko.spanishplus.domain.review.ReviewEvent
@@ -39,7 +40,7 @@ class RoomReviewRepositoryTest {
     }
 
     private fun <T> withRepository(block: suspend (RoomReviewRepository) -> T): T {
-        val repository = RoomReviewRepository(context, FILE)
+        val repository = RoomReviewRepository(openReviewDatabase(context, FILE))
         return try {
             runBlocking { block(repository) }
         } finally {

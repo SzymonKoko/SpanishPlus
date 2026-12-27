@@ -10,11 +10,14 @@ import io.github.szymonkoko.spanishplus.data.placement.DataStorePlacementReposit
 import io.github.szymonkoko.spanishplus.data.placement.placementDataStore
 import io.github.szymonkoko.spanishplus.data.preferences.DataStoreUserPreferencesRepository
 import io.github.szymonkoko.spanishplus.data.preferences.userPreferencesDataStore
+import io.github.szymonkoko.spanishplus.data.review.RoomLearningLogRepository
 import io.github.szymonkoko.spanishplus.data.review.RoomReviewRepository
+import io.github.szymonkoko.spanishplus.data.review.openReviewDatabase
 import io.github.szymonkoko.spanishplus.domain.audio.SpeechPlayer
 import io.github.szymonkoko.spanishplus.domain.audio.SpeechRecognition
 import io.github.szymonkoko.spanishplus.domain.content.ContentRepository
 import io.github.szymonkoko.spanishplus.domain.lesson.LessonProgressRepository
+import io.github.szymonkoko.spanishplus.domain.motivation.LearningLogRepository
 import io.github.szymonkoko.spanishplus.domain.placement.PlacementRepository
 import io.github.szymonkoko.spanishplus.domain.preferences.UserPreferencesRepository
 import io.github.szymonkoko.spanishplus.domain.review.DeviceTime
@@ -43,7 +46,11 @@ class SpanishPlusApplication : Application() {
 
     val time: TimeSource = DeviceTime
 
-    val reviewRepository: ReviewRepository by lazy { RoomReviewRepository(this) }
+    private val reviewDatabase by lazy { openReviewDatabase(this) }
+
+    val reviewRepository: ReviewRepository by lazy { RoomReviewRepository(reviewDatabase) }
+
+    val learningLogRepository: LearningLogRepository by lazy { RoomLearningLogRepository(reviewDatabase) }
 
     val speechPlayer: SpeechPlayer by lazy {
         AndroidSpeechPlayer(this, contentRepository, CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate))
