@@ -9,6 +9,8 @@ import io.github.szymonkoko.spanishplus.domain.content.Language
 import io.github.szymonkoko.spanishplus.domain.content.Lesson
 import io.github.szymonkoko.spanishplus.domain.content.Skill
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 
 /**
  * A path of "lesson.1", "lesson.2", and so on. Each argument lists the skills of the questions in one
@@ -57,11 +59,18 @@ internal class FakeContentRepository(private val catalog: ContentCatalog) : Cont
 internal class FakePlacementRepository(initial: PlacementState = PlacementState()) : PlacementRepository {
     override val state = MutableStateFlow(initial)
 
-    override suspend fun saveAnswers(answers: Map<String, Boolean>) {
+    /** Unlocked by default. Lock it to hold writes back, like a slow disk. */
+    val writes = Mutex()
+
+    var answersSaved = 0
+        private set
+
+    override suspend fun saveAnswers(answers: Map<String, Boolean>) = writes.withLock {
+        answersSaved++
         state.value = state.value.copy(answers = answers)
     }
 
-    override suspend fun startFrom(lessonId: String) {
+    override suspend fun startFrom(lessonId: String) = writes.withLock {
         state.value = state.value.copy(
             startLessonId = lessonId,
             skippedLessonIds = state.value.skippedLessonIds - lessonId,

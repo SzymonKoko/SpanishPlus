@@ -19,6 +19,7 @@ import io.github.szymonkoko.spanishplus.domain.placement.PlacementState
 import io.github.szymonkoko.spanishplus.domain.placement.evaluatePlacement
 import java.io.Serializable
 import kotlin.random.Random
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
@@ -78,6 +79,8 @@ class PlacementViewModel(
     private val catalog = flow { emit(contentRepository.catalog()) }
     private val attempt: StateFlow<Attempt?> = savedState.getStateFlow(ATTEMPT, null)
 
+    private var saving: Job? = null
+
     val uiState: StateFlow<PlacementUiState> = combine(
         catalog,
         placementRepository.state,
@@ -135,7 +138,9 @@ class PlacementViewModel(
     private fun finishTest() {
         // The UI state can lag behind: a second tap must not save the answers of the reset attempt.
         val selections = attempt.value?.takeIf { it.step == Step.QUESTIONS }?.selections ?: return
-        viewModelScope.launch {
+        // A second save would also reset a start picked right after the first one.
+        if (saving?.isActive == true) return
+        saving = viewModelScope.launch {
             val questions = catalog.first().placementExercises
             placementRepository.saveAnswers(
                 questions.associate { it.id to (selections[it.id] == it.question.correctIndex) },

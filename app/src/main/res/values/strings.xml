@@ -19,12 +19,11 @@
     <string name="progress_title">Twoje postępy</string>
     <string name="progress_placeholder">Tutaj pojawi się też podsumowanie lekcji i powtórek.</string>
 
-    <string name="progress_skills_title">Umiejętności według testu</string>
-
     <string name="cefr_pre_a1" translatable="false">Pre-A1</string>
     <string name="cefr_a1" translatable="false">A1</string>
     <string name="lesson_level">Poziom materiału: %1$s</string>
 
+    <string name="skills_title">Umiejętności według testu</string>
     <string name="skill_vocabulary">Słownictwo</string>
     <string name="skill_grammar">Gramatyka</string>
     <string name="skill_reading">Czytanie</string>
@@ -58,7 +57,6 @@
     <string name="placement_lesson_choice">%1$d. %2$s (%3$s)</string>
     <string name="placement_confirm">Zacznij od: %1$s</string>
     <string name="placement_keep_current">Zostaw obecny start</string>
-    <string name="placement_skills_title">Twoje umiejętności</string>
 
     <string name="path_next">Następna lekcja: %1$s</string>
     <string name="path_nothing_next">Wszystkie lekcje od punktu startowego są pominięte.</string>

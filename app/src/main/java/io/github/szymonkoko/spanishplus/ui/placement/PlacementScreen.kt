@@ -256,7 +256,7 @@ private fun PlacementSuggestion(
             }
         }
         Text(
-            text = stringResource(R.string.placement_skills_title),
+            text = stringResource(R.string.skills_title),
             style = MaterialTheme.typography.titleMedium,
             modifier = Modifier.semantics { heading() },
         )

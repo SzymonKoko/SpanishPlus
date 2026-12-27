@@ -135,6 +135,53 @@ class PlacementViewModelTest {
     }
 
     @Test
+    fun `finishing twice saves once and keeps a start picked afterwards`() = runTest {
+        val viewModel = viewModel()
+        viewModel.onStartTest()
+        repeat(2) { viewModel.answer(0) }
+        viewModel.onChoiceSelected(viewModel.question.exerciseId, 0)
+
+        repository.writes.lock()
+        viewModel.onNext()
+        viewModel.onNext()
+        repository.writes.unlock()
+
+        viewModel.onStartSelected("lesson.1")
+        assertEquals(1, repository.answersSaved)
+        assertEquals("lesson.1", viewModel.suggestion.selectedStart.id)
+    }
+
+    @Test
+    fun `confirming twice stores the chosen start and finishes only after the write`() = runTest {
+        val viewModel = viewModel()
+        viewModel.onSkipTest()
+        viewModel.onStartSelected("lesson.2")
+
+        repository.writes.lock()
+        viewModel.onConfirmStart()
+        viewModel.onConfirmStart()
+        assertEquals("lesson.2", viewModel.suggestion.selectedStart.id)
+        repository.writes.unlock()
+
+        assertEquals(PlacementState(startLessonId = "lesson.2"), repository.state.value)
+        assertEquals(PlacementUiState.Finished, viewModel.uiState.value)
+    }
+
+    @Test
+    fun `going back from the suggestion keeps the stored start and drops the unconfirmed one`() = runTest {
+        repository.startFrom("lesson.3")
+        val viewModel = viewModel()
+        viewModel.onStartTest()
+        repeat(3) { viewModel.answer(DONT_KNOW) }
+        viewModel.onStartSelected("lesson.2")
+        viewModel.onBack()
+
+        assertEquals(PlacementUiState.Intro(3), viewModel.uiState.value)
+        assertEquals("lesson.3", repository.state.value.startLessonId)
+        assertEquals(3, repository.state.value.answers.size)
+    }
+
+    @Test
     fun `choices are shuffled in a stable order`() {
         catalog.exercises.forEach {
             assertEquals(listOf(0, 1, 2), choiceOrder(it).sorted())

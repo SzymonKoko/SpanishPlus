@@ -34,7 +34,7 @@ fun ProgressScreen(skills: List<SkillResult>?) {
             return@ScreenScaffold
         }
         Text(
-            text = stringResource(R.string.progress_skills_title),
+            text = stringResource(R.string.skills_title),
             style = MaterialTheme.typography.titleMedium,
             modifier = Modifier.semantics { heading() },
         )
