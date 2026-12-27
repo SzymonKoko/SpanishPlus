@@ -101,6 +101,7 @@ See [AGENTS.md](AGENTS.md), [docs/WORKFLOW.md](docs/WORKFLOW.md), and the [PR te
 │   ├── LEARNING_DESIGN.md
 │   ├── ARCHITECTURE.md
 │   ├── CONTENT_FORMAT.md     # Content fields, validation, and editorial rules
+│   ├── PLACEMENT.md          # Placement test and learning path rules
 │   ├── DEVELOPMENT.md        # Build, run, and test instructions
 │   ├── WORKFLOW.md
 │   └── backlog/              # Backlog index and issue references
@@ -112,9 +113,11 @@ See [AGENTS.md](AGENTS.md), [docs/WORKFLOW.md](docs/WORKFLOW.md), and the [PR te
 
 ## Current status
 
-The Android foundation from [Issue #1](https://github.com/SzymonKoko/SpanishPlus/issues/1) is in place: the app opens offline and switches between home, learn, review, progress, and settings. The first four are placeholders. Settings stores one preference, the daily goal.
+The Android foundation from [Issue #1](https://github.com/SzymonKoko/SpanishPlus/issues/1) is in place: the app opens offline and switches between home, learn, review, progress, and settings. Home and review are still placeholders. Settings stores one preference, the daily goal.
 
-The JSON content format and a Pre-A1/A1 starter pack from [Issue #2](https://github.com/SzymonKoko/SpanishPlus/issues/2) are bundled with the app: 14 lessons on introductions, numbers, verbs, food, everyday objects, and questions, with 98 words, 36 phrases, and 102 exercises. No screen shows them yet, there are no recordings, and a native speaker has not reviewed the text. [docs/CONTENT_FORMAT.md](docs/CONTENT_FORMAT.md) describes the format and what still needs review.
+The JSON content format and a Pre-A1/A1 starter pack from [Issue #2](https://github.com/SzymonKoko/SpanishPlus/issues/2) are bundled with the app: 14 lessons on introductions, numbers, verbs, food, everyday objects, and questions, with 98 words, 36 phrases, and 102 exercises. There are no recordings, and a native speaker has not reviewed the text. [docs/CONTENT_FORMAT.md](docs/CONTENT_FORMAT.md) describes the format and what still needs review.
+
+The placement flow from [Issue #3](https://github.com/SzymonKoko/SpanishPlus/issues/3) opens on first launch: a 14-question test, or skipping it, leads to a suggested starting lesson that the learner can change. The learn tab shows the path, and the progress tab shows vocabulary, grammar, reading, and listening separately. Lessons cannot be opened yet. [docs/PLACEMENT.md](docs/PLACEMENT.md) describes the rules.
 
 The [backlog index](docs/backlog/README.md) lists the next workstreams.
 

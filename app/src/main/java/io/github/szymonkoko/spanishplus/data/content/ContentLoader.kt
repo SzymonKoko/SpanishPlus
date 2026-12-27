@@ -36,6 +36,7 @@ internal class ContentLoader(private val openAsset: (String) -> InputStream) {
             exercises = files.flatMap { it.exercises },
             lessons = files.flatMap { it.lessons },
             audioClips = files.flatMap { it.audioClips },
+            placement = manifest.placement,
         )
         val invalid = ContentValidator(catalog, ::assetExists).validate()
         if (invalid.isNotEmpty()) throw InvalidContentException(invalid)

@@ -28,6 +28,8 @@ internal data class Manifest(
     val topics: List<Topic>,
     /** Content file names in learning-path order. */
     val files: List<String>,
+    /** IDs of the multiple-choice exercises asked in the placement assessment. */
+    val placement: List<String> = emptyList(),
 )
 
 @Serializable

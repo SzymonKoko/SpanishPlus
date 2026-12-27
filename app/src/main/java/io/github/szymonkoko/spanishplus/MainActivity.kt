@@ -11,10 +11,14 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
-        val repository = (application as SpanishPlusApplication).userPreferencesRepository
+        val app = application as SpanishPlusApplication
         setContent {
             SpanishPlusTheme {
-                SpanishPlusApp(userPreferencesRepository = repository)
+                SpanishPlusApp(
+                    userPreferencesRepository = app.userPreferencesRepository,
+                    contentRepository = app.contentRepository,
+                    placementRepository = app.placementRepository,
+                )
             }
         }
     }

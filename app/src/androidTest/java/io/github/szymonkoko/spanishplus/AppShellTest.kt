@@ -5,6 +5,7 @@ import android.content.pm.PackageManager
 import androidx.annotation.StringRes
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsSelected
@@ -14,15 +15,21 @@ import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.performClick
 import androidx.test.espresso.Espresso.pressBack
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import io.github.szymonkoko.spanishplus.domain.placement.PlacementState
 import io.github.szymonkoko.spanishplus.ui.navigation.TopLevelDestination
 import org.junit.Assert.assertFalse
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 
+@OptIn(ExperimentalTestApi::class)
 @RunWith(AndroidJUnit4::class)
 class AppShellTest {
-    @get:Rule
+    /** Past onboarding, so the shell is shown. [PlacementFlowTest] covers the first launch. */
+    @get:Rule(order = 0)
+    val placement = PlacementStateRule(PlacementState(startLessonId = "lesson.introductions-greetings"))
+
+    @get:Rule(order = 1)
     val compose = createAndroidComposeRule<MainActivity>()
 
     private val titles = mapOf(
@@ -40,7 +47,10 @@ class AppShellTest {
     )
 
     private fun assertShowing(destination: TopLevelDestination) {
-        compose.onNode(isHeading() and hasText(text(titles.getValue(destination)))).assertIsDisplayed()
+        val title = isHeading() and hasText(text(titles.getValue(destination)))
+        // The shell appears once the stored placement is read, which Compose does not wait for.
+        compose.waitUntilAtLeastOneExists(title, 10_000)
+        compose.onNode(title).assertIsDisplayed()
         tab(destination).assertIsSelected()
     }
 
@@ -55,6 +65,7 @@ class AppShellTest {
 
     @Test
     fun backReturnsToHomeFromAnyTab() {
+        assertShowing(TopLevelDestination.HOME)
         tab(TopLevelDestination.LEARN).performClick()
         tab(TopLevelDestination.PROGRESS).performClick()
         pressBack()
@@ -63,6 +74,7 @@ class AppShellTest {
 
     @Test
     fun selectedTabSurvivesActivityRecreation() {
+        assertShowing(TopLevelDestination.HOME)
         tab(TopLevelDestination.REVIEW).performClick()
         compose.activityRule.scenario.recreate()
         assertShowing(TopLevelDestination.REVIEW)
