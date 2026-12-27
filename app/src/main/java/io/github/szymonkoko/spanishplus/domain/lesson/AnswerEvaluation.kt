@@ -76,12 +76,17 @@ sealed interface Solution {
     data class Pairs(val items: List<TextItem>, val wrongIds: Set<String>) : Solution
 }
 
-/** Whether there is enough to check. An empty or half-finished answer is not evaluated as a mistake. */
+/**
+ * Whether there is enough to check. An empty or half-finished answer is not evaluated as a mistake, and
+ * neither is one that does not belong to the exercise type.
+ */
 fun isComplete(payload: ExercisePayload, answer: Answer): Boolean = when (answer) {
-    is Answer.Typed -> comparable(answer.text).isNotEmpty()
+    is Answer.Typed -> (payload is Translation || payload is Cloze) && comparable(answer.text).isNotEmpty()
     is Answer.Ordered -> payload is SentenceOrdering && answer.tokens.size == payload.tokens.size
     is Answer.Matched -> payload is Matching && answer.pairs.size == payload.itemIds.size
-    is Answer.Chosen, is Answer.SelfAssessed, Answer.DontKnow -> true
+    is Answer.Chosen -> payload is MultipleChoice
+    is Answer.SelfAssessed -> payload is RecallCard
+    Answer.DontKnow -> true
 }
 
 /**

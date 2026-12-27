@@ -48,7 +48,10 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.decodeFromJsonElement
+import kotlinx.serialization.json.jsonObject
 
 sealed interface LessonUiState {
     data object Loading : LessonUiState
@@ -124,7 +127,7 @@ class LessonViewModel(
     private var saving: Job? = null
 
     private var state: State
-        get() = savedState.get<String>(STATE)?.let { Json.decodeFromString<State>(it) } ?: State()
+        get() = restore(savedState[STATE])
         set(value) {
             savedState[STATE] = Json.encodeToString(value)
         }
@@ -140,7 +143,7 @@ class LessonViewModel(
             preferencesRepository.preferences,
             ::Stored,
         ),
-        savedState.getStateFlow<String?>(STATE, null).map { it?.let<String, State>(Json::decodeFromString) ?: State() },
+        savedState.getStateFlow<String?>(STATE, null).map(::restore),
         ::toUiState,
     ).stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), LessonUiState.Loading)
 
@@ -221,8 +224,7 @@ class LessonViewModel(
         val status = lessonStatus(catalog, lesson, progress)
         val unsaved = !state.unsaved.isEmpty
 
-        // A session restored after an app update may refer to content that no longer exists.
-        val session = state.session?.takeIf { (it.queue + it.extras).all { item -> catalog.item(item.contentId) != null } }
+        val session = state.session?.takeIf { fits(catalog, it) }
         if (session == null) {
             val minutes = state.minutes ?: stored.preferences.dailyGoalMinutes
             return LessonUiState.Start(
@@ -254,6 +256,33 @@ class LessonViewModel(
             unsaved = unsaved,
         )
     }
+
+    /** A session restored after an app update may refer to content that was removed or changed. */
+    private fun fits(catalog: ContentCatalog, session: Session): Boolean {
+        val exists = (session.queue + session.extras).all { catalog.item(it.contentId) != null }
+        val answer = session.answer ?: return exists
+        val payload = session.current?.let { payloadOf(catalog, it) }
+        return exists && payload != null && isComplete(payload, answer)
+    }
+
+    /**
+     * Android can restore a state saved by an older app version. If it is not readable, the lesson starts
+     * again from the stored progress, and answers that were not stored yet are still recovered if possible.
+     */
+    private fun restore(saved: String?): State {
+        if (saved == null) return State()
+        return try {
+            Json.decodeFromString<State>(saved)
+        } catch (_: SerializationException) {
+            State(unsaved = unsavedIn(saved))
+        }
+    }
+
+    private fun unsavedIn(saved: String): LessonProgress = try {
+        Json.parseToJsonElement(saved).jsonObject["unsaved"]?.let { Json.decodeFromJsonElement<LessonProgress>(it) }
+    } catch (_: IllegalArgumentException) { // Also covers SerializationException.
+        null
+    } ?: LessonProgress()
 
     companion object {
         private const val STATE = "state"

@@ -94,6 +94,7 @@ Case, spaces, and punctuation are ignored, and so are missing Polish letters: `s
 - Repeating a completed lesson asks its exercises again, starting with those that went wrong.
 - **When saving fails,** the learner can go on. Unsaved results are kept and sent again with the next step, the last screen has a button to try again, and leaving asks for confirmation first.
 - Rotation and Android closing the app in the background also keep the current step, a half-finished answer, and unsaved results.
+- If an app update makes that kept session unreadable, the lesson starts again from the stored progress. Unsaved results are recovered separately when they can still be read.
 
 There are no dates, attempt counts, or review history. Issue #5 decides how to store them.
 

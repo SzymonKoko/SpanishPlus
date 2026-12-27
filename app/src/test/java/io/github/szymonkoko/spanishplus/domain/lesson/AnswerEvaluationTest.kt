@@ -178,6 +178,17 @@ class AnswerEvaluationTest {
         assertTrue(isComplete(ordering, correctAnswer(ordering)))
     }
 
+    @Test
+    fun `only an answer that fits the exercise type can be checked`() = catalog.exercises.forEach { exercise ->
+        val fitting = correctAnswer(exercise.payload)
+        listOf(
+            Answer.Typed("x"), Answer.Chosen(0), Answer.SelfAssessed(true),
+        ).filter { it::class != fitting::class }.forEach {
+            assertFalse("${exercise.id}: $it", isComplete(exercise.payload, it))
+        }
+        assertTrue(exercise.id, isComplete(exercise.payload, Answer.DontKnow))
+    }
+
     // All bundled exercises
 
     @Test

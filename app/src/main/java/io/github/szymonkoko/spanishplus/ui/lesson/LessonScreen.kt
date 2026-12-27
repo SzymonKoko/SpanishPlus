@@ -65,6 +65,7 @@ import io.github.szymonkoko.spanishplus.ui.components.ScreenWithActions
 import io.github.szymonkoko.spanishplus.ui.components.inLanguage
 import io.github.szymonkoko.spanishplus.ui.components.labelRes
 import io.github.szymonkoko.spanishplus.ui.components.spanish
+import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.Json
 
 /** Where to go when the learner leaves the lesson, while the app asks whether they are sure. */
@@ -415,5 +416,12 @@ private fun minutesFrom(seconds: Int): Int = (seconds + 59) / 60
 /** Keeps a half-finished answer through a rotation or when Android closes the app. */
 private val AnswerSaver = Saver<Answer?, String>(
     save = { answer -> answer?.let { Json.encodeToString<Answer>(it) } },
-    restore = { Json.decodeFromString<Answer>(it) },
+    // Null starts with an empty answer. The text may come from an older app version.
+    restore = {
+        try {
+            Json.decodeFromString<Answer>(it)
+        } catch (_: SerializationException) {
+            null
+        }
+    },
 )

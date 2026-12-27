@@ -263,6 +263,55 @@ class LessonViewModelTest {
         assertTrue(viewModel().uiState.value is LessonUiState.Start)
     }
 
+    /** The saved text as another app version could have left it. */
+    private fun changeSavedState(change: (String) -> String) {
+        val key = savedState.keys().single()
+        savedState[key] = change(savedState.get<String>(key)!!)
+    }
+
+    @Test
+    fun `an unreadable saved session starts again and keeps stored and unsaved answers`() = runTest {
+        viewModel().run {
+            onStart()
+            doStep()
+            repository.writeError = IOException("No space left on device")
+            goTo("exercise.name-cloze")
+            doStep()
+        }
+        val stored = repository.progress.value
+        assertEquals(1, stored.introduced.size)
+        // The phase of a step was renamed.
+        changeSavedState { it.replace("NEW_MATERIAL", "RENAMED") }
+
+        repository.writeError = null
+        val restored = viewModel()
+        assertEquals(LessonStatus.STARTED, restored.start.status)
+        assertTrue(repository.progress.value.introduced.containsAll(stored.introduced))
+        assertEquals(Outcome.CORRECT, repository.progress.value.results["exercise.name-cloze"])
+        restored.onStart()
+        assertEquals(0, restored.step.position)
+    }
+
+    @Test
+    fun `saved text that is not a state at all starts again`() = runTest {
+        listOf("", "{", "[]", "null", """{"unsaved":3,"old":1}""").forEach { text ->
+            viewModel().onStart()
+            changeSavedState { text }
+            assertEquals(text, LessonStatus.NOT_STARTED, viewModel().start.status)
+        }
+    }
+
+    @Test
+    fun `a saved answer that no longer fits its exercise starts the session again`() = runTest {
+        viewModel().run {
+            onStart()
+            goTo("exercise.name-cloze")
+            onAnswer(step.position, Answer.Typed("llamo"))
+        }
+        changeSavedState { it.replace(""""type":"typed","text":"llamo"""", """"type":"chosen","index":0""") }
+        assertEquals(LessonStatus.STARTED, viewModel().start.status)
+    }
+
     @Test
     fun `every lesson can be completed from start to finish`() = runTest {
         catalog.lessons.forEach { lesson ->
