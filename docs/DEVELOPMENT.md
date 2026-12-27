@@ -44,7 +44,7 @@ The connected tests uninstall the app when they finish, which also deletes its l
 
 ## Check offline behavior
 
-The instrumented tests assert that the app does not request `INTERNET`. To check by hand, turn on airplane mode, force-stop the app, open it again, go through or skip the placement test, and visit all five destinations:
+The instrumented tests assert that the app does not request `INTERNET`. To check by hand, turn on airplane mode, force-stop the app, open it again, go through or skip the placement test, visit all five destinations, and do part of a lesson. Then force-stop the app and check that the lesson can be continued:
 
 ```powershell
 adb -s emulator-5554 shell cmd connectivity airplane-mode enable

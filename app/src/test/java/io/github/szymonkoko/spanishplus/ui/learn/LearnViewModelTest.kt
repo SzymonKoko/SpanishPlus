@@ -1,6 +1,7 @@
 package io.github.szymonkoko.spanishplus.ui.learn
 
 import io.github.szymonkoko.spanishplus.domain.content.Skill.VOCABULARY
+import io.github.szymonkoko.spanishplus.domain.lesson.FakeLessonProgressRepository
 import io.github.szymonkoko.spanishplus.domain.placement.FakeContentRepository
 import io.github.szymonkoko.spanishplus.domain.placement.FakePlacementRepository
 import io.github.szymonkoko.spanishplus.domain.placement.PlacementState
@@ -32,7 +33,7 @@ class LearnViewModelTest {
     fun `skipping, restoring, and moving the start update the path`() = runTest {
         val repository = FakePlacementRepository(PlacementState(startLessonId = "lesson.1"))
         val catalog = testCatalog(listOf(VOCABULARY), listOf(VOCABULARY), listOf(VOCABULARY))
-        val viewModel = LearnViewModel(FakeContentRepository(catalog), repository)
+        val viewModel = LearnViewModel(FakeContentRepository(catalog), repository, FakeLessonProgressRepository())
         backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { viewModel.uiState.collect {} }
         fun next() = viewModel.uiState.value?.path?.next?.id
         assertEquals("lesson.1", next())
@@ -49,7 +50,7 @@ class LearnViewModelTest {
     fun `a failed save keeps the path and can be retried`() = runTest {
         val repository = FakePlacementRepository(PlacementState(startLessonId = "lesson.1"))
         val catalog = testCatalog(listOf(VOCABULARY), listOf(VOCABULARY), listOf(VOCABULARY))
-        val viewModel = LearnViewModel(FakeContentRepository(catalog), repository)
+        val viewModel = LearnViewModel(FakeContentRepository(catalog), repository, FakeLessonProgressRepository())
         backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { viewModel.uiState.collect {} }
         fun next() = viewModel.uiState.value?.path?.next?.id
         val changes = listOf<Pair<String, () -> Unit>>(

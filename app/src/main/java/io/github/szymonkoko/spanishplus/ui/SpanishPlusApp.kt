@@ -10,12 +10,17 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavHostController
@@ -23,26 +28,36 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.toRoute
 import io.github.szymonkoko.spanishplus.domain.content.ContentRepository
+import io.github.szymonkoko.spanishplus.domain.lesson.DueReviewSource
+import io.github.szymonkoko.spanishplus.domain.lesson.LessonProgressRepository
 import io.github.szymonkoko.spanishplus.domain.placement.PlacementRepository
 import io.github.szymonkoko.spanishplus.domain.placement.PlacementState
 import io.github.szymonkoko.spanishplus.domain.preferences.UserPreferencesRepository
 import io.github.szymonkoko.spanishplus.ui.home.HomeScreen
 import io.github.szymonkoko.spanishplus.ui.learn.LearnRoute
+import io.github.szymonkoko.spanishplus.ui.lesson.LessonRoute
 import io.github.szymonkoko.spanishplus.ui.navigation.TopLevelDestination
 import io.github.szymonkoko.spanishplus.ui.placement.PlacementRoute
 import io.github.szymonkoko.spanishplus.ui.progress.ProgressRoute
 import io.github.szymonkoko.spanishplus.ui.review.ReviewScreen
 import io.github.szymonkoko.spanishplus.ui.settings.SettingsRoute
+import kotlinx.serialization.Serializable
 
 /** Repeats the placement test from the learning path. The first run is shown before the navigation shell. */
 private const val PLACEMENT_ROUTE = "placement"
+
+@Serializable
+private data class LessonDestination(val lessonId: String)
 
 @Composable
 fun SpanishPlusApp(
     userPreferencesRepository: UserPreferencesRepository,
     contentRepository: ContentRepository,
     placementRepository: PlacementRepository,
+    lessonProgressRepository: LessonProgressRepository,
+    dueReviews: DueReviewSource,
     navController: NavHostController = rememberNavController(),
 ) {
     // The first load can take about a second, so it starts before a screen needs the content.
@@ -50,7 +65,11 @@ fun SpanishPlusApp(
 
     val placement: PlacementState? by placementRepository.state.collectAsStateWithLifecycle(initialValue = null)
     // Nothing is shown until the state is read, so onboarding never flashes for a returning learner.
-    val onboarded = placement?.let { it.startLessonId != null } ?: return
+    // A recreated screen already knows the answer. Without it, a second recreation that comes before the
+    // state is read again would lose the open screen, because the navigation was not set up yet.
+    var knownOnboarded by rememberSaveable { mutableStateOf<Boolean?>(null) }
+    val onboarded = placement?.let { it.startLessonId != null } ?: knownOnboarded ?: return
+    SideEffect { knownOnboarded = onboarded }
     if (!onboarded) {
         Scaffold { innerPadding ->
             Box(Modifier.padding(innerPadding).consumeWindowInsets(innerPadding)) {
@@ -73,6 +92,8 @@ fun SpanishPlusApp(
                 LearnRoute(
                     contentRepository = contentRepository,
                     placementRepository = placementRepository,
+                    lessonProgressRepository = lessonProgressRepository,
+                    onOpenLesson = { navController.navigate(LessonDestination(it)) { launchSingleTop = true } },
                     onTakeTest = { navController.navigate(PLACEMENT_ROUTE) { launchSingleTop = true } },
                 )
             }
@@ -85,6 +106,23 @@ fun SpanishPlusApp(
                 val close: () -> Unit = { navController.popBackStack(PLACEMENT_ROUTE, inclusive = true) }
                 PlacementRoute(contentRepository, placementRepository, onFinished = close, onCancel = close)
             }
+            composable<LessonDestination> { entry ->
+                LessonRoute(
+                    lessonId = entry.toRoute<LessonDestination>().lessonId,
+                    contentRepository = contentRepository,
+                    placementRepository = placementRepository,
+                    lessonProgressRepository = lessonProgressRepository,
+                    userPreferencesRepository = userPreferencesRepository,
+                    dueReviews = dueReviews,
+                    // Replaces the finished lesson, so Back leads to the learning path.
+                    onOpenLesson = {
+                        navController.navigate(LessonDestination(it)) {
+                            popUpTo<LessonDestination> { inclusive = true }
+                        }
+                    },
+                    onClose = { navController.popBackStack<LessonDestination>(inclusive = true) },
+                )
+            }
         }
     }
 }
@@ -93,8 +131,9 @@ fun SpanishPlusApp(
 private fun SpanishPlusNavigationBar(navController: NavHostController) {
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentDestination = backStackEntry?.destination
-    // The test is a separate task; leaving it halfway through a tab would be confusing.
+    // The test and a lesson are separate tasks; leaving them halfway through a tab would be confusing.
     if (currentDestination?.route == PLACEMENT_ROUTE) return
+    if (currentDestination?.hasRoute<LessonDestination>() == true) return
 
     NavigationBar {
         TopLevelDestination.entries.forEach { destination ->

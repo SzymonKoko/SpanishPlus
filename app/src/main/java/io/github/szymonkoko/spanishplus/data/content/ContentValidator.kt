@@ -19,8 +19,8 @@ import io.github.szymonkoko.spanishplus.domain.content.Skill
 import io.github.szymonkoko.spanishplus.domain.content.TextItem
 import io.github.szymonkoko.spanishplus.domain.content.TranslationDirection
 import io.github.szymonkoko.spanishplus.domain.content.VocabularyItem
+import io.github.szymonkoko.spanishplus.domain.lesson.comparable
 import java.text.Normalizer
-import java.util.Locale
 
 /** Checks the rules that the JSON structure alone cannot express. It cannot judge the language itself. */
 internal class ContentValidator(
@@ -372,15 +372,10 @@ internal class ContentValidator(
     private fun duplicates(values: List<String>): Set<String> =
         values.groupingBy { it }.eachCount().filterValues { it > 1 }.keys
 
-    /** Ignores case, punctuation, and spacing, but keeps accents. */
-    private fun comparable(text: String) =
-        text.lowercase(Locale.ROOT).split(NOT_WORD).filter { it.isNotEmpty() }.joinToString(" ")
-
     private companion object {
         const val MIN_CHOICES = 3
         val SLUG = Regex("[a-z0-9]+(-[a-z0-9]+)*")
         val POLISH_ONLY_LETTERS = Regex("[ąćęłńśźżĄĆĘŁŃŚŹŻ]")
         val STARTS_WITH_A = Regex("^h?[aá]", RegexOption.IGNORE_CASE)
-        val NOT_WORD = Regex("[^\\p{L}\\p{N}]+")
     }
 }

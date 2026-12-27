@@ -32,6 +32,10 @@ class SaveFailureTest {
     @get:Rule(order = 0)
     val placement = PlacementStateRule(PlacementState())
 
+    /** Lessons completed by another test would change the next lesson. */
+    @get:Rule(order = 0)
+    val lessonProgress = LessonProgressRule()
+
     @get:Rule(order = 1)
     val compose = createAndroidComposeRule<MainActivity>()
 

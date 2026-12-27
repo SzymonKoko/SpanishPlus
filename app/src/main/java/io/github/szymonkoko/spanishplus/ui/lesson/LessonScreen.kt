@@ -1,0 +1,427 @@
+package io.github.szymonkoko.spanishplus.ui.lesson
+
+import androidx.activity.compose.BackHandler
+import androidx.annotation.StringRes
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
+import androidx.compose.material3.Card
+import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.Saver
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
+import io.github.szymonkoko.spanishplus.R
+import io.github.szymonkoko.spanishplus.domain.content.ContentRepository
+import io.github.szymonkoko.spanishplus.domain.lesson.Answer
+import io.github.szymonkoko.spanishplus.domain.lesson.AnswerNote
+import io.github.szymonkoko.spanishplus.domain.lesson.DueReviewSource
+import io.github.szymonkoko.spanishplus.domain.lesson.Evaluation
+import io.github.szymonkoko.spanishplus.domain.lesson.LessonProgressRepository
+import io.github.szymonkoko.spanishplus.domain.lesson.LessonStatus
+import io.github.szymonkoko.spanishplus.domain.lesson.Outcome
+import io.github.szymonkoko.spanishplus.domain.lesson.SessionPhase
+import io.github.szymonkoko.spanishplus.domain.lesson.Solution
+import io.github.szymonkoko.spanishplus.domain.lesson.esWithArticle
+import io.github.szymonkoko.spanishplus.domain.placement.PlacementRepository
+import io.github.szymonkoko.spanishplus.domain.preferences.UserPreferencesRepository
+import io.github.szymonkoko.spanishplus.ui.components.Body
+import io.github.szymonkoko.spanishplus.ui.components.Heading
+import io.github.szymonkoko.spanishplus.ui.components.LoadingText
+import io.github.szymonkoko.spanishplus.ui.components.RadioRow
+import io.github.szymonkoko.spanishplus.ui.components.SaveFailure
+import io.github.szymonkoko.spanishplus.ui.components.SaveFailureMessage
+import io.github.szymonkoko.spanishplus.ui.components.ScreenWithActions
+import io.github.szymonkoko.spanishplus.ui.components.inLanguage
+import io.github.szymonkoko.spanishplus.ui.components.labelRes
+import io.github.szymonkoko.spanishplus.ui.components.spanish
+import kotlinx.serialization.SerializationException
+import kotlinx.serialization.json.Json
+
+/** Where to go when the learner leaves the lesson, while the app asks whether they are sure. */
+private const val TO_PATH = ""
+
+@Composable
+fun LessonRoute(
+    lessonId: String,
+    contentRepository: ContentRepository,
+    placementRepository: PlacementRepository,
+    lessonProgressRepository: LessonProgressRepository,
+    userPreferencesRepository: UserPreferencesRepository,
+    dueReviews: DueReviewSource,
+    onOpenLesson: (String) -> Unit,
+    onClose: () -> Unit,
+) {
+    val viewModel: LessonViewModel = viewModel(
+        factory = LessonViewModel.factory(
+            lessonId,
+            contentRepository,
+            placementRepository,
+            lessonProgressRepository,
+            userPreferencesRepository,
+            dueReviews,
+        ),
+    )
+    val state by viewModel.uiState.collectAsStateWithLifecycle()
+    val saveFailure by viewModel.saveFailure.collectAsStateWithLifecycle()
+    val inSession = state is LessonUiState.Step
+    val unsaved = (state as? LessonUiState.Step)?.unsaved ?: (state as? LessonUiState.Finished)?.unsaved ?: false
+
+    var leavingTo by rememberSaveable { mutableStateOf<String?>(null) }
+    fun leave(target: String) {
+        if (target == TO_PATH) onClose() else onOpenLesson(target)
+    }
+    fun askToLeave(target: String) {
+        if (inSession || unsaved) leavingTo = target else leave(target)
+    }
+
+    BackHandler(enabled = inSession || unsaved) { askToLeave(TO_PATH) }
+    leavingTo?.let { target ->
+        LeaveDialog(unsaved, onConfirm = { leavingTo = null; leave(target) }, onDismiss = { leavingTo = null })
+    }
+    when (val current = state) {
+        LessonUiState.Loading -> LoadingText(Modifier.padding(24.dp))
+        is LessonUiState.Start -> LessonStart(current, viewModel::onMinutesSelected, viewModel::onStart, onClose)
+        is LessonUiState.Step -> LessonStep(
+            state = current,
+            saveFailure = saveFailure,
+            onAnswer = { viewModel.onAnswer(current.position, it) },
+            onNext = { viewModel.onNext(current.position) },
+            onStop = { askToLeave(TO_PATH) },
+        )
+        is LessonUiState.Finished -> LessonFinished(
+            state = current,
+            saveFailure = saveFailure,
+            onSaveAgain = viewModel::saveProgress,
+            onExtras = viewModel::onExtras,
+            onOpenLesson = ::askToLeave,
+            onClose = { askToLeave(TO_PATH) },
+        )
+    }
+}
+
+@Composable
+private fun LeaveDialog(unsaved: Boolean, onConfirm: () -> Unit, onDismiss: () -> Unit) = AlertDialog(
+    onDismissRequest = onDismiss,
+    title = { Text(stringResource(R.string.lesson_leave_title)) },
+    text = {
+        Text(stringResource(if (unsaved) R.string.lesson_leave_unsaved else R.string.lesson_leave_saved))
+    },
+    confirmButton = { TextButton(onConfirm) { Text(stringResource(R.string.lesson_leave_confirm)) } },
+    dismissButton = { TextButton(onDismiss) { Text(stringResource(R.string.lesson_leave_cancel)) } },
+)
+
+@Composable
+private fun LessonStart(
+    state: LessonUiState.Start,
+    onMinutesSelected: (Int) -> Unit,
+    onStart: () -> Unit,
+    onClose: () -> Unit,
+) {
+    val plan = state.plan
+    ScreenWithActions(
+        actions = {
+            Button(onStart, Modifier.fillMaxWidth()) {
+                Text(
+                    stringResource(
+                        when (state.status) {
+                            LessonStatus.NOT_STARTED -> R.string.lesson_start
+                            LessonStatus.STARTED -> R.string.lesson_continue
+                            LessonStatus.COMPLETED -> R.string.lesson_repeat
+                        },
+                    ),
+                )
+            }
+            TextButton(onClose, Modifier.fillMaxWidth()) { Text(stringResource(R.string.lesson_back_to_path)) }
+        },
+    ) {
+        Heading(state.lesson.titlePl)
+        Text(
+            stringResource(R.string.lesson_level, stringResource(state.lesson.cefr.labelRes)),
+            style = MaterialTheme.typography.labelLarge,
+        )
+        SectionTitle(R.string.lesson_time_title)
+        Column(Modifier.selectableGroup()) {
+            LessonViewModel.MINUTES_OPTIONS.forEach { minutes ->
+                RadioRow(selected = minutes == state.minutes, onClick = { onMinutesSelected(minutes) }) {
+                    Body(stringResource(R.string.lesson_minutes, minutes))
+                }
+            }
+        }
+        SectionTitle(R.string.lesson_plan_title)
+        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            val counts = plan.activities.groupingBy { it.phase }.eachCount()
+            if (SessionPhase.REVIEW !in counts) Body(stringResource(R.string.lesson_plan_no_reviews))
+            counts.forEach { (phase, count) ->
+                Body(stringResource(R.string.lesson_plan_step, stringResource(phase.labelRes), count))
+            }
+        }
+        Body(stringResource(R.string.lesson_plan_time, minutesFrom(plan.estimatedSeconds)))
+        if (!plan.coversLesson && state.status != LessonStatus.COMPLETED) {
+            Body(stringResource(R.string.lesson_plan_partial))
+        }
+        if (plan.extras.isNotEmpty()) {
+            Body(stringResource(R.string.lesson_plan_extras, minutesFrom(plan.extraSeconds)))
+        }
+    }
+}
+
+@Composable
+private fun LessonStep(
+    state: LessonUiState.Step,
+    saveFailure: SaveFailure?,
+    onAnswer: (Answer) -> Unit,
+    onNext: () -> Unit,
+    onStop: () -> Unit,
+) = key(state.position) { // Every step starts scrolled to the top and without an answer.
+    var draft by rememberSaveable(stateSaver = AnswerSaver) { mutableStateOf<Answer?>(null) }
+    var revealed by rememberSaveable { mutableStateOf(false) }
+    val focusManager = LocalFocusManager.current
+    val content = state.content
+    val complete = draft?.let { isComplete(state.content, it) } == true
+
+    fun submit(answer: Answer) {
+        focusManager.clearFocus()
+        onAnswer(answer)
+    }
+
+    ScreenWithActions(
+        actions = {
+            SaveFailureMessage(saveFailure, textRes = R.string.lesson_save_failed)
+            when {
+                content is StepContent.NewItem || state.answer != null -> PrimaryAction(R.string.lesson_next, onNext)
+                content is StepContent.Recall && !revealed ->
+                    PrimaryAction(R.string.exercise_recall_show, { revealed = true })
+                content is StepContent.Recall -> {
+                    Body(stringResource(R.string.exercise_recall_question))
+                    PrimaryAction(R.string.exercise_recall_yes, { onAnswer(Answer.SelfAssessed(remembered = true)) })
+                    OutlinedButton(
+                        onClick = { onAnswer(Answer.SelfAssessed(remembered = false)) },
+                        modifier = Modifier.fillMaxWidth(),
+                    ) { Text(stringResource(R.string.exercise_recall_no)) }
+                }
+                else -> {
+                    PrimaryAction(R.string.lesson_check, { draft?.let(::submit) }, enabled = complete)
+                    TextButton({ submit(Answer.DontKnow) }, Modifier.fillMaxWidth()) {
+                        Text(stringResource(R.string.lesson_dont_know))
+                    }
+                }
+            }
+        },
+    ) {
+        StepHeader(state, onStop)
+        when (content) {
+            is StepContent.NewItem -> NewItemContent(content, state.spanishLocale)
+            is StepContent.Recall -> RecallContent(content, revealed, state.explanationPl, state.spanishLocale)
+            else -> ExerciseContent(
+                content = content,
+                answer = state.answer ?: draft,
+                onAnswerChange = { draft = it },
+                onSubmit = { if (complete) draft?.let(::submit) },
+                checked = state.answer != null,
+                spanishLocale = state.spanishLocale,
+            )
+        }
+        state.evaluation?.let { Feedback(it, state.explanationPl, state.spanishLocale) }
+    }
+}
+
+@Composable
+private fun PrimaryAction(@StringRes labelRes: Int, onClick: () -> Unit, enabled: Boolean = true) =
+    Button(onClick, Modifier.fillMaxWidth(), enabled = enabled) { Text(stringResource(labelRes)) }
+
+@Composable
+private fun StepHeader(state: LessonUiState.Step, onStop: () -> Unit) = Column {
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        val phase = if (state.activity.retry) R.string.phase_retry else state.activity.phase.labelRes
+        Text(
+            text = stringResource(R.string.lesson_step, stringResource(phase), state.position + 1, state.total),
+            style = MaterialTheme.typography.labelLarge,
+            modifier = Modifier.weight(1f).semantics { liveRegion = LiveRegionMode.Polite },
+        )
+        TextButton(onStop) { Text(stringResource(R.string.lesson_stop)) }
+    }
+    LinearProgressIndicator(
+        progress = { (state.position + 1).toFloat() / state.total },
+        // The text above already says it.
+        modifier = Modifier.fillMaxWidth().clearAndSetSemantics {},
+    )
+}
+
+/** Says the result in words, shows the correct answer after every attempt, and explains it when there is a note. */
+@Composable
+private fun Feedback(evaluation: Evaluation, explanationPl: String?, spanishLocale: String) {
+    val requester = remember { BringIntoViewRequester() }
+    LaunchedEffect(Unit) {
+        // The card has no position before the first frame.
+        withFrameNanos {}
+        requester.bringIntoView()
+    }
+    Card(Modifier.fillMaxWidth().bringIntoViewRequester(requester)) {
+        Column(
+            modifier = Modifier.padding(16.dp).semantics { liveRegion = LiveRegionMode.Polite },
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Text(
+                text = stringResource(
+                    when (evaluation.outcome) {
+                        Outcome.CORRECT -> R.string.feedback_correct
+                        Outcome.ACCENT_SLIP -> R.string.feedback_accent_slip
+                        Outcome.WRONG -> R.string.feedback_wrong
+                    },
+                ),
+                style = MaterialTheme.typography.titleLarge,
+                modifier = Modifier.semantics { heading() },
+            )
+            when (val solution = evaluation.solution) {
+                is Solution.Text -> {
+                    Text(stringResource(R.string.feedback_solution), style = MaterialTheme.typography.labelLarge)
+                    Text(
+                        text = inLanguage(solution.text, solution.language, spanishLocale),
+                        style = MaterialTheme.typography.titleMedium,
+                    )
+                    solution.translationPl?.let { Text(it, style = MaterialTheme.typography.bodyMedium) }
+                }
+                is Solution.Pairs -> {
+                    Text(stringResource(R.string.feedback_pairs), style = MaterialTheme.typography.labelLarge)
+                    val mistake = stringResource(R.string.feedback_pair_wrong)
+                    solution.items.forEach { item ->
+                        Text(
+                            text = buildAnnotatedString {
+                                append(spanish(item.esWithArticle, spanishLocale))
+                                append(" – ${item.pl}")
+                                if (item.id in solution.wrongIds) append(" $mistake")
+                            },
+                            style = MaterialTheme.typography.bodyLarge,
+                        )
+                    }
+                }
+            }
+            when (evaluation.note) {
+                AnswerNote.MISSING_ACCENT -> Body(stringResource(R.string.feedback_accent_slip_note))
+                AnswerNote.MARKS_CHANGE_THE_WORD -> Body(stringResource(R.string.feedback_marks_note))
+                null -> Unit
+            }
+            explanationPl?.let { Body(it) }
+        }
+    }
+}
+
+@Composable
+private fun LessonFinished(
+    state: LessonUiState.Finished,
+    saveFailure: SaveFailure?,
+    onSaveAgain: () -> Unit,
+    onExtras: () -> Unit,
+    onOpenLesson: (String) -> Unit,
+    onClose: () -> Unit,
+) {
+    ScreenWithActions(
+        actions = {
+            if (saveFailure != null) {
+                SaveFailureMessage(saveFailure)
+                PrimaryAction(R.string.lesson_save_again, onSaveAgain)
+            }
+            state.next?.let { next ->
+                PrimaryAction(
+                    label = if (next.id == state.lesson.id) {
+                        stringResource(R.string.finish_continue_lesson)
+                    } else {
+                        stringResource(R.string.finish_next_lesson, next.titlePl)
+                    },
+                    onClick = { onOpenLesson(next.id) },
+                )
+            }
+            TextButton(onClose, Modifier.fillMaxWidth()) { Text(stringResource(R.string.lesson_back_to_path)) }
+        },
+    ) {
+        Heading(stringResource(R.string.finish_title))
+        Body(
+            stringResource(
+                if (state.status == LessonStatus.COMPLETED) {
+                    R.string.finish_lesson_completed
+                } else {
+                    R.string.finish_lesson_partial
+                },
+                state.lesson.titlePl,
+            ),
+        )
+        if (state.answered > 0) Body(stringResource(R.string.finish_score, state.correct, state.answered))
+        if (state.extraCount > 0) {
+            Card(Modifier.fillMaxWidth()) {
+                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Body(stringResource(R.string.finish_extras, minutesFrom(state.extraSeconds)))
+                    OutlinedButton(onExtras) { Text(stringResource(R.string.finish_start_extras)) }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun PrimaryAction(label: String, onClick: () -> Unit) =
+    Button(onClick, Modifier.fillMaxWidth()) { Text(label) }
+
+@Composable
+private fun SectionTitle(@StringRes textRes: Int) = Text(
+    text = stringResource(textRes),
+    style = MaterialTheme.typography.titleMedium,
+    modifier = Modifier.semantics { heading() },
+)
+
+@get:StringRes
+private val SessionPhase.labelRes: Int
+    get() = when (this) {
+        SessionPhase.REVIEW -> R.string.phase_review
+        SessionPhase.NEW_MATERIAL -> R.string.phase_new_material
+        SessionPhase.INPUT -> R.string.phase_input
+        SessionPhase.OUTPUT -> R.string.phase_output
+        SessionPhase.CHECK -> R.string.phase_check
+        SessionPhase.EXTRA -> R.string.phase_extra
+    }
+
+/** Rounded up, because the estimate is rough and "0 min" would look like a mistake. */
+private fun minutesFrom(seconds: Int): Int = (seconds + 59) / 60
+
+/** Keeps a half-finished answer through a rotation or when Android closes the app. */
+private val AnswerSaver = Saver<Answer?, String>(
+    save = { answer -> answer?.let { Json.encodeToString<Answer>(it) } },
+    // Null starts with an empty answer. The text may come from an older app version.
+    restore = {
+        try {
+            Json.decodeFromString<Answer>(it)
+        } catch (_: SerializationException) {
+            null
+        }
+    },
+)

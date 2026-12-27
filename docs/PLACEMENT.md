@@ -6,7 +6,7 @@ The rules are in `domain/placement/`: `evaluatePlacement` and `learningPath` are
 
 ## The test
 
-`placement` in `manifest.json` lists the questions: 14 existing multiple-choice exercises in path order. Multiple choice is used because comparing a picked choice needs no evaluation of typed answers (issue #4).
+`placement` in `manifest.json` lists the questions: 14 existing multiple-choice exercises in path order. Multiple choice is used because it is quick and needs no typing.
 
 | Skill | Questions |
 |---|---|
@@ -46,7 +46,8 @@ Lessons that are confirmed later in the path are marked, so the learner can skip
 
 - Lessons before the start are passed over but stay visible, and any lesson can become the start.
 - Lessons from the start onwards can be skipped and restored.
-- The next lesson is the first one from the start onwards that is not skipped.
+- The next lesson is the first one from the start onwards that is neither skipped nor completed. [LESSONS.md](LESSONS.md) says when a lesson is completed.
+- Any lesson can be opened, also a skipped one or one before the start.
 - A new test replaces the answers. The chosen start changes only when the learner confirms it.
 
 ## Stored state
@@ -72,4 +73,4 @@ Only facts are stored. Results are recalculated from them, and IDs that are not 
 
 - **More questions or A2:** add multiple-choice exercises to lessons and list them in `placement` in path order. Rules need no change. A new CEFR level needs a value in `CefrLevel` and its label in `LearningLabels.kt`.
 - **Listening:** the placement screen has no player. Add one before listing a listening exercise.
-- **Lesson results (issue #4) and reviews (issue #5):** store them separately from the placement answers, keyed by the same IDs.
+- **Reviews (issue #5):** store them separately from the placement answers, keyed by the same IDs. Lesson results already are; see [LESSONS.md](LESSONS.md).

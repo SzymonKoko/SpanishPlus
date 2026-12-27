@@ -1,5 +1,6 @@
 package io.github.szymonkoko.spanishplus.ui.components
 
+import androidx.annotation.StringRes
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -44,11 +45,15 @@ class LearnerDataSaver {
 
 /** Shows nothing without a [failure]. Screen readers announce each new one. */
 @Composable
-fun SaveFailureMessage(failure: SaveFailure?, modifier: Modifier = Modifier) {
+fun SaveFailureMessage(
+    failure: SaveFailure?,
+    modifier: Modifier = Modifier,
+    @StringRes textRes: Int = R.string.save_failed,
+) {
     if (failure == null) return
     key(failure) {
         Text(
-            text = stringResource(R.string.save_failed),
+            text = stringResource(textRes),
             style = MaterialTheme.typography.bodyLarge,
             color = MaterialTheme.colorScheme.error,
             modifier = modifier.semantics { liveRegion = LiveRegionMode.Polite },

@@ -24,6 +24,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import io.github.szymonkoko.spanishplus.R
 import io.github.szymonkoko.spanishplus.domain.content.ContentRepository
+import io.github.szymonkoko.spanishplus.domain.lesson.LessonProgressRepository
+import io.github.szymonkoko.spanishplus.domain.lesson.LessonStatus
 import io.github.szymonkoko.spanishplus.domain.placement.LessonEvidence
 import io.github.szymonkoko.spanishplus.domain.placement.PathStatus
 import io.github.szymonkoko.spanishplus.domain.placement.PathStep
@@ -37,15 +39,19 @@ import io.github.szymonkoko.spanishplus.ui.components.labelRes
 fun LearnRoute(
     contentRepository: ContentRepository,
     placementRepository: PlacementRepository,
+    lessonProgressRepository: LessonProgressRepository,
+    onOpenLesson: (String) -> Unit,
     onTakeTest: () -> Unit,
 ) {
-    val viewModel: LearnViewModel =
-        viewModel(factory = LearnViewModel.factory(contentRepository, placementRepository))
+    val viewModel: LearnViewModel = viewModel(
+        factory = LearnViewModel.factory(contentRepository, placementRepository, lessonProgressRepository),
+    )
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val saveFailure by viewModel.saveFailure.collectAsStateWithLifecycle()
     LearnScreen(
         state = state,
         saveFailure = saveFailure,
+        onOpenLesson = onOpenLesson,
         onStartFrom = viewModel::onStartFrom,
         onLessonSkippedChange = viewModel::onLessonSkippedChange,
         onTakeTest = onTakeTest,
@@ -56,6 +62,7 @@ fun LearnRoute(
 fun LearnScreen(
     state: LearnUiState?,
     saveFailure: SaveFailure?,
+    onOpenLesson: (String) -> Unit,
     onStartFrom: (String) -> Unit,
     onLessonSkippedChange: (String, Boolean) -> Unit,
     onTakeTest: () -> Unit,
@@ -71,6 +78,12 @@ fun LearnScreen(
                 ?: stringResource(R.string.path_nothing_next),
             style = MaterialTheme.typography.titleMedium,
         )
+        path.next?.let { lesson ->
+            val started = path.steps.any { it.lesson.id == lesson.id && it.lessonStatus == LessonStatus.STARTED }
+            Button({ onOpenLesson(lesson.id) }, Modifier.fillMaxWidth()) {
+                Text(stringResource(if (started) R.string.path_continue_lesson else R.string.path_start_lesson))
+            }
+        }
         Text(stringResource(R.string.path_intro), style = MaterialTheme.typography.bodyMedium)
 
         path.otherSuggestion?.let { lesson ->
@@ -103,6 +116,7 @@ fun LearnScreen(
                 step = step,
                 isNext = step.lesson.id == path.next?.id,
                 testTaken = state.testTaken,
+                onOpenLesson = onOpenLesson,
                 onStartFrom = onStartFrom,
                 onLessonSkippedChange = onLessonSkippedChange,
             )
@@ -116,24 +130,40 @@ private fun LessonRow(
     step: PathStep,
     isNext: Boolean,
     testTaken: Boolean,
+    onOpenLesson: (String) -> Unit,
     onStartFrom: (String) -> Unit,
     onLessonSkippedChange: (String, Boolean) -> Unit,
 ) {
     val lesson = step.lesson
+    // There is nothing left to plan or skip in it. It can still be opened and repeated.
+    val done = step.status == PathStatus.PLANNED && step.lessonStatus == LessonStatus.COMPLETED
     Column {
         Column(Modifier.semantics(mergeDescendants = true) {}) {
             Text(
                 stringResource(R.string.path_lesson, number, lesson.titlePl),
                 style = MaterialTheme.typography.titleMedium,
             )
-            Text(statusOf(step, isNext), style = MaterialTheme.typography.bodyMedium)
+            if (!done) Text(statusOf(step, isNext), style = MaterialTheme.typography.bodyMedium)
+            when (step.lessonStatus) {
+                LessonStatus.NOT_STARTED -> Unit
+                LessonStatus.STARTED -> Text(
+                    stringResource(R.string.path_status_started),
+                    style = MaterialTheme.typography.bodyMedium,
+                )
+                LessonStatus.COMPLETED -> Text(
+                    stringResource(R.string.path_status_completed),
+                    style = MaterialTheme.typography.bodyMedium,
+                )
+            }
             if (testTaken) Text(evidenceOf(step), style = MaterialTheme.typography.bodyMedium)
         }
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            LessonAction(R.string.path_open, lesson.titlePl) { onOpenLesson(lesson.id) }
             when (step.status) {
                 PathStatus.BEFORE_START -> Unit
-                PathStatus.PLANNED ->
+                PathStatus.PLANNED -> if (!done) {
                     LessonAction(R.string.path_skip, lesson.titlePl) { onLessonSkippedChange(lesson.id, true) }
+                }
                 PathStatus.SKIPPED ->
                     LessonAction(R.string.path_restore, lesson.titlePl) { onLessonSkippedChange(lesson.id, false) }
             }
@@ -162,7 +192,11 @@ private fun statusOf(step: PathStep, isNext: Boolean) = stringResource(
 private fun evidenceOf(step: PathStep) = stringResource(
     when (step.evidence) {
         LessonEvidence.CONFIRMED ->
-            if (step.status == PathStatus.PLANNED) R.string.path_evidence_can_skip else R.string.path_evidence_confirmed
+            if (step.status == PathStatus.PLANNED && step.lessonStatus != LessonStatus.COMPLETED) {
+                R.string.path_evidence_can_skip
+            } else {
+                R.string.path_evidence_confirmed
+            }
         LessonEvidence.GAP -> R.string.path_evidence_gap
         LessonEvidence.NOT_CHECKED -> R.string.path_evidence_not_checked
     },
