@@ -6,6 +6,7 @@ import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import io.github.szymonkoko.spanishplus.domain.content.ContentRepository
+import io.github.szymonkoko.spanishplus.domain.lesson.LessonProgressRepository
 import io.github.szymonkoko.spanishplus.domain.placement.LearningPath
 import io.github.szymonkoko.spanishplus.domain.placement.PlacementRepository
 import io.github.szymonkoko.spanishplus.domain.placement.learningPath
@@ -23,17 +24,19 @@ data class LearnUiState(val path: LearningPath, val testTaken: Boolean)
 class LearnViewModel(
     contentRepository: ContentRepository,
     private val placementRepository: PlacementRepository,
+    lessonProgressRepository: LessonProgressRepository,
 ) : ViewModel() {
 
     private val saver = LearnerDataSaver()
     val saveFailure: StateFlow<SaveFailure?> = saver.failure
 
-    /** Null until the content and the stored placement are read. */
+    /** Null until the content and the stored learner data are read. */
     val uiState: StateFlow<LearnUiState?> = combine(
         flow { emit(contentRepository.catalog()) },
         placementRepository.state,
-    ) { catalog, placement ->
-        LearnUiState(learningPath(catalog, placement), testTaken = placement.answers.isNotEmpty())
+        lessonProgressRepository.progress,
+    ) { catalog, placement, progress ->
+        LearnUiState(learningPath(catalog, placement, progress), testTaken = placement.answers.isNotEmpty())
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
     fun onStartFrom(lessonId: String) {
@@ -45,7 +48,11 @@ class LearnViewModel(
     }
 
     companion object {
-        fun factory(content: ContentRepository, placement: PlacementRepository): ViewModelProvider.Factory =
-            viewModelFactory { initializer { LearnViewModel(content, placement) } }
+        fun factory(
+            content: ContentRepository,
+            placement: PlacementRepository,
+            progress: LessonProgressRepository,
+        ): ViewModelProvider.Factory =
+            viewModelFactory { initializer { LearnViewModel(content, placement, progress) } }
     }
 }

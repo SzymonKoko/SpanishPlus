@@ -18,6 +18,8 @@ class MainActivity : ComponentActivity() {
                     userPreferencesRepository = app.userPreferencesRepository,
                     contentRepository = app.contentRepository,
                     placementRepository = app.placementRepository,
+                    lessonProgressRepository = app.lessonProgressRepository,
+                    dueReviews = app.dueReviews,
                 )
             }
         }

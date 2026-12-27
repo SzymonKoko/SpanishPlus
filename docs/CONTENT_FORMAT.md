@@ -99,9 +99,8 @@ Each content file has a `schemaVersion` and any of these lists. The starter pack
 | `multiple-choice` | `promptPl`, optional `promptEs` and `dialogueId`, `choicesLanguage`, `choices` (3 or more), `correctIndex` | Pick one answer |
 
 - `direction` is `pl-to-es` or `es-to-pl`.
-- The first accepted answer is the one to show as correct. List every natural answer. Leave out variants that differ only in case or punctuation, because answer evaluation (issue #4) handles those.
-- `tokens` are stored in the correct order. The UI must shuffle them.
-- The UI should also shuffle `choices` and matching pairs.
+- The first accepted answer is the one to show as correct. List every natural answer. Leave out variants that differ only in case or punctuation, because answer checking ignores those. [LESSONS.md](LESSONS.md) has the rules.
+- `tokens` are stored in the correct order. The app shuffles them, as well as `choices` and matching pairs.
 
 ## Audio
 
@@ -156,7 +155,7 @@ If a file cannot be read, only file problems are reported; fix them first to see
 - **New lesson:** add a multiple-choice exercise about it to `placement`. Without one, the placement test treats the lesson as not checked. `BundledPlacementTest` lists the lessons without a question.
 - **New topic:** add it to `topics` in the manifest, create the file, and add its name to `files`. Update the expected topics in `BundledCatalogTest`.
 - **New level, part of speech, or region:** add the value to the enum in `ContentModels.kt`.
-- **New exercise type:** add a subclass of `ExercisePayload` with a `@SerialName`, its checks in `ContentValidator`, tests with broken input, and a row in the table above. Listening exercises (issue #6) can be added this way. An exercise with the `listening` skill is rejected unless everything it practises has bundled audio.
+- **New exercise type:** add a subclass of `ExercisePayload` with a `@SerialName`, its checks in `ContentValidator`, tests with broken input, and a row in the table above. [LESSONS.md](LESSONS.md) lists what the lesson screens need. Listening exercises (issue #6) can be added this way. An exercise with the `listening` skill is rejected unless everything it practises has bundled audio.
 - **New optional field:** add a property with a default value. The schema version stays the same.
 - **Incompatible change:** increase `SUPPORTED_SCHEMA_VERSION` and `schemaVersion` in all files together. Content ships inside the app, so old versions do not need to be read.
 
@@ -178,7 +177,7 @@ If a file cannot be read, only file problems are reported; fix them first to see
 - Always write accents, `ñ`, and the opening `¿` and `¡`.
 - Sentences and dialogue lines end with punctuation. Words and phrases have no final full stop.
 - Explain pairs that differ only by an accent when a learner meets them, such as `sí` and `si`.
-- Accepted answers keep their accents. Whether a missing accent is an error or a hint is decided by answer evaluation (issue #4).
+- Accepted answers keep their accents. [LESSONS.md](LESSONS.md) says when a missing accent is only a slip. If a new word means something else without its accent, add the unaccented form to `OTHER_WORDS_WITHOUT_ACCENT`.
 
 ## Review status of the starter pack
 

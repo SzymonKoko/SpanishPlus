@@ -4,22 +4,14 @@ import androidx.activity.compose.BackHandler
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ColumnScope
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -29,32 +21,30 @@ import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.AnnotatedString
-import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.text.intl.LocaleList
-import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import io.github.szymonkoko.spanishplus.R
 import io.github.szymonkoko.spanishplus.domain.content.ContentRepository
-import io.github.szymonkoko.spanishplus.domain.content.Language
 import io.github.szymonkoko.spanishplus.domain.placement.PlacementRepository
 import io.github.szymonkoko.spanishplus.domain.placement.PlacementResult
 import io.github.szymonkoko.spanishplus.domain.placement.StartReason
+import io.github.szymonkoko.spanishplus.ui.components.Body
+import io.github.szymonkoko.spanishplus.ui.components.ChoiceQuestion
+import io.github.szymonkoko.spanishplus.ui.components.DialogueCard
+import io.github.szymonkoko.spanishplus.ui.components.Heading
 import io.github.szymonkoko.spanishplus.ui.components.LoadingText
+import io.github.szymonkoko.spanishplus.ui.components.RadioRow
 import io.github.szymonkoko.spanishplus.ui.components.SaveFailure
 import io.github.szymonkoko.spanishplus.ui.components.SaveFailureMessage
+import io.github.szymonkoko.spanishplus.ui.components.ScreenWithActions
 import io.github.szymonkoko.spanishplus.ui.components.SkillResults
 import io.github.szymonkoko.spanishplus.ui.components.labelRes
 
@@ -112,7 +102,7 @@ private fun PlacementIntro(
     @StringRes leaveLabelRes: Int,
     onLeave: () -> Unit,
 ) {
-    PlacementLayout(
+    ScreenWithActions(
         actions = {
             Button(onStart, Modifier.fillMaxWidth()) { Text(stringResource(R.string.placement_start)) }
             TextButton(onLeave, Modifier.fillMaxWidth()) { Text(stringResource(leaveLabelRes)) }
@@ -135,8 +125,7 @@ private fun PlacementQuestion(
     @StringRes leaveLabelRes: Int,
     onLeave: () -> Unit,
 ) = key(state.exerciseId) { // A new question starts scrolled to the top.
-    val question = state.question
-    PlacementLayout(
+    ScreenWithActions(
         actions = {
             SaveFailureMessage(saveFailure)
             Button(onNext, Modifier.fillMaxWidth(), enabled = state.selected != null) {
@@ -159,43 +148,14 @@ private fun PlacementQuestion(
             // The text above already says it.
             modifier = Modifier.fillMaxWidth().clearAndSetSemantics {},
         )
-        state.dialogue?.let { dialogue ->
-            Card(Modifier.fillMaxWidth()) {
-                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text(dialogue.situationPl, style = MaterialTheme.typography.labelLarge)
-                    dialogue.lines.forEach { line ->
-                        Text(
-                            text = buildAnnotatedString {
-                                append("${line.speaker}: ")
-                                append(spanish(line.es, state.spanishLocale))
-                            },
-                            style = MaterialTheme.typography.bodyLarge,
-                        )
-                    }
-                }
-            }
-        }
-        Text(
-            text = question.promptPl,
-            style = MaterialTheme.typography.titleLarge,
-            modifier = Modifier.semantics { heading() },
-        )
-        question.promptEs?.let {
-            Text(spanish(it, state.spanishLocale), style = MaterialTheme.typography.headlineSmall)
-        }
-        Column(Modifier.selectableGroup()) {
-            state.choiceOrder.forEach { index ->
-                val choice = question.choices[index]
-                RadioRow(selected = state.selected == index, onClick = { onSelect(index) }) {
-                    Text(
-                        text = when (question.choicesLanguage) {
-                            Language.SPANISH -> spanish(choice, state.spanishLocale)
-                            Language.POLISH -> AnnotatedString(choice)
-                        },
-                        style = MaterialTheme.typography.bodyLarge,
-                    )
-                }
-            }
+        state.dialogue?.let { DialogueCard(it, state.spanishLocale) }
+        ChoiceQuestion(
+            question = state.question,
+            choiceOrder = state.choiceOrder,
+            selected = state.selected,
+            onSelect = onSelect,
+            spanishLocale = state.spanishLocale,
+        ) {
             RadioRow(
                 selected = state.selected == PlacementUiState.DONT_KNOW,
                 onClick = { onSelect(PlacementUiState.DONT_KNOW) },
@@ -216,7 +176,7 @@ private fun PlacementSuggestion(
 ) {
     var choosing by rememberSaveable { mutableStateOf(false) }
     val suggested = state.result.suggestedStart
-    PlacementLayout(
+    ScreenWithActions(
         actions = {
             SaveFailureMessage(saveFailure)
             Button(onConfirm, Modifier.fillMaxWidth()) {
@@ -283,58 +243,4 @@ private fun reasonFor(result: PlacementResult): String = when (result.reason) {
     }
     StartReason.NOT_CHECKED -> stringResource(R.string.placement_reason_not_checked)
     StartReason.ALL_CONFIRMED -> stringResource(R.string.placement_reason_all_confirmed)
-}
-
-/** Scrollable content above actions that stay visible. */
-@Composable
-private fun PlacementLayout(
-    actions: @Composable ColumnScope.() -> Unit,
-    content: @Composable ColumnScope.() -> Unit,
-) {
-    Column(Modifier.fillMaxSize()) {
-        Column(
-            modifier = Modifier
-                .weight(1f)
-                .fillMaxWidth()
-                .verticalScroll(rememberScrollState())
-                .padding(24.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp),
-            content = content,
-        )
-        Column(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 8.dp),
-            content = actions,
-        )
-    }
-}
-
-@Composable
-private fun RadioRow(selected: Boolean, onClick: () -> Unit, label: @Composable () -> Unit) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .heightIn(min = 48.dp)
-            .selectable(selected = selected, onClick = onClick, role = Role.RadioButton)
-            .padding(vertical = 8.dp),
-        horizontalArrangement = Arrangement.spacedBy(16.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        RadioButton(selected = selected, onClick = null)
-        label()
-    }
-}
-
-@Composable
-private fun Heading(text: String) = Text(
-    text = text,
-    style = MaterialTheme.typography.headlineMedium,
-    modifier = Modifier.semantics { heading() },
-)
-
-@Composable
-private fun Body(text: String) = Text(text, style = MaterialTheme.typography.bodyLarge)
-
-/** Marks the language, so a screen reader can use a Spanish voice inside the Polish UI. */
-private fun spanish(text: String, locale: String): AnnotatedString = buildAnnotatedString {
-    withStyle(SpanStyle(localeList = LocaleList(locale))) { append(text) }
 }
