@@ -47,6 +47,7 @@ jobs:
       - name: Run unit tests and validate the content
         run: ./gradlew --no-build-cache :app:testDebugUnitTest
 
+      # This step and lint also run after failed tests, so that one run shows every problem. The job still fails.
       - name: Check that the tests really ran
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         run: >-

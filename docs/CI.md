@@ -17,7 +17,7 @@ When the job fails, its reports are attached to the run for 7 days. [DEVELOPMENT
 - **Actions are pinned to full commit hashes**, with the version in a comment, because a tag can be moved to other code. To update one, look up the hash of the new release, read its release notes, and open a normal PR. There is no update bot: it would open PRs without the owner's approval.
 - **Few actions.** Three come from GitHub and one from Gradle. `setup-java` caches the dependencies, so `gradle/actions` is used only to validate the wrapper.
 - **`--no-build-cache`**, so that tests run every time instead of being restored from an earlier result.
-- **`ubuntu-24.04` instead of `ubuntu-latest`**, so that the system changes only in a PR. This image includes Android platform 36.
+- **`ubuntu-24.04` instead of `ubuntu-latest`**, so that the Ubuntu version changes only in a PR. GitHub still updates the tools in this image. It includes Android platform 36.
 - **`pull_request`, not `pull_request_target`**, so that code from a fork never runs with write access.
 - **Lint warnings are allowed.** Most of them say that a newer library exists, so they appear without any change in this repository.
 - **No formatter check.** The project has no formatter, and adding one would reformat existing code. The style is `kotlin.code.style=official`, checked in review.

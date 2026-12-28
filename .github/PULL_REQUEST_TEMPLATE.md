@@ -39,7 +39,7 @@ Commands and actual results, on commit `<sha>`:
 ```
 
 - [ ] `Android checks` passed on this commit
-- [ ] Emulator tests passed on the final code, with the number of tests above (or the reason they are not needed)
+- [ ] Emulator tests passed on the final code, with the number of tests above, or this change cannot affect the app
 - [ ] Accessibility checked for changed screens
 
 Runs that failed on the way, and why:
