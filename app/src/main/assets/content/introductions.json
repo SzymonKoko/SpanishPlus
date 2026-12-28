@@ -1,5 +1,23 @@
 {
   "schemaVersion": 1,
+  "units": [
+    {
+      "id": "unit.introductions",
+      "titlePl": "Przedstawianie się",
+      "cefr": "pre-A1",
+      "lessons": [
+        "lesson.introductions-greetings",
+        "lesson.introductions-about-me",
+        "lesson.introductions-courtesy"
+      ]
+    }
+  ],
+  "placement": [
+    "exercise.greeting-morning-choice",
+    "exercise.where-from-choice",
+    "exercise.first-meeting-ana-choice",
+    "exercise.formal-name-choice"
+  ],
   "lessons": [
     {
       "id": "lesson.introductions-greetings",

@@ -22,6 +22,19 @@ android {
         compose = true
     }
 
+    buildTypes {
+        // Only for measuring with a made-up course of the final size, see docs/SCALE.md. It has its own
+        // application ID, so it never touches the installed app or the learner's progress.
+        create("benchmark") {
+            initWith(getByName("release"))
+            matchingFallbacks += "release"
+            signingConfig = signingConfigs.getByName("debug")
+            applicationIdSuffix = ".benchmark"
+        }
+    }
+
+    sourceSets.getByName("benchmark").assets.directories += "build/synthetic/assets"
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17

@@ -17,6 +17,9 @@ val CefrLevel.labelRes: Int
     get() = when (this) {
         CefrLevel.PRE_A1 -> R.string.cefr_pre_a1
         CefrLevel.A1 -> R.string.cefr_a1
+        CefrLevel.A2 -> R.string.cefr_a2
+        CefrLevel.B1 -> R.string.cefr_b1
+        CefrLevel.B2 -> R.string.cefr_b2
     }
 
 @get:StringRes

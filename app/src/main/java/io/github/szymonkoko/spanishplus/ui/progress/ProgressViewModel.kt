@@ -17,6 +17,7 @@ import io.github.szymonkoko.spanishplus.domain.motivation.Streak
 import io.github.szymonkoko.spanishplus.domain.motivation.isLearningDay
 import io.github.szymonkoko.spanishplus.domain.motivation.lastWeek
 import io.github.szymonkoko.spanishplus.domain.motivation.milestones
+import io.github.szymonkoko.spanishplus.domain.motivation.shownMilestones
 import io.github.szymonkoko.spanishplus.domain.motivation.streak
 import io.github.szymonkoko.spanishplus.domain.placement.PlacementRepository
 import io.github.szymonkoko.spanishplus.domain.placement.PlacementState
@@ -123,8 +124,8 @@ internal fun progressUiState(
         motivation = if (!preferences.showsMotivation) null else ProgressMotivation(
             streak = streak(days, today),
             xp = days.sumOf { it.xp },
-            milestones = milestones(days, completed.size),
+            milestones = shownMilestones(milestones(days, completed.size)),
         ),
-        skills = evaluatePlacement(catalog, placement.answers).skills,
+        skills = evaluatePlacement(catalog, placement).skills,
     )
 }

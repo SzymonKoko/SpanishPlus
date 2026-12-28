@@ -47,6 +47,7 @@ import io.github.szymonkoko.spanishplus.ui.components.ScreenWithActions
 import io.github.szymonkoko.spanishplus.ui.components.SecondaryButton
 import io.github.szymonkoko.spanishplus.ui.components.SectionTitle
 import io.github.szymonkoko.spanishplus.ui.components.SkillResults
+import io.github.szymonkoko.spanishplus.ui.components.UnitHeader
 import io.github.szymonkoko.spanishplus.ui.components.labelRes
 import io.github.szymonkoko.spanishplus.ui.lesson.ListeningControls
 import io.github.szymonkoko.spanishplus.ui.theme.Spacing
@@ -113,7 +114,7 @@ private fun PlacementIntro(
     ) {
         Illustration(R.drawable.illustration_placement)
         Heading(stringResource(R.string.placement_intro_title))
-        Body(stringResource(R.string.placement_intro_body, state.questionCount))
+        Body(stringResource(R.string.placement_intro_body, state.maxQuestions))
         Body(stringResource(R.string.placement_intro_guessing))
         Body(stringResource(R.string.placement_intro_listening))
         Note(stringResource(R.string.placement_disclaimer))
@@ -133,7 +134,7 @@ private fun PlacementQuestion(
         actions = {
             SaveFailureMessage(saveFailure)
             PrimaryButton(
-                stringResource(if (state.number < state.total) R.string.placement_next else R.string.placement_finish),
+                stringResource(if (state.isLast) R.string.placement_finish else R.string.placement_next),
                 onNext,
                 enabled = state.selected != null,
             )
@@ -142,11 +143,11 @@ private fun PlacementQuestion(
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(Spacing.sm)) {
             AppText(
-                text = stringResource(R.string.placement_question_number, state.number, state.total),
+                text = stringResource(R.string.placement_question_number, state.number, state.maxQuestions),
                 style = MaterialTheme.typography.titleSmall,
                 modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
             )
-            ProgressBar(state.number.toFloat() / state.total)
+            ProgressBar(state.number.toFloat() / state.maxQuestions)
         }
         state.dialogue?.let { DialogueCard(it, state.spanishLocale) }
         state.heard?.let { ListeningControls(it) }
@@ -198,20 +199,7 @@ private fun PlacementSuggestion(
         }
         if (choosing) {
             SectionTitle(R.string.placement_choose_title)
-            Column(Modifier.selectableGroup(), verticalArrangement = Arrangement.spacedBy(Spacing.sm)) {
-                state.lessons.forEachIndexed { index, lesson ->
-                    RadioRow(selected = lesson.id == state.selectedStart.id, onClick = { onSelect(lesson.id) }) {
-                        Body(
-                            stringResource(
-                                R.string.placement_lesson_choice,
-                                index + 1,
-                                lesson.titlePl,
-                                stringResource(lesson.cefr.labelRes),
-                            ),
-                        )
-                    }
-                }
-            }
+            LessonChoice(state, onSelect)
         } else {
             SecondaryButton(stringResource(R.string.placement_choose_other), { choosing = true }, Modifier.fillMaxWidth())
         }
@@ -221,13 +209,40 @@ private fun PlacementSuggestion(
     }
 }
 
+/** One unit is open at a time, so a full course stays short enough to look through. */
+@Composable
+private fun LessonChoice(state: PlacementUiState.Suggestion, onSelect: (String) -> Unit) {
+    val selectedUnit = state.units.find { unit -> unit.lessons.any { it.id == state.selectedStart.id } }?.unit?.id
+    var openUnit by rememberSaveable { mutableStateOf(selectedUnit) }
+    Column(Modifier.selectableGroup(), verticalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+        state.units.forEach { (unit, lessons) ->
+            val open = unit.id == openUnit
+            UnitHeader(
+                title = stringResource(R.string.placement_unit_choice, unit.titlePl, stringResource(unit.cefr.labelRes)),
+                note = stringResource(R.string.unit_lessons, lessons.size),
+                expanded = open,
+                onToggle = { openUnit = if (open) null else unit.id },
+            )
+            if (open) {
+                lessons.forEach { lesson ->
+                    RadioRow(selected = lesson.id == state.selectedStart.id, onClick = { onSelect(lesson.id) }) {
+                        Body(lesson.titlePl)
+                    }
+                }
+            }
+        }
+    }
+}
+
 @Composable
 private fun reasonFor(result: PlacementResult): String = when (result.reason) {
     StartReason.NO_ANSWERS -> stringResource(R.string.placement_reason_no_answers)
-    StartReason.GAP -> {
-        val skills = result.gapSkills.map { stringResource(it.labelRes).lowercase() }
-        stringResource(R.string.placement_reason_gap, skills.joinToString())
-    }
+    StartReason.GAP -> stringResource(R.string.placement_reason_gap, gapSkills(result))
+    StartReason.GAP_IN_UNIT -> stringResource(R.string.placement_reason_gap_in_unit, gapSkills(result))
     StartReason.NOT_CHECKED -> stringResource(R.string.placement_reason_not_checked)
     StartReason.ALL_CONFIRMED -> stringResource(R.string.placement_reason_all_confirmed)
 }
+
+@Composable
+private fun gapSkills(result: PlacementResult): String =
+    result.gapSkills.map { stringResource(it.labelRes).lowercase() }.joinToString()

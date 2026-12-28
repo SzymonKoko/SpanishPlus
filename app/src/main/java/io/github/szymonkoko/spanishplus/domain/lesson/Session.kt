@@ -10,6 +10,8 @@ data class Session(
     val extras: List<Activity>,
     /** Keeps the shuffled order of choices the same after a rotation, but new in every session. */
     val seed: Int,
+    /** Due items that are neither in the queue nor in [extras], because a session has a limited size. */
+    val waiting: Int = 0,
     val position: Int = 0,
     /** The checked answer to the current activity. The feedback is recalculated from it. */
     val answer: Answer? = null,

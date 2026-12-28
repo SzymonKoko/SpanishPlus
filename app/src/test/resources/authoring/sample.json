@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "units": [
+    {"id": "unit.sample", "titlePl": "Przykład", "cefr": "A1", "lessons": ["lesson.sample-family"]}
+  ],
+  "placement": ["exercise.sample-photo-choice", "exercise.sample-tall-choice", "exercise.sample-water-listening"],
+  "vocabulary": [
+    {"id": "word.hermano", "es": "hermano", "pl": "brat (siostra)", "partOfSpeech": "noun", "gender": "masculine", "article": "el", "feminineEs": "hermana", "cefr": "A1", "topics": ["sample"], "examples": ["sentence.mi-hermano-vive-en-madrid", "sentence.tu-hermana-es-alta"], "audio": {"type": "unavailable"}},
+    {"id": "word.casa", "es": "casa", "pl": "dom", "partOfSpeech": "noun", "gender": "feminine", "article": "la", "cefr": "A1", "topics": ["sample"], "examples": ["sentence.mi-casa-es-grande"], "audio": {"type": "unavailable"}},
+    {"id": "word.agua", "es": "agua", "pl": "woda", "partOfSpeech": "noun", "gender": "feminine", "article": "el", "cefr": "A1", "topics": ["sample"], "examples": ["sentence.el-agua-es-buena"], "notePl": "Rodzaj żeński, ale w liczbie pojedynczej z „el”.", "audio": {"type": "unavailable"}},
+    {"id": "word.zumo", "es": "zumo", "pl": "sok", "partOfSpeech": "noun", "gender": "masculine", "article": "el", "cefr": "A1", "topics": ["sample"], "examples": ["sentence.mi-zumo-es-bueno"], "regionalVariants": [{"es": "jugo", "region": "latin-america", "notePl": "W Hiszpanii mówi się „zumo”."}], "audio": {"type": "unavailable"}},
+    {"id": "word.vivir", "es": "vivir", "pl": "mieszkać, żyć", "partOfSpeech": "verb", "cefr": "A1", "topics": ["sample"], "examples": ["sentence.mi-hermano-vive-en-madrid"], "audio": {"type": "unavailable"}},
+    {"id": "word.alto", "es": "alto", "pl": "wysoki", "partOfSpeech": "adjective", "feminineEs": "alta", "cefr": "A1", "topics": ["sample"], "examples": ["sentence.tu-hermana-es-alta"], "audio": {"type": "unavailable"}}
+  ],
+  "phrases": [
+    {"id": "phrase.como-esta-usted", "es": "¿Cómo está usted?", "pl": "Jak się pan / pani ma?", "register": "formal", "cefr": "A1", "topics": ["sample"], "notePl": "Do osoby, do której mówimy per „usted”.", "audio": {"type": "unavailable"}}
+  ],
+  "sentences": [
+    {"id": "sentence.mi-casa-es-grande", "es": "Mi casa es grande.", "pl": "Mój dom jest duży.", "cefr": "A1", "topics": ["sample"], "audio": {"type": "unavailable"}},
+    {"id": "sentence.mi-hermano-vive-en-madrid", "es": "Mi hermano vive en Madrid.", "pl": "Mój brat mieszka w Madrycie.", "cefr": "A1", "topics": ["sample"], "audio": {"type": "unavailable"}},
+    {"id": "sentence.tu-hermana-es-alta", "es": "Tu hermana es alta.", "pl": "Twoja siostra jest wysoka.", "cefr": "A1", "topics": ["sample"], "notePl": "„Alta”, bo mowa o kobiecie.", "audio": {"type": "unavailable"}},
+    {"id": "sentence.el-agua-es-buena", "es": "El agua es buena.", "pl": "Woda jest dobra.", "cefr": "A1", "topics": ["sample"], "audio": {"type": "unavailable"}},
+    {"id": "sentence.mi-zumo-es-bueno", "es": "Mi zumo es bueno.", "pl": "Mój sok jest dobry.", "cefr": "A1", "topics": ["sample"], "audio": {"type": "unavailable"}}
+  ],
+  "grammarNotes": [
+    {"id": "grammar.sample-possessives", "titlePl": "Czyj? „Mi” i „tu”", "bodyPl": "„Mi” to „mój” i „moja”, a „tu” to „twój” i „twoja”. Rodzaj nie ma znaczenia.", "table": [{"label": "yo", "es": "mi hermano", "pl": "mój brat"}, {"label": "tú", "es": "tu casa", "pl": "twój dom"}], "cefr": "A1", "topics": ["sample"], "examples": ["sentence.mi-casa-es-grande"]}
+  ],
+  "dialogues": [
+    {"id": "dialogue.sample-photo", "titlePl": "Zdjęcie", "situationPl": "Ana pokazuje Adamowi zdjęcie.", "cefr": "A1", "topics": ["sample"], "lines": [{"speaker": "Adam", "es": "¿Es tu hermano?", "pl": "To twój brat?", "audio": {"type": "unavailable"}}, {"speaker": "Ana", "es": "Sí, vive en Madrid.", "pl": "Tak, mieszka w Madrycie.", "audio": {"type": "unavailable"}}]}
+  ],
+  "exercises": [
+    {"id": "exercise.sample-words-match", "cefr": "A1", "topics": ["sample"], "skill": "vocabulary", "practises": ["word.hermano", "word.casa", "word.agua", "word.zumo"], "payload": {"type": "matching", "itemIds": ["word.hermano", "word.casa", "word.agua", "word.zumo"]}},
+    {"id": "exercise.sample-my-cloze", "cefr": "A1", "topics": ["sample"], "skill": "grammar", "practises": ["grammar.sample-possessives", "word.hermano"], "explanationPl": "„Mi” znaczy „mój”.", "payload": {"type": "cloze", "textEs": "___ hermano vive en Madrid.", "pl": "Mój brat mieszka w Madrycie.", "acceptedAnswers": ["Mi"]}},
+    {"id": "exercise.sample-house-translate", "cefr": "A1", "topics": ["sample"], "skill": "grammar", "practises": ["word.casa"], "payload": {"type": "translation", "direction": "pl-to-es", "prompt": "Mój dom jest duży.", "acceptedAnswers": ["Mi casa es grande."]}},
+    {"id": "exercise.sample-sister-understand", "cefr": "A1", "topics": ["sample"], "skill": "reading", "practises": ["word.hermano", "word.alto"], "payload": {"type": "translation", "direction": "es-to-pl", "prompt": "Tu hermana es alta.", "acceptedAnswers": ["Twoja siostra jest wysoka.", "Wysoka jest twoja siostra."]}},
+    {"id": "exercise.sample-brother-order", "cefr": "A1", "topics": ["sample"], "skill": "grammar", "practises": ["word.vivir", "word.hermano"], "payload": {"type": "sentence-ordering", "sentenceId": "sentence.mi-hermano-vive-en-madrid", "tokens": ["Mi", "hermano", "vive", "en Madrid"], "alternativeOrders": [["en Madrid", "vive", "Mi", "hermano"]]}},
+    {"id": "exercise.sample-photo-choice", "cefr": "A1", "topics": ["sample"], "skill": "reading", "practises": ["dialogue.sample-photo"], "payload": {"type": "multiple-choice", "promptPl": "Kto jest na zdjęciu?", "dialogueId": "dialogue.sample-photo", "choicesLanguage": "pl", "choices": ["Brat Any", "Brat Adama", "Siostra Any"], "correctIndex": 0}},
+    {"id": "exercise.sample-tall-choice", "cefr": "A1", "topics": ["sample"], "skill": "grammar", "practises": ["word.alto"], "payload": {"type": "multiple-choice", "promptPl": "Uzupełnij: Mi hermana es ___.", "choicesLanguage": "es", "choices": ["alto", "alta", "altas"], "correctIndex": 1}},
+    {"id": "exercise.sample-water-listening", "cefr": "A1", "topics": ["sample"], "skill": "listening", "practises": ["word.agua"], "payload": {"type": "listening", "itemId": "word.agua", "promptPl": "Co słyszysz?", "choicesLanguage": "pl", "choices": ["woda", "sok", "dom"], "correctIndex": 0}},
+    {"id": "exercise.sample-madrid-listening", "cefr": "A1", "topics": ["sample"], "skill": "listening", "practises": ["word.vivir"], "payload": {"type": "listening", "itemId": "sentence.mi-hermano-vive-en-madrid", "promptPl": "Gdzie mieszka brat?", "choicesLanguage": "pl", "choices": ["W Madrycie", "W Warszawie", "W Barcelonie"], "correctIndex": 0}},
+    {"id": "exercise.sample-polite-recall", "cefr": "A1", "topics": ["sample"], "skill": "vocabulary", "practises": ["phrase.como-esta-usted"], "payload": {"type": "recall-card", "itemId": "phrase.como-esta-usted", "direction": "pl-to-es"}}
+  ],
+  "lessons": [
+    {"id": "lesson.sample-family", "titlePl": "Moja rodzina", "cefr": "A1", "topics": ["sample"], "newItems": ["grammar.sample-possessives", "word.hermano", "word.casa", "word.agua", "word.zumo", "word.vivir", "word.alto", "phrase.como-esta-usted", "dialogue.sample-photo"], "exercises": ["exercise.sample-words-match", "exercise.sample-my-cloze", "exercise.sample-house-translate", "exercise.sample-sister-understand", "exercise.sample-brother-order", "exercise.sample-photo-choice", "exercise.sample-tall-choice", "exercise.sample-water-listening", "exercise.sample-madrid-listening", "exercise.sample-polite-recall"]}
+  ]
+}

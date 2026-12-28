@@ -1,13 +1,13 @@
 package io.github.szymonkoko.spanishplus.ui.placement
 
 import androidx.lifecycle.SavedStateHandle
-import io.github.szymonkoko.spanishplus.domain.content.Skill.GRAMMAR
-import io.github.szymonkoko.spanishplus.domain.content.Skill.VOCABULARY
+import io.github.szymonkoko.spanishplus.domain.content.Skill.READING
 import io.github.szymonkoko.spanishplus.domain.placement.FakeContentRepository
 import io.github.szymonkoko.spanishplus.domain.placement.FakePlacementRepository
 import io.github.szymonkoko.spanishplus.domain.placement.PlacementState
 import io.github.szymonkoko.spanishplus.domain.placement.StartReason
 import io.github.szymonkoko.spanishplus.domain.placement.testCatalog
+import io.github.szymonkoko.spanishplus.domain.placement.testCourse
 import io.github.szymonkoko.spanishplus.ui.placement.PlacementUiState.Companion.DONT_KNOW
 import java.io.IOException
 import kotlinx.coroutines.Dispatchers
@@ -20,6 +20,8 @@ import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Before
@@ -27,7 +29,7 @@ import org.junit.Test
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class PlacementViewModelTest {
-    private val catalog = testCatalog(listOf(VOCABULARY), listOf(GRAMMAR), listOf(VOCABULARY))
+    private val catalog = testCourse(3)
     private val repository = FakePlacementRepository()
     private val savedState = SavedStateHandle()
 
@@ -53,15 +55,27 @@ class PlacementViewModelTest {
     @Test
     fun `completing the test saves the answers and suggests the first gap`() = runTest {
         val viewModel = viewModel()
-        assertEquals(PlacementUiState.Intro(3), viewModel.uiState.value)
+        assertEquals(PlacementUiState.Intro(10), viewModel.uiState.value)
         viewModel.onStartTest()
         viewModel.answer(0)
+        viewModel.answer(0)
         viewModel.answer(DONT_KNOW)
-        viewModel.answer(1)
+        assertFalse(viewModel.question.isLast)
+        viewModel.onChoiceSelected(viewModel.question.exerciseId, 1)
+        assertTrue(viewModel.question.isLast)
+        viewModel.onNext()
 
         assertEquals(
-            mapOf("exercise.1-vocabulary" to true, "exercise.2-grammar" to false, "exercise.3-vocabulary" to false),
-            repository.state.value.answers,
+            PlacementState(
+                mapOf(
+                    "exercise.1-vocabulary" to true,
+                    "exercise.1-grammar" to true,
+                    "exercise.2-reading" to false,
+                    "exercise.2-listening" to false,
+                ),
+                adaptive = true,
+            ),
+            repository.state.value,
         )
         assertEquals("lesson.2", viewModel.suggestion.selectedStart.id)
         assertNull(repository.state.value.startLessonId)
@@ -95,7 +109,7 @@ class PlacementViewModelTest {
         viewModel.onBack()
         assertEquals(1 to 2, viewModel.question.number to viewModel.question.selected)
         viewModel.onBack()
-        assertEquals(PlacementUiState.Intro(3), viewModel.uiState.value)
+        assertEquals(PlacementUiState.Intro(10), viewModel.uiState.value)
     }
 
     @Test
@@ -120,7 +134,7 @@ class PlacementViewModelTest {
 
     @Test
     fun `onboarding closed before choosing a start resumes at the suggestion`() = runTest {
-        repository.saveAnswers(mapOf("exercise.1-vocabulary" to true))
+        repository.saveAnswers(mapOf("exercise.1-vocabulary" to true, "exercise.1-grammar" to true))
         assertEquals("lesson.2", viewModel().suggestion.selectedStart.id)
     }
 
@@ -129,9 +143,9 @@ class PlacementViewModelTest {
         repository.saveAnswers(mapOf("exercise.1-vocabulary" to true))
         repository.startFrom("lesson.3")
         val viewModel = viewModel()
-        assertEquals(PlacementUiState.Intro(3), viewModel.uiState.value)
+        assertEquals(PlacementUiState.Intro(10), viewModel.uiState.value)
         viewModel.onStartTest()
-        repeat(3) { viewModel.answer(DONT_KNOW) }
+        repeat(2) { viewModel.answer(DONT_KNOW) }
         assertEquals("lesson.1", viewModel.suggestion.selectedStart.id)
         assertEquals("lesson.3", repository.state.value.startLessonId)
     }
@@ -140,17 +154,17 @@ class PlacementViewModelTest {
     fun `finishing twice saves once and keeps a start picked afterwards`() = runTest {
         val viewModel = viewModel()
         viewModel.onStartTest()
-        repeat(2) { viewModel.answer(0) }
-        viewModel.onChoiceSelected(viewModel.question.exerciseId, 0)
+        viewModel.answer(DONT_KNOW)
+        viewModel.onChoiceSelected(viewModel.question.exerciseId, DONT_KNOW)
 
         repository.writes.lock()
         viewModel.onNext()
         viewModel.onNext()
         repository.writes.unlock()
 
-        viewModel.onStartSelected("lesson.1")
+        viewModel.onStartSelected("lesson.2")
         assertEquals(1, repository.answersSaved)
-        assertEquals("lesson.1", viewModel.suggestion.selectedStart.id)
+        assertEquals("lesson.2", viewModel.suggestion.selectedStart.id)
     }
 
     @Test
@@ -174,13 +188,13 @@ class PlacementViewModelTest {
         repository.startFrom("lesson.3")
         val viewModel = viewModel()
         viewModel.onStartTest()
-        repeat(3) { viewModel.answer(DONT_KNOW) }
+        repeat(2) { viewModel.answer(DONT_KNOW) }
         viewModel.onStartSelected("lesson.2")
         viewModel.onBack()
 
-        assertEquals(PlacementUiState.Intro(3), viewModel.uiState.value)
+        assertEquals(PlacementUiState.Intro(10), viewModel.uiState.value)
         assertEquals("lesson.3", repository.state.value.startLessonId)
-        assertEquals(3, repository.state.value.answers.size)
+        assertEquals(2, repository.state.value.answers.size)
     }
 
     @Test
@@ -188,16 +202,17 @@ class PlacementViewModelTest {
         val viewModel = viewModel()
         viewModel.onStartTest()
         repeat(2) { viewModel.answer(0) }
+        viewModel.answer(DONT_KNOW)
 
         repository.writeError = IOException("No space left on device")
         viewModel.answer(1)
-        assertEquals(3 to 1, viewModel.question.number to viewModel.question.selected)
+        assertEquals(4 to 1, viewModel.question.number to viewModel.question.selected)
         assertNotNull(viewModel.saveFailure.value)
 
         repository.writeError = null
         viewModel.onNext()
-        assertEquals(listOf(true, true, false), repository.state.value.answers.values.toList())
-        assertEquals("lesson.3", viewModel.suggestion.selectedStart.id)
+        assertEquals(listOf(true, true, false, false), repository.state.value.answers.values.toList())
+        assertEquals("lesson.2", viewModel.suggestion.selectedStart.id)
         assertNull(viewModel.saveFailure.value)
     }
 
@@ -260,13 +275,46 @@ class PlacementViewModelTest {
     fun `a question the learner cannot listen to does not count`() = runTest {
         val viewModel = viewModel()
         viewModel.onStartTest()
+        repeat(2) { viewModel.answer(0) }
         viewModel.answer(0)
+        assertEquals("exercise.2-listening", viewModel.question.exerciseId)
         viewModel.answer(PlacementUiState.CANNOT_LISTEN)
+        assertEquals("exercise.2-vocabulary", viewModel.question.exerciseId)
         viewModel.answer(0)
-        assertEquals(
-            mapOf("exercise.1-vocabulary" to true, "exercise.3-vocabulary" to true),
-            repository.state.value.answers,
-        )
-        assertEquals(StartReason.NOT_CHECKED, viewModel.suggestion.result.reason)
+        repeat(2) { viewModel.answer(DONT_KNOW) }
+        assertFalse("exercise.2-listening" in repository.state.value.answers)
+        assertEquals("lesson.3" to StartReason.GAP, viewModel.suggestion.selectedStart.id to viewModel.suggestion.result.reason)
+    }
+
+    @Test
+    fun `another answer to an earlier question leads to other questions`() = runTest {
+        val viewModel = viewModel()
+        viewModel.onStartTest()
+        repeat(2) { viewModel.answer(0) }
+        assertEquals("exercise.2-reading", viewModel.question.exerciseId)
+        viewModel.onBack()
+        viewModel.answer(DONT_KNOW)
+        assertEquals("exercise.1-reading", viewModel.question.exerciseId)
+        assertEquals(3, viewModel.question.number)
+    }
+
+    @Test
+    fun `a double tap does not skip a question`() = runTest {
+        val viewModel = viewModel()
+        viewModel.onStartTest()
+        viewModel.answer(0)
+        viewModel.onNext()
+        assertEquals(2 to null, viewModel.question.number to viewModel.question.selected)
+    }
+
+    @Test
+    fun `an attempt with a question that an update removed starts again`() = runTest {
+        viewModel().run {
+            onStartTest()
+            answer(0)
+        }
+        val updated = PlacementViewModel(FakeContentRepository(testCatalog(listOf(READING))), repository, savedState)
+        backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { updated.uiState.collect {} }
+        assertTrue(updated.uiState.value is PlacementUiState.Intro)
     }
 }

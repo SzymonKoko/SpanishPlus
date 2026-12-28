@@ -170,7 +170,7 @@ class HomeFlowTest {
         }
         openTab(TopLevelDestination.PROGRESS)
         waitForText(R.string.total_undated)
-        waitForText(R.string.total_lessons, 1, 14)
+        waitForText(R.string.total_lessons, 1, catalog.lessons.size)
         waitForText(R.string.week_days, 0)
         openTab(TopLevelDestination.HOME)
         compose.waitUntil(TIMEOUT) { progress.stored().completed == setOf(GREETINGS) }

@@ -1,5 +1,22 @@
 {
   "schemaVersion": 1,
+  "units": [
+    {
+      "id": "unit.objects",
+      "titlePl": "Przedmioty codziennego użytku",
+      "cefr": "A1",
+      "lessons": [
+        "lesson.objects-at-home",
+        "lesson.objects-with-me"
+      ]
+    }
+  ],
+  "placement": [
+    "exercise.gender-choice",
+    "exercise.kitchen-listening",
+    "exercise.next-to-computer-listening",
+    "exercise.lost-keys-choice"
+  ],
   "lessons": [
     {
       "id": "lesson.objects-at-home",

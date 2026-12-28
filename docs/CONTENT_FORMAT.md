@@ -1,6 +1,6 @@
 # Learning content: format and editorial rules
 
-Bundled content is a set of JSON files in `app/src/main/assets/content/`. The Kotlin models in `domain/content/` define the fields: a property without a default value is a required JSON field, and unknown fields are errors. `ContentLoader` reads the files and `ContentValidator` checks them, both in the unit tests and when the app loads the catalog.
+Bundled content is a set of JSON files in `app/src/main/assets/content/`. New units are written in a compact source and built into this format; see [AUTHORING.md](AUTHORING.md). The Kotlin models in `domain/content/` define the fields: a property without a default value is a required JSON field, and unknown fields are errors. In the unit tests `ContentLoader` reads the files strictly and `ContentValidator` checks them. The app reads the same files without checking them again, because with a full course that would double the start-up time ([SCALE.md](SCALE.md)).
 
 The files are read-only at runtime. Learner progress, review scheduling, and placement results refer to content by ID and are stored elsewhere.
 
@@ -13,19 +13,18 @@ The files are read-only at runtime. Learner progress, review scheduling, and pla
   "schemaVersion": 1,
   "spanishLocale": "es-ES",
   "topics": [{ "id": "food", "titlePl": "Jedzenie i picie" }],
-  "files": ["introductions.json", "food.json"],
-  "placement": ["exercise.greeting-morning-choice"]
+  "files": ["introductions.json", "food.json"]
 }
 ```
 
 The learning path follows the order of `files`, and then the order of `lessons` inside each file.
 
-`placement` lists the exercises asked in the placement test, in path order. They must be `multiple-choice` or `listening` and belong to a lesson. [PLACEMENT.md](PLACEMENT.md) explains how the answers are used.
-
-Each content file has a `schemaVersion` and any of these lists. The starter pack uses one file per topic, but an item may refer to items in any file.
+Each content file has a `schemaVersion` and any of these lists. There is one file per unit, but an item may refer to items in any file.
 
 | List | ID prefix | Holds |
 |---|---|---|
+| `units` | `unit.` | A few lessons about one subject: `titlePl`, `cefr`, and `lessons` in path order. Every lesson is in exactly one unit and has its level, and levels never go down along the path |
+| `placement` | | IDs of exercises that the placement test may ask: `multiple-choice` or `listening`, at least three for each unit and two of them without listening. See [PLACEMENT.md](PLACEMENT.md) |
 | `lessons` | `lesson.` | A step of the path: `newItems` it introduces and `exercises` it uses |
 | `vocabulary` | `word.` | Single words |
 | `phrases` | `phrase.` | Fixed expressions. `…` marks a slot to fill in |
@@ -37,9 +36,9 @@ Each content file has a `schemaVersion` and any of these lists. The starter pack
 
 ## Common rules
 
-- **IDs** are the prefix plus lower-case ASCII words joined with hyphens, such as `word.cafe`. Once released, an ID is never changed or reused, because saved progress refers to it. Fixing a typo in the text keeps the ID. A different meaning gets a new ID.
+- **IDs** are the prefix plus lower-case ASCII words joined with hyphens, such as `word.cafe`. Once released, an ID is never changed or reused, because saved progress refers to it. `released-ids.txt` in the test resources lists them, and `ReleasedContentTest` fails when one is missing. Fixing a typo in the text keeps the ID. A different meaning gets a new ID.
 - **Languages** are explicit in field names. `es` or a name ending in `Es` is Spanish; `pl` or a name ending in `Pl` is Polish. In exercises, `direction` or `choicesLanguage` states the language of the remaining text.
-- **`cefr`** is `pre-A1` or `A1`. It is an editorial estimate, not a certified rating.
+- **`cefr`** is `pre-A1`, `A1`, `A2`, `B1`, or `B2`. It is an editorial estimate, not a certified rating.
 - **`topics`** holds one or more topic IDs from the manifest.
 - **`audio`** is required on every word, phrase, sentence, and dialogue line. Write `{ "type": "unavailable" }` when there is no recording.
 
@@ -148,14 +147,15 @@ A failure lists each problem with its kind and the file name or item ID:
 | `BROKEN_REFERENCE` | An ID or topic that does not exist or is the wrong kind; an audio file that is not bundled |
 | `MISSING_TRANSLATION` | An absent or blank Polish field |
 | `INVALID_EXERCISE` | No accepted answers, no `___`, wrong `correctIndex`, tokens that do not form the sentence, ambiguous matching, a placement exercise without choices, a listening exercise without a clip |
-| `INVALID_VALUE` | Bad ID format, noun without gender, article that does not fit, unpaired `¿?`, Polish letters in Spanish text, text that is not NFC-normalized, a clip that says another text, an item practised before it is introduced, an empty or repeated `placement` list |
+| `INVALID_VALUE` | Bad ID format, noun without gender, article that does not fit, unpaired `¿?`, Polish letters in Spanish text, text that is not NFC-normalized, a clip that says another text, an item practised before it is introduced, a repeated `placement` question or too few of them, a lesson without a unit, a unit with another level or order than its lessons |
 
 If a file cannot be read, only file problems are reported; fix them first to see the rest. Validation cannot tell whether a sentence is correct or natural. That is a human review.
 
 ## Extending the content
 
+- **New units:** use the compact source described in [AUTHORING.md](AUTHORING.md). The steps below are for the six files of the first 14 lessons, which are edited by hand.
 - **New words or sentences:** add them to the topic file, list the words in a lesson's `newItems`, and add an exercise that practises them. Then generate their clips as described in [AUDIO.md](AUDIO.md).
-- **New lesson:** add a multiple-choice exercise about it to `placement`. Without one, the placement test treats the lesson as not checked. `BundledPlacementTest` lists the lessons without a question.
+- **New lesson:** add it to its unit.
 - **New topic:** add it to `topics` in the manifest, create the file, and add its name to `files`. Update the expected topics in `BundledCatalogTest`.
 - **New level, part of speech, or region:** add the value to the enum in `ContentModels.kt`.
 - **New exercise type:** add a subclass of `ExercisePayload` with a `@SerialName`, its checks in `ContentValidator`, tests with broken input, and a row in the table above. [LESSONS.md](LESSONS.md) lists what the lesson screens need.

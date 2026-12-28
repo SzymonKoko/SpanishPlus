@@ -29,6 +29,10 @@ class AppShellTest {
     @get:Rule(order = 0)
     val placement = PlacementStateRule(PlacementState(startLessonId = "lesson.introductions-greetings"))
 
+    /** The path opens at the next lesson, so its title is on the screen only while that is the first one. */
+    @get:Rule(order = 0)
+    val progress = LessonProgressRule()
+
     @get:Rule(order = 1)
     val compose = createAndroidComposeRule<MainActivity>()
 

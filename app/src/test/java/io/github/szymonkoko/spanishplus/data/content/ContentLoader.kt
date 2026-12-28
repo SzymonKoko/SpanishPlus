@@ -6,12 +6,18 @@ import java.io.IOException
 import java.io.InputStream
 import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.MissingFieldException
+import kotlinx.serialization.Serializable
 import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.decodeFromJsonElement
 
+/** Read before the rest of a file, so a version mismatch is reported as such. */
+@Serializable
+private data class SchemaHeader(val schemaVersion: Int)
+
 /**
- * Reads and validates the whole catalog. [openAsset] takes a path relative to the assets directory
+ * Reads the whole catalog like the app, but strictly, and validates it. It is part of the tests, because the
+ * app only reads what was checked before. [openAsset] takes a path relative to the assets directory
  * and throws [IOException] when there is no such file, like `AssetManager.open`.
  */
 internal class ContentLoader(private val openAsset: (String) -> InputStream) {
@@ -25,19 +31,7 @@ internal class ContentLoader(private val openAsset: (String) -> InputStream) {
         // References into a file that could not be read would only add misleading errors.
         if (manifest == null || problems.isNotEmpty()) throw InvalidContentException(problems.toList())
 
-        val catalog = ContentCatalog(
-            spanishLocale = manifest.spanishLocale,
-            topics = manifest.topics,
-            vocabulary = files.flatMap { it.vocabulary },
-            phrases = files.flatMap { it.phrases },
-            sentences = files.flatMap { it.sentences },
-            grammarNotes = files.flatMap { it.grammarNotes },
-            dialogues = files.flatMap { it.dialogues },
-            exercises = files.flatMap { it.exercises },
-            lessons = files.flatMap { it.lessons },
-            audioClips = files.flatMap { it.audioClips },
-            placement = manifest.placement,
-        )
+        val catalog = catalogOf(manifest, files)
         val invalid = ContentValidator(catalog, ::assetExists).validate()
         if (invalid.isNotEmpty()) throw InvalidContentException(invalid)
         return catalog

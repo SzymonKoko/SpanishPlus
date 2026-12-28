@@ -11,12 +11,14 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasScrollAction
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isEnabled
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextInput
 import androidx.test.espresso.Espresso.pressBack
@@ -167,7 +169,7 @@ class LessonFlowTest {
 
         clickButton(R.string.lesson_close)
         waitFor(hasText(text(R.string.path_status_completed)))
-        waitFor(hasText(text(R.string.path_next, lesson("lesson.food-meals").titlePl)))
+        waitFor(hasText(text(R.string.path_status_next)) and hasText(lesson("lesson.food-meals").titlePl, substring = true))
     }
 
     @Test
@@ -175,8 +177,14 @@ class LessonFlowTest {
         openLearnTab()
         val greetings = lesson("lesson.introductions-greetings")
         val open = hasContentDescription("${text(R.string.path_open)}: ${greetings.titlePl}")
-        waitFor(open)
-        compose.onNode(open).performScrollTo().performClick()
+        // Only the unit of the next lesson is open.
+        val path = hasScrollAction()
+        val unit = hasText(checkNotNull(catalog.unitOf(greetings.id)).titlePl) and hasClickAction()
+        waitFor(path)
+        compose.onNode(path).performScrollToNode(unit)
+        compose.onNode(unit).performClick()
+        compose.onNode(path).performScrollToNode(open)
+        compose.onNode(open).performClick()
         clickButton(R.string.lesson_start)
 
         val activities = plan(greetings.id, minutes = 30)
@@ -203,7 +211,7 @@ class LessonFlowTest {
         clickButton(R.string.lesson_leave_confirm)
         waitFor(open)
         waitFor(hasText(text(R.string.path_status_started)))
-        compose.onNode(open).performScrollTo().performClick()
+        compose.onNode(open).performClick()
         waitFor(hasText(text(R.string.lesson_continue)))
     }
 

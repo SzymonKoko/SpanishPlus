@@ -77,11 +77,31 @@ class SessionPlanTest {
 
     @Test
     fun `longer sessions limit reviews and offer the rest as extras`() {
-        val plan = plan(greetings, 30, due = manyDue)
+        val plan = plan(greetings, 30, due = manyDue.take(80))
         assertTrue(plan.ids(REVIEW).size * 15 <= 600)
         assertTrue(plan.coversLesson)
         assertEquals(manyDue[plan.ids(REVIEW).size], plan.extras.first().contentId)
         assertTrue(plan.extras.all { it.phase == EXTRA })
+    }
+
+    @Test
+    fun `the more is due the more time reviews get, but new material always has a part`() {
+        val all = (catalog.vocabulary + catalog.phrases).map { it.id }
+        fun reviewSeconds(minutes: Int, due: Int) = plan(greetings, minutes, due = all.take(due)).ids(REVIEW).size * 15
+        assertEquals("a third, although half of the due items would need less", 600, reviewSeconds(30, 60))
+        assertEquals("half of what is due", 900, reviewSeconds(30, 120))
+        assertEquals("the limit", 960, reviewSeconds(20, 134))
+        assertTrue(plan(greetings, 20, due = all).ids(NEW_MATERIAL).isNotEmpty())
+    }
+
+    @Test
+    fun `a review session has a limited size and knows how much waits`() {
+        val due = List(3_000) { "word.$it" }
+        val all = reviewSession(due, minutes = null, seed = 1)
+        assertEquals(listOf(MAX_REVIEW_CARDS, 0, 3_000 - MAX_REVIEW_CARDS), listOf(all.queue.size, all.extras.size, all.waiting))
+        val short = reviewSession(due, minutes = 5, seed = 1)
+        assertEquals(listOf(20, MAX_REVIEW_CARDS - 20, 3_000 - MAX_REVIEW_CARDS), listOf(short.queue.size, short.extras.size, short.waiting))
+        assertEquals(0, reviewSession(due.take(30), minutes = 5, seed = 1).waiting)
     }
 
     @Test

@@ -22,11 +22,14 @@ sealed interface TextItem : ContentItem {
     val audio: AudioReference
 }
 
-/** An approximate difficulty hint, not a certified CEFR rating. */
+/** An approximate difficulty hint, not a certified CEFR rating. In the order of the course. */
 @Serializable
 enum class CefrLevel {
     @SerialName("pre-A1") PRE_A1,
     @SerialName("A1") A1,
+    @SerialName("A2") A2,
+    @SerialName("B1") B1,
+    @SerialName("B2") B2,
 }
 
 @Serializable
@@ -185,6 +188,16 @@ enum class AudioOrigin {
     @SerialName("human-recording") HUMAN_RECORDING,
     @SerialName("synthetic") SYNTHETIC,
 }
+
+/** A few lessons about one subject. Units follow the order of the path, and all lessons have the level of their unit. */
+@Serializable
+data class CourseUnit(
+    val id: String,
+    val titlePl: String,
+    val cefr: CefrLevel,
+    /** Lesson IDs in path order. Every lesson is in exactly one unit. */
+    val lessons: List<String>,
+)
 
 /** One step of the learning path. The path follows the order of lessons in the catalog. */
 @Serializable

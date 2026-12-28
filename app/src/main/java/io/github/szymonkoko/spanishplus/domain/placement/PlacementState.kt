@@ -14,4 +14,9 @@ data class PlacementState(
     val startLessonId: String? = null,
     /** Lessons the learner chose to pass over, in addition to those before the start. */
     val skippedLessonIds: Set<String> = emptySet(),
+    /**
+     * Whether [answers] come from the test that adapts to the learner. Before it there was one fixed test about
+     * every lesson, and its answers are still read the old way.
+     */
+    val adaptive: Boolean = false,
 )

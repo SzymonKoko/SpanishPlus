@@ -1,5 +1,22 @@
 {
   "schemaVersion": 1,
+  "units": [
+    {
+      "id": "unit.food",
+      "titlePl": "Jedzenie i picie",
+      "cefr": "A1",
+      "lessons": [
+        "lesson.food-cafe",
+        "lesson.food-meals"
+      ]
+    }
+  ],
+  "placement": [
+    "exercise.pay-choice",
+    "exercise.cafe-price-listening",
+    "exercise.cafe-order-choice",
+    "exercise.rice-listening"
+  ],
   "lessons": [
     {
       "id": "lesson.food-cafe",

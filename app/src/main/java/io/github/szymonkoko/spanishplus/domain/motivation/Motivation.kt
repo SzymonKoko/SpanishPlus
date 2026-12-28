@@ -59,15 +59,15 @@ fun lastWeek(days: List<DaySummary>, today: Long): List<DaySummary> {
 /** What milestones are awarded for. Each number can only grow, so an earned milestone is never taken back. */
 enum class MilestoneGoal(val targets: List<Int>) {
     /** Any days, not days in a row. */
-    LEARNING_DAYS(listOf(1, 7, 30, 100)),
+    LEARNING_DAYS(listOf(1, 7, 30, 100, 200, 365)),
 
     /** Different lessons. Completing a lesson again after an update does not count twice. */
-    LESSONS(listOf(1, 5, 10)),
+    LESSONS(listOf(1, 5, 10, 25, 50, 100, 150, 200, 250)),
 
     /** Words and phrases recalled when they were due. */
-    REVIEWS(listOf(10, 100, 500)),
-    LISTENING(listOf(10, 50)),
-    PRODUCTION(listOf(10, 100)),
+    REVIEWS(listOf(10, 100, 500, 1_000, 5_000, 10_000)),
+    LISTENING(listOf(10, 50, 200, 500)),
+    PRODUCTION(listOf(10, 100, 500, 1_000)),
 }
 
 data class Milestone(val goal: MilestoneGoal, val target: Int, val done: Int) {
@@ -83,6 +83,11 @@ fun milestones(days: List<DaySummary>, completedLessons: Int): List<Milestone> =
         MilestoneGoal.PRODUCTION -> days.sumOf { it.productionCorrect }
     }
     goal.targets.map { Milestone(goal, it, done) }
+}
+
+/** For every goal the last earned milestone and the next one. The full list would be longer than a screen. */
+fun shownMilestones(milestones: List<Milestone>): List<Milestone> = milestones.groupBy { it.goal }.values.flatMap { own ->
+    listOfNotNull(own.lastOrNull { it.earned }, own.firstOrNull { !it.earned })
 }
 
 /** The one that is relatively the closest. Null when all are earned. */

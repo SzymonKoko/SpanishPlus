@@ -11,6 +11,7 @@ import io.github.szymonkoko.spanishplus.domain.content.ChoicePayload
 import io.github.szymonkoko.spanishplus.domain.content.ContentCatalog
 import io.github.szymonkoko.spanishplus.domain.content.ContentItem
 import io.github.szymonkoko.spanishplus.domain.content.ContentRepository
+import io.github.szymonkoko.spanishplus.domain.content.CourseUnit
 import io.github.szymonkoko.spanishplus.domain.content.Dialogue
 import io.github.szymonkoko.spanishplus.domain.content.Exercise
 import io.github.szymonkoko.spanishplus.domain.content.ExercisePayload
@@ -19,6 +20,8 @@ import io.github.szymonkoko.spanishplus.domain.placement.PlacementRepository
 import io.github.szymonkoko.spanishplus.domain.placement.PlacementResult
 import io.github.szymonkoko.spanishplus.domain.placement.PlacementState
 import io.github.szymonkoko.spanishplus.domain.placement.evaluatePlacement
+import io.github.szymonkoko.spanishplus.domain.placement.maxPlacementQuestions
+import io.github.szymonkoko.spanishplus.domain.placement.nextPlacementQuestion
 import io.github.szymonkoko.spanishplus.ui.components.LearnerDataSaver
 import io.github.szymonkoko.spanishplus.ui.components.SaveFailure
 import java.io.Serializable
@@ -35,11 +38,14 @@ import kotlinx.coroutines.launch
 sealed interface PlacementUiState {
     data object Loading : PlacementUiState
 
-    data class Intro(val questionCount: Int) : PlacementUiState
+    data class Intro(val maxQuestions: Int) : PlacementUiState
 
     data class Question(
         val number: Int,
-        val total: Int,
+        /** The test is often shorter, because it ends as soon as the start is found. */
+        val maxQuestions: Int,
+        /** Whether the selected answer ends the test. */
+        val isLast: Boolean,
         val exerciseId: String,
         val question: ChoicePayload,
         /** Shown above the question. */
@@ -56,7 +62,8 @@ sealed interface PlacementUiState {
     data class Suggestion(
         val result: PlacementResult,
         val selectedStart: Lesson,
-        val lessons: List<Lesson>,
+        /** The lessons to choose from, in path order. */
+        val units: List<PlacementUnit>,
     ) : PlacementUiState
 
     data object Finished : PlacementUiState
@@ -69,6 +76,8 @@ sealed interface PlacementUiState {
     }
 }
 
+data class PlacementUnit(val unit: CourseUnit, val lessons: List<Lesson>)
+
 /** Runs one attempt. Answers are stored when the last question is answered, not one by one. */
 class PlacementViewModel(
     contentRepository: ContentRepository,
@@ -79,7 +88,9 @@ class PlacementViewModel(
     /** Survives rotation and process death, unlike a restart of the app. */
     private data class Attempt(
         val step: Step,
-        val questionIndex: Int = 0,
+        /** The questions so far. The last one is on the screen. */
+        val asked: List<String> = emptyList(),
+        /** Also has the answers to questions the learner went back from, in case they are asked again. */
         val selections: Map<String, Int> = emptyMap(),
         val selectedStartId: String? = null,
     ) : Serializable
@@ -113,7 +124,12 @@ class PlacementViewModel(
         }
     }
 
-    fun onStartTest() = update { Attempt(Step.QUESTIONS) }
+    fun onStartTest() {
+        viewModelScope.launch {
+            val first = nextPlacementQuestion(catalog.first(), emptyMap()) ?: return@launch
+            update { Attempt(Step.QUESTIONS, asked = listOf(first.id)) }
+        }
+    }
 
     /** Goes straight to choosing a start. Used only before onboarding is finished. */
     fun onSkipTest() = update { Attempt(Step.SUGGESTION) }
@@ -124,17 +140,20 @@ class PlacementViewModel(
     fun onNext() {
         val state = uiState.value as? PlacementUiState.Question ?: return
         if (state.selected == null) return
-        if (state.number < state.total) {
-            // Not an increment, so that a double tap cannot skip a question.
-            update { it.copy(questionIndex = state.number) }
-        } else {
-            finishTest()
+        if (state.isLast) return finishTest()
+        viewModelScope.launch {
+            val catalog = catalog.first()
+            update {
+                // The UI state can lag behind: a double tap must not skip a question.
+                val next = if (it.asked.lastOrNull() == state.exerciseId) nextQuestion(catalog, it) else null
+                if (next == null) it else it.copy(asked = it.asked + next.id)
+            }
         }
     }
 
     fun onBack() = update {
         when {
-            it.step == Step.QUESTIONS && it.questionIndex > 0 -> it.copy(questionIndex = it.questionIndex - 1)
+            it.step == Step.QUESTIONS && it.asked.size > 1 -> it.copy(asked = it.asked.dropLast(1))
             else -> Attempt(Step.INTRO)
         }
     }
@@ -156,16 +175,25 @@ class PlacementViewModel(
 
     private fun finishTest() {
         // The UI state can lag behind: a second tap must not save the answers of the reset attempt.
-        val selections = attempt.value?.takeIf { it.step == Step.QUESTIONS }?.selections ?: return
+        val finished = attempt.value?.takeIf { it.step == Step.QUESTIONS } ?: return
         // A second save would also reset a start picked right after the first one.
         if (isSaving) return
         saving = viewModelScope.launch {
-            val questions = catalog.first().placementExercises
-            val answers = questions.filter { selections[it.id] != PlacementUiState.CANNOT_LISTEN }
-                .associate { it.id to (selections[it.id] == it.question.correctIndex) }
+            val answers = answers(catalog.first(), finished)
+                .mapNotNull { (id, correct) -> correct?.let { id to it } }.toMap()
             val saved = saver.save { placementRepository.saveAnswers(answers) }
             if (saved) update { Attempt(Step.SUGGESTION) }
         }
+    }
+
+    private fun nextQuestion(catalog: ContentCatalog, attempt: Attempt) =
+        nextPlacementQuestion(catalog, answers(catalog, attempt))
+
+    /** Null for a question the learner could not listen to. */
+    private fun answers(catalog: ContentCatalog, attempt: Attempt): Map<String, Boolean?> = attempt.asked.associateWith { id ->
+        val selected = attempt.selections[id]
+        if (selected == PlacementUiState.CANNOT_LISTEN) null
+        else selected == (catalog.item(id) as? Exercise)?.question?.correctIndex
     }
 
     private fun update(change: (Attempt) -> Attempt) {
@@ -180,28 +208,34 @@ class PlacementViewModel(
         attempt: Attempt?,
     ): PlacementUiState = when (attempt?.step) {
         null -> PlacementUiState.Loading
-        Step.INTRO -> PlacementUiState.Intro(catalog.placementExercises.size)
+        Step.INTRO -> PlacementUiState.Intro(maxPlacementQuestions(catalog))
         Step.QUESTIONS -> {
-            val exercise = catalog.placementExercises[attempt.questionIndex]
+            val exercise = catalog.item(attempt.asked.last()) as? Exercise
+                // An update removed the question while the test was open.
+                ?: return PlacementUiState.Intro(maxPlacementQuestions(catalog))
+            val selected = attempt.selections[exercise.id]
             PlacementUiState.Question(
-                number = attempt.questionIndex + 1,
-                total = catalog.placementExercises.size,
+                number = attempt.asked.size,
+                maxQuestions = maxPlacementQuestions(catalog),
+                isLast = selected != null && nextQuestion(catalog, attempt) == null,
                 exerciseId = exercise.id,
                 question = exercise.question,
                 dialogue = (exercise.payload as? ExercisePayload.MultipleChoice)?.dialogueId
                     ?.let { catalog.item(it) as? Dialogue },
                 heard = (exercise.payload as? ExercisePayload.Listening)?.itemId?.let(catalog::item),
                 choiceOrder = choiceOrder(exercise),
-                selected = attempt.selections[exercise.id],
+                selected = selected,
                 spanishLocale = catalog.spanishLocale,
             )
         }
         Step.SUGGESTION -> {
-            val result = evaluatePlacement(catalog, stored.answers)
+            val result = evaluatePlacement(catalog, stored)
             PlacementUiState.Suggestion(
                 result = result,
                 selectedStart = catalog.lessons.find { it.id == attempt.selectedStartId } ?: result.suggestedStart,
-                lessons = catalog.lessons,
+                units = catalog.units.map { unit ->
+                    PlacementUnit(unit, unit.lessons.mapNotNull { catalog.item(it) as? Lesson })
+                },
             )
         }
         Step.FINISHED -> PlacementUiState.Finished

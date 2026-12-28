@@ -23,7 +23,7 @@ The model is inspired by SM-2. An item has an interval, an ease (starts at 250%,
 - **Overdue:** half of the delay counts as remembered time, up to twice the interval.
 - **Early practice:** only the days that passed count, so a success on the day of the lesson changes nothing. A first answer of "easy" gives 4 days, because the learner probably knew the item. "Again" always brings it back tomorrow.
 - A forgotten item also returns once at the end of the session. That second answer is not recorded.
-- The most urgent items come first: those that waited longest compared with their interval. A short session takes the beginning of this list.
+- The most urgent items come first: those that waited longest compared with their interval. A short session takes the beginning of this list. One session has at most 240 items, about an hour; the app says how many are left for the next one.
 
 ## Days and time zones
 

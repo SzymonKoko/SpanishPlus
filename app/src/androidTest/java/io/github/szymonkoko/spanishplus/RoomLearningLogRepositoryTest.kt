@@ -11,6 +11,8 @@ import io.github.szymonkoko.spanishplus.data.review.openReviewDatabase
 import io.github.szymonkoko.spanishplus.domain.motivation.DaySummary
 import io.github.szymonkoko.spanishplus.domain.motivation.LearningKind
 import io.github.szymonkoko.spanishplus.domain.motivation.LearningRecord
+import io.github.szymonkoko.spanishplus.domain.motivation.Streak
+import io.github.szymonkoko.spanishplus.domain.motivation.streak
 import io.github.szymonkoko.spanishplus.domain.review.RecallRating
 import io.github.szymonkoko.spanishplus.domain.review.ReviewEvent
 import io.github.szymonkoko.spanishplus.domain.review.ReviewItem
@@ -176,6 +178,32 @@ class RoomLearningLogRepositoryTest {
         }
     }
 
+    /**
+     * Version 2 exactly as it is on the phones of learners, with 300 days of learning. Room refuses to open it
+     * when the tables have changed without a new version and a migration.
+     */
+    @Test
+    fun thousandsOfReviewsAndTheStreakFromTheReleasedVersionStay() {
+        val file = context.getDatabasePath(FILE)
+        file.parentFile!!.mkdirs()
+        val numbers = "WITH RECURSIVE n(i) AS (SELECT 0 UNION ALL SELECT i + 1 FROM n WHERE i < 29999)"
+        SQLiteDatabase.openOrCreateDatabase(file, null).use { old ->
+            VERSION_2.forEach(old::execSQL)
+            old.execSQL("INSERT INTO review_item VALUES ('word.agua', 90, 380, 400, 265, 4, 1, 'EASY')")
+            old.execSQL("$numbers INSERT INTO review_history SELECT 'word.' || (i % 100), i, 100 + i / 100, 'GOOD', 1 FROM n")
+            old.execSQL("$numbers INSERT INTO learning_log SELECT 'word.' || (i % 100), i, 100 + i / 100, 'RECALL', 1, 1, 15, 5 FROM n")
+            old.version = 2
+        }
+        withDatabase { database ->
+            val reviews = RoomReviewRepository(database)
+            assertEquals(ReviewItem("word.agua", 90, 380, 400, 265, 4, 1, RecallRating.EASY), reviews.items.first().single())
+            assertEquals(30_000, reviews.history(100L..399L).size)
+            val days = RoomLearningLogRepository(database).days.first()
+            assertEquals(List(300) { DaySummary(100L + it, goalSeconds = 1_500, xp = 500, reviews = 100, reviewsCorrect = 100) }, days)
+            assertEquals(Streak(current = 300, longest = 300), streak(days, today = 400))
+        }
+    }
+
     private companion object {
         const val FILE = "learning-log-test.db"
 
@@ -188,6 +216,17 @@ class RoomLearningLogRepositoryTest {
                 "`day` INTEGER NOT NULL, `rating` TEXT NOT NULL, `was_due` INTEGER NOT NULL, " +
                 "PRIMARY KEY(`item_id`, `at_millis`))",
             "CREATE INDEX `index_review_history_day` ON `review_history` (`day`)",
+        )
+
+        /** From app/schemas, version 2. */
+        val VERSION_2 = VERSION_1 + listOf(
+            "CREATE TABLE `learning_log` (`content_id` TEXT NOT NULL, `at_millis` INTEGER NOT NULL, " +
+                "`day` INTEGER NOT NULL, `kind` TEXT NOT NULL, `correct` INTEGER NOT NULL, " +
+                "`first_attempt` INTEGER NOT NULL, `goal_seconds` INTEGER NOT NULL, `xp` INTEGER NOT NULL, " +
+                "PRIMARY KEY(`content_id`, `at_millis`))",
+            "CREATE INDEX `index_learning_log_day` ON `learning_log` (`day`)",
+            "CREATE TABLE room_master_table (id INTEGER PRIMARY KEY, identity_hash TEXT)",
+            "INSERT INTO room_master_table VALUES (42, '6af28feace793fc70595db75290f1c3a')",
         )
     }
 }

@@ -74,7 +74,7 @@ class ReviewSessionViewModelTest {
             viewModel.step.activity.contentId.also { viewModel.rate(rating) }
         }
         assertEquals(due, asked)
-        assertEquals(ReviewSessionUiState.Finished(correct = 3, answered = 3, leftCount = 0, unsaved = false), viewModel.finished)
+        assertEquals(ReviewSessionUiState.Finished(correct = 3, answered = 3, leftCount = 0, canGoOn = false, unsaved = false), viewModel.finished)
         assertTrue(due.map { reviews.item(it)!! }.none { it.isDue(today) })
         assertEquals(due, reviews.recorded.map { it.itemId })
         assertEquals(

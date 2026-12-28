@@ -1,5 +1,22 @@
 {
   "schemaVersion": 1,
+  "units": [
+    {
+      "id": "unit.numbers",
+      "titlePl": "Liczby",
+      "cefr": "pre-A1",
+      "lessons": [
+        "lesson.numbers-0-10",
+        "lesson.numbers-11-20"
+      ]
+    }
+  ],
+  "placement": [
+    "exercise.sum-choice",
+    "exercise.book-price-listening",
+    "exercise.one-oclock-choice",
+    "exercise.sixteen-listening"
+  ],
   "lessons": [
     {
       "id": "lesson.numbers-0-10",

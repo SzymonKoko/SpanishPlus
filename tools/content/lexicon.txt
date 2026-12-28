@@ -1,0 +1,17 @@
+# What course_checks.py cannot derive by itself. See docs/AUTHORING.md.
+#
+#   names: Ana Madrid              known everywhere
+#   word.hacer: hago hizo          irregular forms, known from the lesson that teaches the item
+#   tense gerund: grammar.x        regular forms of a tense, known from the lesson with this grammar note
+#   repeats: word.a word.b         the same spelling taught twice on purpose, for example with two meanings
+
+names: Adam Ana Marta Pablo
+names: España Madrid Polonia Varsovia
+
+word.hacer: hago
+word.querer: quiero quieres quiere queremos queréis quieren
+grammar.ser-present: yo tú él ella nosotros nosotras vosotros vosotras ellos ellas ustedes
+grammar.articles: el la los las un una unos unas
+grammar.ir-present: a al
+grammar.hay-or-esta: hay
+grammar.gustar: me te

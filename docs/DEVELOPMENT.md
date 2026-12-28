@@ -20,6 +20,12 @@ These are the checks that [CI](CI.md) runs. They build the app and the emulator 
 
 The unit tests also validate the bundled learning content; [CONTENT_FORMAT.md](CONTENT_FORMAT.md) explains the reported problems.
 
+CI also checks the course and the tools that build it (Python 3.11 or newer, no packages needed); see [AUTHORING.md](AUTHORING.md):
+
+```powershell
+python tools/content/course.py check; python tools/content/test_course.py; python tools/audio/test_generate_clips.py
+```
+
 To count the tests and make sure that they ran (Python 3, no packages needed):
 
 ```powershell
@@ -45,6 +51,8 @@ $env:ANDROID_SERIAL = "emulator-5554"
 ```powershell
 .\gradlew.bat :app:connectedDebugAndroidTest
 ```
+
+To measure the app with a course of the planned size, see [SCALE.md](SCALE.md).
 
 The connected tests uninstall the app when they finish, which also deletes its local data on that device.
 
