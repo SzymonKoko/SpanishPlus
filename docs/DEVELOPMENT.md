@@ -54,6 +54,22 @@ adb -s emulator-5554 shell cmd connectivity airplane-mode enable
 
 Turn it off again with `disable`.
 
+## Check the look by hand
+
+After a visual change, look at the changed screens in both themes, at 100% and 200% font size, on a small screen, and with the keyboard open. Only do this on an emulator:
+
+```powershell
+adb -s emulator-5554 shell "cmd uimode night yes; settings put system font_scale 2.0; wm size 720x1280; wm density 320"
+```
+
+Go back to the usual settings when you are done:
+
+```powershell
+adb -s emulator-5554 shell "cmd uimode night no; settings put system font_scale 1.0; wm size reset; wm density reset"
+```
+
+[DESIGN_SYSTEM.md](DESIGN_SYSTEM.md) lists what to look for.
+
 ## Check speech by hand
 
 The tests cannot tell how a clip sounds, whether a recognition service understands anyone, or how a permission dialog looks on a given phone. [AUDIO.md](AUDIO.md) describes the expected behavior. On a phone, check:

@@ -3,19 +3,17 @@ package io.github.szymonkoko.spanishplus.ui.learn
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Button
-import androidx.compose.material3.Card
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -30,10 +28,21 @@ import io.github.szymonkoko.spanishplus.domain.placement.LessonEvidence
 import io.github.szymonkoko.spanishplus.domain.placement.PathStatus
 import io.github.szymonkoko.spanishplus.domain.placement.PathStep
 import io.github.szymonkoko.spanishplus.domain.placement.PlacementRepository
+import io.github.szymonkoko.spanishplus.ui.components.AppCard
+import io.github.szymonkoko.spanishplus.ui.components.AppText
+import io.github.szymonkoko.spanishplus.ui.components.Badge
+import io.github.szymonkoko.spanishplus.ui.components.Body
+import io.github.szymonkoko.spanishplus.ui.components.CardTone
+import io.github.szymonkoko.spanishplus.ui.components.IconBadge
 import io.github.szymonkoko.spanishplus.ui.components.LoadingText
+import io.github.szymonkoko.spanishplus.ui.components.Note
+import io.github.szymonkoko.spanishplus.ui.components.PrimaryButton
+import io.github.szymonkoko.spanishplus.ui.components.QuietButton
 import io.github.szymonkoko.spanishplus.ui.components.SaveFailure
 import io.github.szymonkoko.spanishplus.ui.components.ScreenScaffold
+import io.github.szymonkoko.spanishplus.ui.components.SecondaryButton
 import io.github.szymonkoko.spanishplus.ui.components.labelRes
+import io.github.szymonkoko.spanishplus.ui.theme.Spacing
 
 @Composable
 fun LearnRoute(
@@ -73,43 +82,40 @@ fun LearnScreen(
             return@ScreenScaffold
         }
         val path = state.path
-        Text(
-            text = path.next?.let { stringResource(R.string.path_next, it.titlePl) }
-                ?: stringResource(R.string.path_nothing_next),
-            style = MaterialTheme.typography.titleMedium,
-        )
-        path.next?.let { lesson ->
-            val started = path.steps.any { it.lesson.id == lesson.id && it.lessonStatus == LessonStatus.STARTED }
-            Button({ onOpenLesson(lesson.id) }, Modifier.fillMaxWidth()) {
-                Text(stringResource(if (started) R.string.path_continue_lesson else R.string.path_start_lesson))
+        AppCard(tone = CardTone.HIGHLIGHT) {
+            AppText(
+                text = path.next?.let { stringResource(R.string.path_next, it.titlePl) }
+                    ?: stringResource(R.string.path_nothing_next),
+                style = MaterialTheme.typography.titleMedium,
+            )
+            path.next?.let { lesson ->
+                val started = path.steps.any { it.lesson.id == lesson.id && it.lessonStatus == LessonStatus.STARTED }
+                PrimaryButton(
+                    stringResource(if (started) R.string.path_continue_lesson else R.string.path_start_lesson),
+                    { onOpenLesson(lesson.id) },
+                )
             }
         }
-        Text(stringResource(R.string.path_intro), style = MaterialTheme.typography.bodyMedium)
-
         path.otherSuggestion?.let { lesson ->
-            Card(Modifier.fillMaxWidth()) {
-                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text(
-                        stringResource(R.string.path_suggestion, lesson.titlePl),
-                        style = MaterialTheme.typography.bodyLarge,
-                    )
-                    Button({ onStartFrom(lesson.id) }) { Text(stringResource(R.string.path_use_suggestion)) }
-                }
+            AppCard {
+                Body(stringResource(R.string.path_suggestion, lesson.titlePl))
+                SecondaryButton(stringResource(R.string.path_use_suggestion), { onStartFrom(lesson.id) })
             }
         }
-        OutlinedButton(onTakeTest, Modifier.fillMaxWidth()) {
-            Text(stringResource(if (state.testTaken) R.string.path_repeat_test else R.string.path_take_test))
-        }
+        Note(stringResource(R.string.path_intro))
+        SecondaryButton(
+            text = stringResource(if (state.testTaken) R.string.path_repeat_test else R.string.path_take_test),
+            onClick = onTakeTest,
+            modifier = Modifier.fillMaxWidth(),
+        )
 
         path.steps.forEachIndexed { index, step ->
             if (index == 0 || path.steps[index - 1].lesson.cefr != step.lesson.cefr) {
-                Text(
+                AppText(
                     text = stringResource(R.string.path_level, stringResource(step.lesson.cefr.labelRes)),
                     style = MaterialTheme.typography.titleLarge,
-                    modifier = Modifier.semantics { heading() },
+                    modifier = Modifier.padding(top = Spacing.sm).semantics { heading() },
                 )
-            } else {
-                HorizontalDivider()
             }
             LessonRow(
                 number = index + 1,
@@ -137,27 +143,27 @@ private fun LessonRow(
     val lesson = step.lesson
     // There is nothing left to plan or skip in it. It can still be opened and repeated.
     val done = step.status == PathStatus.PLANNED && step.lessonStatus == LessonStatus.COMPLETED
-    Column {
-        Column(Modifier.semantics(mergeDescendants = true) {}) {
-            Text(
-                stringResource(R.string.path_lesson, number, lesson.titlePl),
-                style = MaterialTheme.typography.titleMedium,
-            )
-            if (!done) Text(statusOf(step, isNext), style = MaterialTheme.typography.bodyMedium)
-            when (step.lessonStatus) {
-                LessonStatus.NOT_STARTED -> Unit
-                LessonStatus.STARTED -> Text(
-                    stringResource(R.string.path_status_started),
-                    style = MaterialTheme.typography.bodyMedium,
+    AppCard {
+        Row(
+            modifier = Modifier.semantics(mergeDescendants = true) {},
+            horizontalArrangement = Arrangement.spacedBy(Spacing.md),
+        ) {
+            LessonBadge(number, step, isNext)
+            Column(Modifier.weight(1f)) {
+                AppText(
+                    stringResource(R.string.path_lesson, number, lesson.titlePl),
+                    style = MaterialTheme.typography.titleMedium,
                 )
-                LessonStatus.COMPLETED -> Text(
-                    stringResource(R.string.path_status_completed),
-                    style = MaterialTheme.typography.bodyMedium,
-                )
+                if (!done) Note(statusOf(step, isNext))
+                when (step.lessonStatus) {
+                    LessonStatus.NOT_STARTED -> Unit
+                    LessonStatus.STARTED -> Note(stringResource(R.string.path_status_started))
+                    LessonStatus.COMPLETED -> Note(stringResource(R.string.path_status_completed))
+                }
+                if (testTaken) Note(evidenceOf(step))
             }
-            if (testTaken) Text(evidenceOf(step), style = MaterialTheme.typography.bodyMedium)
         }
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        FlowRow {
             LessonAction(R.string.path_open, lesson.titlePl) { onOpenLesson(lesson.id) }
             when (step.status) {
                 PathStatus.BEFORE_START -> Unit
@@ -176,7 +182,26 @@ private fun LessonRow(
 @Composable
 private fun LessonAction(labelRes: Int, lessonTitle: String, onClick: () -> Unit) {
     val label = stringResource(labelRes)
-    TextButton(onClick, Modifier.semantics { contentDescription = "$label: $lessonTitle" }) { Text(label) }
+    QuietButton(label, onClick, Modifier.semantics { contentDescription = "$label: $lessonTitle" })
+}
+
+/** The number of the lesson, or a check mark for a completed one. The text next to it says the same. */
+@Composable
+private fun LessonBadge(number: Int, step: PathStep, isNext: Boolean) {
+    val colors = MaterialTheme.colorScheme
+    if (step.lessonStatus == LessonStatus.COMPLETED) {
+        IconBadge(R.drawable.ic_check)
+    } else {
+        Badge(container = if (isNext) colors.primary else colors.surfaceContainerHigh) {
+            Text(
+                text = number.toString(),
+                // The badge does not grow with the font. The title repeats the number at full size.
+                style = MaterialTheme.typography.titleMedium.copy(fontSize = with(LocalDensity.current) { 17.dp.toSp() }),
+                color = if (isNext) colors.onPrimary else colors.onSurfaceVariant,
+                modifier = Modifier.clearAndSetSemantics {},
+            )
+        }
+    }
 }
 
 @Composable

@@ -1,23 +1,23 @@
 package io.github.szymonkoko.spanishplus.ui.lesson
 
 import androidx.activity.compose.BackHandler
+import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.isImeVisible
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.relocation.BringIntoViewRequester
 import androidx.compose.foundation.relocation.bringIntoViewRequester
-import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
-import androidx.compose.material3.Card
-import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -31,15 +31,15 @@ import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
-import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.dp
+import androidx.compose.ui.text.input.TextFieldValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import io.github.szymonkoko.spanishplus.R
@@ -60,17 +60,30 @@ import io.github.szymonkoko.spanishplus.domain.preferences.UserPreferencesReposi
 import io.github.szymonkoko.spanishplus.domain.review.RecallRating
 import io.github.szymonkoko.spanishplus.domain.review.ReviewRepository
 import io.github.szymonkoko.spanishplus.domain.review.TimeSource
+import io.github.szymonkoko.spanishplus.ui.components.AppCard
+import io.github.szymonkoko.spanishplus.ui.components.AppText
 import io.github.szymonkoko.spanishplus.ui.components.Body
+import io.github.szymonkoko.spanishplus.ui.components.CardTone
 import io.github.szymonkoko.spanishplus.ui.components.Heading
+import io.github.szymonkoko.spanishplus.ui.components.Illustration
+import io.github.szymonkoko.spanishplus.ui.components.InfoRow
 import io.github.szymonkoko.spanishplus.ui.components.LoadingText
-import io.github.szymonkoko.spanishplus.ui.components.RadioRow
+import io.github.szymonkoko.spanishplus.ui.components.MinutesPicker
+import io.github.szymonkoko.spanishplus.ui.components.Note
+import io.github.szymonkoko.spanishplus.ui.components.PrimaryButton
+import io.github.szymonkoko.spanishplus.ui.components.ProgressBar
+import io.github.szymonkoko.spanishplus.ui.components.QuietButton
 import io.github.szymonkoko.spanishplus.ui.components.SaveFailure
 import io.github.szymonkoko.spanishplus.ui.components.SaveFailureMessage
 import io.github.szymonkoko.spanishplus.ui.components.ScreenWithActions
+import io.github.szymonkoko.spanishplus.ui.components.SecondaryButton
 import io.github.szymonkoko.spanishplus.ui.components.SectionTitle
 import io.github.szymonkoko.spanishplus.ui.components.inLanguage
 import io.github.szymonkoko.spanishplus.ui.components.labelRes
+import io.github.szymonkoko.spanishplus.ui.components.polish
 import io.github.szymonkoko.spanishplus.ui.components.spanish
+import io.github.szymonkoko.spanishplus.ui.theme.Spacing
+import io.github.szymonkoko.spanishplus.ui.theme.extendedColors
 import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.Json
 
@@ -128,7 +141,7 @@ fun LessonRoute(
         )
     }
     when (val current = state) {
-        LessonUiState.Loading -> LoadingText(Modifier.padding(24.dp))
+        LessonUiState.Loading -> LoadingText(Modifier.padding(Spacing.screen))
         is LessonUiState.Start -> LessonStart(
             state = current,
             onMinutesSelected = viewModel::onMinutesSelected,
@@ -163,12 +176,12 @@ internal fun LeaveDialog(
     onDismiss: () -> Unit,
 ) = AlertDialog(
     onDismissRequest = onDismiss,
-    title = { Text(stringResource(R.string.lesson_leave_title)) },
+    title = { AppText(stringResource(R.string.lesson_leave_title)) },
     text = {
-        Text(stringResource(if (unsaved) R.string.lesson_leave_unsaved else savedTextRes))
+        AppText(stringResource(if (unsaved) R.string.lesson_leave_unsaved else savedTextRes))
     },
-    confirmButton = { TextButton(onConfirm) { Text(stringResource(R.string.lesson_leave_confirm)) } },
-    dismissButton = { TextButton(onDismiss) { Text(stringResource(R.string.lesson_leave_cancel)) } },
+    confirmButton = { QuietButton(stringResource(R.string.lesson_leave_confirm), onConfirm) },
+    dismissButton = { QuietButton(stringResource(R.string.lesson_leave_cancel), onDismiss) },
 )
 
 @Composable
@@ -182,47 +195,42 @@ private fun LessonStart(
     val plan = state.plan
     ScreenWithActions(
         actions = {
-            Button(onStart, Modifier.fillMaxWidth()) {
-                Text(
-                    stringResource(
-                        when (state.status) {
-                            LessonStatus.NOT_STARTED -> R.string.lesson_start
-                            LessonStatus.STARTED -> R.string.lesson_continue
-                            LessonStatus.COMPLETED -> R.string.lesson_repeat
-                        },
-                    ),
-                )
-            }
-            TextButton(onClose, Modifier.fillMaxWidth()) { Text(stringResource(R.string.lesson_close)) }
+            PrimaryButton(
+                stringResource(
+                    when (state.status) {
+                        LessonStatus.NOT_STARTED -> R.string.lesson_start
+                        LessonStatus.STARTED -> R.string.lesson_continue
+                        LessonStatus.COMPLETED -> R.string.lesson_repeat
+                    },
+                ),
+                onStart,
+            )
+            QuietButton(stringResource(R.string.lesson_close), onClose, Modifier.fillMaxWidth())
         },
     ) {
-        Heading(state.lesson.titlePl)
-        Text(
-            stringResource(R.string.lesson_level, stringResource(state.lesson.cefr.labelRes)),
-            style = MaterialTheme.typography.labelLarge,
-        )
+        Column(verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+            Heading(state.lesson.titlePl)
+            Note(stringResource(R.string.lesson_level, stringResource(state.lesson.cefr.labelRes)))
+        }
         SectionTitle(R.string.lesson_time_title)
-        Column(Modifier.selectableGroup()) {
-            LessonViewModel.MINUTES_OPTIONS.forEach { minutes ->
-                RadioRow(selected = minutes == state.minutes, onClick = { onMinutesSelected(minutes) }) {
-                    Body(stringResource(R.string.lesson_minutes, minutes))
-                }
-            }
-        }
-        SectionTitle(R.string.lesson_plan_title)
-        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        MinutesPicker(LessonViewModel.MINUTES_OPTIONS, state.minutes, R.string.lesson_minutes, onMinutesSelected)
+        SectionTitle(R.string.lesson_plan_title, Modifier.padding(top = Spacing.sm))
+        AppCard {
             val counts = plan.activities.groupingBy { it.phase }.eachCount()
-            if (SessionPhase.REVIEW !in counts) Body(stringResource(R.string.lesson_plan_no_reviews))
-            counts.forEach { (phase, count) ->
-                Body(stringResource(R.string.lesson_plan_step, stringResource(phase.labelRes), count))
+            if (SessionPhase.REVIEW !in counts) {
+                InfoRow(SessionPhase.REVIEW.iconRes, stringResource(R.string.lesson_plan_no_reviews))
             }
-        }
-        Body(stringResource(R.string.lesson_plan_time, minutesFrom(plan.estimatedSeconds)))
-        if (!plan.coversLesson && state.status != LessonStatus.COMPLETED) {
-            Body(stringResource(R.string.lesson_plan_partial))
-        }
-        if (plan.extras.isNotEmpty()) {
-            Body(stringResource(R.string.lesson_plan_extras, minutesFrom(plan.extraSeconds)))
+            counts.forEach { (phase, count) ->
+                InfoRow(phase.iconRes, stringResource(R.string.lesson_plan_step, stringResource(phase.labelRes), count))
+            }
+            HorizontalDivider()
+            Body(stringResource(R.string.lesson_plan_time, minutesFrom(plan.estimatedSeconds)))
+            if (!plan.coversLesson && state.status != LessonStatus.COMPLETED) {
+                Body(stringResource(R.string.lesson_plan_partial))
+            }
+            if (plan.extras.isNotEmpty()) {
+                Body(stringResource(R.string.lesson_plan_extras, minutesFrom(plan.extraSeconds)))
+            }
         }
         if (state.status != LessonStatus.NOT_STARTED) SpeakingOffer(onSpeak)
     }
@@ -238,9 +246,18 @@ internal fun LessonStep(
 ) = key(state.position) { // Every step starts scrolled to the top and without an answer.
     var draft by rememberSaveable(stateSaver = AnswerSaver) { mutableStateOf<Answer?>(null) }
     var revealed by rememberSaveable { mutableStateOf(false) }
+    var field by rememberSaveable(stateSaver = TextFieldValue.Saver) {
+        val text = (state.answer as? Answer.Typed)?.text.orEmpty()
+        mutableStateOf(TextFieldValue(text, TextRange(text.length)))
+    }
     val focusManager = LocalFocusManager.current
     val content = state.content
     val complete = draft?.let { isComplete(state.content, it) } == true
+
+    fun type(value: TextFieldValue) {
+        field = value
+        draft = Answer.Typed(value.text)
+    }
 
     fun submit(answer: Answer) {
         focusManager.clearFocus()
@@ -251,18 +268,21 @@ internal fun LessonStep(
         actions = {
             SaveFailureMessage(saveFailure, textRes = R.string.lesson_save_failed)
             when {
-                content is StepContent.NewItem || state.answer != null -> PrimaryAction(R.string.lesson_next, onNext)
+                content is StepContent.NewItem || state.answer != null ->
+                    PrimaryButton(stringResource(R.string.lesson_next), onNext)
                 content is StepContent.Recall && !revealed ->
-                    PrimaryAction(R.string.exercise_recall_show, { revealed = true })
+                    PrimaryButton(stringResource(R.string.exercise_recall_show), { revealed = true })
                 content is StepContent.Recall -> {
                     Body(stringResource(R.string.exercise_recall_question))
                     RecallRatings { onAnswer(Answer.SelfAssessed(it)) }
                 }
                 else -> {
-                    PrimaryAction(R.string.lesson_check, { draft?.let(::submit) }, enabled = complete)
-                    TextButton({ submit(Answer.DontKnow) }, Modifier.fillMaxWidth()) {
-                        Text(stringResource(R.string.lesson_dont_know))
-                    }
+                    if (content.needsSpanishLetters) SpanishLetters(field, ::type)
+                    CheckActions(
+                        enabled = complete,
+                        onCheck = { draft?.let(::submit) },
+                        onDontKnow = { submit(Answer.DontKnow) },
+                    )
                 }
             }
         },
@@ -275,6 +295,8 @@ internal fun LessonStep(
                 content = content,
                 answer = state.answer ?: draft,
                 onAnswerChange = { draft = it },
+                field = field,
+                onFieldChange = ::type,
                 onSubmit = { if (complete) draft?.let(::submit) },
                 checked = state.answer != null,
                 spanishLocale = state.spanishLocale,
@@ -284,19 +306,30 @@ internal fun LessonStep(
     }
 }
 
+/** Side by side while the keyboard is open, because it leaves little room for the exercise itself. */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
-internal fun PrimaryAction(@StringRes labelRes: Int, onClick: () -> Unit, enabled: Boolean = true) =
-    Button(onClick, Modifier.fillMaxWidth(), enabled = enabled) { Text(stringResource(labelRes)) }
+private fun CheckActions(enabled: Boolean, onCheck: () -> Unit, onDontKnow: () -> Unit) {
+    val check = stringResource(R.string.lesson_check)
+    val dontKnow = stringResource(R.string.lesson_dont_know)
+    if (WindowInsets.isImeVisible) {
+        Row(horizontalArrangement = Arrangement.spacedBy(Spacing.sm), verticalAlignment = Alignment.CenterVertically) {
+            QuietButton(dontKnow, onDontKnow, Modifier.weight(1f))
+            PrimaryButton(check, onCheck, Modifier.weight(1f), enabled)
+        }
+    } else {
+        PrimaryButton(check, onCheck, enabled = enabled)
+        QuietButton(dontKnow, onDontKnow, Modifier.fillMaxWidth())
+    }
+}
 
 /** Two rows, so that the longer labels also fit with a large font. */
 @Composable
-private fun RecallRatings(onRated: (RecallRating) -> Unit) = Column {
+private fun RecallRatings(onRated: (RecallRating) -> Unit) = Column(verticalArrangement = Arrangement.spacedBy(Spacing.sm)) {
     RecallRating.entries.chunked(2).forEach { ratings ->
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
             ratings.forEach { rating ->
-                OutlinedButton({ onRated(rating) }, Modifier.weight(1f)) {
-                    Text(stringResource(rating.labelRes), textAlign = TextAlign.Center)
-                }
+                SecondaryButton(stringResource(rating.labelRes), { onRated(rating) }, Modifier.weight(1f))
             }
         }
     }
@@ -315,18 +348,14 @@ private val RecallRating.labelRes: Int
 private fun StepHeader(state: LessonUiState.Step, onStop: () -> Unit) = Column {
     Row(verticalAlignment = Alignment.CenterVertically) {
         val phase = if (state.activity.retry) R.string.phase_retry else state.activity.phase.labelRes
-        Text(
+        AppText(
             text = stringResource(R.string.lesson_step, stringResource(phase), state.position + 1, state.total),
-            style = MaterialTheme.typography.labelLarge,
+            style = MaterialTheme.typography.titleSmall,
             modifier = Modifier.weight(1f).semantics { liveRegion = LiveRegionMode.Polite },
         )
-        TextButton(onStop) { Text(stringResource(R.string.lesson_stop)) }
+        QuietButton(stringResource(R.string.lesson_stop), onStop)
     }
-    LinearProgressIndicator(
-        progress = { (state.position + 1).toFloat() / state.total },
-        // The text above already says it.
-        modifier = Modifier.fillMaxWidth().clearAndSetSemantics {},
-    )
+    ProgressBar((state.position + 1).toFloat() / state.total)
 }
 
 /** Says the result in words, shows the correct answer after every attempt, and explains it when there is a note. */
@@ -338,12 +367,15 @@ private fun Feedback(evaluation: Evaluation, explanationPl: String?, spanishLoca
         withFrameNanos {}
         requester.bringIntoView()
     }
-    Card(Modifier.fillMaxWidth().bringIntoViewRequester(requester)) {
-        Column(
-            modifier = Modifier.padding(16.dp).semantics { liveRegion = LiveRegionMode.Polite },
-            verticalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            Text(
+    val right = evaluation.outcome != Outcome.WRONG
+    AppCard(
+        modifier = Modifier.bringIntoViewRequester(requester).semantics { liveRegion = LiveRegionMode.Polite },
+        tone = if (right) CardTone.SUCCESS else CardTone.RETRY,
+    ) {
+        val color = if (right) MaterialTheme.extendedColors.success else MaterialTheme.extendedColors.retry
+        Row(horizontalArrangement = Arrangement.spacedBy(Spacing.sm), verticalAlignment = Alignment.CenterVertically) {
+            Icon(painterResource(if (right) R.drawable.ic_check else R.drawable.ic_retry), null, tint = color)
+            AppText(
                 text = stringResource(
                     when (evaluation.outcome) {
                         Outcome.CORRECT -> R.string.feedback_correct
@@ -353,39 +385,40 @@ private fun Feedback(evaluation: Evaluation, explanationPl: String?, spanishLoca
                     },
                 ),
                 style = MaterialTheme.typography.titleLarge,
+                color = color,
                 modifier = Modifier.semantics { heading() },
             )
-            when (val solution = evaluation.solution) {
-                is Solution.Text -> {
-                    Text(stringResource(R.string.feedback_solution), style = MaterialTheme.typography.labelLarge)
-                    Text(
-                        text = inLanguage(solution.text, solution.language, spanishLocale),
-                        style = MaterialTheme.typography.titleMedium,
-                    )
-                    solution.translationPl?.let { Text(it, style = MaterialTheme.typography.bodyMedium) }
-                }
-                is Solution.Pairs -> {
-                    Text(stringResource(R.string.feedback_pairs), style = MaterialTheme.typography.labelLarge)
-                    val mistake = stringResource(R.string.feedback_pair_wrong)
-                    solution.items.forEach { item ->
-                        Text(
-                            text = buildAnnotatedString {
-                                append(spanish(item.esWithArticle, spanishLocale))
-                                append(" – ${item.pl}")
-                                if (item.id in solution.wrongIds) append(" $mistake")
-                            },
-                            style = MaterialTheme.typography.bodyLarge,
-                        )
-                    }
-                }
-            }
-            when (evaluation.note) {
-                AnswerNote.MISSING_ACCENT -> Body(stringResource(R.string.feedback_accent_slip_note))
-                AnswerNote.MARKS_CHANGE_THE_WORD -> Body(stringResource(R.string.feedback_marks_note))
-                null -> Unit
-            }
-            explanationPl?.let { Body(it) }
         }
+        when (val solution = evaluation.solution) {
+            is Solution.Text -> Column(verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+                Note(stringResource(R.string.feedback_solution))
+                Text(
+                    text = inLanguage(solution.text, solution.language, spanishLocale),
+                    style = MaterialTheme.typography.titleLarge,
+                )
+                solution.translationPl?.let { Body(it) }
+            }
+            is Solution.Pairs -> Column(verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+                Note(stringResource(R.string.feedback_pairs))
+                val mistake = stringResource(R.string.feedback_pair_wrong)
+                solution.items.forEach { item ->
+                    Text(
+                        text = buildAnnotatedString {
+                            append(spanish(item.esWithArticle, spanishLocale))
+                            append(polish(" – ${item.pl}"))
+                            if (item.id in solution.wrongIds) append(polish(" $mistake"))
+                        },
+                        style = MaterialTheme.typography.bodyLarge,
+                    )
+                }
+            }
+        }
+        when (evaluation.note) {
+            AnswerNote.MISSING_ACCENT -> Body(stringResource(R.string.feedback_accent_slip_note))
+            AnswerNote.MARKS_CHANGE_THE_WORD -> Body(stringResource(R.string.feedback_marks_note))
+            null -> Unit
+        }
+        explanationPl?.let { Body(it) }
     }
 }
 
@@ -403,21 +436,25 @@ private fun LessonFinished(
         actions = {
             if (saveFailure != null) {
                 SaveFailureMessage(saveFailure)
-                PrimaryAction(R.string.lesson_save_again, onSaveAgain)
+                PrimaryButton(stringResource(R.string.lesson_save_again), onSaveAgain)
             }
             state.next?.let { next ->
-                PrimaryAction(
-                    label = if (next.id == state.lesson.id) {
-                        stringResource(R.string.finish_continue_lesson)
-                    } else {
-                        stringResource(R.string.finish_next_lesson, next.titlePl)
-                    },
-                    onClick = { onOpenLesson(next.id) },
-                )
+                val text = if (next.id == state.lesson.id) {
+                    stringResource(R.string.finish_continue_lesson)
+                } else {
+                    stringResource(R.string.finish_next_lesson, next.titlePl)
+                }
+                // Only one button is the main one, and after a failed save it is the new try.
+                if (saveFailure != null) {
+                    SecondaryButton(text, { onOpenLesson(next.id) }, Modifier.fillMaxWidth())
+                } else {
+                    PrimaryButton(text, { onOpenLesson(next.id) })
+                }
             }
-            TextButton(onClose, Modifier.fillMaxWidth()) { Text(stringResource(R.string.lesson_close)) }
+            QuietButton(stringResource(R.string.lesson_close), onClose, Modifier.fillMaxWidth())
         },
     ) {
+        Illustration(R.drawable.illustration_session_done)
         Heading(stringResource(R.string.finish_title))
         Body(
             stringResource(
@@ -431,11 +468,9 @@ private fun LessonFinished(
         )
         if (state.answered > 0) Body(stringResource(R.string.finish_score, state.correct, state.answered))
         if (state.extraCount > 0) {
-            Card(Modifier.fillMaxWidth()) {
-                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Body(stringResource(R.string.finish_extras, minutesFrom(state.extraSeconds)))
-                    OutlinedButton(onExtras) { Text(stringResource(R.string.finish_start_extras)) }
-                }
+            AppCard {
+                Body(stringResource(R.string.finish_extras, minutesFrom(state.extraSeconds)))
+                SecondaryButton(stringResource(R.string.finish_start_extras), onExtras)
             }
         }
         SpeakingOffer(onSpeak)
@@ -444,16 +479,10 @@ private fun LessonFinished(
 
 /** Opens on top of the lesson, which stays as it is. */
 @Composable
-private fun SpeakingOffer(onSpeak: () -> Unit) = Card(Modifier.fillMaxWidth()) {
-    Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Body(stringResource(R.string.speaking_offer))
-        OutlinedButton(onSpeak) { Text(stringResource(R.string.speaking_start)) }
-    }
+private fun SpeakingOffer(onSpeak: () -> Unit) = AppCard {
+    Body(stringResource(R.string.speaking_offer))
+    SecondaryButton(stringResource(R.string.speaking_start), onSpeak, iconRes = R.drawable.ic_mic)
 }
-
-@Composable
-private fun PrimaryAction(label: String, onClick: () -> Unit) =
-    Button(onClick, Modifier.fillMaxWidth()) { Text(label) }
 
 @get:StringRes
 private val SessionPhase.labelRes: Int
@@ -464,6 +493,17 @@ private val SessionPhase.labelRes: Int
         SessionPhase.OUTPUT -> R.string.phase_output
         SessionPhase.CHECK -> R.string.phase_check
         SessionPhase.EXTRA -> R.string.phase_extra
+    }
+
+@get:DrawableRes
+private val SessionPhase.iconRes: Int
+    get() = when (this) {
+        SessionPhase.REVIEW -> R.drawable.ic_review
+        SessionPhase.NEW_MATERIAL -> R.drawable.ic_star
+        SessionPhase.INPUT -> R.drawable.ic_ear
+        SessionPhase.OUTPUT -> R.drawable.ic_pencil
+        SessionPhase.CHECK -> R.drawable.ic_check
+        SessionPhase.EXTRA -> R.drawable.ic_flag
     }
 
 /** Rounded up, because the estimate is rough and "0 min" would look like a mistake. */

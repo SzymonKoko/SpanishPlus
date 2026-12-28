@@ -58,6 +58,9 @@ These boundaries are a convention checked in review, not enforced by the build. 
 | Phone speech services are optional and checked at runtime | They differ between phones and may need a network. See [AUDIO.md](AUDIO.md). |
 | No `INTERNET` permission | The platform then blocks network access. An instrumented test fails if a dependency adds the permission. |
 | `allowBackup="false"` | Learner data is not copied to a cloud backup. The cost is that uninstalling the app or losing the phone loses progress. |
+| Fixed colors, not taken from the wallpaper | Contrast is measured for one palette in a unit test, and orange must always mean progress. See [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md). |
+| The font of the phone, no bundled font | It has all Polish and Spanish letters, adds no size, and follows the learner's own choice. |
+| Every text is marked with its language | The UI is Polish and the content Spanish. A screen reader needs the marks to pick the right voice. |
 | Polish as the default string resources | The learner speaks Polish; there is no other UI language yet. |
 | `minSdk` 26, `compileSdk`/`targetSdk` 36 | API 26 provides `java.time` and adaptive icons without fallbacks. |
 | AndroidX held at the last releases for API 36 | Newer Compose, Navigation, Lifecycle, and Core releases need `compileSdk` 37. Upgrade them together. |

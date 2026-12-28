@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="ic_launcher_background">#6750A4</color>
+    <color name="ic_launcher_background">#3C5D17</color>
+    <!-- The same as the background in ui/theme/Color.kt, so that opening the app does not flash another color. -->
+    <color name="window_background">#F0F4E3</color>
 </resources>

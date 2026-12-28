@@ -1,12 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Temporary launcher icon (speech bubble with a plus), drawn for this project. Issue #8 replaces it. -->
+<!-- Launcher icon: a slice of orange that is also a speech bubble. Drawn for this project. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
     <path
-        android:fillColor="#FFFFFF"
-        android:fillType="evenOdd"
-        android:pathData="M38,34h32a6,6 0,0 1,6 6v22a6,6 0,0 1,-6 6H54l-11,10v-10h-5a6,6 0,0 1,-6 -6V40a6,6 0,0 1,6 -6zM51,41v7h-7v6h7v7h6v-7h7v-6h-7v-7z" />
+        android:fillColor="#EE7B30"
+        android:pathData="M28,52A26,26 0,1 1,80 52A26,26 0,1 1,28 52ZM34,64L30,82L50,75Z" />
+    <path
+        android:fillColor="#FFF3DC"
+        android:pathData="M32,52A22,22 0,1 1,76 52A22,22 0,1 1,32 52Z" />
+    <path
+        android:fillColor="#EE7B30"
+        android:pathData="M57.88,53.61L72.50,53.94A19,19 0,0 1,68.45,63.71ZM55.61,55.88L65.71,66.45A19,19 0,0 1,55.94,70.50ZM52.39,55.88L52.06,70.50A19,19 0,0 1,42.29,66.45ZM50.12,53.61L39.55,63.71A19,19 0,0 1,35.50,53.94ZM50.12,50.39L35.50,50.06A19,19 0,0 1,39.55,40.29ZM52.39,48.12L42.29,37.55A19,19 0,0 1,52.06,33.50ZM55.61,48.12L55.94,33.50A19,19 0,0 1,65.71,37.55ZM57.88,50.39L68.45,40.29A19,19 0,0 1,72.50,50.06Z"
+        android:strokeWidth="2.4"
+        android:strokeColor="#EE7B30"
+        android:strokeLineJoin="round" />
 </vector>

@@ -2,6 +2,7 @@ package io.github.szymonkoko.spanishplus
 
 import androidx.annotation.StringRes
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.ExperimentalTestApi
@@ -12,9 +13,11 @@ import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isEnabled
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextInput
 import androidx.test.espresso.Espresso.pressBack
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -57,8 +60,8 @@ class LessonFlowTest {
     @get:Rule(order = 1)
     val compose = createAndroidComposeRule<MainActivity>()
 
-    private val app by lazy { compose.activity.application as SpanishPlusApplication }
-    private val catalog by lazy { runBlocking { app.contentRepository.catalog() } }
+    /** Read before the app starts, because the app would load it on this thread and wait for the test forever. */
+    private val catalog = runBlocking { targetApp.contentRepository.catalog() }
     private val dataStoreDirectory by lazy { File(compose.activity.filesDir, "datastore") }
 
     private fun lesson(id: String) = catalog.item(id) as Lesson
@@ -75,7 +78,12 @@ class LessonFlowTest {
         compose.onNode(matcher).performClick()
     }
 
-    private fun clickButton(@StringRes id: Int) = click(hasText(text(id)) and hasClickAction())
+    /** Not by touch: the buttons move with the keyboard, and a touch could land where one was a moment ago. */
+    private fun clickButton(@StringRes id: Int) {
+        val button = hasText(text(id)) and hasClickAction() and isEnabled()
+        waitFor(button)
+        compose.onNode(button).assertIsDisplayed().performSemanticsAction(SemanticsActions.OnClick)
+    }
 
     /** For parts of an exercise, which can be below the visible area. */
     private fun clickInContent(label: String) {

@@ -1,15 +1,12 @@
 package io.github.szymonkoko.spanishplus.ui.components
 
+import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.unit.dp
 import io.github.szymonkoko.spanishplus.R
 import io.github.szymonkoko.spanishplus.domain.content.CefrLevel
 import io.github.szymonkoko.spanishplus.domain.content.Skill
@@ -31,20 +28,29 @@ val Skill.labelRes: Int
         Skill.LISTENING -> R.string.skill_listening
     }
 
+@get:DrawableRes
+private val Skill.iconRes: Int
+    get() = when (this) {
+        Skill.VOCABULARY -> R.drawable.ic_star
+        Skill.GRAMMAR -> R.drawable.ic_pencil
+        Skill.READING -> R.drawable.ic_learn
+        Skill.LISTENING -> R.drawable.ic_ear
+    }
+
 /** Shown while the bundled content is read for the first time. */
 @Composable
 fun LoadingText(modifier: Modifier = Modifier) {
-    Text(stringResource(R.string.loading), modifier, style = MaterialTheme.typography.bodyLarge)
+    Body(stringResource(R.string.loading), modifier)
 }
 
 /** Shows each skill on its own. There is no overall score on purpose. */
 @Composable
 fun SkillResults(skills: List<SkillResult>, modifier: Modifier = Modifier) {
-    Column(modifier, verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    AppCard(modifier) {
         skills.forEach { skill ->
-            Column(Modifier.semantics(mergeDescendants = true) {}) {
-                Text(stringResource(skill.skill.labelRes), style = MaterialTheme.typography.titleSmall)
-                Text(summaryOf(skill), style = MaterialTheme.typography.bodyMedium)
+            InfoRow(skill.skill.iconRes, Modifier.semantics(mergeDescendants = true) {}) {
+                AppText(stringResource(skill.skill.labelRes), style = MaterialTheme.typography.titleSmall)
+                Note(summaryOf(skill))
             }
         }
     }

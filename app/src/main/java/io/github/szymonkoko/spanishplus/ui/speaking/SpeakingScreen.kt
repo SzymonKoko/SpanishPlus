@@ -13,19 +13,10 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.Card
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
@@ -33,14 +24,10 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
-import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.LifecycleStartEffect
@@ -55,11 +42,21 @@ import io.github.szymonkoko.spanishplus.domain.content.ContentRepository
 import io.github.szymonkoko.spanishplus.domain.lesson.LessonProgressRepository
 import io.github.szymonkoko.spanishplus.ui.audio.LocalSpeechPlayer
 import io.github.szymonkoko.spanishplus.ui.audio.PlayButtons
+import io.github.szymonkoko.spanishplus.ui.components.AppCard
+import io.github.szymonkoko.spanishplus.ui.components.AppText
 import io.github.szymonkoko.spanishplus.ui.components.Body
 import io.github.szymonkoko.spanishplus.ui.components.Heading
 import io.github.szymonkoko.spanishplus.ui.components.LoadingText
+import io.github.szymonkoko.spanishplus.ui.components.Note
+import io.github.szymonkoko.spanishplus.ui.components.PrimaryButton
+import io.github.szymonkoko.spanishplus.ui.components.ProgressBar
+import io.github.szymonkoko.spanishplus.ui.components.QuietButton
 import io.github.szymonkoko.spanishplus.ui.components.ScreenWithActions
+import io.github.szymonkoko.spanishplus.ui.components.SecondaryButton
+import io.github.szymonkoko.spanishplus.ui.components.SectionTitle
+import io.github.szymonkoko.spanishplus.ui.components.labelled
 import io.github.szymonkoko.spanishplus.ui.components.spanish
+import io.github.szymonkoko.spanishplus.ui.theme.Spacing
 
 /** Whether the learner refused the microphone, and whether Android will still ask them. */
 enum class MicrophoneDenial { NONE, DENIED, BLOCKED }
@@ -135,7 +132,7 @@ fun SpeakingScreen(
     onNext: (Int) -> Unit,
     onClose: () -> Unit,
 ) = when (state) {
-    SpeakingUiState.Loading -> LoadingText(Modifier.padding(24.dp))
+    SpeakingUiState.Loading -> LoadingText(Modifier.padding(Spacing.screen))
     SpeakingUiState.Empty -> SpeakingMessage(R.string.speaking_title, R.string.speaking_empty, onClose)
     SpeakingUiState.Finished ->
         SpeakingMessage(R.string.speaking_finished_title, R.string.speaking_finished, onClose)
@@ -147,7 +144,7 @@ fun SpeakingScreen(
 @Composable
 private fun SpeakingMessage(@StringRes titleRes: Int, @StringRes textRes: Int, onClose: () -> Unit) =
     ScreenWithActions(
-        actions = { Button(onClose, Modifier.fillMaxWidth()) { Text(stringResource(R.string.speaking_close)) } },
+        actions = { PrimaryButton(stringResource(R.string.speaking_close), onClose) },
     ) {
         Heading(stringResource(titleRes))
         Body(stringResource(textRes))
@@ -167,28 +164,23 @@ private fun SpeakingPrompt(
     ScreenWithActions(
         actions = {
             if (revealed) {
-                Button({ onNext(state.position) }, Modifier.fillMaxWidth()) {
-                    Text(stringResource(R.string.lesson_next))
-                }
+                PrimaryButton(stringResource(R.string.lesson_next), { onNext(state.position) })
             } else {
-                Button({ revealed = true }, Modifier.fillMaxWidth()) {
-                    Text(stringResource(R.string.speaking_show_model))
-                }
+                PrimaryButton(stringResource(R.string.speaking_show_model), { revealed = true })
             }
-            TextButton(onClose, Modifier.fillMaxWidth()) { Text(stringResource(R.string.speaking_close)) }
+            QuietButton(stringResource(R.string.speaking_close), onClose, Modifier.fillMaxWidth())
         },
     ) {
-        Text(
-            text = stringResource(R.string.speaking_step, state.position + 1, state.total),
-            style = MaterialTheme.typography.labelLarge,
-            modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
-        )
-        Text(
-            text = stringResource(R.string.speaking_instruction),
-            style = MaterialTheme.typography.titleMedium,
-            modifier = Modifier.semantics { heading() },
-        )
-        Text(state.item.pl, style = MaterialTheme.typography.headlineSmall)
+        Column(verticalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+            AppText(
+                text = stringResource(R.string.speaking_step, state.position + 1, state.total),
+                style = MaterialTheme.typography.titleSmall,
+                modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+            )
+            ProgressBar((state.position + 1).toFloat() / state.total)
+        }
+        SectionTitle(R.string.speaking_instruction)
+        AppText(state.item.pl, style = MaterialTheme.typography.headlineSmall)
         if (revealed) {
             Text(spanish(state.item.es, state.spanishLocale), style = MaterialTheme.typography.headlineSmall)
             PlayButtons(listOf(state.item.utterance), spokenLabel = state.item.es)
@@ -206,50 +198,35 @@ private fun Microphone(
     onListen: () -> Unit,
     onStopListening: () -> Unit,
     onOpenSettings: () -> Unit,
-) = Card(Modifier.fillMaxWidth()) {
-    Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text(
-            text = stringResource(R.string.speaking_microphone_title),
-            style = MaterialTheme.typography.titleMedium,
-            modifier = Modifier.semantics { heading() },
-        )
-        Text(
-            stringResource(
-                when (state.support) {
-                    null -> R.string.speaking_support_checking
-                    RecognitionSupport.ON_DEVICE -> R.string.speaking_support_on_device
-                    RecognitionSupport.MAY_NEED_NETWORK -> R.string.speaking_support_network
-                    RecognitionSupport.UNAVAILABLE -> R.string.speaking_support_unavailable
-                },
-            ),
-            style = MaterialTheme.typography.bodyMedium,
-        )
-        if (state.support == null || state.support == RecognitionSupport.UNAVAILABLE) return@Column
+) = AppCard {
+    SectionTitle(R.string.speaking_microphone_title)
+    Note(
+        stringResource(
+            when (state.support) {
+                null -> R.string.speaking_support_checking
+                RecognitionSupport.ON_DEVICE -> R.string.speaking_support_on_device
+                RecognitionSupport.MAY_NEED_NETWORK -> R.string.speaking_support_network
+                RecognitionSupport.UNAVAILABLE -> R.string.speaking_support_unavailable
+            },
+        ),
+    )
+    if (state.support == null || state.support == RecognitionSupport.UNAVAILABLE) return@AppCard
 
-        if (state.attempt == Attempt.Listening) {
-            OutlinedButton(onStopListening) { Text(stringResource(R.string.speaking_stop_listening)) }
-        } else {
-            OutlinedButton(onListen) {
-                Icon(
-                    painterResource(R.drawable.ic_mic),
-                    contentDescription = null,
-                    modifier = Modifier.size(ButtonDefaults.IconSize),
-                )
-                Spacer(Modifier.width(ButtonDefaults.IconSpacing))
-                Text(stringResource(R.string.speaking_listen))
-            }
-        }
-        Column(
-            modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
-            verticalArrangement = Arrangement.spacedBy(8.dp),
-        ) { AttemptResult(state.attempt, state.spanishLocale) }
-        when (denial) {
-            MicrophoneDenial.NONE -> Unit
-            MicrophoneDenial.DENIED -> Body(stringResource(R.string.speaking_denied))
-            MicrophoneDenial.BLOCKED -> {
-                Body(stringResource(R.string.speaking_blocked))
-                TextButton(onOpenSettings) { Text(stringResource(R.string.speaking_open_settings)) }
-            }
+    if (state.attempt == Attempt.Listening) {
+        SecondaryButton(stringResource(R.string.speaking_stop_listening), onStopListening, iconRes = R.drawable.ic_stop)
+    } else {
+        SecondaryButton(stringResource(R.string.speaking_listen), onListen, iconRes = R.drawable.ic_mic)
+    }
+    Column(
+        modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+        verticalArrangement = Arrangement.spacedBy(Spacing.sm),
+    ) { AttemptResult(state.attempt, state.spanishLocale) }
+    when (denial) {
+        MicrophoneDenial.NONE -> Unit
+        MicrophoneDenial.DENIED -> Body(stringResource(R.string.speaking_denied))
+        MicrophoneDenial.BLOCKED -> {
+            Body(stringResource(R.string.speaking_blocked))
+            QuietButton(stringResource(R.string.speaking_open_settings), onOpenSettings)
         }
     }
 }
@@ -259,12 +236,8 @@ private fun AttemptResult(attempt: Attempt, spanishLocale: String) = when (attem
     Attempt.None -> Unit
     Attempt.Listening -> Body(stringResource(R.string.speaking_listening))
     is Attempt.Heard -> {
-        val label = stringResource(R.string.speaking_heard)
         Text(
-            text = buildAnnotatedString {
-                append("$label ")
-                append(spanish(attempt.text, spanishLocale))
-            },
+            text = labelled(stringResource(R.string.speaking_heard), spanish(attempt.text, spanishLocale)),
             style = MaterialTheme.typography.bodyLarge,
         )
         Body(

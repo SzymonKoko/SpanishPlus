@@ -49,7 +49,7 @@ When a task requires custom graphics, Claude Code should use the Claude in Chrom
 - Export format and filename convention.
 - Any constraints for consistency with existing screens/assets.
 
-Review generated assets at actual device size. Check readability, visual consistency, transparency edges, file size, and provenance/rights notes. If the browser workflow is unavailable, leave a clear blocker and the ready-to-use brief. Adding graphics to a local working tree is allowed under the assigned issue; committing/pushing them follows the same approval gates.
+Briefs, naming, formats, and the register of sources are in [ASSETS.md](ASSETS.md). Review generated assets at actual device size. Check readability, visual consistency, transparency edges, file size, and provenance/rights notes. If the browser workflow is unavailable, leave a clear blocker and the ready-to-use brief. Adding graphics to a local working tree is allowed under the assigned issue; committing/pushing them follows the same approval gates.
 
 ## Pull request checklist
 

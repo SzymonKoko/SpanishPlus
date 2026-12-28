@@ -214,8 +214,13 @@
     <string name="exercise_matching_hint">Dotknij słowa po hiszpańsku i jego tłumaczenia. Dotknij pary ponownie, aby ją rozłączyć.</string>
     <string name="exercise_matching_selected">wybrane</string>
     <string name="exercise_matching_pair">para %1$d</string>
+    <!-- Only read aloud: the word on the other side of the pair. -->
+    <string name="exercise_matching_paired">para %1$d, razem z: %2$s</string>
     <string name="exercise_ordering">Ułóż zdanie po hiszpańsku</string>
     <string name="exercise_ordering_hint">Dotykaj słów po kolei. Dotknij słowa w zdaniu, aby je usunąć.</string>
+    <!-- Only read aloud: the sentence follows. -->
+    <string name="exercise_ordering_sentence">Twoje zdanie:</string>
+    <string name="exercise_ordering_empty">jeszcze puste</string>
     <string name="exercise_ordering_add">dodaj do zdania</string>
     <string name="exercise_ordering_remove">usuń ze zdania</string>
 

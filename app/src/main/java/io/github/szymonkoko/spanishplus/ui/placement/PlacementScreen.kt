@@ -7,13 +7,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.selection.selectableGroup
-import androidx.compose.material3.Button
-import androidx.compose.material3.Card
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -24,11 +18,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
-import androidx.compose.ui.semantics.clearAndSetSemantics
-import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import io.github.szymonkoko.spanishplus.R
@@ -36,18 +27,29 @@ import io.github.szymonkoko.spanishplus.domain.content.ContentRepository
 import io.github.szymonkoko.spanishplus.domain.placement.PlacementRepository
 import io.github.szymonkoko.spanishplus.domain.placement.PlacementResult
 import io.github.szymonkoko.spanishplus.domain.placement.StartReason
+import io.github.szymonkoko.spanishplus.ui.components.AppCard
+import io.github.szymonkoko.spanishplus.ui.components.AppText
 import io.github.szymonkoko.spanishplus.ui.components.Body
+import io.github.szymonkoko.spanishplus.ui.components.CardTone
 import io.github.szymonkoko.spanishplus.ui.components.ChoiceQuestion
 import io.github.szymonkoko.spanishplus.ui.components.DialogueCard
 import io.github.szymonkoko.spanishplus.ui.components.Heading
+import io.github.szymonkoko.spanishplus.ui.components.Illustration
 import io.github.szymonkoko.spanishplus.ui.components.LoadingText
+import io.github.szymonkoko.spanishplus.ui.components.Note
+import io.github.szymonkoko.spanishplus.ui.components.PrimaryButton
+import io.github.szymonkoko.spanishplus.ui.components.ProgressBar
+import io.github.szymonkoko.spanishplus.ui.components.QuietButton
 import io.github.szymonkoko.spanishplus.ui.components.RadioRow
 import io.github.szymonkoko.spanishplus.ui.components.SaveFailure
 import io.github.szymonkoko.spanishplus.ui.components.SaveFailureMessage
 import io.github.szymonkoko.spanishplus.ui.components.ScreenWithActions
+import io.github.szymonkoko.spanishplus.ui.components.SecondaryButton
+import io.github.szymonkoko.spanishplus.ui.components.SectionTitle
 import io.github.szymonkoko.spanishplus.ui.components.SkillResults
 import io.github.szymonkoko.spanishplus.ui.components.labelRes
 import io.github.szymonkoko.spanishplus.ui.lesson.ListeningControls
+import io.github.szymonkoko.spanishplus.ui.theme.Spacing
 
 /**
  * The placement flow. With [onCancel] it repeats the test from the learning path and can be left
@@ -70,7 +72,7 @@ fun PlacementRoute(
         onBack = viewModel::onBack,
     )
     when (val current = state) {
-        PlacementUiState.Loading -> LoadingText(Modifier.padding(24.dp))
+        PlacementUiState.Loading -> LoadingText(Modifier.padding(Spacing.screen))
         PlacementUiState.Finished -> LaunchedEffect(Unit) { onFinished() }
         is PlacementUiState.Intro -> PlacementIntro(
             state = current,
@@ -105,15 +107,16 @@ private fun PlacementIntro(
 ) {
     ScreenWithActions(
         actions = {
-            Button(onStart, Modifier.fillMaxWidth()) { Text(stringResource(R.string.placement_start)) }
-            TextButton(onLeave, Modifier.fillMaxWidth()) { Text(stringResource(leaveLabelRes)) }
+            PrimaryButton(stringResource(R.string.placement_start), onStart)
+            QuietButton(stringResource(leaveLabelRes), onLeave, Modifier.fillMaxWidth())
         },
     ) {
+        Illustration(R.drawable.illustration_placement)
         Heading(stringResource(R.string.placement_intro_title))
         Body(stringResource(R.string.placement_intro_body, state.questionCount))
         Body(stringResource(R.string.placement_intro_guessing))
         Body(stringResource(R.string.placement_intro_listening))
-        Body(stringResource(R.string.placement_disclaimer))
+        Note(stringResource(R.string.placement_disclaimer))
     }
 }
 
@@ -129,26 +132,22 @@ private fun PlacementQuestion(
     ScreenWithActions(
         actions = {
             SaveFailureMessage(saveFailure)
-            Button(onNext, Modifier.fillMaxWidth(), enabled = state.selected != null) {
-                Text(
-                    stringResource(
-                        if (state.number < state.total) R.string.placement_next else R.string.placement_finish,
-                    ),
-                )
-            }
-            TextButton(onLeave, Modifier.fillMaxWidth()) { Text(stringResource(leaveLabelRes)) }
+            PrimaryButton(
+                stringResource(if (state.number < state.total) R.string.placement_next else R.string.placement_finish),
+                onNext,
+                enabled = state.selected != null,
+            )
+            QuietButton(stringResource(leaveLabelRes), onLeave, Modifier.fillMaxWidth())
         },
     ) {
-        Text(
-            text = stringResource(R.string.placement_question_number, state.number, state.total),
-            style = MaterialTheme.typography.labelLarge,
-            modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
-        )
-        LinearProgressIndicator(
-            progress = { state.number.toFloat() / state.total },
-            // The text above already says it.
-            modifier = Modifier.fillMaxWidth().clearAndSetSemantics {},
-        )
+        Column(verticalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+            AppText(
+                text = stringResource(R.string.placement_question_number, state.number, state.total),
+                style = MaterialTheme.typography.titleSmall,
+                modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+            )
+            ProgressBar(state.number.toFloat() / state.total)
+        }
         state.dialogue?.let { DialogueCard(it, state.spanishLocale) }
         state.heard?.let { ListeningControls(it) }
         ChoiceQuestion(
@@ -161,9 +160,7 @@ private fun PlacementQuestion(
             RadioRow(
                 selected = state.selected == PlacementUiState.DONT_KNOW,
                 onClick = { onSelect(PlacementUiState.DONT_KNOW) },
-            ) {
-                Text(stringResource(R.string.placement_dont_know), style = MaterialTheme.typography.bodyLarge)
-            }
+            ) { Body(stringResource(R.string.placement_dont_know)) }
             if (state.heard != null) {
                 RadioRow(
                     selected = state.selected == PlacementUiState.CANNOT_LISTEN,
@@ -187,58 +184,40 @@ private fun PlacementSuggestion(
     ScreenWithActions(
         actions = {
             SaveFailureMessage(saveFailure)
-            Button(onConfirm, Modifier.fillMaxWidth()) {
-                Text(stringResource(R.string.placement_confirm, state.selectedStart.titlePl))
-            }
+            PrimaryButton(stringResource(R.string.placement_confirm, state.selectedStart.titlePl), onConfirm)
             onKeepCurrent?.let {
-                TextButton(it, Modifier.fillMaxWidth()) { Text(stringResource(R.string.placement_keep_current)) }
+                QuietButton(stringResource(R.string.placement_keep_current), it, Modifier.fillMaxWidth())
             }
         },
     ) {
         Heading(stringResource(R.string.placement_result_title))
-        Card(Modifier.fillMaxWidth()) {
-            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(suggested.titlePl, style = MaterialTheme.typography.titleLarge)
-                Text(
-                    stringResource(R.string.lesson_level, stringResource(suggested.cefr.labelRes)),
-                    style = MaterialTheme.typography.labelLarge,
-                )
-                Body(reasonFor(state.result))
-            }
+        AppCard(tone = CardTone.HIGHLIGHT) {
+            AppText(suggested.titlePl, style = MaterialTheme.typography.titleLarge)
+            Note(stringResource(R.string.lesson_level, stringResource(suggested.cefr.labelRes)))
+            Body(reasonFor(state.result))
         }
         if (choosing) {
-            Text(
-                text = stringResource(R.string.placement_choose_title),
-                style = MaterialTheme.typography.titleMedium,
-                modifier = Modifier.semantics { heading() },
-            )
-            Column(Modifier.selectableGroup()) {
+            SectionTitle(R.string.placement_choose_title)
+            Column(Modifier.selectableGroup(), verticalArrangement = Arrangement.spacedBy(Spacing.sm)) {
                 state.lessons.forEachIndexed { index, lesson ->
                     RadioRow(selected = lesson.id == state.selectedStart.id, onClick = { onSelect(lesson.id) }) {
-                        Text(
+                        Body(
                             stringResource(
                                 R.string.placement_lesson_choice,
                                 index + 1,
                                 lesson.titlePl,
                                 stringResource(lesson.cefr.labelRes),
                             ),
-                            style = MaterialTheme.typography.bodyLarge,
                         )
                     }
                 }
             }
         } else {
-            OutlinedButton({ choosing = true }, Modifier.fillMaxWidth()) {
-                Text(stringResource(R.string.placement_choose_other))
-            }
+            SecondaryButton(stringResource(R.string.placement_choose_other), { choosing = true }, Modifier.fillMaxWidth())
         }
-        Text(
-            text = stringResource(R.string.skills_title),
-            style = MaterialTheme.typography.titleMedium,
-            modifier = Modifier.semantics { heading() },
-        )
+        SectionTitle(R.string.skills_title, Modifier.padding(top = Spacing.sm))
         SkillResults(state.result.skills)
-        Body(stringResource(R.string.placement_disclaimer))
+        Note(stringResource(R.string.placement_disclaimer))
     }
 }
 
