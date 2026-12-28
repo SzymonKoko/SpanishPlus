@@ -1,8 +1,10 @@
 package io.github.szymonkoko.spanishplus.ui.components
 
 import androidx.annotation.StringRes
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.key
 import androidx.compose.ui.Modifier
@@ -11,6 +13,7 @@ import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import io.github.szymonkoko.spanishplus.R
+import io.github.szymonkoko.spanishplus.ui.theme.Spacing
 import java.io.IOException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -52,11 +55,16 @@ fun SaveFailureMessage(
 ) {
     if (failure == null) return
     key(failure) {
-        Text(
-            text = stringResource(textRes),
-            style = MaterialTheme.typography.bodyLarge,
-            color = MaterialTheme.colorScheme.error,
-            modifier = modifier.semantics { liveRegion = LiveRegionMode.Polite },
-        )
+        Surface(
+            modifier = modifier.fillMaxWidth(),
+            shape = MaterialTheme.shapes.medium,
+            color = MaterialTheme.colorScheme.errorContainer,
+            contentColor = MaterialTheme.colorScheme.onErrorContainer,
+        ) {
+            Body(
+                text = stringResource(textRes),
+                modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }.padding(Spacing.md),
+            )
+        }
     }
 }

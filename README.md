@@ -61,9 +61,9 @@ Keep immutable bundled content separate from learner progress. Use stable IDs an
 
 ## Design and visual assets
 
-Create a coherent, original visual identity: friendly and motivating, but readable and calm rather than visually noisy. Prefer reusable Compose components and vector assets for simple icons.
+The app has one original visual identity: friendly and motivating, but readable and calm rather than visually noisy. [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md) describes its colors, type, spacing, components, and accessibility rules. New screens use these reusable Compose components, and simple icons are vector assets.
 
-For bespoke illustrations, icons, and other visual assets, Claude Code should collaborate with ChatGPT through the **Claude in Chrome** workflow when the extension and the required browser workflow are available and explicitly authorized by the project owner. Every request needs a concrete brief describing purpose, subject, style, palette, composition, dimensions/aspect ratio, background/alpha, output format, and intended UI placement. Review assets at actual display size before they enter the repository. Record filenames and source/creation notes. Do not copy third-party brand artwork or use assets with unclear rights.
+For bespoke illustrations, icons, and other visual assets, Claude Code should collaborate with ChatGPT through the **Claude in Chrome** workflow when the extension and the required browser workflow are available and explicitly authorized by the project owner. Every request needs a concrete brief describing purpose, subject, style, palette, composition, dimensions/aspect ratio, background/alpha, output format, and intended UI placement. Review assets at actual display size before they enter the repository. Record filenames and source/creation notes in [docs/ASSETS.md](docs/ASSETS.md), which also holds the briefs. Do not copy third-party brand artwork or use assets with unclear rights.
 
 If the browser/extension workflow is unavailable, prepare the visual brief and leave the asset task clearly blocked; do not silently substitute unrelated stock graphics.
 
@@ -105,6 +105,8 @@ See [AGENTS.md](AGENTS.md), [docs/WORKFLOW.md](docs/WORKFLOW.md), and the [PR te
 │   ├── LESSONS.md            # Session steps, answer checking, and stored progress
 │   ├── REVIEWS.md            # Spaced repetition rules and review history
 │   ├── MOTIVATION.md         # Daily goal, points, streak, and statistics
+│   ├── DESIGN_SYSTEM.md      # Colors, type, components, and accessibility rules
+│   ├── ASSETS.md             # Graphics: naming, formats, briefs, and sources
 │   ├── DEVELOPMENT.md        # Build, run, and test instructions
 │   ├── WORKFLOW.md
 │   └── backlog/              # Backlog index and issue references
@@ -129,6 +131,8 @@ Spaced repetition from [Issue #5](https://github.com/SzymonKoko/SpanishPlus/issu
 Listening and speaking from [Issue #6](https://github.com/SzymonKoko/SpanishPlus/issues/6) work offline: every Spanish text has a bundled synthetic clip, each lesson has a listening exercise, and the placement test checks listening. Speaking practice is optional and uses the phone's speech recognition only when there is one. Nobody has checked the clips by ear yet. [docs/AUDIO.md](docs/AUDIO.md) describes the source of the clips and the rules.
 
 The home dashboard from [Issue #7](https://github.com/SzymonKoko/SpanishPlus/issues/7) shows today's plan, due reviews, and the daily goal, with one button to go on. Points, a streak that allows days off, and milestones reward right answers and can be turned off. The progress tab shows the last seven days, with new material and reviews apart. [docs/MOTIVATION.md](docs/MOTIVATION.md) describes the rules.
+
+The design system from [Issue #8](https://github.com/SzymonKoko/SpanishPlus/issues/8) gives all screens one look in light and dark, with measured contrast, layouts that hold at a 200% font size, and three illustrations made for the app. Nobody has gone through a whole lesson with TalkBack or used the app on a physical phone yet. [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md) describes the rules.
 
 The [backlog index](docs/backlog/README.md) lists the next workstreams.
 

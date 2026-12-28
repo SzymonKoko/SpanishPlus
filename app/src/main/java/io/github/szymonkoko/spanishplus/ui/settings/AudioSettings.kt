@@ -3,14 +3,13 @@ package io.github.szymonkoko.spanishplus.ui.settings
 import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.speech.tts.TextToSpeech
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.Text
+import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.LifecycleResumeEffect
@@ -20,8 +19,12 @@ import io.github.szymonkoko.spanishplus.domain.audio.DeviceVoice
 import io.github.szymonkoko.spanishplus.domain.content.AudioClip
 import io.github.szymonkoko.spanishplus.domain.content.AudioOrigin
 import io.github.szymonkoko.spanishplus.ui.audio.LocalSpeechPlayer
+import io.github.szymonkoko.spanishplus.ui.components.AppCard
 import io.github.szymonkoko.spanishplus.ui.components.Body
+import io.github.szymonkoko.spanishplus.ui.components.Note
+import io.github.szymonkoko.spanishplus.ui.components.SecondaryButton
 import io.github.szymonkoko.spanishplus.ui.components.SectionTitle
+import io.github.szymonkoko.spanishplus.ui.theme.Spacing
 
 /** Says who speaks in the lessons, with the credits that licenses ask for, and what the phone's own voice can do. */
 @Composable
@@ -34,35 +37,36 @@ fun AudioSettings(clips: List<AudioClip>) {
         onPauseOrDispose {}
     }
 
-    SectionTitle(R.string.settings_audio)
+    SectionTitle(R.string.settings_audio, Modifier.padding(top = Spacing.sm))
     clips.distinctBy { Triple(it.origin, it.attribution, it.license) }.forEach { clip ->
+        AppCard {
+            Body(
+                stringResource(
+                    when (clip.origin) {
+                        AudioOrigin.HUMAN_RECORDING -> R.string.settings_audio_human
+                        AudioOrigin.SYNTHETIC -> R.string.settings_audio_synthetic
+                    },
+                ),
+            )
+            Note(stringResource(R.string.settings_audio_credit, clip.attribution, clip.license))
+        }
+    }
+
+    SectionTitle(R.string.settings_voice, Modifier.padding(top = Spacing.sm))
+    AppCard {
         Body(
             stringResource(
-                when (clip.origin) {
-                    AudioOrigin.HUMAN_RECORDING -> R.string.settings_audio_human
-                    AudioOrigin.SYNTHETIC -> R.string.settings_audio_synthetic
+                when (voice) {
+                    DeviceVoice.NOT_CHECKED, DeviceVoice.CHECKING -> R.string.settings_voice_checking
+                    DeviceVoice.READY -> R.string.settings_voice_ready
+                    DeviceVoice.NEEDS_NETWORK -> R.string.settings_voice_network
+                    DeviceVoice.NOT_INSTALLED -> R.string.settings_voice_missing
+                    DeviceVoice.NO_ENGINE -> R.string.settings_voice_no_engine
                 },
             ),
         )
-        Text(
-            stringResource(R.string.settings_audio_credit, clip.attribution, clip.license),
-            style = MaterialTheme.typography.bodyMedium,
-        )
+        if (voice == DeviceVoice.NEEDS_NETWORK || voice == DeviceVoice.NOT_INSTALLED) InstallVoiceButton()
     }
-
-    SectionTitle(R.string.settings_voice)
-    Body(
-        stringResource(
-            when (voice) {
-                DeviceVoice.NOT_CHECKED, DeviceVoice.CHECKING -> R.string.settings_voice_checking
-                DeviceVoice.READY -> R.string.settings_voice_ready
-                DeviceVoice.NEEDS_NETWORK -> R.string.settings_voice_network
-                DeviceVoice.NOT_INSTALLED -> R.string.settings_voice_missing
-                DeviceVoice.NO_ENGINE -> R.string.settings_voice_no_engine
-            },
-        ),
-    )
-    if (voice == DeviceVoice.NEEDS_NETWORK || voice == DeviceVoice.NOT_INSTALLED) InstallVoiceButton()
 }
 
 /** The speech engine shows its own screen, which needs a connection for the download. */
@@ -74,11 +78,11 @@ private fun InstallVoiceButton() {
         Body(stringResource(R.string.settings_voice_install_failed))
         return
     }
-    OutlinedButton({
+    SecondaryButton(stringResource(R.string.settings_voice_install), {
         try {
             context.startActivity(Intent(TextToSpeech.Engine.ACTION_INSTALL_TTS_DATA))
         } catch (_: ActivityNotFoundException) {
             failed = true
         }
-    }) { Text(stringResource(R.string.settings_voice_install)) }
+    })
 }

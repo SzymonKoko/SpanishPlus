@@ -1,24 +1,31 @@
 package io.github.szymonkoko.spanishplus.ui
 
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.unit.Dp
 import androidx.lifecycle.compose.LifecycleStartEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavDestination.Companion.hasRoute
@@ -41,6 +48,7 @@ import io.github.szymonkoko.spanishplus.domain.review.ReviewRepository
 import io.github.szymonkoko.spanishplus.domain.review.ReviewSchedule
 import io.github.szymonkoko.spanishplus.domain.review.TimeSource
 import io.github.szymonkoko.spanishplus.ui.audio.LocalSpeechPlayer
+import io.github.szymonkoko.spanishplus.ui.components.AppText
 import io.github.szymonkoko.spanishplus.ui.home.HomeActions
 import io.github.szymonkoko.spanishplus.ui.home.HomeRoute
 import io.github.szymonkoko.spanishplus.ui.learn.LearnRoute
@@ -52,6 +60,7 @@ import io.github.szymonkoko.spanishplus.ui.progress.ProgressRoute
 import io.github.szymonkoko.spanishplus.ui.review.ReviewRoute
 import io.github.szymonkoko.spanishplus.ui.settings.SettingsRoute
 import io.github.szymonkoko.spanishplus.ui.speaking.SpeakingRoute
+import io.github.szymonkoko.spanishplus.ui.theme.Spacing
 import kotlinx.serialization.Serializable
 
 /** Repeats the placement test from the learning path. The first run is shown before the navigation shell. */
@@ -220,7 +229,7 @@ fun SpanishPlusApp(
 }
 
 @Composable
-private fun SpanishPlusNavigationBar(navController: NavHostController) {
+internal fun SpanishPlusNavigationBar(navController: NavHostController) {
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentDestination = backStackEntry?.destination
     // The test, a lesson, and reviews are separate tasks; leaving them halfway through a tab would be confusing.
@@ -229,18 +238,50 @@ private fun SpanishPlusNavigationBar(navController: NavHostController) {
     if (currentDestination?.hasRoute<ReviewSessionDestination>() == true) return
     if (currentDestination?.hasRoute<SpeakingDestination>() == true) return
 
-    NavigationBar {
-        TopLevelDestination.entries.forEach { destination ->
-            NavigationBarItem(
-                selected = currentDestination?.hierarchy?.any { it.route == destination.route } == true,
-                onClick = { navController.navigateToTopLevel(destination) },
-                // The visible label already names the item for screen readers.
-                icon = { Icon(painterResource(destination.iconRes), contentDescription = null) },
-                label = {
-                    Text(stringResource(destination.labelRes), maxLines = 1, overflow = TextOverflow.Ellipsis)
-                },
-            )
+    val labels = TopLevelDestination.entries.map { stringResource(it.labelRes) }
+    BoxWithConstraints {
+        val labelStyle = fittingLabelStyle(labels, maxWidth / labels.size - Spacing.sm)
+        NavigationBar {
+            TopLevelDestination.entries.forEachIndexed { index, destination ->
+                val selected = currentDestination?.hierarchy?.any { it.route == destination.route } == true
+                NavigationBarItem(
+                    selected = selected,
+                    onClick = { navController.navigateToTopLevel(destination) },
+                    // The visible label already names the item for screen readers.
+                    icon = { Icon(painterResource(destination.iconRes), contentDescription = null) },
+                    label = {
+                        AppText(
+                            text = labels[index],
+                            style = if (selected) labelStyle.copy(fontWeight = FontWeight.Bold) else labelStyle,
+                        )
+                    },
+                    colors = NavigationBarItemDefaults.colors(
+                        selectedIconColor = MaterialTheme.colorScheme.onPrimary,
+                        indicatorColor = MaterialTheme.colorScheme.primary,
+                        selectedTextColor = MaterialTheme.colorScheme.onSurface,
+                    ),
+                )
+            }
         }
+    }
+}
+
+/**
+ * The labels grow with the font of the phone until the longest one fills its place. Cutting it off would hide
+ * what the tab is, and a second line would break the word.
+ */
+@Composable
+private fun fittingLabelStyle(labels: List<String>, width: Dp): TextStyle {
+    val style = MaterialTheme.typography.labelSmall
+    val measurer = rememberTextMeasurer()
+    val available = with(LocalDensity.current) { width.toPx() }
+    // A window can have no width for a moment while it opens.
+    if (available <= 0f) return style
+    return remember(labels, style, available, measurer) {
+        // The selected label is bold, which is the widest it can be.
+        val widest = labels.maxOf { measurer.measure(it, style.copy(fontWeight = FontWeight.Bold)).size.width }
+        val scale = (available / widest).coerceAtMost(1f)
+        style.copy(fontSize = style.fontSize * scale, lineHeight = style.lineHeight * scale)
     }
 }
 

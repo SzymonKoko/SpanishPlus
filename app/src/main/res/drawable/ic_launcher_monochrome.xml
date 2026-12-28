@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One-color version of the launcher icon for themed icons. Drawn for this project. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#000000"
+        android:pathData="M28,52A26,26 0,1 1,80 52A26,26 0,1 1,28 52ZM32,52A22,22 0,1 0,76 52A22,22 0,1 0,32 52Z" />
+    <path
+        android:fillColor="#000000"
+        android:pathData="M34,67L30,82L48,76.5C43,75 38,72 34,67Z" />
+    <path
+        android:fillColor="#000000"
+        android:pathData="M57.88,53.61L72.50,53.94A19,19 0,0 1,68.45,63.71ZM55.61,55.88L65.71,66.45A19,19 0,0 1,55.94,70.50ZM52.39,55.88L52.06,70.50A19,19 0,0 1,42.29,66.45ZM50.12,53.61L39.55,63.71A19,19 0,0 1,35.50,53.94ZM50.12,50.39L35.50,50.06A19,19 0,0 1,39.55,40.29ZM52.39,48.12L42.29,37.55A19,19 0,0 1,52.06,33.50ZM55.61,48.12L55.94,33.50A19,19 0,0 1,65.71,37.55ZM57.88,50.39L68.45,40.29A19,19 0,0 1,72.50,50.06Z"
+        android:strokeWidth="2.4"
+        android:strokeColor="#000000"
+        android:strokeLineJoin="round" />
+</vector>

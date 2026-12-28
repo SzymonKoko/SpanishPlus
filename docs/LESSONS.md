@@ -72,7 +72,7 @@ Every attempt shows the correct answer, and an explanation when the content has 
 
 - The words that change meaning without an accent are listed in `OTHER_WORDS_WITHOUT_ACCENT`: `de`, `el`, `esta`, `estas`, `mas`, `mi`, `se`, `si`, `te`, `tu`. Extend the list when new content needs it.
 - Question words such as `donde` are not on the list. Inside a question they cannot be taken for another word, so a missing accent is only a slip.
-- `á é í ó ú ñ` have their own buttons under the answer field, so a Polish keyboard is enough. Keyboard corrections are turned off, but some keyboards still show suggestions.
+- `á é í ó ú ñ` have their own buttons above "Sprawdź", which stay visible with the keyboard open, so a Polish keyboard is enough. Keyboard corrections are turned off, but some keyboards still show suggestions.
 - Synonyms and optional words are never guessed. A natural answer that is missing has to be added to `acceptedAnswers`.
 
 ### Typed Polish

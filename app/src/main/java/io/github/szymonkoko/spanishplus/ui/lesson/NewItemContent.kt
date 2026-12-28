@@ -5,7 +5,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -14,8 +13,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.unit.dp
+import androidx.compose.ui.text.font.FontWeight
 import io.github.szymonkoko.spanishplus.R
 import io.github.szymonkoko.spanishplus.domain.audio.utterance
 import io.github.szymonkoko.spanishplus.domain.audio.utterances
@@ -30,15 +28,23 @@ import io.github.szymonkoko.spanishplus.domain.content.TextItem
 import io.github.szymonkoko.spanishplus.domain.content.VocabularyItem
 import io.github.szymonkoko.spanishplus.domain.lesson.esWithArticle
 import io.github.szymonkoko.spanishplus.ui.audio.PlayButtons
+import io.github.szymonkoko.spanishplus.ui.components.AppCard
+import io.github.szymonkoko.spanishplus.ui.components.AppText
 import io.github.szymonkoko.spanishplus.ui.components.Body
 import io.github.szymonkoko.spanishplus.ui.components.DialogueCard
+import io.github.szymonkoko.spanishplus.ui.components.Heading
+import io.github.szymonkoko.spanishplus.ui.components.Note
+import io.github.szymonkoko.spanishplus.ui.components.SectionTitle
+import io.github.szymonkoko.spanishplus.ui.components.isLargeFont
+import io.github.szymonkoko.spanishplus.ui.components.labelled
 import io.github.szymonkoko.spanishplus.ui.components.spanish
+import io.github.szymonkoko.spanishplus.ui.theme.Spacing
 
 /** Shows a word, phrase, grammar note, or dialogue for the first time. */
 @Composable
 fun NewItemContent(content: StepContent.NewItem, spanishLocale: String) {
     when (val item = content.item) {
-        is VocabularyItem -> {
+        is VocabularyItem -> AppCard {
             SpanishTitle(item, spanishLocale)
             item.gender?.let {
                 Detail(
@@ -52,7 +58,7 @@ fun NewItemContent(content: StepContent.NewItem, spanishLocale: String) {
             Variants(item.regionalVariants, spanishLocale)
             item.notePl?.let { Body(it) }
         }
-        is Phrase -> {
+        is Phrase -> AppCard {
             SpanishTitle(item, spanishLocale)
             when (item.register) {
                 Register.NEUTRAL -> Unit
@@ -63,12 +69,12 @@ fun NewItemContent(content: StepContent.NewItem, spanishLocale: String) {
             item.notePl?.let { Body(it) }
         }
         is GrammarNote -> {
-            Title(item.titlePl)
+            Heading(item.titlePl)
             Body(item.bodyPl)
             if (item.table.isNotEmpty()) GrammarTable(item, spanishLocale)
         }
         is Dialogue -> {
-            Title(item.titlePl)
+            Heading(item.titlePl)
             DialogueCard(item, spanishLocale, showTranslation = true)
             PlayButtons(item.utterances, spokenLabel = item.titlePl)
         }
@@ -76,27 +82,18 @@ fun NewItemContent(content: StepContent.NewItem, spanishLocale: String) {
         else -> Unit
     }
     if (content.examples.isNotEmpty()) {
-        Text(
-            text = stringResource(R.string.material_examples),
-            style = MaterialTheme.typography.titleMedium,
-            modifier = Modifier.semantics { heading() },
-        )
+        SectionTitle(R.string.material_examples)
         content.examples.forEach { example ->
-            Column(Modifier.semantics(mergeDescendants = true) {}) {
-                Text(spanish(example.es, spanishLocale), style = MaterialTheme.typography.bodyLarge)
-                Text(example.pl, style = MaterialTheme.typography.bodyMedium)
+            AppCard {
+                Column(Modifier.semantics(mergeDescendants = true) {}) {
+                    Text(spanish(example.es, spanishLocale), style = MaterialTheme.typography.bodyLarge)
+                    Note(example.pl)
+                }
+                PlayButtons(listOf(example.utterance), spokenLabel = example.es)
             }
-            PlayButtons(listOf(example.utterance), spokenLabel = example.es)
         }
     }
 }
-
-@Composable
-private fun Title(text: String) = Text(
-    text = text,
-    style = MaterialTheme.typography.headlineSmall,
-    modifier = Modifier.semantics { heading() },
-)
 
 @Composable
 private fun SpanishTitle(item: TextItem, spanishLocale: String) {
@@ -105,22 +102,18 @@ private fun SpanishTitle(item: TextItem, spanishLocale: String) {
         style = MaterialTheme.typography.headlineMedium,
         modifier = Modifier.semantics { heading() },
     )
-    Text(item.pl, style = MaterialTheme.typography.titleLarge)
+    AppText(item.pl, style = MaterialTheme.typography.titleLarge)
     PlayButtons(listOf(item.utterance), spokenLabel = item.es)
 }
 
 @Composable
 private fun Detail(@StringRes textRes: Int) =
-    Text(stringResource(textRes), style = MaterialTheme.typography.labelLarge)
+    AppText(stringResource(textRes), style = MaterialTheme.typography.titleSmall)
 
 @Composable
 private fun LabelledSpanish(@StringRes labelRes: Int, text: String, spanishLocale: String) {
-    val label = stringResource(labelRes)
     Text(
-        text = buildAnnotatedString {
-            append("$label ")
-            append(spanish(text, spanishLocale))
-        },
+        text = labelled(stringResource(labelRes), spanish(text, spanishLocale)),
         style = MaterialTheme.typography.bodyLarge,
     )
 }
@@ -136,28 +129,35 @@ private fun Variants(variants: List<RegionalVariant>, spanishLocale: String) = v
             variant.es,
             spanishLocale,
         )
-        variant.notePl?.let { Text(it, style = MaterialTheme.typography.bodyMedium) }
+        variant.notePl?.let { Note(it) }
     }
 }
 
 @Composable
-private fun GrammarTable(note: GrammarNote, spanishLocale: String) = Column {
+private fun GrammarTable(note: GrammarNote, spanishLocale: String) = AppCard {
     note.table.forEachIndexed { index, row ->
         if (index > 0) HorizontalDivider()
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(vertical = 8.dp)
-                .semantics(mergeDescendants = true) {},
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            Text(row.label, Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
+        val merged = Modifier.fillMaxWidth().semantics(mergeDescendants = true) {}
+        val spanish = @Composable { modifier: Modifier ->
             Text(
                 text = spanish(row.es, spanishLocale),
-                modifier = Modifier.weight(1f),
-                style = MaterialTheme.typography.bodyLarge,
+                modifier = modifier,
+                style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Medium),
             )
-            Text(row.pl, Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
+        }
+        // Three columns would break words of a large font in the middle.
+        if (isLargeFont()) {
+            Column(merged) {
+                Note(row.label)
+                spanish(Modifier)
+                Note(row.pl)
+            }
+        } else {
+            Row(merged, horizontalArrangement = Arrangement.spacedBy(Spacing.md)) {
+                Note(row.label, Modifier.weight(1f))
+                spanish(Modifier.weight(1f))
+                Note(row.pl, Modifier.weight(1f))
+            }
         }
     }
 }
