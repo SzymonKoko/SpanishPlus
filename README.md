@@ -63,24 +63,15 @@ Keep immutable bundled content separate from learner progress. Use stable IDs an
 
 The app has one original visual identity: friendly and motivating, but readable and calm rather than visually noisy. [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md) describes its colors, type, spacing, components, and accessibility rules. New screens use these reusable Compose components, and simple icons are vector assets.
 
-For bespoke illustrations, icons, and other visual assets, Claude Code should collaborate with ChatGPT through the **Claude in Chrome** workflow when the extension and the required browser workflow are available and explicitly authorized by the project owner. Every request needs a concrete brief describing purpose, subject, style, palette, composition, dimensions/aspect ratio, background/alpha, output format, and intended UI placement. Review assets at actual display size before they enter the repository. Record filenames and source/creation notes in [docs/ASSETS.md](docs/ASSETS.md), which also holds the briefs. Do not copy third-party brand artwork or use assets with unclear rights.
+Bespoke graphics are made with ChatGPT from written briefs. [docs/WORKFLOW.md](docs/WORKFLOW.md) describes the steps, and [docs/ASSETS.md](docs/ASSETS.md) holds the briefs and the source of every asset. Do not copy third-party brand artwork or use assets with unclear rights.
 
-If the browser/extension workflow is unavailable, prepare the visual brief and leave the asset task clearly blocked; do not silently substitute unrelated stock graphics.
+## Development workflow
 
-## Development workflow and approval gates
+Work starts from a GitHub issue and is tested locally first. **Every commit, push, pull request, and merge needs the owner's explicit approval for that action.** Every pull request also needs passing checks and a ChatGPT review, and neither of them replaces the owner's approval.
 
-These rules apply to Claude Code and every other automated contributor:
-
-1. Read the issue and relevant project documentation before making changes.
-2. Implement and test locally first. Report what changed, files affected, and test/build results.
-3. **Do not create a commit, push a branch, or create/update a pull request without the owner's explicit approval for that action**, unless the owner has provided a clearly scoped standing authorization. Silence is not approval.
-4. **Never merge without explicit owner approval.** Passing tests or a ChatGPT approval does not grant merge permission.
-5. Permission is action-specific: permission to commit does not imply permission to push; permission to push does not imply permission to open a PR; permission to open a PR does not imply permission to merge.
-6. Every PR must receive a ChatGPT code review before merge. Review the complete diff, acceptance criteria, tests, offline behavior, accessibility, privacy/security, and performance. Record findings on the PR and fix or explicitly disposition them.
-7. After review, close/archive the temporary review session where supported. Do not claim that a ChatGPT conversation can be automatically deleted unless a real, authorized capability exists. Preserve the PR review record for project history.
-8. Do not enable auto-merge, force-push, or bypass repository protections unless explicitly authorized for that exact operation.
-
-See [AGENTS.md](AGENTS.md), [docs/WORKFLOW.md](docs/WORKFLOW.md), and the [PR template](.github/PULL_REQUEST_TEMPLATE.md).
+- [AGENTS.md](AGENTS.md): the rules for Claude Code and other agents
+- [docs/WORKFLOW.md](docs/WORKFLOW.md): the full workflow, the review, and what is not technically enforced
+- [docs/CI.md](docs/CI.md): the automated checks and the recommended protection of `main`
 
 ## Repository map
 
@@ -93,7 +84,11 @@ See [AGENTS.md](AGENTS.md), [docs/WORKFLOW.md](docs/WORKFLOW.md), and the [PR te
 │       ├── test/             # JVM unit tests
 │       └── androidTest/      # Emulator/device tests
 ├── gradle/                   # Gradle wrapper and version catalog
+├── tools/
+│   ├── audio/                # Generates the audio clips
+│   └── checks/               # Checks that tests really ran
 ├── .github/
+│   ├── workflows/            # Automated checks
 │   ├── ISSUE_TEMPLATE/
 │   └── PULL_REQUEST_TEMPLATE.md
 ├── docs/
@@ -108,7 +103,8 @@ See [AGENTS.md](AGENTS.md), [docs/WORKFLOW.md](docs/WORKFLOW.md), and the [PR te
 │   ├── DESIGN_SYSTEM.md      # Colors, type, components, and accessibility rules
 │   ├── ASSETS.md             # Graphics: naming, formats, briefs, and sources
 │   ├── DEVELOPMENT.md        # Build, run, and test instructions
-│   ├── WORKFLOW.md
+│   ├── CI.md                 # Automated checks and branch rules
+│   ├── WORKFLOW.md           # Approval gates and review
 │   └── backlog/              # Backlog index and issue references
 ├── build.gradle.kts, settings.gradle.kts, gradle.properties
 ├── gradlew, gradlew.bat
@@ -118,23 +114,25 @@ See [AGENTS.md](AGENTS.md), [docs/WORKFLOW.md](docs/WORKFLOW.md), and the [PR te
 
 ## Current status
 
-The Android foundation from [Issue #1](https://github.com/SzymonKoko/SpanishPlus/issues/1) is in place: the app opens offline and switches between home, learn, review, progress, and settings. Settings stores the learner's preferences, such as the daily goal.
+The nine issues of the [initial backlog](docs/backlog/README.md) are implemented. The app covers the MVP scope above and works offline:
 
-The JSON content format and a Pre-A1/A1 starter pack from [Issue #2](https://github.com/SzymonKoko/SpanishPlus/issues/2) are bundled with the app: 14 lessons on introductions, numbers, verbs, food, everyday objects, and questions, with 98 words, 36 phrases, and 116 exercises. A native speaker has not reviewed the text. [docs/CONTENT_FORMAT.md](docs/CONTENT_FORMAT.md) describes the format and what still needs review.
+- **Content:** 14 Pre-A1/A1 lessons with 98 words, 36 phrases, and 116 exercises ([format and rules](docs/CONTENT_FORMAT.md)).
+- **Placement:** a 17-question test, or skipping it, leads to a suggested starting lesson ([rules](docs/PLACEMENT.md)).
+- **Lessons:** sessions of 5 to 60 minutes with seven exercise types and immediate feedback ([rules](docs/LESSONS.md)).
+- **Reviews:** words and phrases come back at intervals that depend on recall ([rules](docs/REVIEWS.md)).
+- **Listening and speaking:** a bundled clip for every Spanish text, and optional speaking practice ([rules](docs/AUDIO.md)).
+- **Motivation:** daily goal, points, streak, milestones, and weekly statistics ([rules](docs/MOTIVATION.md)).
+- **Design:** one look in light and dark, with layouts that hold at a 200% font size ([rules](docs/DESIGN_SYSTEM.md)).
 
-The placement flow from [Issue #3](https://github.com/SzymonKoko/SpanishPlus/issues/3) opens on first launch: a 17-question test, or skipping it, leads to a suggested starting lesson that the learner can change. The learn tab shows the path, and the progress tab shows vocabulary, grammar, reading, and listening separately. [docs/PLACEMENT.md](docs/PLACEMENT.md) describes the rules.
+Nobody has verified these yet:
 
-Lessons from [Issue #4](https://github.com/SzymonKoko/SpanishPlus/issues/4) open from the learn tab. A session fits the chosen time and mixes new material, listening, reading, writing, and recall with seven exercise types. Answers get immediate feedback, and progress is stored on the device. [docs/LESSONS.md](docs/LESSONS.md) describes the rules.
+- the app on a physical phone;
+- a whole lesson with TalkBack;
+- how the synthetic clips sound;
+- successful speech recognition, which the emulator does not offer in Spanish;
+- the Spanish text, by a native speaker.
 
-Spaced repetition from [Issue #5](https://github.com/SzymonKoko/SpanishPlus/issues/5) brings words and phrases from lessons back at growing intervals, which depend on how well the learner recalled them. Due items open every lesson and can be reviewed on their own in the review tab. The schedule and the history of recalls are stored on the device. [docs/REVIEWS.md](docs/REVIEWS.md) describes the rules and their limitations.
-
-Listening and speaking from [Issue #6](https://github.com/SzymonKoko/SpanishPlus/issues/6) work offline: every Spanish text has a bundled synthetic clip, each lesson has a listening exercise, and the placement test checks listening. Speaking practice is optional and uses the phone's speech recognition only when there is one. Nobody has checked the clips by ear yet. [docs/AUDIO.md](docs/AUDIO.md) describes the source of the clips and the rules.
-
-The home dashboard from [Issue #7](https://github.com/SzymonKoko/SpanishPlus/issues/7) shows today's plan, due reviews, and the daily goal, with one button to go on. Points, a streak that allows days off, and milestones reward right answers and can be turned off. The progress tab shows the last seven days, with new material and reviews apart. [docs/MOTIVATION.md](docs/MOTIVATION.md) describes the rules.
-
-The design system from [Issue #8](https://github.com/SzymonKoko/SpanishPlus/issues/8) gives all screens one look in light and dark, with measured contrast, layouts that hold at a 200% font size, and three illustrations made for the app. Nobody has gone through a whole lesson with TalkBack or used the app on a physical phone yet. [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md) describes the rules.
-
-The [backlog index](docs/backlog/README.md) lists the next workstreams.
+There is no signed release and no store listing.
 
 To build and test the app, see [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
 

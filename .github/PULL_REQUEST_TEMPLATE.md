@@ -1,6 +1,6 @@
 ## Summary
 
-<!-- What changed and why? -->
+<!-- What changed for the learner or the project, and why? -->
 
 ## Related issue
 
@@ -10,33 +10,57 @@ Closes #
 
 - 
 
-## Validation
+Out of scope:
 
-- [ ] Android build completed
-- [ ] Relevant unit/UI tests completed
-- [ ] JSON/content validation completed (if applicable)
-- [ ] Offline behavior checked for affected flows
-- [ ] Accessibility and permissions reviewed
+## Acceptance criteria
 
-Commands and actual results:
+<!-- One line per criterion from the issue: met, partly met, or not met, and how that was checked. -->
+
+- 
+
+## Risk
+
+<!-- What could break? Stored learner data, migrations, permissions, content, and anything that cannot be undone. -->
+
+- 
+
+Known limitations:
+
+## Offline impact
+
+<!-- New network use, permissions, services, or keys, and how offline behavior was checked. Write "None" if nothing changed. -->
+
+## Tests
+
+Commands and actual results, on commit `<sha>`:
 
 ```text
 
 ```
 
-## UI / assets
+- [ ] `Android checks` passed on this commit
+- [ ] Emulator tests passed on the final code, with the number of tests above, or this change cannot affect the app
+- [ ] Accessibility checked for changed screens
 
-<!-- Attach screenshots or recordings for UI changes. Record source/creation notes for new assets. -->
+Runs that failed on the way, and why:
+
+Not checked:
+
+## Screenshots and assets
+
+<!-- Before and after for UI changes, light and dark. Say so if the owner adds them later. New assets need an entry in docs/ASSETS.md. -->
 
 ## ChatGPT review
 
-- [ ] Complete PR diff reviewed by ChatGPT
-- [ ] Findings fixed or explicitly dispositioned
-- [ ] Review summary recorded in this PR
+Status: not started <!-- not started / changes requested / approved, and the reviewed commit -->
 
-## Owner authorization
+- [ ] ChatGPT reviewed the complete diff
+- [ ] Every finding is fixed or has a recorded reason
+- [ ] The review record is a comment on this PR
 
-- [ ] Owner approved this PR being opened/updated
-- [ ] Owner explicitly approved merge
+## Owner approval
 
-> A passing CI run or ChatGPT review does not authorize merge. Do not merge until the owner explicitly approves.
+- [ ] The owner approved opening this PR
+- [ ] The owner approved the merge
+
+> Passing checks and a ChatGPT approval do not authorize a merge. Only the owner does.

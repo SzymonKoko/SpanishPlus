@@ -32,7 +32,14 @@ body:
     validations:
       required: true
   - type: textarea
+    id: risk
+    attributes:
+      label: Risk and tests
+      description: What could break, especially stored progress and content, and which tests or manual checks should prove that it works?
+    validations:
+      required: true
+  - type: textarea
     id: notes
     attributes:
-      label: Notes / out of scope
-      description: Dependencies, references, and explicitly excluded work.
+      label: Linked issues, screenshots, and out of scope
+      description: Dependencies, references, mockups or screenshots for UI work, and explicitly excluded work.

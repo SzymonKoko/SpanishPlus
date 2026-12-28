@@ -52,7 +52,9 @@ class HomeFlowTest {
     @get:Rule(order = 1)
     val compose = createAndroidComposeRule<MainActivity>()
 
-    private val lesson by lazy { runBlocking { targetApp.contentRepository.catalog().item(GREETINGS) as Lesson } }
+    /** Read before the app starts, because the app would load it on this thread and wait for the test forever. */
+    private val catalog = runBlocking { targetApp.contentRepository.catalog() }
+    private val lesson = catalog.item(GREETINGS) as Lesson
 
     private fun text(@StringRes id: Int, vararg args: Any) = compose.activity.getString(id, *args)
 
@@ -138,7 +140,6 @@ class HomeFlowTest {
     @Test
     fun manyReviewsFillASessionAsLongAsTheGoal() {
         runBlocking {
-            val catalog = targetApp.contentRepository.catalog()
             val due = (catalog.phrases.map { it.id } + catalog.vocabulary.map { it.id }).take(48)
             targetApp.reviewRepository.addMissing(due.map { introducedItem(it, today - 3) })
             targetApp.userPreferencesRepository.setDailyGoalMinutes(10)

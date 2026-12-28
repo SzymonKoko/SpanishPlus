@@ -12,19 +12,25 @@ The commands below are for PowerShell. On macOS or Linux use `./gradlew`.
 
 ## Build and check
 
-```powershell
-.\gradlew.bat :app:assembleDebug
-```
+These are the checks that [CI](CI.md) runs. They build the app and the emulator tests, run the unit tests, and run lint:
 
 ```powershell
-.\gradlew.bat :app:testDebugUnitTest :app:lintDebug
+.\gradlew.bat --continue :app:assembleDebug :app:assembleDebugAndroidTest :app:testDebugUnitTest :app:lintDebug
 ```
 
 The unit tests also validate the bundled learning content; [CONTENT_FORMAT.md](CONTENT_FORMAT.md) explains the reported problems.
 
+To count the tests and make sure that they ran (Python 3, no packages needed):
+
+```powershell
+python tools/checks/check_test_results.py app/build/test-results/testDebugUnitTest --require BundledCatalogTest
+```
+
 The APK is written to `app/build/outputs/apk/debug/`. Reports are in `app/build/reports/`.
 
 ## Install and test on an emulator
+
+CI does not run these tests ([why](CI.md#emulator-tests-stay-local)). Run all of them before a PR and after the last code change.
 
 Gradle installs on **every** attached device unless `ANDROID_SERIAL` is set. If a phone is also connected, select the emulator first (`adb devices` lists serials; `adb` is in `platform-tools` in the Android SDK):
 
@@ -42,7 +48,17 @@ $env:ANDROID_SERIAL = "emulator-5554"
 
 The connected tests uninstall the app when they finish, which also deletes its local data on that device.
 
-If Gradle loses the device, it can end with `BUILD SUCCESSFUL` without running any test. Check the number of tests in `app/build/reports/androidTests/connected/`. This happens when the emulator is connected only to an adb server on another port (`ANDROID_ADB_SERVER_PORT`), because the test runner uses the default one.
+If Gradle loses the device, it can end with `BUILD SUCCESSFUL` without running any test. Always check the number afterwards; this fails when no test ran:
+
+```powershell
+python tools/checks/check_test_results.py app/build/outputs/androidTest-results/connected
+```
+
+It happens when the emulator is connected only to an adb server on another port (`ANDROID_ADB_SERVER_PORT`), because the test runner uses the default one.
+
+Wait until a started emulator is idle, and do not build anything else during the run: an overloaded emulator causes timeouts and missing window focus. If a test fails, find out why before running it again, and mention the failed run in the PR.
+
+A test that needs the content reads it in a property of the test class, `private val catalog = runBlocking { targetApp.contentRepository.catalog() }`, not lazily and not inside a test. After the activity has started, the app may be loading it on the thread that the test blocks, and both would wait forever.
 
 ## Check offline behavior
 

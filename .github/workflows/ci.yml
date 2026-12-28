@@ -1,0 +1,69 @@
+name: CI
+
+# The reasons for these choices are in docs/CI.md.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+defaults:
+  run:
+    # Named explicitly, because only then a failure on the left side of a pipe fails the step.
+    shell: bash
+
+jobs:
+  android:
+    # This name is the check to require in the branch rules. Renaming it blocks merging until the rules are changed.
+    name: Android checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Validate the Gradle wrapper
+        uses: gradle/actions/wrapper-validation@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+
+      - name: Set up Java
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: 17
+          cache: gradle
+
+      - name: Build the app and the emulator tests
+        id: build
+        run: ./gradlew --no-build-cache :app:assembleDebug :app:assembleDebugAndroidTest
+
+      - name: Run unit tests and validate the content
+        run: ./gradlew --no-build-cache :app:testDebugUnitTest
+
+      # This step and lint also run after failed tests, so that one run shows every problem. The job still fails.
+      - name: Check that the tests really ran
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: >-
+          python3 tools/checks/check_test_results.py app/build/test-results/testDebugUnitTest
+          --require BundledCatalogTest
+          | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Run lint
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: ./gradlew --no-build-cache :app:lintDebug
+
+      - name: Keep the reports of a failed run
+        if: ${{ failure() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: reports
+          path: app/build/reports/
+          if-no-files-found: ignore
+          retention-days: 7
