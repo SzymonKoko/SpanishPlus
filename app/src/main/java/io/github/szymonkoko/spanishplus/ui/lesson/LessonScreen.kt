@@ -439,14 +439,17 @@ private fun LessonFinished(
                 PrimaryButton(stringResource(R.string.lesson_save_again), onSaveAgain)
             }
             state.next?.let { next ->
-                PrimaryButton(
-                    text = if (next.id == state.lesson.id) {
-                        stringResource(R.string.finish_continue_lesson)
-                    } else {
-                        stringResource(R.string.finish_next_lesson, next.titlePl)
-                    },
-                    onClick = { onOpenLesson(next.id) },
-                )
+                val text = if (next.id == state.lesson.id) {
+                    stringResource(R.string.finish_continue_lesson)
+                } else {
+                    stringResource(R.string.finish_next_lesson, next.titlePl)
+                }
+                // Only one button is the main one, and after a failed save it is the new try.
+                if (saveFailure != null) {
+                    SecondaryButton(text, { onOpenLesson(next.id) }, Modifier.fillMaxWidth())
+                } else {
+                    PrimaryButton(text, { onOpenLesson(next.id) })
+                }
             }
             QuietButton(stringResource(R.string.lesson_close), onClose, Modifier.fillMaxWidth())
         },

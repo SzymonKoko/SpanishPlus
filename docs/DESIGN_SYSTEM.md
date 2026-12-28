@@ -83,7 +83,7 @@ Buttons and tiles have a minimum height, never a fixed one, so a label can take 
 
 | Component | Use |
 |---|---|
-| `PrimaryButton` | The next step. At most one on a screen, full width. |
+| `PrimaryButton` | The next step. At most one on a screen, full width. After a failed save it is the new try. |
 | `SecondaryButton` | Another way on, as good as the primary one. |
 | `TonalButton` | An action on the content next to it, such as playing a clip. |
 | `QuietButton` | A way out or a small change. |
@@ -91,7 +91,7 @@ Buttons and tiles have a minimum height, never a fixed one, so a label can take 
 | `InfoRow`, `IconBadge` | One fact with its icon. |
 | `RadioRow`, `Tile`, `MinutesPicker` | Things to choose from. Chosen: a filled radio button, a word, or a check mark, besides the color. |
 | `OrangeProgress` | The daily goal: six oranges that fill up one segment at a time. |
-| `ProgressBar` | A part of a whole: a session, or one day next to the longest day. |
+| `ProgressBar` | A part of a whole: a session, or one day next to the longest day. Any progress shows, so a very small part looks a little larger. |
 | `Heading`, `SectionTitle`, `Body`, `Note`, `AppText` | Text with its style and language. |
 | `Illustration` | A decorative picture above the text that says the same. |
 | `ScreenScaffold`, `ScreenWithActions` | Layout of a tab, and of a step with its actions fixed at the bottom. |

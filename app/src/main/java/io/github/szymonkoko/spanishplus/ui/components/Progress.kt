@@ -29,7 +29,7 @@ internal fun fullSegments(fraction: Float): Int {
     }
 }
 
-/** The daily goal as oranges that fill up one segment at a time. The text next to it says the same. */
+/** The daily goal as oranges that fill up one segment at a time. The text next to it says the same, so screen readers skip it. */
 @Composable
 fun OrangeProgress(fraction: Float, modifier: Modifier = Modifier) {
     val fruit = MaterialTheme.extendedColors.fruit
@@ -62,7 +62,10 @@ private fun DrawScope.drawOrange(center: Offset, radius: Float, segments: Int, f
     }
 }
 
-/** A part of a whole: a session or the longest day. The text next to it says the same. */
+/**
+ * A part of a whole: a session or the longest day. The text next to it says the same, so screen readers skip the bar.
+ * Any progress shows: the filled part is at least as wide as the bar is high.
+ */
 @Composable
 fun ProgressBar(fraction: Float, modifier: Modifier = Modifier) {
     val fruit = MaterialTheme.extendedColors.fruit

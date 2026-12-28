@@ -24,6 +24,7 @@ import io.github.szymonkoko.spanishplus.ui.components.Heading
 import io.github.szymonkoko.spanishplus.ui.components.Illustration
 import io.github.szymonkoko.spanishplus.ui.components.LoadingText
 import io.github.szymonkoko.spanishplus.ui.components.PrimaryButton
+import io.github.szymonkoko.spanishplus.ui.components.QuietButton
 import io.github.szymonkoko.spanishplus.ui.components.SaveFailure
 import io.github.szymonkoko.spanishplus.ui.components.SaveFailureMessage
 import io.github.szymonkoko.spanishplus.ui.components.ScreenWithActions
@@ -102,7 +103,12 @@ private fun ReviewFinished(
             if (state.leftCount > 0) {
                 SecondaryButton(stringResource(R.string.review_go_on), onGoOn, Modifier.fillMaxWidth())
             }
-            PrimaryButton(stringResource(R.string.review_close), onClose)
+            // Only one button is the main one, and after a failed save it is the new try.
+            if (saveFailure != null) {
+                QuietButton(stringResource(R.string.review_close), onClose, Modifier.fillMaxWidth())
+            } else {
+                PrimaryButton(stringResource(R.string.review_close), onClose)
+            }
         },
     ) {
         Illustration(R.drawable.illustration_session_done)
