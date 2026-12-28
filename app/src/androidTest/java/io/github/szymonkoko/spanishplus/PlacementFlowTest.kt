@@ -15,7 +15,6 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.test.espresso.Espresso.pressBack
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import io.github.szymonkoko.spanishplus.domain.content.ChoicePayload
-import io.github.szymonkoko.spanishplus.domain.content.ContentCatalog
 import io.github.szymonkoko.spanishplus.domain.content.ExercisePayload
 import io.github.szymonkoko.spanishplus.domain.placement.PlacementState
 import io.github.szymonkoko.spanishplus.ui.navigation.TopLevelDestination
@@ -40,9 +39,8 @@ class PlacementFlowTest {
     @get:Rule(order = 1)
     val compose = createAndroidComposeRule<MainActivity>()
 
-    private val catalog: ContentCatalog by lazy {
-        runBlocking { (compose.activity.application as SpanishPlusApplication).contentRepository.catalog() }
-    }
+    /** Read before the app starts, because the app would load it on this thread and wait for the test forever. */
+    private val catalog = runBlocking { targetApp.contentRepository.catalog() }
 
     private fun text(@StringRes id: Int, vararg args: Any) = compose.activity.getString(id, *args)
 

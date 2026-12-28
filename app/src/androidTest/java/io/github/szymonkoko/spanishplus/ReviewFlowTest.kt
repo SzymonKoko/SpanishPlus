@@ -45,9 +45,10 @@ class ReviewFlowTest {
     @get:Rule(order = 1)
     val compose = createAndroidComposeRule<MainActivity>()
 
-    private val app by lazy { compose.activity.application as SpanishPlusApplication }
+    /** Read before the app starts, because the app would load it on this thread and wait for the test forever. */
+    private val catalog = runBlocking { targetApp.contentRepository.catalog() }
 
-    private fun polish(id: String) = runBlocking { (app.contentRepository.catalog().item(id) as TextItem).pl }
+    private fun polish(id: String) = (catalog.item(id) as TextItem).pl
 
     private fun text(@StringRes id: Int, vararg args: Any) = compose.activity.getString(id, *args)
 

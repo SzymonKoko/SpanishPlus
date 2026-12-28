@@ -12,4 +12,4 @@ The initial project backlog is published as nine medium-sized GitHub issues. The
 8. [#8 — UI design system and collaborative visual asset workflow](https://github.com/SzymonKoko/SpanishPlus/issues/8)
 9. [#9 — Automated checks, ChatGPT PR review, and owner approval gates](https://github.com/SzymonKoko/SpanishPlus/issues/9)
 
-Suggested starting order is #1, #2, #3, then #4 and #5. Issues #6–#9 can be scheduled as the foundation is implemented. Keep the GitHub issue tracker as the canonical place for updates; avoid maintaining duplicate issue descriptions that can drift.
+All nine are implemented. New work starts from a new issue. Keep the GitHub issue tracker as the canonical place for updates; avoid maintaining duplicate issue descriptions that can drift.
