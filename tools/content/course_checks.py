@@ -65,8 +65,8 @@ def plurals(word):
     # "lunes" stays the same, but "mes" has only one syllable and becomes "meses".
     if word[-1] == "s" and word[-2] not in "áéíóú" and len(re.findall("[aeiouáéíóúü]+", word)) > 1:
         return {word}
-    # "ratón" loses its accent in "ratones", but "azúcar" and "país" keep it.
-    loses_accent = word[-1] in "ns" and word[-3:-2] not in tuple("aeiou")
+    # "ratón" and "avión" lose their accent in "ratones" and "aviones", but "azúcar" and "país" keep it.
+    loses_accent = word[-1] in "ns" and not re.search("[aeo][íú].$", word)
     short = word[:-2] + word[-2:].translate(PLAIN) if loses_accent else word
     return {word, short + "es"}
 

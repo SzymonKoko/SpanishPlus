@@ -97,7 +97,8 @@ class ChecksTest(unittest.TestCase):
     def test_plurals(self):
         for word, plural in {"casa": "casas", "luz": "luces", "ratón": "ratones", "azúcar": "azúcares",
                              "lunes": "lunes", "autobús": "autobuses", "café": "cafés",
-                             "mes": "meses", "país": "países", "crisis": "crisis", "francés": "franceses"}.items():
+                             "mes": "meses", "país": "países", "crisis": "crisis", "francés": "franceses",
+                             "estación": "estaciones", "león": "leones", "portugués": "portugueses"}.items():
             self.assertEqual({word, plural}, checks.plurals(word))
 
     def test_a_repeated_word_needs_a_reason(self):
