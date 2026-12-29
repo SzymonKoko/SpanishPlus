@@ -95,11 +95,19 @@ class ChecksTest(unittest.TestCase):
         self.assertFalse(checks.is_known("mesa", set(), {"comprar"}))
 
     def test_plurals(self):
-        for word, plural in {"casa": "casas", "luz": "luces", "ratón": "ratones", "azúcar": "azúcares",
-                             "lunes": "lunes", "autobús": "autobuses", "café": "cafés",
-                             "mes": "meses", "país": "países", "crisis": "crisis", "francés": "franceses",
-                             "estación": "estaciones", "león": "leones", "portugués": "portugueses"}.items():
-            self.assertEqual({word, plural}, checks.plurals(word))
+        for group in (
+            "casa casas, noche noches, café cafés, sofá sofás, bebé bebés, pie pies, taxi taxis",
+            "luz luces, pez peces, lápiz lápices, raíz raíces, actriz actrices",
+            "hotel hoteles, árbol árboles, fácil fáciles, azúcar azúcares, baúl baúles, ciudad ciudades, rey reyes",
+            "ratón ratones, avión aviones, león leones, estación estaciones, jardín jardines, alemán alemanes",
+            "pan panes, tren trenes, joven jóvenes, examen exámenes, imagen imágenes, orden órdenes, origen orígenes",
+            "inglés ingleses, portugués portugueses, autobús autobuses, interés intereses, país países, mes meses",
+            "lunes lunes, crisis crisis, paraguas paraguas, cumpleaños cumpleaños",
+        ):
+            for word, plural in (pair.split() for pair in group.split(", ")):
+                with self.subTest(word):
+                    self.assertEqual({word, plural}, checks.plurals(word))
+        self.assertEqual({"esquí", "esquís", "esquíes"}, checks.plurals("esquí"))
 
     def test_a_repeated_word_needs_a_reason(self):
         twice = lesson("a", "n.m pan = chleb\n  e: Pan. = Chleb.\nn.m pan = bułka\n  id: pan-2\n  e: @sentence.pan")

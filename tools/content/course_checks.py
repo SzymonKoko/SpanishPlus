@@ -9,6 +9,7 @@ import re
 WORD = re.compile(r"[a-záéíóúüñ]+")
 QUOTED = re.compile(r"„([^”]*)”")
 PLAIN = str.maketrans("áéíóú", "aeiou")
+ACCENTED = str.maketrans("aeiou", "áéíóú")
 PRONOUNS = ("me", "te", "se", "nos", "os", "lo", "la", "los", "las", "le", "les")
 
 # Endings for -ar, -er, and -ir verbs, added to the stem.
@@ -60,8 +61,15 @@ def words(text):
 def plurals(word):
     if word[-1] in "aeiouáéó":
         return {word, word + "s"}
+    if word[-1] in "íú":
+        # "menús", but also "esquíes" next to "esquís".
+        return {word, word + "s", word + "es"}
     if word[-1] == "z":
         return {word, word[:-1] + "ces"}
+    # "joven" gets an accent in "jóvenes". Words like "régimen", where the stress moves, belong in lexicon.txt.
+    stressed = re.fullmatch("([a-zñü]*)([aeiou])([^aeiouáéíóúü]+[aeiou]n)", word)
+    if stressed:
+        return {word, stressed[1] + stressed[2].translate(ACCENTED) + stressed[3] + "es"}
     # "lunes" stays the same, but "mes" has only one syllable and becomes "meses".
     if word[-1] == "s" and word[-2] not in "áéíóú" and len(re.findall("[aeiouáéíóúü]+", word)) > 1:
         return {word}
