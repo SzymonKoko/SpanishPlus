@@ -259,7 +259,7 @@ translate shopping-card-translate <- pagar, tarjeta, poder
 
 translate shopping-expensive-translate <- caro, reloj
   pl: Zegarek jest bardzo drogi.
-  answers: El reloj es muy caro. | El reloj está muy caro. | Es muy caro el reloj. | Este reloj es muy caro.
+  answers: El reloj es muy caro. | Es muy caro el reloj. | Este reloj es muy caro.
 
 understand shopping-nine-hundred-understand <- novecientos
   es: Necesito novecientos euros.

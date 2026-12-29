@@ -93,7 +93,7 @@ cloze city-al-cloze <- parque, ir
 
 translate city-hotel-translate <- buscar, hotel, centro
   pl: Szukam hotelu w centrum.
-  answers: Busco un hotel en el centro. | Yo busco un hotel en el centro. | Busco hotel en el centro. | Estoy buscando un hotel en el centro. | Busco un hotel céntrico.
+  answers: Busco un hotel en el centro. | Yo busco un hotel en el centro. | Busco hotel en el centro. | Estoy buscando un hotel en el centro.
   why: „Buscar” nie potrzebuje przyimka: „busco un hotel”.
 
 translate city-museum-translate <- visitar, museo
@@ -169,7 +169,7 @@ prep entre = między
   e: El cine está entre el banco y el hotel. = Kino jest między bankiem a hotelem.
 
 adv encima = na wierzchu, na
-  note: „Encima de la mesa” znaczy „na stole”. Częściej mówi się krótko „en la mesa”.
+  note: „Encima de la mesa” podkreśla, że coś leży na wierzchu. Zwykle wystarcza krótsze „en la mesa”.
   e: El mapa está encima de la mesa. = Mapa leży na stole.
 
 adv debajo = pod spodem, pod
@@ -315,7 +315,7 @@ v andar = chodzić, iść pieszo
 
 phrase todo recto = cały czas prosto
   note: Nie myl z „a la derecha” – w prawo.
-  latam: todo derecho
+  latam: todo derecho | W części krajów.
 
 n.m puente = most
   note: „Puente” to także długi weekend.

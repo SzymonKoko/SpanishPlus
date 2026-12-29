@@ -12,7 +12,7 @@ n.m tiempo = pogoda; czas
 phrase ¿Qué tiempo hace? = Jaka jest pogoda?
 
 grammar weather = Pogoda: „hace”, „llueve”, „está”
-  body: O pogodzie mówi się najczęściej „hace” z rzeczownikiem: „hace frío”, „hace sol”. „Llueve” i „nieva” to czasowniki: w czasie teraźniejszym mają tylko tę jedną formę. „Frío” i „calor” są tu rzeczownikami, więc „bardzo” to „mucho”, a nie „muy”: „hace mucho calor”. O sobie powiesz „tengo frío”, a o rzeczach używasz „estar”: „el agua está fría”.
+  body: O pogodzie mówi się najczęściej „hace” z rzeczownikiem: „hace frío”, „hace sol”. „Llueve” i „nieva” to czasowniki. Gdy mowa o pogodzie, w czasie teraźniejszym używa się tylko tej jednej formy. „Frío” i „calor” są tu rzeczownikami, więc „bardzo” to „mucho”, a nie „muy”: „hace mucho calor”. O sobie powiesz „tengo frío”, a o rzeczach używasz „estar”: „el agua está fría”.
   row: zimno | hace frío | jest zimno
   row: gorąco | hace calor | jest gorąco
   row: słońce | hace sol | świeci słońce
@@ -437,7 +437,7 @@ v interesar = interesować
   e: ¿Te interesan los museos? = Interesują cię muzea?
 
 grammar verbs-like-gustar = Jak „gustar”: „me encanta”, „me interesa”
-  body: „Encantar”, „interesar” i „doler” działają tak samo jak „gustar”: „me encanta” przy jednej rzeczy lub czynności, „me encantan” przy kilku. Zmienia się zaimek, a nie osoba czasownika: „me”, „te”, „le”, „nos”, „os”, „les”. „Encantar” jest mocniejsze niż „gustar” i nie łączy się z „mucho”. Gdy się zgadzasz, powiedz „a mí también”.
+  body: „Encantar”, „interesar” i „doler” działają tak samo jak „gustar”: „me encanta” przy jednej rzeczy lub czynności, „me encantan” przy kilku. Zmienia się zaimek, a nie osoba czasownika: „me”, „te”, „le”, „nos”, „os”, „les”. „Encantar” jest mocniejsze niż „gustar” i zwykle nie łączy się z „mucho”. Gdy się zgadzasz, powiedz „a mí también”.
   row: ja | me encanta el parque | uwielbiam ten park
   row: ty | te interesan los museos | interesują cię muzea
   row: on, ona, pan, pani | le gusta la ciudad | podoba mu się / jej się miasto

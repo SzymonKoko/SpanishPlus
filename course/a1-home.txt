@@ -5,7 +5,7 @@ unit a1-home | A1 | home | Dom i codzienne czynności
 lesson home-rooms | Pokoje i meble
 
 n.m piso = mieszkanie
-  note: W Hiszpanii to mieszkanie w bloku. „Piso” znaczy też „piętro”.
+  note: W Hiszpanii to zwykłe słowo na mieszkanie w budynku wielorodzinnym. „Piso” znaczy też „piętro”.
   latam: departamento | W wielu krajach, na przykład w Meksyku i Argentynie. Mówi się też „apartamento”.
   e: Vivo en un piso pequeño. = Mieszkam w małym mieszkaniu.
 
@@ -27,7 +27,7 @@ n.f ducha = prysznic
   e: En el baño hay una ducha. = W łazience jest prysznic.
 
 n.f terraza = taras
-  note: Tak nazywają się też stoliki kawiarni na zewnątrz, czyli ogródek.
+  note: To także ogródek kawiarni, czyli miejsce ze stolikami na zewnątrz.
   e: Hoy comemos en la terraza. = Dziś jemy obiad na tarasie.
 
 n.m jardín = ogród
@@ -331,7 +331,7 @@ v llorar = płakać
   e: El bebé está llorando. = Niemowlę płacze.
 
 v aprender = uczyć się
-  note: „Aprender” podkreśla, że coś poznajesz, a „estudiar” – że się uczysz, na przykład z książki.
+  note: „Aprender” częściej podkreśla, że coś poznajesz, a „estudiar” – samą naukę, na przykład z książki. O języku można użyć obu słów.
   e: Estoy aprendiendo español. = Uczę się hiszpańskiego.
 
 adv todavía = jeszcze, wciąż
