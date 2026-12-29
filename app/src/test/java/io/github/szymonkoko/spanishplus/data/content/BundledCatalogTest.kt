@@ -32,6 +32,7 @@ class BundledCatalogTest {
         val expected = setOf(
             "introductions", "numbers", "verbs", "food", "objects", "questions",
             "family", "clothes", "calendar", "routine",
+            "city", "shopping", "home", "weather-health",
         )
         assertEquals(expected, catalog.topics.map { it.id }.toSet())
         assertEquals(expected, catalog.lessons.flatMap { it.topics }.toSet())

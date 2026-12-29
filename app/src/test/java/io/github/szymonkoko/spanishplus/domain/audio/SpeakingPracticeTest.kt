@@ -50,16 +50,24 @@ class SpeakingPracticeTest {
     }
 
     @Test
-    fun `numbers up to 100 are known as digits`() {
+    fun `numbers up to 1000 are known as digits`() {
         for ((digits, words) in mapOf(
             "0" to "cero", "1" to "uno", "20" to "veinte", "21" to "veintiuno", "22" to "veintidós",
             "26" to "veintiséis", "30" to "treinta", "31" to "treinta y uno", "45" to "cuarenta y cinco",
             "67" to "sesenta y siete", "76" to "setenta y seis", "99" to "noventa y nueve", "100" to "cien",
+            "101" to "ciento uno", "116" to "ciento dieciséis", "200" to "doscientos",
+            "235" to "doscientos treinta y cinco", "300" to "trescientos", "404" to "cuatrocientos cuatro",
+            "500" to "quinientos", "621" to "seiscientos veintiuno", "700" to "setecientos",
+            "850" to "ochocientos cincuenta", "999" to "novecientos noventa y nueve", "1000" to "mil",
+            "1.000" to "mil",
         )) {
             assertTrue(digits, wasUnderstood(words, listOf(digits)))
         }
         assertFalse(wasUnderstood("sesenta y siete", listOf("77")))
         assertFalse(wasUnderstood("cien", listOf("101")))
+        assertFalse(wasUnderstood("setecientos", listOf("600")))
+        assertFalse(wasUnderstood("mil", listOf("1001")))
+        assertFalse(wasUnderstood("mil", listOf("100")))
     }
 
     @Test
@@ -68,6 +76,31 @@ class SpeakingPracticeTest {
         assertTrue(wasUnderstood("Enero tiene treinta y un días.", listOf("enero tiene 31 días")))
         assertTrue(wasUnderstood("Treinta y una páginas.", listOf("31 páginas")))
         assertTrue(wasUnderstood("Quiero un café, por favor.", listOf("quiero 1 café por favor")))
+    }
+
+    @Test
+    fun `hundreds fit their noun`() {
+        assertTrue(wasUnderstood("En la biblioteca hay trescientas sillas.", listOf("en la biblioteca hay 300 sillas")))
+        assertTrue(wasUnderstood("Una silla cuesta doscientos euros.", listOf("1 silla cuesta 200 euros")))
+        assertTrue(wasUnderstood("Ciento una páginas.", listOf("101 páginas")))
+    }
+
+    @Test
+    fun `each number in a sentence has its own form`() {
+        assertTrue(
+            wasUnderstood("Hay doscientos euros y trescientas sillas.", listOf("hay 200 euros y 300 sillas")),
+        )
+        assertTrue(wasUnderstood("Necesito una cuchara y un tenedor.", listOf("necesito 1 cuchara y 1 tenedor")))
+        assertTrue(wasUnderstood("Doscientas una páginas y veintiún libros.", listOf("201 páginas y 21 libros")))
+        assertFalse(wasUnderstood("Hay doscientos euros y trescientas sillas.", listOf("hay 300 euros y 200 sillas")))
+        assertFalse(wasUnderstood("Hay doscientos euros.", listOf("hay 200 euros y 300 sillas")))
+    }
+
+    @Test
+    fun `prices with a euro sign are the same words`() {
+        assertTrue(wasUnderstood("El móvil cuesta doscientos euros.", listOf("el móvil cuesta 200 €")))
+        assertTrue(wasUnderstood("El ordenador nuevo cuesta mil euros.", listOf("el ordenador nuevo cuesta 1.000€")))
+        assertFalse(wasUnderstood("El móvil cuesta doscientos euros.", listOf("el móvil cuesta 300 €")))
     }
 
     @Test

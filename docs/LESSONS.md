@@ -44,7 +44,7 @@ The share of reviews grows with what is due because otherwise the due items of a
 
 A lesson that does not fit is continued in the next session. If reviews leave less than 2 minutes, the lesson is not touched. The home screen then offers only the reviews, for as long as the goal allows, and says that the lesson comes next.
 
-Extras are, in this order: due reviews that did not fit, exercises from other lessons whose last result was wrong, recall of this lesson's remaining words, and other exercises answered before. When these run out, the learner can go on to the next lesson. One of the first 14 lessons is estimated at 7 to 16 minutes, and a lesson with 15 to 20 new words, as in issue #21, at 19 to 23 minutes, so 30 minutes usually means extras or a second lesson.
+Extras are, in this order: due reviews that did not fit, exercises from other lessons whose last result was wrong, recall of this lesson's remaining words, and other exercises answered before. When these run out, the learner can go on to the next lesson. One of the first 14 lessons is estimated at 7 to 16 minutes, and a lesson with 15 to 20 new words, as in issues #21 and #22, at 19 to 23 minutes, so 30 minutes usually means extras or a second lesson.
 
 The numbers are in `SessionConfig` and `secondsFor`. They are a starting point and have not been measured with learners.
 

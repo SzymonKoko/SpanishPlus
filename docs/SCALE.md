@@ -67,6 +67,6 @@ The simplest change was enough. Splitting the content further, a database for it
 - The measurements come from one emulator on one computer that was also doing other things. They compare two versions; they do not predict the time on a given phone. **Nothing was measured on a phone yet.**
 - The synthetic course copies the 14 real lessons. Longer texts at B1 and B2 will be bigger. Measure again when the JSON exceeds about 10 MB.
 - All content stays in memory, about 11 MB on the heap.
-- The app grows by about 6 KB per clip, to about 50 MB of audio. Measured with #21: 606 clips (4.1 MB) and the four JSON files made the debug APK grow from 15.7 to 20.0 MB.
+- The app grows by about 6 KB per clip, to about 50 MB of audio. Measured with #21: 606 clips (4.1 MB) and the four JSON files made the debug APK grow from 15.7 to 20.0 MB. With #22 it grew from 20.1 to 24.0 MB (533 clips, 3.8 MB).
 - `lesson_progress.json` is written as a whole after every answer. At the end of the course it holds about 6,000 IDs.
 - `learning_log` and `review_history` are never shortened.

@@ -1,0 +1,568 @@
+# Issue #22, second unit: food shops, numbers to 1,000 and prices, clothes shops, and comparing things.
+
+unit a1-shopping | A1 | shopping | Zakupy i ceny
+
+lesson shopping-food | W sklepie spożywczym
+
+n.m mercado = targ, rynek
+  note: To także hala targowa. „Supermercado” powstało właśnie od tego słowa.
+  e: En el mercado hay mucha fruta. = Na targu jest dużo owoców.
+
+n.m tomate = pomidor
+  e: Quiero un kilo de tomates, por favor. = Poproszę kilogram pomidorów.
+
+n.m kilo = kilogram
+  e: Quiero un kilo de tomates, por favor. = Poproszę kilogram pomidorów.
+
+n.m litro = litr
+  e: Necesito un litro de leche. = Potrzebuję litr mleka.
+
+n.f botella = butelka
+  e: Una botella de agua, por favor. = Poproszę butelkę wody.
+
+n.m paquete = paczka, opakowanie
+  e: Un paquete de arroz, por favor. = Poproszę paczkę ryżu.
+
+adj medio / media = pół
+  note: Bez „un”: „medio kilo”, „media botella”. Tak samo przy godzinie: „las dos y media” to wpół do trzeciej.
+  e: Medio kilo de queso, por favor. = Poproszę pół kilograma sera.
+
+grammar quantity-de = Ile czego: „un kilo de tomates”
+  body: Między słowem oznaczającym ilość lub opakowanie a nazwą produktu stoi „de”. Nazwa produktu nie ma wtedy rodzajnika: „un kilo de tomates”, „una botella de agua”. Rzeczy, które można policzyć, stoją w liczbie mnogiej: „tomates”, a pozostałe w pojedynczej: „arroz”, „leche”.
+  row: kilogram | un kilo de tomates | kilogram pomidorów
+  row: pół kilograma | medio kilo de queso | pół kilograma sera
+  row: litr | un litro de leche | litr mleka
+  row: paczka | dos paquetes de arroz | dwie paczki ryżu
+  e: Quiero un kilo de tomates, por favor. = Poproszę kilogram pomidorów.
+  e: Una botella de agua, por favor. = Poproszę butelkę wody.
+
+n.f cebolla = cebula
+  e: No me gusta la cebolla. = Nie lubię cebuli.
+
+n.f naranja = pomarańcza
+  id: naranja-fruta
+  note: Od tego owocu pochodzi nazwa koloru: „naranja” – pomarańczowy.
+  e: Necesitamos naranjas para el zumo. = Potrzebujemy pomarańczy na sok.
+
+n.m plátano = banan
+  latam: banana | W wielu krajach. Gdzie indziej mówi się „banano” albo tak jak w Hiszpanii.
+  e: Compro plátanos y manzanas. = Kupuję banany i jabłka.
+
+n.m limón = cytryna
+  e: Un té con limón, por favor. = Poproszę herbatę z cytryną.
+
+n.m jamón = szynka
+  note: „Jamón serrano” to szynka dojrzewająca, a „jamón york” – gotowana.
+  e: Un bocadillo de jamón, por favor. = Poproszę kanapkę z szynką.
+
+n.m aceite = olej
+  note: Oliwa to „aceite de oliva”.
+  e: Una botella de aceite, por favor. = Poproszę butelkę oleju.
+
+n.m azúcar = cukier
+  note: Bywa też rodzaju żeńskiego. Tutaj uczysz się formy męskiej: „el azúcar”.
+  e: Bebo el café sin azúcar. = Piję kawę bez cukru.
+
+prep sin = bez
+  e: Bebo el café sin azúcar. = Piję kawę bez cukru.
+
+phrase Póngame…, por favor = Poproszę… (przy ladzie)
+  id: pongame
+  register: formal
+  note: Tak prosi się o towar na targu lub przy ladzie: „Póngame un kilo de tomates, por favor”. Sprzedawca pyta: „¿Qué le pongo?” – Co podać?
+
+phrase ¿Algo más? = Coś jeszcze?
+
+phrase Nada más, gracias = Nic więcej, dziękuję
+
+dialogue shopping-market = Na targu
+  situation: Marta kupuje warzywa i owoce.
+  - Elena: Buenos días. ¿Qué le pongo? = Dzień dobry. Co podać?
+  - Marta: Póngame un kilo de tomates, por favor. = Poproszę kilogram pomidorów.
+  - Elena: Aquí tiene. ¿Algo más? = Proszę. Coś jeszcze?
+  - Marta: Sí, medio kilo de cebollas y cuatro naranjas. = Tak, pół kilograma cebuli i cztery pomarańcze.
+  - Elena: ¿Quiere limones? = Chce pani cytryny?
+  - Marta: No, nada más, gracias. ¿Cuánto es? = Nie, nic więcej, dziękuję. Ile płacę?
+  - Elena: Son siete euros. = Siedem euro.
+
+match shopping-food-match
+  items: tomate, cebolla, naranja-fruta, plátano, limón, jamón
+
+match shopping-amounts-match
+  items: kilo, litro, botella, paquete, medio
+
+match shopping-kitchen-match
+  items: sin, con, aceite, azúcar, mercado
+
+match shopping-counter-match
+  items: pongame, algo-mas, nada-mas-gracias
+
+cloze shopping-de-cloze <- quantity-de, kilo, tomate
+  es: Quiero un kilo ___ tomates, por favor.
+  pl: Poproszę kilogram pomidorów.
+  answers: de
+  why: Po słowie oznaczającym ilość stoi „de”, a produkt nie ma rodzajnika.
+
+cloze shopping-half-cloze <- medio, kilo
+  es: ___ kilo de queso, por favor.
+  pl: Poproszę pół kilograma sera.
+  answers: Medio
+  why: „Kilo” jest rodzaju męskiego, więc „medio”. Nie dodaje się „un”.
+
+cloze shopping-sugar-cloze <- sin, azúcar
+  es: Bebo el café ___ azúcar.
+  pl: Piję kawę bez cukru.
+  answers: sin
+
+translate shopping-oil-translate <- botella, aceite, quantity-de
+  pl: Poproszę butelkę oleju.
+  answers: Una botella de aceite, por favor. | Quiero una botella de aceite, por favor. | Póngame una botella de aceite, por favor. | Quería una botella de aceite, por favor. | Quisiera una botella de aceite, por favor. | Una botella de aceite. | ¿Me da una botella de aceite, por favor? | ¿Me pone una botella de aceite, por favor?
+
+translate shopping-milk-translate <- litro, necesitar, quantity-de
+  pl: Potrzebuję litr mleka.
+  answers: Necesito un litro de leche. | Yo necesito un litro de leche. | Me hace falta un litro de leche.
+
+understand shopping-oranges-understand <- naranja-fruta
+  es: Necesitamos naranjas para el zumo.
+  answers: Potrzebujemy pomarańczy na sok. | Potrzebujemy pomarańcze na sok. | Potrzebujemy pomarańczy do soku. | Potrzebujemy pomarańcze do soku. | Potrzebne nam są pomarańcze na sok. | Potrzebne są nam pomarańcze na sok.
+
+order shopping-fruit-order <- plátano, manzana
+  tokens: compro / plátanos / y / manzanas
+  also: compro / manzanas / y / plátanos
+
+choice! shopping-enough-choice <- nada-mas-gracias, algo-mas
+  ask: Sprzedawca pyta: „¿Algo más?”. Masz już wszystko. Co odpowiesz?
+  options-es: Medio kilo, por favor. | *Nada más, gracias. | Aquí tiene.
+
+choice! shopping-market-choice reading <- shopping-market, medio, cebolla
+  dialogue: shopping-market
+  ask: Ile cebuli kupuje Marta?
+  options: Kilogram | Cztery kilogramy | *Pół kilograma
+
+listen! shopping-rice-listening <- paquete, arroz
+  hear: Un paquete de arroz, por favor.
+  ask: O co prosi ta osoba?
+  options: O kilogram ryżu | *O paczkę ryżu | O paczkę kawy
+
+listen shopping-market-listening <- shopping-market
+  hear: shopping-market
+  ask: Ile płaci Marta?
+  options: Sześć euro | Dziesięć euro | *Siedem euro
+
+lesson shopping-prices | Liczby do 1000 i ceny
+
+num ciento = sto (w liczbach od 101 do 199)
+  note: Samo „sto” to „cien”: „cien euros”. „Ciento” pojawia się dopiero, gdy coś po nim następuje: „ciento uno”.
+  e: Vivo en el número ciento veinte. = Mieszkam pod numerem sto dwudziestym.
+
+num doscientos / doscientas = dwieście
+  note: Setki od 200 do 900 mają dwa rodzaje: „doscientos euros”, ale „doscientas sillas”.
+  e: El móvil cuesta doscientos euros. = Telefon kosztuje dwieście euro.
+
+num trescientos / trescientas = trzysta
+  e: En la biblioteca hay trescientas sillas. = W bibliotece jest trzysta krzeseł.
+
+num cuatrocientos / cuatrocientas = czterysta
+  e: Tengo cuatrocientos euros en el banco. = Mam w banku czterysta euro.
+
+num quinientos / quinientas = pięćset
+  note: Ta setka jest nieregularna: „quinientos”, a „pięć” to „cinco”.
+  e: El reloj cuesta quinientos euros. = Zegarek kosztuje pięćset euro.
+
+num seiscientos / seiscientas = sześćset
+  e: La estación está a seiscientos metros. = Dworzec jest sześćset metrów stąd.
+
+num setecientos / setecientas = siedemset
+  note: „Siete”, ale „setecientos” – bez „i”.
+  e: La bicicleta cuesta setecientos euros. = Rower kosztuje siedemset euro.
+
+num ochocientos / ochocientas = osiemset
+  e: La iglesia tiene ochocientos años. = Kościół ma osiemset lat.
+
+num novecientos / novecientas = dziewięćset
+  note: „Nueve”, ale „novecientos” – z samym „o”.
+  e: Necesito novecientos euros. = Potrzebuję dziewięciuset euro.
+
+num mil = tysiąc
+  note: Bez „un”: „mil euros” to „tysiąc euro”.
+  e: El ordenador nuevo cuesta mil euros. = Nowy komputer kosztuje tysiąc euro.
+
+grammar numbers-to-1000 = Liczby od 101 do 1000 i ceny
+  body: Po setce od razu następuje reszta liczby, bez „y”: „ciento cinco”. „Y” stoi tylko między dziesiątką a jednością: „treinta y cinco”. Setki od 200 do 900 zgadzają się z rodzajem rzeczownika: „doscientos euros”, „doscientas sillas”. W cenach między euro a centami mówi się „con” albo nic: „tres euros con cincuenta”, „tres cincuenta”.
+  row: 105 | ciento cinco | sto pięć
+  row: 235 | doscientos treinta y cinco | dwieście trzydzieści pięć
+  row: 3,50 € | tres euros con cincuenta | trzy euro pięćdziesiąt
+  e: Son tres euros con cincuenta. = Trzy euro pięćdziesiąt.
+  e: Vivo en el número ciento veinte. = Mieszkam pod numerem sto dwudziestym.
+
+n.m céntimo = cent
+  latam: centavo
+  e: Un plátano cuesta noventa céntimos. = Banan kosztuje dziewięćdziesiąt centów.
+
+n.m precio = cena
+  e: ¿Cuál es el precio? = Jaka jest cena?
+
+adj caro / cara = drogi (o cenie)
+  e: El reloj es muy caro. = Zegarek jest bardzo drogi.
+
+adj barato / barata = tani
+  e: El hotel es muy barato. = Hotel jest bardzo tani.
+
+v pagar = płacić
+  e: ¿Puedo pagar con tarjeta? = Mogę zapłacić kartą?
+
+n.f tarjeta = karta
+  note: Karta kredytowa to „la tarjeta de crédito”.
+  e: ¿Puedo pagar con tarjeta? = Mogę zapłacić kartą?
+
+phrase en efectivo = gotówką
+
+dialogue shopping-how-much = Ile to kosztuje?
+  situation: Adam rozgląda się w sklepie za telefonem.
+  - Adam: Perdón, ¿cuánto cuesta el móvil? = Przepraszam, ile kosztuje ten telefon?
+  - Elena: Cuatrocientos cincuenta euros. = Czterysta pięćdziesiąt euro.
+  - Adam: Es muy caro. ¿Y el reloj? = Jest bardzo drogi. A zegarek?
+  - Elena: El reloj es barato: ciento veinte euros. = Zegarek jest tani: sto dwadzieścia euro.
+  - Adam: ¿Puedo pagar con tarjeta? = Mogę zapłacić kartą?
+  - Elena: Sí, con tarjeta o en efectivo. = Tak, kartą albo gotówką.
+
+match shopping-hundreds-match
+  items: ciento, doscientos, trescientos, cuatrocientos, quinientos
+
+match shopping-thousand-match
+  items: seiscientos, setecientos, ochocientos, novecientos, mil
+
+match shopping-paying-match
+  items: precio, caro, barato, pagar, tarjeta, céntimo
+
+cloze shopping-five-hundred-cloze <- quinientos
+  es: El reloj cuesta ___ euros.
+  pl: Zegarek kosztuje pięćset euro.
+  answers: quinientos
+
+cloze shopping-ciento-cloze <- ciento, numbers-to-1000
+  es: El billete cuesta ___ cinco euros.
+  pl: Bilet kosztuje sto pięć euro.
+  answers: ciento
+  why: „Cien” to samo „sto”. Od 101 do 199 mówi się „ciento”, bez „y” po nim.
+
+cloze shopping-chairs-cloze <- trescientos, numbers-to-1000
+  es: En la biblioteca hay ___ sillas.
+  pl: W bibliotece jest trzysta krzeseł.
+  answers: trescientas
+  base: trescientos
+  why: „Silla” jest rodzaju żeńskiego, więc setki też: „trescientas”.
+
+translate shopping-card-translate <- pagar, tarjeta, poder
+  pl: Mogę zapłacić kartą?
+  answers: ¿Puedo pagar con tarjeta? | ¿Se puede pagar con tarjeta? | ¿Puedo pagar con la tarjeta? | ¿Puedo pagar con mi tarjeta?
+
+translate shopping-expensive-translate <- caro, reloj
+  pl: Zegarek jest bardzo drogi.
+  answers: El reloj es muy caro. | Es muy caro el reloj. | Este reloj es muy caro.
+
+understand shopping-nine-hundred-understand <- novecientos
+  es: Necesito novecientos euros.
+  answers: Potrzebuję dziewięciuset euro. | Potrzebuję dziewięćset euro. | Potrzebuję 900 euro. | Potrzebne mi jest dziewięćset euro. | Potrzeba mi dziewięciuset euro.
+  why: „Novecientos” to 900, a „setecientos” – 700.
+
+order shopping-computer-order <- mil, ordenador
+  tokens: el ordenador / nuevo / cuesta / mil / euros
+
+choice! shopping-235-choice <- numbers-to-1000, doscientos
+  ask: Jak powiesz 235?
+  options-es: doscientos y treinta cinco | *doscientos treinta y cinco | doscientos y treinta y cinco
+  why: „Y” stoi tylko między dziesiątką a jednością.
+
+choice! shopping-watch-choice reading <- shopping-how-much, ciento
+  dialogue: shopping-how-much
+  ask: Ile kosztuje zegarek?
+  options: 450 euro | 102 euro | *120 euro
+
+listen! shopping-seven-hundred-listening <- setecientos
+  hear: La bicicleta cuesta setecientos euros.
+  ask: Ile kosztuje rower?
+  options: 600 euro | *700 euro | 900 euro
+
+listen shopping-three-fifty-listening <- euro
+  hear: Son tres euros con cincuenta.
+  ask: Ile trzeba zapłacić?
+  options: 3,15 euro | 13,50 euro | *3,50 euro
+
+recall shopping-cash-recall
+  item: phrase.en-efectivo
+
+lesson shopping-clothes | Kupuję ubrania
+
+pron este / esta = ten, ta (blisko mnie)
+  e: Este reloj es muy bonito. = Ten zegarek jest bardzo ładny.
+  e: Esta camiseta es muy bonita. = Ta koszulka jest bardzo ładna.
+
+pron ese / esa = ten, ta (trochę dalej)
+  note: Często o czymś, co jest przy rozmówcy. Po polsku mówimy „ten” albo „tamten”.
+  e: Quiero probarme esos zapatos. = Chcę przymierzyć tamte buty.
+
+pron aquel / aquella = tamten, tamta (daleko)
+  e: Aquella tienda es nueva. = Tamten sklep jest nowy.
+
+grammar demonstratives = „Este”, „ese”, „aquel”: ten i tamten
+  body: „Este” wskazuje coś blisko mówiącego, „ese” – coś trochę dalej, często przy rozmówcy, a „aquel” – coś daleko od obu osób. Formy zgadzają się z rzeczownikiem: „este libro”, „estas llaves”. Mogą też stać same: „quiero este” – chcę ten. „Esto” i „eso” to „to”, gdy nie nazywasz rzeczy: „¿Qué es eso?”.
+  row: blisko | este, esta, estos, estas | ten, ta, ci, te
+  row: trochę dalej | ese, esa, esos, esas | ten, ta, ci, te (tam)
+  row: daleko | aquel, aquella, aquellos, aquellas | tamten, tamta, tamci, tamte
+  e: Este reloj es muy bonito. = Ten zegarek jest bardzo ładny.
+  e: Aquella tienda es nueva. = Tamten sklep jest nowy.
+
+n.f talla = rozmiar (ubrania)
+  note: Przy butach pyta się o numer: „¿Qué número usa?”.
+  e: ¿Qué talla tienes? = Jaki nosisz rozmiar?
+
+v probarse = przymierzać
+  note: Odmiana: „me pruebo”, „te pruebas”, „se prueba”. Samo „probar” znaczy „próbować”.
+  e: Quiero probarme esos zapatos. = Chcę przymierzyć tamte buty.
+
+n.m probador = przymierzalnia
+  e: El probador está a la izquierda. = Przymierzalnia jest po lewej stronie.
+
+n.m dependiente / dependienta = sprzedawca
+  e: La dependienta está en la caja. = Sprzedawczyni jest przy kasie.
+
+n.f caja = kasa; pudełko
+  e: Hay que pagar en la caja. = Trzeba zapłacić przy kasie.
+
+n.f bolsa = torba (na zakupy)
+  e: ¿Necesita una bolsa? = Potrzebuje pan torby? / Potrzebuje pani torby?
+
+v abrir = otwierać
+  e: Las tiendas abren a las diez. = Sklepy otwierają się o dziesiątej.
+
+v cerrar = zamykać
+  note: Odmiana: „cierro”, „cierras”, „cierra”, „cerramos”, „cerráis”, „cierran”.
+  e: La farmacia cierra a las nueve. = Apteka zamyka się o dziewiątej.
+  e: ¿Puedes cerrar la ventana, por favor? = Możesz zamknąć okno, proszę?
+
+adj abierto / abierta = otwarty
+  note: Łączy się z „estar”: „está abierto”, „está abierta”.
+  e: La puerta está abierta. = Drzwi są otwarte.
+
+adj cerrado / cerrada = zamknięty
+  e: Hoy el museo está cerrado. = Dziś muzeum jest zamknięte.
+
+phrase Me queda bien = Dobrze na mnie leży
+  note: O kilku rzeczach: „me quedan bien”. Gdy coś jest za duże, powiedz „me queda grande”.
+
+phrase Me lo llevo = Biorę to (kupuję)
+  note: O rzeczy rodzaju żeńskiego, na przykład „la camiseta”, powiesz „me la llevo”.
+
+phrase Solo estoy mirando = Tylko oglądam
+  note: Grzeczna odpowiedź, gdy sprzedawca chce pomóc, a ty tylko się rozglądasz. Dodaj „gracias”.
+
+dialogue shopping-coat = Nowy płaszcz
+  situation: Ana wchodzi do sklepu z ubraniami.
+  - Elena: Buenas tardes. ¿Qué busca? = Dzień dobry. Czego pani szuka?
+  - Ana: Busco un abrigo. ¿Cuánto cuesta ese? = Szukam płaszcza. Ile kosztuje tamten?
+  - Elena: ¿Ese negro? Ochenta euros. ¿Qué talla tiene? = Ten czarny? Osiemdziesiąt euro. Jaki ma pani rozmiar?
+  - Ana: La treinta y ocho. ¿Dónde está el probador? = Trzydzieści osiem. Gdzie jest przymierzalnia?
+  - Elena: Allí, al lado de la caja. = Tam, obok kasy.
+  - Ana: Me queda bien. Me lo llevo. = Dobrze na mnie leży. Biorę go.
+
+match shopping-store-match
+  items: talla, probador, dependiente, caja, bolsa
+
+match shopping-open-match
+  items: abrir, cerrar, abierto, cerrado, probarse, bonito
+
+match shopping-this-match
+  items: este, ese, aquel
+
+match shopping-say-match
+  items: me-queda-bien, me-lo-llevo, solo-estoy-mirando
+
+cloze shopping-these-cloze <- este, demonstratives
+  es: ___ zapatos son muy caros.
+  pl: Te buty (które mam w ręku) są bardzo drogie.
+  answers: Estos
+  base: este
+  why: „Zapatos” to liczba mnoga rodzaju męskiego, a buty są blisko: „estos”.
+
+cloze shopping-that-shop-cloze <- aquel, demonstratives
+  es: ___ tienda es nueva.
+  pl: Tamten sklep jest nowy.
+  answers: Aquella | Esa
+  why: „Tienda” jest rodzaju żeńskiego. O czymś dalekim mówi się „aquella”, a o czymś trochę bliższym „esa”.
+
+cloze shopping-closing-cloze <- cerrar
+  es: La farmacia ___ a las nueve.
+  pl: Apteka zamyka się o dziewiątej.
+  answers: cierra
+  base: cerrar
+  why: Gdy akcent pada na rdzeń, „e” zmienia się w „ie”: „cierra”.
+
+translate shopping-pay-here-translate <- caja, pagar, tener-que-hay-que
+  pl: Trzeba zapłacić przy kasie.
+  answers: Hay que pagar en la caja. | Hay que pagar en caja. | Se paga en la caja. | Se paga en caja. | Es necesario pagar en la caja. | Se tiene que pagar en la caja.
+
+translate shopping-shirt-translate <- este, bonito, demonstratives
+  pl: Ta koszulka jest bardzo ładna.
+  answers: Esta camiseta es muy bonita. | Esa camiseta es muy bonita. | Esta camiseta es muy linda. | Esa camiseta es muy linda. | Es muy bonita esta camiseta. | Esta camiseta es preciosa.
+
+understand shopping-closed-understand <- cerrado
+  es: Hoy el museo está cerrado.
+  answers: Dziś muzeum jest zamknięte. | Dzisiaj muzeum jest zamknięte. | Muzeum jest dziś zamknięte. | Muzeum jest dzisiaj zamknięte. | Dziś muzeum jest nieczynne. | Dzisiaj muzeum jest nieczynne. | Muzeum jest dziś nieczynne. | Muzeum jest dzisiaj nieczynne.
+
+order shopping-shoes-order <- probarse, ese
+  tokens: quiero / probarme / esos / zapatos
+
+choice! shopping-looking-choice <- solo-estoy-mirando
+  ask: Sprzedawca pyta, czy pomóc, ale ty tylko się rozglądasz. Co powiesz?
+  options-es: Me lo llevo. | Me queda bien. | *Solo estoy mirando, gracias.
+
+choice! shopping-coat-choice reading <- shopping-coat, me-lo-llevo
+  dialogue: shopping-coat
+  ask: Jak kończy się wizyta w sklepie?
+  options: Ana szuka większego rozmiaru | *Ana kupuje płaszcz | Ana wychodzi, bo płaszcz jest za drogi
+  why: „Me lo llevo” mówi się, gdy decydujesz się coś kupić.
+
+listen! shopping-opening-listening <- abrir
+  hear: Las tiendas abren a las diez.
+  ask: Co dzieje się o dziesiątej?
+  options: *Sklepy się otwierają | Sklepy się zamykają | Zaczyna się targ
+
+listen shopping-bag-listening <- bolsa
+  hear: ¿Necesita una bolsa?
+  ask: O co pyta sprzedawca?
+  options: O rozmiar | *O torbę | O kartę
+
+lesson shopping-compare | Które jest lepsze?
+
+grammar comparison = Porównania: „más … que”
+  body: Hiszpański nie ma osobnej końcówki stopnia wyższego. „Droższy” to „más caro”, dosłownie „bardziej drogi”, a „niż” to „que”: „más caro que ese”. „Menos caro” znaczy „mniej drogi”. Zamiast „más bueno” i „más malo” mówi się zwykle „mejor” i „peor”. Te dwa słowa nie zmieniają się przez rodzaj.
+  row: droższy | más caro que ese | droższy niż tamten
+  row: mniej drogi | menos caro que ese | mniej drogi niż tamten
+  row: lepszy | mejor que ese | lepszy niż tamten
+  row: gorszy | peor que ese | gorszy niż tamten
+  e: Este móvil es más caro que ese. = Ten telefon jest droższy niż tamten.
+  e: Este abrigo es caro, pero es muy bonito. = Ten płaszcz jest drogi, ale bardzo ładny.
+  e: El tren es más rápido que el autobús. = Pociąg jest szybszy niż autobus.
+
+adj rápido / rápida = szybki
+  e: El tren es más rápido que el autobús. = Pociąg jest szybszy niż autobus.
+
+adj lento / lenta = powolny
+  e: Este autobús es muy lento. = Ten autobus jest bardzo powolny.
+
+adj malo / mala = zły, niedobry
+  note: Przed rzeczownikiem męskim skraca się do „mal”: „un mal hotel”.
+  e: Este café es muy malo. = Ta kawa jest bardzo niedobra.
+
+adj mejor = lepszy
+  note: Liczba mnoga: „mejores”. „El mejor” i „la mejor” znaczą „najlepszy” i „najlepsza”.
+  e: Este restaurante es mejor que aquel. = Ta restauracja jest lepsza niż tamta.
+
+adj peor = gorszy
+  e: El hotel del centro es peor y más caro. = Hotel w centrum jest gorszy i droższy.
+
+adj moderno / moderna = nowoczesny
+  e: El museo es un edificio muy moderno. = Muzeum to bardzo nowoczesny budynek.
+
+adj antiguo / antigua = stary, zabytkowy
+  note: O budynkach i rzeczach. O ludziach mówi się „mayor” albo mniej grzecznie „viejo”.
+  e: La iglesia es más antigua que el museo. = Kościół jest starszy niż muzeum.
+
+adj fácil = łatwy
+  e: Este libro es más fácil que ese. = Ta książka jest łatwiejsza niż tamta.
+
+adj difícil = trudny
+  e: El español no es muy difícil. = Hiszpański nie jest bardzo trudny.
+
+adj diferente = inny, różny
+  e: Estos dos móviles son muy diferentes. = Te dwa telefony bardzo się różnią.
+
+n.f calidad = jakość
+  e: Estos zapatos son de buena calidad. = Te buty są dobrej jakości.
+
+n.m regalo = prezent
+  e: Busco un regalo para mi madre. = Szukam prezentu dla mamy.
+
+phrase ¿Cuál prefieres? = Który wolisz?
+  register: informal
+  note: Do pana lub pani: „¿Cuál prefiere?”.
+
+phrase Creo que sí = Myślę, że tak
+  note: Przeciwieństwo to „creo que no” – myślę, że nie.
+
+phrase Tienes razón = Masz rację
+  register: informal
+  note: Do pana lub pani: „Tiene razón”.
+
+dialogue shopping-gift = Prezent dla mamy
+  situation: Marta i Pablo oglądają zegarki w sklepie.
+  - Marta: Busco un regalo para mi madre. ¿Es mejor este reloj o ese? = Szukam prezentu dla mamy. Lepszy jest ten zegarek czy tamten?
+  - Pablo: Ese es más moderno. = Tamten jest nowocześniejszy.
+  - Marta: Sí, pero es muy caro. Cuesta ciento diez euros. ¿Cuál prefieres? = Tak, ale jest bardzo drogi. Kosztuje sto dziesięć euro. Który wolisz?
+  - Pablo: Este cuesta sesenta y también es de buena calidad. = Ten kosztuje sześćdziesiąt i też jest dobrej jakości.
+  - Marta: Tienes razón. Me lo llevo. = Masz rację. Biorę go.
+
+match shopping-better-match
+  items: mejor, peor, malo, fácil, difícil, diferente
+
+match shopping-qualities-match
+  items: rápido, lento, moderno, antiguo, calidad
+
+match shopping-opinion-match
+  items: regalo, cual-prefieres, creo-que-si, tienes-razon
+
+cloze shopping-than-cloze <- comparison, rápido
+  es: El tren es más rápido ___ el autobús.
+  pl: Pociąg jest szybszy niż autobus.
+  answers: que
+  why: „Niż” to w takim porównaniu „que”.
+
+cloze shopping-better-cloze <- mejor, comparison
+  es: Este restaurante es ___ que aquel.
+  pl: Ta restauracja jest lepsza niż tamta.
+  answers: mejor
+  why: „Mejor” zastępuje „más bueno” i nie zmienia się przez rodzaj.
+
+cloze shopping-prefer-cloze <- preferir, en-efectivo
+  es: ___ pagar en efectivo.
+  pl: Wolę płacić gotówką.
+  answers: Prefiero
+  base: preferir
+  why: Gdy akcent pada na rdzeń, drugie „e” zmienia się w „ie”: „prefiero”.
+
+translate shopping-phones-translate <- más, caro, comparison
+  pl: Ten telefon jest droższy niż tamten.
+  answers: Este móvil es más caro que ese. | Este móvil es más caro que aquel. | Este teléfono es más caro que ese. | Este teléfono es más caro que aquel. | Este celular es más caro que ese. | Este celular es más caro que aquel. | Este móvil cuesta más que ese. | Este móvil cuesta más que aquel. | Este teléfono cuesta más que ese. | Este teléfono cuesta más que aquel.
+
+translate shopping-right-translate <- tienes-razon
+  pl: Masz rację.
+  answers: Tienes razón. | Tú tienes razón. | Llevas razón.
+  why: Dosłownie tak jak po polsku: rację się „ma”.
+
+understand shopping-coat-understand <- pero, caro, bonito
+  es: Este abrigo es caro, pero es muy bonito.
+  answers: Ten płaszcz jest drogi, ale bardzo ładny. | Ten płaszcz jest drogi, ale jest bardzo ładny. | Płaszcz jest drogi, ale bardzo ładny. | To drogi płaszcz, ale bardzo ładny. | Ten płaszcz jest drogi, lecz bardzo ładny.
+
+order shopping-gift-order <- regalo
+  tokens: busco / un regalo / para / mi madre
+  also: para / mi madre / busco / un regalo
+
+choice! shopping-cheaper-choice grammar <- comparison, barato
+  ask: Pociąg kosztuje 20 euro, a autobus 12 euro. Które zdanie jest prawdziwe?
+  options-es: El autobús es más caro que el tren. | *El autobús es más barato que el tren. | El tren es más barato que el autobús.
+
+choice! shopping-gift-choice reading <- shopping-gift
+  dialogue: shopping-gift
+  ask: Który zegarek wybiera Marta?
+  options: Nowocześniejszy, za 110 euro | Żaden | *Tańszy, za 60 euro
+
+listen! shopping-worse-listening <- peor
+  hear: El hotel del centro es peor y más caro.
+  ask: Co wiadomo o hotelu w centrum?
+  options: Jest lepszy i droższy | *Jest gorszy i droższy | Jest gorszy, ale tańszy
+
+listen shopping-slow-listening <- lento
+  hear: Este autobús es muy lento.
+  ask: Jaki jest autobus?
+  options: Szybki | *Powolny | Wygodny

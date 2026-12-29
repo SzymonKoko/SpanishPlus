@@ -1,0 +1,568 @@
+# Issue #22, first unit: places in a city, where they are, how to get there, and transport.
+
+unit a1-city | A1 | city | Miasto i droga
+
+lesson city-places | Miejsca w mieście
+
+n.f ciudad = miasto
+  note: Rzeczowniki na „-dad” są rodzaju żeńskiego: „la ciudad”, „la universidad”.
+  e: Madrid es una ciudad muy grande. = Madryt to bardzo duże miasto.
+
+n.m centro = centrum
+  note: Centrum handlowe to „el centro comercial”.
+  e: El hotel está en el centro. = Hotel jest w centrum.
+
+n.f calle = ulica
+  e: En mi calle hay dos restaurantes. = Na mojej ulicy są dwie restauracje.
+
+n.f plaza = plac
+  e: En la plaza hay una iglesia. = Na placu jest kościół.
+
+n.f iglesia = kościół
+  e: En la plaza hay una iglesia. = Na placu jest kościół.
+
+n.f tienda = sklep
+  e: En el centro hay muchas tiendas. = W centrum jest dużo sklepów.
+
+n.m supermercado = supermarket
+  e: Compro la fruta en el supermercado. = Kupuję owoce w supermarkecie.
+
+n.f farmacia = apteka
+  note: W Hiszpanii aptekę poznasz po zielonym krzyżu.
+  e: Perdón, ¿dónde hay una farmacia? = Przepraszam, gdzie jest jakaś apteka?
+
+n.m banco = bank
+  note: „Banco” to także ławka, na przykład w parku.
+  e: El banco está en la plaza. = Bank jest na placu.
+
+n.m hospital = szpital
+  note: Litery „h” się nie wymawia, a akcent pada na ostatnią sylabę.
+  e: Pablo trabaja en un hospital. = Pablo pracuje w szpitalu.
+
+n.f estación = stacja, dworzec
+  note: „La estación de tren” to dworzec kolejowy, a „la estación de metro” – stacja metra. „Estación” znaczy też „pora roku”.
+  e: La estación de metro está en la plaza. = Stacja metra jest na placu.
+
+n.m parque = park
+  e: Hoy vamos al parque. = Dziś idziemy do parku.
+
+n.m museo = muzeum
+  e: Quiero visitar el museo. = Chcę zwiedzić muzeum.
+
+n.m restaurante = restauracja
+  e: En mi calle hay dos restaurantes. = Na mojej ulicy są dwie restauracje.
+
+n.m hotel = hotel
+  note: Akcent pada na ostatnią sylabę, a „h” się nie wymawia. Liczba mnoga: „hoteles”.
+  e: Busco un hotel en el centro. = Szukam hotelu w centrum.
+  e: El hotel está en el centro. = Hotel jest w centrum.
+
+conj o = albo, czy
+  note: Łączy możliwości: „to albo tamto”. Przed słowem na „o-” lub „ho-” zmienia się w „u”: „siete u ocho”.
+  e: ¿Vamos al museo o al parque? = Idziemy do muzeum czy do parku?
+
+dialogue city-free-day = Wolny dzień w mieście
+  situation: Ana i Adam planują dzień w Madrycie.
+  - Adam: ¿Qué hacemos hoy? = Co dziś robimy?
+  - Ana: ¿Quieres visitar el museo? = Chcesz zwiedzić muzeum?
+  - Adam: Sí. ¿Dónde está? = Tak. Gdzie ono jest?
+  - Ana: En el centro, en la plaza de España. = W centrum, na placu Hiszpańskim.
+  - Adam: ¿Y dónde comemos? = A gdzie zjemy obiad?
+  - Ana: En mi calle hay un restaurante español. = Na mojej ulicy jest hiszpańska restauracja.
+
+match city-places-match
+  items: ciudad, calle, plaza, tienda, iglesia, centro
+
+match city-buildings-match
+  items: banco, hospital, farmacia, estación, museo, parque
+
+match city-search-match
+  items: supermercado, restaurante, hotel, buscar, visitar
+
+cloze city-article-cloze <- ciudad
+  es: Madrid es ___ ciudad muy grande.
+  pl: Madryt to bardzo duże miasto.
+  answers: una
+  why: „Ciudad” jest rodzaju żeńskiego, tak jak inne słowa na „-dad”.
+
+cloze city-al-cloze <- parque, ir
+  es: Hoy vamos ___ parque.
+  pl: Dziś idziemy do parku.
+  answers: al
+  why: „A” i „el” zlewają się w „al”.
+
+translate city-hotel-translate <- buscar, hotel, centro
+  pl: Szukam hotelu w centrum.
+  answers: Busco un hotel en el centro. | Yo busco un hotel en el centro. | Busco hotel en el centro. | Estoy buscando un hotel en el centro.
+  why: „Buscar” nie potrzebuje przyimka: „busco un hotel”.
+
+translate city-museum-translate <- visitar, museo
+  pl: Chcę zwiedzić muzeum.
+  answers: Quiero visitar el museo. | Quiero visitar un museo. | Yo quiero visitar el museo. | Yo quiero visitar un museo. | Quiero ver el museo.
+
+understand city-shops-understand <- tienda, centro
+  es: En el centro hay muchas tiendas.
+  answers: W centrum jest dużo sklepów. | W centrum jest wiele sklepów. | W centrum jest mnóstwo sklepów. | W centrum znajduje się dużo sklepów. | W centrum znajduje się wiele sklepów. | W centrum są liczne sklepy. | Dużo sklepów jest w centrum.
+
+order city-or-order <- o, museo, parque
+  tokens: vamos / al museo / o / al parque
+  also: vamos / al parque / o / al museo
+
+choice! city-medicine-choice <- farmacia
+  ask: Potrzebujesz tabletek na ból głowy. Dokąd pójdziesz?
+  options-es: Al museo. | *A la farmacia. | A la iglesia.
+
+choice! city-plan-choice reading <- city-free-day, calle, restaurante
+  dialogue: city-free-day
+  ask: Gdzie jest restauracja?
+  options: *Na ulicy, przy której mieszka Ana | Na placu Hiszpańskim | Obok muzeum
+  why: Ana mówi: „En mi calle”, czyli „Na mojej ulicy”.
+
+listen! city-church-listening <- iglesia, plaza
+  hear: En la plaza hay una iglesia.
+  ask: Co jest na placu?
+  options: Apteka | *Kościół | Bank
+
+listen city-hospital-listening <- hospital
+  hear: Pablo trabaja en un hospital.
+  ask: Gdzie pracuje Pablo?
+  options: *W szpitalu | W hotelu | W muzeum
+  why: „Hospital” to szpital, a „hotel” – hotel. W obu słowach „h” jest nieme.
+
+lesson city-where | Gdzie to jest?
+
+adv aquí = tutaj
+  e: Vivo aquí, en el centro. = Mieszkam tutaj, w centrum.
+
+adv allí = tam
+  note: O miejscu nieco bliżej, na przykład przy rozmówcy, mówi się też „ahí”.
+  e: El banco está allí, en la plaza. = Bank jest tam, na placu.
+
+adv cerca = blisko
+  e: Mi casa está muy cerca. = Mój dom jest bardzo blisko.
+  e: El hotel está cerca de la estación. = Hotel jest blisko dworca.
+
+adv lejos = daleko
+  e: El hospital está lejos del centro. = Szpital jest daleko od centrum.
+
+grammar place-words = Gdzie coś jest: „cerca de”, „delante de”
+  body: Położenie podaje się czasownikiem „estar”. Po słowach takich jak „cerca”, „lejos”, „delante” czy „detrás” stoi „de”, gdy mówisz, względem czego: „cerca de la plaza”. „De” i „el” zlewają się w „del”: „cerca del parque”. Gdy miejsce jest jasne, „de” znika: „Está muy cerca”.
+  row: z „la” | cerca de la plaza | blisko placu
+  row: z „el” | cerca del parque | blisko parku
+  row: samo | está cerca | jest blisko
+  e: El hotel está cerca de la estación. = Hotel jest blisko dworca.
+  e: El hospital está lejos del centro. = Szpital jest daleko od centrum.
+
+adv delante = z przodu, przed
+  e: Delante del museo hay un parque. = Przed muzeum jest park.
+
+adv detrás = z tyłu, za
+  e: La tienda está detrás de la iglesia. = Sklep jest za kościołem.
+
+adv enfrente = naprzeciwko
+  e: La farmacia está enfrente del hospital. = Apteka jest naprzeciwko szpitala.
+
+phrase al lado de = obok
+  note: Na przykład „al lado de la iglesia” – obok kościoła, „al lado del banco” – obok banku.
+
+prep entre = między
+  e: El cine está entre el banco y el hotel. = Kino jest między bankiem a hotelem.
+
+adv encima = na wierzchu, na
+  note: „Encima de la mesa” podkreśla, że coś leży na wierzchu. Zwykle wystarcza krótsze „en la mesa”.
+  e: El mapa está encima de la mesa. = Mapa leży na stole.
+
+adv debajo = pod spodem, pod
+  e: La mochila está debajo de la silla. = Plecak jest pod krzesłem.
+
+n.f biblioteca = biblioteka
+  e: La biblioteca está al lado del parque. = Biblioteka jest obok parku.
+
+n.m edificio = budynek
+  e: Trabajo en un edificio nuevo. = Pracuję w nowym budynku.
+
+n.f esquina = róg (ulicy)
+  note: To róg widziany z zewnątrz. Kąt pokoju to „el rincón”.
+  e: Hay una farmacia en la esquina. = Na rogu jest apteka.
+
+n.m mapa = mapa, plan miasta
+  note: Rodzaj męski, choć słowo kończy się na „-a”: „el mapa”. Plan miasta to także „el plano”.
+  e: ¿Tienes un mapa de la ciudad? = Masz plan miasta?
+  e: El mapa está encima de la mesa. = Mapa leży na stole.
+
+phrase ¿Hay … por aquí? = Czy jest tu gdzieś…?
+  note: Na przykład „¿Hay un banco por aquí?”. Nie wiesz, czy takie miejsce w ogóle jest, dlatego używasz „hay” oraz „un” albo „una”.
+
+dialogue city-lost-tourist = Gdzie jest apteka?
+  situation: Adam pyta o aptekę kobietę spotkaną na ulicy.
+  - Adam: Perdón, ¿hay una farmacia por aquí? = Przepraszam, czy jest tu gdzieś apteka?
+  - Elena: Sí, hay una en la plaza, al lado del cine. = Tak, jest jedna na placu, obok kina.
+  - Adam: ¿Está lejos? = Czy to daleko?
+  - Elena: No, está muy cerca. ¿Tiene un mapa? = Nie, bardzo blisko. Ma pan plan miasta?
+  - Adam: Sí, aquí tiene. = Tak, proszę.
+  - Elena: Estamos aquí, delante del banco, y la farmacia está allí. = Jesteśmy tutaj, przed bankiem, a apteka jest tam.
+  - Adam: Muchas gracias. = Bardzo dziękuję.
+
+match city-near-match
+  items: aquí, allí, cerca, lejos, al lado de, entre
+
+match city-position-match
+  items: delante, detrás, enfrente, encima, debajo
+
+match city-corner-match
+  items: cine, biblioteca, edificio, esquina, mapa
+
+cloze city-del-cloze <- place-words, lejos
+  es: El hospital está lejos ___ centro.
+  pl: Szpital jest daleko od centrum.
+  answers: del
+  why: „De” i „el” zlewają się w „del”.
+
+cloze city-map-cloze <- mapa
+  es: ___ mapa está encima de la mesa.
+  pl: Mapa leży na stole.
+  answers: El
+  why: „Mapa” kończy się na „-a”, ale jest rodzaju męskiego.
+
+cloze city-beside-cloze <- al lado de, biblioteca
+  es: La biblioteca está al ___ del parque.
+  pl: Biblioteka jest obok parku.
+  answers: lado
+
+translate city-cinema-translate <- entre, cine
+  pl: Kino jest między bankiem a hotelem.
+  answers: El cine está entre el banco y el hotel. | El cine está entre el hotel y el banco. | El cine se encuentra entre el banco y el hotel. | El cine queda entre el banco y el hotel.
+
+translate city-bank-translate <- hay-por-aqui, banco
+  pl: Czy jest tu gdzieś bank?
+  answers: ¿Hay un banco por aquí? | ¿Hay algún banco por aquí? | ¿Hay un banco por aquí cerca? | ¿Hay algún banco por aquí cerca? | ¿Hay un banco cerca de aquí? | ¿Hay algún banco cerca de aquí? | ¿Hay un banco cerca? | ¿Hay algún banco cerca? | ¿Hay un banco aquí? | ¿Hay algún banco aquí? | ¿Aquí hay un banco?
+  why: Pytasz, czy w okolicy jest jakikolwiek bank, więc potrzebne jest „hay”, a nie „está”.
+
+understand city-backpack-understand <- debajo
+  es: La mochila está debajo de la silla.
+  answers: Plecak jest pod krzesłem. | Plecak leży pod krzesłem. | Plecak stoi pod krzesłem. | Plecak znajduje się pod krzesłem. | Pod krzesłem jest plecak. | Pod krzesłem leży plecak.
+
+order city-behind-order <- detrás, place-words
+  tokens: la tienda / está / detrás de / la iglesia
+  also: detrás de / la iglesia / está / la tienda
+
+choice! city-opposite-choice <- enfrente
+  ask: Apteka jest naprzeciwko szpitala. Jak to powiesz?
+  options-es: La farmacia está detrás del hospital. | *La farmacia está enfrente del hospital. | La farmacia está lejos del hospital.
+
+choice! city-pharmacy-choice reading <- city-lost-tourist, al lado de
+  dialogue: city-lost-tourist
+  ask: Gdzie jest apteka?
+  options: *Na placu, obok kina | Na placu, obok banku | Za kinem, daleko stąd
+  why: Elena mówi: „en la plaza, al lado del cine”.
+
+listen! city-far-listening <- lejos
+  hear: El hospital está lejos del centro.
+  ask: Co wiadomo o szpitalu?
+  options: Jest w centrum | Jest blisko centrum | *Jest daleko od centrum
+
+listen city-corner-listening <- esquina
+  hear: Hay una farmacia en la esquina.
+  ask: Gdzie jest apteka?
+  options: *Na rogu | Na placu | W szpitalu
+
+lesson city-directions | Jak tam dojść?
+
+phrase ¿Cómo llego a…? = Jak dojść (dojechać) do…?
+  note: Na przykład „¿Cómo llego a la estación?”. Z „el” powstaje „al”: „¿Cómo llego al museo?”.
+
+v poder = móc
+  e: ¿Puedo ir a pie? = Mogę iść pieszo?
+  e: Hoy no puedo ir al museo. = Nie mogę dziś iść do muzeum.
+
+grammar poder-present = Odmiana „poder”: mogę, możesz
+  body: Po „poder” drugi czasownik stoi w bezokoliczniku: „puedo ir”. W formach, w których akcent pada na rdzeń, „o” zmienia się w „ue”. Formy dla „nosotros” i „vosotros” zostają bez zmiany. „¿Puedo…?” pyta, czy ja mogę coś zrobić, a „¿Puedes…?” to często prośba do kogoś.
+  row: yo | puedo | mogę
+  row: tú | puedes | możesz
+  row: él, ella, usted | puede | może
+  row: nosotros, nosotras | podemos | możemy
+  row: vosotros, vosotras | podéis | możecie
+  row: ellos, ellas, ustedes | pueden | mogą
+  e: ¿Puedo ir a pie? = Mogę iść pieszo?
+  e: Hoy no puedo ir al museo. = Nie mogę dziś iść do muzeum.
+
+phrase a pie = pieszo, na piechotę
+
+grammar tener-que-hay-que = „Tener que” i „hay que”: muszę i trzeba
+  body: „Tener que” z bezokolicznikiem mówi, co musi zrobić konkretna osoba: „tengo que ir” – muszę iść. „Hay que” znaczy „trzeba” i ma zawsze tę samą formę, bo nie mówi, kto ma to zrobić. „No tengo que ir” to „nie muszę iść”, a nie „nie mogę iść”.
+  row: yo | tengo que ir | muszę iść
+  row: tú | tienes que ir | musisz iść
+  row: nosotros, nosotras | tenemos que ir | musimy iść
+  row: ogólnie | hay que ir | trzeba iść
+  e: Tengo que ir al banco. = Muszę iść do banku.
+  e: Hay que cruzar la plaza. = Trzeba przejść przez plac.
+
+v cruzar = przechodzić przez
+  note: Bez przyimka: „cruzar la calle” – przejść przez ulicę.
+  e: Hay que cruzar la plaza. = Trzeba przejść przez plac.
+
+v girar = skręcać
+  latam: doblar | W wielu krajach mówi się „doblar a la derecha”.
+  e: Tienes que girar a la izquierda. = Musisz skręcić w lewo.
+
+v seguir = iść dalej
+  note: Odmiana: „sigo”, „sigues”, „sigue”, „seguimos”, „seguís”, „siguen”. „Seguir” znaczy też „kontynuować”.
+  e: Hay que seguir hasta el puente. = Trzeba iść dalej aż do mostu.
+
+v andar = chodzić, iść pieszo
+  latam: caminar | W Hiszpanii też się tak mówi, ale częściej „andar”.
+  e: Me gusta andar por la ciudad. = Lubię chodzić po mieście.
+
+phrase todo recto = cały czas prosto
+  note: Nie myl z „a la derecha” – w prawo.
+  latam: todo derecho | W części krajów.
+
+n.m puente = most
+  note: „Puente” to także długi weekend.
+  e: Hay que cruzar el puente y luego girar a la derecha. = Trzeba przejść przez most, a potem skręcić w prawo.
+
+n.m semáforo = światła (na ulicy)
+  e: Tienes que girar en el semáforo. = Musisz skręcić na światłach.
+
+adj primero / primera = pierwszy
+  note: Przed rzeczownikiem męskim skraca się do „primer”: „el primer minuto”.
+  e: Es la primera calle a la izquierda. = To pierwsza ulica po lewej.
+
+adj segundo / segunda = drugi
+  note: „Un segundo” to także sekunda.
+  e: Es la segunda calle a la derecha. = To druga ulica po prawej.
+
+adj tercero / tercera = trzeci
+  note: Przed rzeczownikiem męskim skraca się do „tercer”: „el tercer día”.
+  e: El hotel está en la tercera calle a la derecha. = Hotel jest przy trzeciej ulicy po prawej.
+
+v preguntar = pytać
+  note: „Prosić o coś” to inny czasownik: „pedir”.
+  e: Puedes preguntar en el hotel. = Możesz zapytać w hotelu.
+
+n.f dirección = adres; kierunek
+  e: ¿Cuál es la dirección del hotel? = Jaki jest adres hotelu?
+
+phrase Estoy perdido = Zgubiłem się
+  note: Kobieta powie „estoy perdida”.
+
+dialogue city-way-to-museum = Droga do muzeum
+  situation: Adam pyta przechodnia o drogę.
+  - Adam: Perdón, ¿cómo llego al museo? = Przepraszam, jak dojść do muzeum?
+  - Luis: Tiene que seguir todo recto hasta el semáforo. = Musi pan iść cały czas prosto do świateł.
+  - Adam: ¿Y luego? = A potem?
+  - Luis: Luego hay que girar a la derecha y cruzar el puente. = Potem trzeba skręcić w prawo i przejść przez most.
+  - Adam: ¿Puedo ir a pie? = Mogę iść pieszo?
+  - Luis: Sí, está a diez minutos. = Tak, to dziesięć minut stąd.
+
+match city-way-verbs-match
+  items: cruzar, girar, seguir, preguntar, poder, andar
+
+match city-way-words-match
+  items: semáforo, puente, dirección, primero, segundo, tercero
+
+match city-way-phrases-match
+  items: a pie, todo recto, estoy-perdido
+
+cloze city-puedo-cloze <- poder, poder-present, a pie
+  es: ¿___ ir a pie?
+  pl: Mogę iść pieszo?
+  answers: Puedo
+  base: poder
+  why: W formie dla „yo” „o” zmienia się w „ue”: „puedo”.
+
+cloze city-podemos-cloze <- poder, poder-present
+  es: Hoy no ___ ir al parque.
+  pl: Nie możemy dziś iść do parku.
+  answers: podemos
+  base: poder
+  why: W formie dla „nosotros” „o” zostaje bez zmiany: „podemos”.
+
+cloze city-tengo-que-cloze <- tener-que-hay-que
+  es: Tengo ___ ir al banco.
+  pl: Muszę iść do banku.
+  answers: que
+  why: „Musieć” to „tener que” i bezokolicznik.
+
+translate city-turn-left-translate <- girar, tener-que-hay-que
+  pl: Musisz skręcić w lewo.
+  answers: Tienes que girar a la izquierda. | Tienes que doblar a la izquierda. | Tú tienes que girar a la izquierda. | Debes girar a la izquierda. | Tienes que torcer a la izquierda.
+
+translate city-way-translate <- como-llego-a, museo
+  pl: Jak dojść do muzeum?
+  answers: ¿Cómo llego al museo? | ¿Cómo se llega al museo? | ¿Cómo puedo llegar al museo? | ¿Cómo se va al museo? | ¿Cómo voy al museo? | ¿Cómo puedo ir al museo? | ¿Cómo llegar al museo?
+
+understand city-ten-minutes-understand <- minuto
+  es: El museo está a diez minutos de aquí.
+  answers: Muzeum jest dziesięć minut stąd. | Muzeum jest 10 minut stąd. | Muzeum jest o dziesięć minut stąd. | Muzeum jest dziesięć minut drogi stąd. | Muzeum jest o dziesięć minut drogi stąd. | Muzeum znajduje się dziesięć minut stąd. | Muzeum znajduje się dziesięć minut drogi stąd. | Do muzeum jest stąd dziesięć minut. | Do muzeum jest dziesięć minut.
+
+order city-bridge-order <- cruzar, puente, luego
+  tokens: hay que / cruzar / el puente / y luego / girar / a la derecha
+
+choice! city-cross-choice grammar <- tener-que-hay-que, cruzar
+  ask: Które zdanie znaczy „Trzeba przejść przez plac”?
+  options-es: Puedo cruzar la plaza. | *Hay que cruzar la plaza. | Hay una calle y una plaza.
+
+choice! city-way-choice reading <- city-way-to-museum, semáforo
+  dialogue: city-way-to-museum
+  ask: Co Adam ma zrobić na światłach?
+  options: Skręcić w lewo | Iść dalej prosto | *Skręcić w prawo
+  why: „Todo recto hasta el semáforo” to „prosto do świateł”, a potem „girar a la derecha” – skręcić w prawo.
+
+listen! city-first-street-listening <- primero
+  hear: Es la primera calle a la izquierda.
+  ask: Która to ulica?
+  options: *Pierwsza po lewej | Pierwsza po prawej | Druga po lewej
+
+listen city-walk-listening <- city-way-to-museum
+  hear: city-way-to-museum
+  ask: Ile czasu idzie się do muzeum?
+  options: Dwie minuty | *Dziesięć minut | Dwanaście minut
+  why: „Diez” to „dziesięć”, „dos” – „dwa”, a „doce” – „dwanaście”.
+
+recall city-straight-recall
+  item: phrase.todo-recto
+
+lesson city-transport | Autobusem i metrem
+
+n.m autobús = autobus
+  note: W liczbie mnogiej bez akcentu: „autobuses”.
+  latam: camión | W Meksyku. W Hiszpanii „camión” to ciężarówka.
+  e: Espero el autobús en la parada. = Czekam na autobus na przystanku.
+
+n.m metro = metro
+  note: „Metro” to także metr.
+  e: Voy al trabajo en metro. = Jadę do pracy metrem.
+
+n.m tren = pociąg
+  e: El tren sale a las ocho. = Pociąg odjeżdża o ósmej.
+
+n.f bicicleta = rower
+  note: Potocznie „la bici”.
+  e: Pablo va al trabajo en bicicleta. = Pablo jeździ do pracy na rowerze.
+
+n.m taxi = taksówka
+  e: Vamos al hotel en taxi. = Jedziemy do hotelu taksówką.
+
+grammar ir-en = Czym jadę: „ir en”
+  body: Środek transportu podaje się przyimkiem „en”, bez rodzajnika: „ir en tren”. Wyjątkiem jest „a pie” – pieszo. „Ir” znaczy i „iść”, i „jechać”, a także „lecieć”: „ir en avión”.
+  row: autobus | voy en autobús | jadę autobusem
+  row: rower | voy en bicicleta | jadę na rowerze
+  row: samolot | voy en avión | lecę samolotem
+  row: wyjątek | voy a pie | idę pieszo
+  e: Voy al trabajo en metro. = Jadę do pracy metrem.
+  e: Vamos al hotel en taxi. = Jedziemy do hotelu taksówką.
+
+n.m avión = samolot
+  e: El avión llega a las seis. = Samolot przylatuje o szóstej.
+
+n.m aeropuerto = lotnisko
+  e: ¿Hay un autobús al aeropuerto? = Czy na lotnisko jeździ autobus?
+
+n.f parada = przystanek
+  e: Espero el autobús en la parada. = Czekam na autobus na przystanku.
+
+v esperar = czekać
+  note: Na rzecz czeka się bez przyimka: „espero el tren”, a na osobę z „a”: „espero a Ana”. „Esperar” znaczy też „mieć nadzieję”.
+  e: Espero el autobús en la parada. = Czekam na autobus na przystanku.
+
+v coger = brać; jechać (czymś)
+  note: Forma dla „yo” to „cojo”. W Hiszpanii to zwykłe słowo, ale w wielu krajach Ameryki Łacińskiej jest wulgarne. Tam mówi się „tomar el autobús”.
+  latam: tomar
+  e: Cojo el autobús todos los días. = Codziennie jeżdżę autobusem.
+
+n.f línea = linia
+  e: Para ir al centro hay que coger la línea dos. = Do centrum trzeba pojechać linią numer dwa.
+
+v cambiar = zmieniać; przesiadać się
+  note: Przesiąść się na inną linię to „cambiar de línea”, a na inny pociąg – „cambiar de tren”.
+  e: Hay que cambiar de línea en la plaza de España. = Na placu Hiszpańskim trzeba się przesiąść na inną linię.
+
+v bajar = wysiadać; schodzić
+  note: Często mówi się też „bajarse”: „me bajo aquí” – tu wysiadam.
+  e: Tengo que bajar en la próxima parada. = Muszę wysiąść na następnym przystanku.
+
+adj próximo / próxima = następny, najbliższy
+  e: Tengo que bajar en la próxima parada. = Muszę wysiąść na następnym przystanku.
+
+n.m billete = bilet (na przejazd)
+  note: Bilet do kina lub muzeum to „la entrada”. „Billete” to także banknot.
+  latam: boleto
+  e: Dos billetes para Madrid, por favor. = Poproszę dwa bilety do Madrytu.
+
+phrase ida y vuelta = tam i z powrotem
+  note: Bilet w obie strony to „un billete de ida y vuelta”, a w jedną – „un billete de ida”.
+
+phrase ¿A qué hora sale…? = O której odjeżdża…?
+  note: Na przykład „¿A qué hora sale el tren?”.
+
+dialogue city-ticket = Przy kasie na dworcu
+  situation: Ana kupuje bilet na pociąg.
+  - Ana: Buenos días. Un billete para Madrid, por favor. = Dzień dobry. Poproszę bilet do Madrytu.
+  - Luis: ¿De ida o de ida y vuelta? = W jedną stronę czy w obie?
+  - Ana: De ida y vuelta. ¿A qué hora sale el próximo tren? = W obie strony. O której odjeżdża następny pociąg?
+  - Luis: Sale a las diez y llega a la una. = Odjeżdża o dziesiątej i przyjeżdża o pierwszej.
+  - Ana: ¿Tengo que cambiar de tren? = Muszę się przesiadać?
+  - Luis: No. Son veinte euros, por favor. = Nie. Dwadzieścia euro, proszę.
+
+match city-vehicles-match
+  items: autobús, tren, bicicleta, taxi, avión, metro
+
+match city-travel-match
+  items: parada, billete, aeropuerto, línea, próximo, ida y vuelta
+
+match city-travel-verbs-match
+  items: coger, bajar, esperar, salir, cambiar
+
+cloze city-by-bike-cloze <- ir-en, bicicleta
+  es: Pablo va al trabajo ___ bicicleta.
+  pl: Pablo jeździ do pracy na rowerze.
+  answers: en
+  why: Środek transportu podaje się przyimkiem „en”.
+
+cloze city-cojo-cloze <- coger
+  es: ___ el autobús todos los días.
+  pl: Codziennie jeżdżę autobusem.
+  answers: Cojo
+  base: coger
+  why: W formie dla „yo” „g” zmienia się w „j”, żeby wymowa została taka sama: „cojo”.
+
+translate city-tickets-translate <- billete
+  pl: Poproszę dwa bilety do Madrytu.
+  answers: Dos billetes para Madrid, por favor. | Dos billetes a Madrid, por favor. | Quiero dos billetes para Madrid, por favor. | Quiero dos billetes a Madrid, por favor. | Quería dos billetes para Madrid, por favor. | Quería dos billetes a Madrid, por favor. | Quisiera dos billetes para Madrid, por favor. | Quisiera dos billetes a Madrid, por favor. | Dos boletos para Madrid, por favor. | Dos boletos a Madrid, por favor. | Dos billetes para Madrid. | Dos billetes a Madrid. | ¿Me da dos billetes para Madrid, por favor? | ¿Me da dos billetes a Madrid, por favor?
+
+translate city-waiting-translate <- esperar, tren
+  pl: Czekam na pociąg.
+  answers: Espero el tren. | Estoy esperando el tren. | Yo espero el tren.
+  why: „Esperar” nie potrzebuje przyimka przed rzeczą: „espero el tren”.
+
+understand city-next-stop-understand <- bajar, próximo, parada
+  es: Tengo que bajar en la próxima parada.
+  answers: Muszę wysiąść na następnym przystanku. | Muszę wysiąść na najbliższym przystanku. | Muszę wysiąść na kolejnym przystanku. | Muszę wysiadać na następnym przystanku. | Muszę wysiadać na najbliższym przystanku. | Na następnym przystanku muszę wysiąść. | Na najbliższym przystanku muszę wysiąść.
+
+order city-change-order <- cambiar, línea
+  tokens: hay que / cambiar de línea / en la plaza de España
+  also: en la plaza de España / hay que / cambiar de línea
+
+choice! city-by-train-choice grammar <- ir-en, tren
+  ask: Jedziesz do pracy pociągiem. Jak to powiesz?
+  options-es: Voy al trabajo a tren. | Voy al trabajo con el tren. | *Voy al trabajo en tren.
+
+choice! city-ticket-choice reading <- city-ticket, ida y vuelta
+  dialogue: city-ticket
+  ask: Jaki bilet kupuje Ana?
+  options: W jedną stronę | *W obie strony | Dwa bilety w jedną stronę
+
+listen! city-departure-listening <- city-ticket
+  hear: city-ticket
+  ask: O której odjeżdża pociąg?
+  options: O pierwszej | O drugiej | *O dziesiątej
+  why: „Sale a las diez” to odjazd, a „llega a la una” – przyjazd.
+
+listen city-airport-listening <- aeropuerto, autobús
+  hear: ¿Hay un autobús al aeropuerto?
+  ask: Dokąd chce dojechać ta osoba?
+  options: Na dworzec | *Na lotnisko | Do centrum
+
+recall city-departure-recall
+  item: phrase.a-que-hora-sale

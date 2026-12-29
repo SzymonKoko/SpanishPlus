@@ -4,12 +4,11 @@ The plan for the whole course from Pre-A1 to B2: levels, units, lesson topics, g
 
 | Level | Units | Lessons | New words and phrases | Together | Issues |
 |---|---:|---:|---:|---:|---|
-| Pre-A1 and A1, ready | 10 | 30 | 388 | 388 | #2, #21 |
-| A1, to be written | 4 | 15 | 235 | 623 | #22 |
-| A2 | 12 | 45 | 700 | 1,323 | #23, #24, #25 |
-| B1 | 20 | 77 | 1,200 | 2,523 | #27 to #31 |
-| B2 | 24 | 96 | 1,500 | 4,023 | #32 to #37 |
-| **All** | **70** | **263** | **4,023** | | |
+| Pre-A1 and A1, ready | 14 | 45 | 624 | 624 | #2, #21, #22 |
+| A2 | 12 | 45 | 700 | 1,324 | #23, #24, #25 |
+| B1 | 20 | 77 | 1,200 | 2,524 | #27 to #31 |
+| B2 | 24 | 96 | 1,500 | 4,024 | #32 to #37 |
+| **All** | **70** | **263** | **4,024** | | |
 
 Issue #26 adds longer reading, listening, and writing between A2 and B1. It has no words of its own.
 
@@ -46,12 +45,12 @@ The scope was compared with the grammar inventories of the [Plan Curricular del 
 | `unit.a1-calendar` Kalendarz i liczby do 100 | 4: Dni tygodnia i pory dnia · Liczby od 21 do 100 · Miesiące, pory roku i urodziny · O której to jest? | `el lunes` and `los lunes`, dates, `de … a …` | 67 |
 | `unit.a1-routine` Mój dzień i czas wolny | 5: Poranek · W pracy i w szkole · Jak często? · Sport i hobby · Plany na weekend | reflexive verbs, stem-changing verbs, frequency, `ir a` + infinitive, `también` and `tampoco` | 77 |
 
-### Issue #22: 15 lessons, about 235 items
+### Issue #22: 15 lessons, 236 items, ready
 
 | Unit | Lessons | Grammar | New |
 |---|---|---|---:|
 | `unit.a1-city` Miasto i droga | 4: Miejsca w mieście · Gdzie to jest? · Jak tam dojść? · Autobusem i metrem | position words, `poder`, `tener que` and `hay que`, `ir en` | 65 |
-| `unit.a1-shopping` Zakupy i ceny | 4: W sklepie spożywczym · Liczby do 1000 i ceny · Kupuję ubrania · Które jest lepsze? | `este`, `ese`, `aquel`, quantities with `de`, `más … que` | 65 |
+| `unit.a1-shopping` Zakupy i ceny | 4: W sklepie spożywczym · Liczby do 1000 i ceny · Kupuję ubrania · Które jest lepsze? | `este`, `ese`, `aquel`, quantities with `de`, `más … que` | 66 |
 | `unit.a1-home` Dom i codzienne czynności | 3: Pokoje i meble · Prace domowe · Co teraz robisz? | `estar` + gerund | 50 |
 | `unit.a1-weather-health` Pogoda i zdrowie | 4: Jaka jest pogoda? · Ciało · Źle się czuję · Powtórka A1: dzień w mieście | `hace`, `llueve`, `doler`, and `encantar` used like `gustar` | 55 |
 
