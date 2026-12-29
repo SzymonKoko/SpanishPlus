@@ -33,6 +33,12 @@ jobs:
       - name: Validate the Gradle wrapper
         uses: gradle/actions/wrapper-validation@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
 
+      - name: Check the course and its tools
+        run: |
+          python3 tools/content/course.py check
+          python3 tools/content/test_course.py
+          python3 tools/audio/test_generate_clips.py
+
       - name: Set up Java
         uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:

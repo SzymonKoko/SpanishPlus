@@ -143,7 +143,9 @@ class ContentLoaderTest {
     fun `practising an item before its lesson is reported`() {
         edit("manifest.json", "\"food.json\", \"practice.json\"", "\"practice.json\", \"food.json\"")
         val found = problems()
-        assertTrue(found.all { it.kind == Kind.INVALID_VALUE && "before a lesson introduces it" in it.message })
+        assertTrue(found.all { it.kind == Kind.INVALID_VALUE })
+        // The unit in food.json still has the lessons in the first order.
+        assertTrue(found.all { "before a lesson introduces it" in it.message || "another order" in it.message })
         assertTrue(found.any { it.location == "exercise.recall" })
     }
 
@@ -271,47 +273,98 @@ class ContentLoaderTest {
         assertProblem(Kind.INVALID_EXERCISE, "exercise.choice", "duplicates")
     }
 
-    // Placement
+    // Units
 
     @Test
-    fun `placement exercises are resolved in order`() {
-        assertEquals(listOf("exercise.choice"), load().placementExercises.map { it.id })
+    fun `lesson without a unit is reported`() {
+        edit("food.json", "\"lesson.food\", \"lesson.practice\"", "\"lesson.food\"")
+        val found = problems()
+        assertTrue(found.any { it.location == "lesson.practice" && "not in any unit" in it.message })
     }
 
     @Test
-    fun `missing placement is reported`() {
-        edit("manifest.json", "\"placement\": [\"exercise.choice\"]", "\"placement\": []")
-        assertProblem(Kind.INVALID_VALUE, "manifest.json", "placement is empty")
+    fun `lesson in a unit twice is reported`() {
+        edit("food.json", "\"lesson.food\", \"lesson.practice\"", "\"lesson.food\", \"lesson.practice\", \"lesson.food\"")
+        assertProblem(Kind.INVALID_VALUE, "lesson.food", "more than once")
+    }
+
+    @Test
+    fun `unit with an unknown lesson is reported`() {
+        edit("food.json", "\"lesson.practice\"]", "\"lesson.practice\", \"lesson.gone\"]")
+        assertProblem(Kind.BROKEN_REFERENCE, "unit.food", "lesson.gone")
+    }
+
+    @Test
+    fun `unit in another order than the lessons is reported`() {
+        edit("food.json", "\"lesson.food\", \"lesson.practice\"", "\"lesson.practice\", \"lesson.food\"")
+        assertProblem(Kind.INVALID_VALUE, "manifest.json", "another order")
+    }
+
+    @Test
+    fun `lesson with another level than its unit is reported`() {
+        edit("practice.json", "\"titlePl\": \"Ćwiczenia\", \"cefr\": \"pre-A1\"", "\"titlePl\": \"Ćwiczenia\", \"cefr\": \"B2\"")
+        assertProblem(Kind.INVALID_VALUE, "unit.food", "lesson.practice", "another level")
+    }
+
+    @Test
+    fun `unit with a lower level than the one before is reported`() {
+        edit("food.json", "\"cefr\": \"pre-A1\", \"lessons\": [\"lesson.food\", \"lesson.practice\"] }",
+            "\"cefr\": \"A1\", \"lessons\": [\"lesson.food\"] }, " +
+                "{ \"id\": \"unit.more\", \"titlePl\": \"Dalej\", \"cefr\": \"pre-A1\", \"lessons\": [\"lesson.practice\"] }")
+        assertTrue(problems().any { it.location == "unit.more" && "lower level" in it.message })
+    }
+
+    // Placement
+
+    @Test
+    fun `placement exercises are grouped by unit in order`() {
+        val questions = load().placementByUnit.single().map { it.id }
+        assertEquals(listOf("exercise.choice", "exercise.choice-raz", "exercise.choice-dwa", "exercise.choice-trzy"), questions)
+    }
+
+    @Test
+    fun `unit with too few placement exercises is reported`() {
+        edit("practice.json", PLACEMENT, "\"placement\": [\"exercise.choice\", \"exercise.choice-raz\"]")
+        assertProblem(Kind.INVALID_VALUE, "unit.food", "at least 3")
+    }
+
+    @Test
+    fun `placement that needs listening is reported`() {
+        addListening()
+        edit("practice.json", PLACEMENT, "\"placement\": [\"exercise.choice\", \"exercise.choice-raz\", \"exercise.choice-dwa\"]")
+        load()
+        edit("practice.json", "\"exercise.choice-raz\", \"exercise.choice-dwa\"]", "\"exercise.choice-raz\"]")
+        assertTrue(problems().any { "without listening" in it.message })
     }
 
     @Test
     fun `placement with an unknown exercise is reported`() {
-        edit("manifest.json", "exercise.choice", "exercise.gone")
-        assertProblem(Kind.BROKEN_REFERENCE, "manifest.json", "exercise.gone")
+        edit("practice.json", "\"placement\": [\"exercise.choice\"", "\"placement\": [\"exercise.gone\"")
+        assertProblem(Kind.BROKEN_REFERENCE, "placement", "exercise.gone")
     }
 
     @Test
     fun `placement with an item that is not an exercise is reported`() {
-        edit("manifest.json", "exercise.choice", "word.agua")
-        assertProblem(Kind.BROKEN_REFERENCE, "manifest.json", "word.agua", "not an exercise")
+        edit("practice.json", "\"placement\": [\"exercise.choice\"", "\"placement\": [\"word.agua\"")
+        assertProblem(Kind.BROKEN_REFERENCE, "placement", "word.agua", "not an exercise")
     }
 
     @Test
     fun `placement with another exercise type is reported`() {
-        edit("manifest.json", "exercise.choice", "exercise.translate")
-        assertProblem(Kind.INVALID_EXERCISE, "manifest.json", "exercise.translate", "has no choices")
+        edit("practice.json", "\"placement\": [\"exercise.choice\"", "\"placement\": [\"exercise.translate\"")
+        assertProblem(Kind.INVALID_EXERCISE, "placement", "exercise.translate", "has no choices")
     }
 
     @Test
     fun `repeated placement exercise is reported`() {
-        edit("manifest.json", "\"exercise.choice\"", "\"exercise.choice\", \"exercise.choice\"")
-        assertProblem(Kind.INVALID_VALUE, "manifest.json", "more than once")
+        edit("practice.json", "\"placement\": [\"exercise.choice\"", "\"placement\": [\"exercise.choice\", \"exercise.choice\"")
+        assertProblem(Kind.INVALID_VALUE, "placement", "more than once")
     }
 
     @Test
     fun `placement exercise that no lesson uses is reported`() {
-        edit("practice.json", ", \"exercise.choice\"]", "]")
-        assertProblem(Kind.INVALID_VALUE, "manifest.json", "exercise.choice", "no lesson uses")
+        edit("practice.json", ", \"exercise.choice\"] }", "] }")
+        assertProblem(Kind.INVALID_VALUE, "placement", "exercise.choice", "no lesson uses")
     }
 
     // Audio
@@ -328,7 +381,7 @@ class ContentLoaderTest {
     @Test
     fun `listening exercise with a clip is valid, also in the placement test`() {
         addListening()
-        assertEquals(LISTENING_ID, load().placementExercises.single().id)
+        assertEquals(LISTENING_ID, load().placementByUnit.single().first().id)
     }
 
     @Test
@@ -432,16 +485,19 @@ class ContentLoaderTest {
         const val UNAVAILABLE = "\"audio\": { \"type\": \"unavailable\" }"
         const val WATER_CLIP = "\"audio\": { \"type\": \"bundled\", \"clipId\": \"audio.agua\" }"
 
+        const val PLACEMENT =
+            "\"placement\": [\"exercise.choice\", \"exercise.choice-raz\", \"exercise.choice-dwa\", \"exercise.choice-trzy\"]"
+
         const val MANIFEST = """{
   "schemaVersion": 1,
   "spanishLocale": "es-ES",
   "topics": [{ "id": "food", "titlePl": "Jedzenie" }],
-  "files": ["food.json", "practice.json"],
-  "placement": ["exercise.choice"]
+  "files": ["food.json", "practice.json"]
 }"""
 
         const val FOOD = """{
   "schemaVersion": 1,
+  "units": [{ "id": "unit.food", "titlePl": "Jedzenie", "cefr": "pre-A1", "lessons": ["lesson.food", "lesson.practice"] }],
   "lessons": [
     { "id": "lesson.food", "titlePl": "Jedzenie", "cefr": "pre-A1", "topics": ["food"],
       "newItems": ["word.agua", "word.cafe", "phrase.gracias", "dialogue.cafe"], "exercises": ["exercise.match"] }
@@ -472,10 +528,12 @@ class ContentLoaderTest {
 
         const val PRACTICE = """{
   "schemaVersion": 1,
+  "placement": ["exercise.choice", "exercise.choice-raz", "exercise.choice-dwa", "exercise.choice-trzy"],
   "lessons": [
     { "id": "lesson.practice", "titlePl": "Ćwiczenia", "cefr": "pre-A1", "topics": ["food"],
       "newItems": ["grammar.un"],
-      "exercises": ["exercise.recall", "exercise.translate", "exercise.cloze", "exercise.order", "exercise.choice"] }
+      "exercises": ["exercise.recall", "exercise.translate", "exercise.cloze", "exercise.order",
+        "exercise.choice-raz", "exercise.choice-dwa", "exercise.choice-trzy", "exercise.choice"] }
   ],
   "sentences": [
     { "id": "sentence.extra", "es": "Agua, por favor.", "pl": "Poproszę wodę.", "cefr": "pre-A1", "topics": ["food"], "notePl": "Uwaga.", "audio": { "type": "unavailable" } }
@@ -497,6 +555,12 @@ class ContentLoaderTest {
     { "id": "exercise.order", "cefr": "pre-A1", "topics": ["food"], "skill": "grammar", "practises": ["word.cafe"],
       "payload": { "type": "sentence-ordering", "sentenceId": "sentence.cafe",
         "tokens": ["un", "café", "por favor"], "alternativeOrders": [["por favor", "un", "café"]] } },
+    { "id": "exercise.choice-raz", "cefr": "pre-A1", "topics": ["food"], "skill": "vocabulary", "practises": ["word.agua"],
+      "payload": { "type": "multiple-choice", "promptPl": "Co to znaczy?", "choicesLanguage": "pl", "choices": ["woda", "sok", "raz"], "correctIndex": 0 } },
+    { "id": "exercise.choice-dwa", "cefr": "pre-A1", "topics": ["food"], "skill": "vocabulary", "practises": ["word.agua"],
+      "payload": { "type": "multiple-choice", "promptPl": "Co to znaczy?", "choicesLanguage": "pl", "choices": ["woda", "sok", "dwa"], "correctIndex": 0 } },
+    { "id": "exercise.choice-trzy", "cefr": "pre-A1", "topics": ["food"], "skill": "vocabulary", "practises": ["word.agua"],
+      "payload": { "type": "multiple-choice", "promptPl": "Co to znaczy?", "choicesLanguage": "pl", "choices": ["woda", "sok", "trzy"], "correctIndex": 0 } },
     { "id": "exercise.choice", "cefr": "pre-A1", "topics": ["food"], "skill": "reading", "practises": ["dialogue.cafe"],
       "payload": { "type": "multiple-choice", "promptPl": "Co proponuje Ana?", "dialogueId": "dialogue.cafe",
         "choicesLanguage": "pl", "choices": ["Mleko", "Kawę", "Wodę"], "correctIndex": 1 } }

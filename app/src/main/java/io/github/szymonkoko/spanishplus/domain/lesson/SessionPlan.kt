@@ -49,8 +49,15 @@ data class SessionPlan(
 data class SessionConfig(
     /** Up to this length, due reviews may take the whole session and there are no extras. */
     val shortSessionMinutes: Int = 10,
-    /** The largest part of a longer session that due reviews may take. */
-    val reviewShare: Double = 1.0 / 3,
+    /** The part of a longer session that due reviews may always take. */
+    val minReviewShare: Double = 1.0 / 3,
+    /**
+     * The largest part they may take when more is due. Without it the due reviews of a long course would grow
+     * for ever, and without a limit there would be no new material.
+     */
+    val maxReviewShare: Double = 0.8,
+    /** The part of the due reviews that a longer session tries to finish. */
+    val dueShare: Double = 0.5,
     /** The part of the time left after reviews that is kept for the retrieval check. */
     val checkShare: Double = 0.15,
     val maxCheckSeconds: Int = 180,
@@ -72,13 +79,18 @@ fun payloadOf(catalog: ContentCatalog, activity: Activity): ExercisePayload? {
 
 /**
  * A session of reviews only. With [minutes] it takes the beginning of [dueItemIds] that fits, and offers
- * the rest when the learner is finished.
+ * the rest when the learner is finished. After a long break thousands of items can be due, and Android keeps
+ * the running session in memory of a limited size, so everything above [MAX_REVIEW_CARDS] waits for another one.
  */
 fun reviewSession(dueItemIds: List<String>, minutes: Int?, seed: Int): Session {
     val reviews = dueItemIds.distinct().map { Activity(it, SessionPhase.REVIEW, Activity.Kind.PRACTISE) }
     val count = if (minutes == null) reviews.size else minutes * 60 / RECALL_SECONDS
-    return Session(queue = reviews.take(count), extras = reviews.drop(count), seed = seed)
+    val cards = reviews.take(MAX_REVIEW_CARDS)
+    return Session(cards.take(count), extras = cards.drop(count), seed = seed, waiting = reviews.size - cards.size)
 }
+
+/** An hour of recall cards, the longest daily goal. */
+const val MAX_REVIEW_CARDS = 240
 
 /** A rough estimate for one recall card. */
 const val RECALL_SECONDS = 15
@@ -109,7 +121,7 @@ private class SessionAssembler(
 
     fun assemble(dueItemIds: List<String>): SessionPlan {
         val due = dueItemIds.distinct().filter(catalog::canBeReviewed).map { practise(it, SessionPhase.REVIEW) }
-        val review = due.within(if (short) seconds else (seconds * config.reviewShare).toInt())
+        val review = due.within(if (short) seconds else reviewSeconds(due))
 
         val left = seconds - secondsOf(review)
         val checkSeconds = (left * config.checkShare).toInt()
@@ -132,6 +144,9 @@ private class SessionAssembler(
             coversLesson = lessonPart.size == pending.size,
         )
     }
+
+    private fun reviewSeconds(due: List<Activity>): Int = (secondsOf(due) * config.dueShare)
+        .coerceIn(seconds * config.minReviewShare, seconds * config.maxReviewShare).toInt()
 
     /** Each exercise follows as soon as everything it practises was shown, so practice breaks up new material. */
     private fun restOfLesson(): List<Activity> = buildList {

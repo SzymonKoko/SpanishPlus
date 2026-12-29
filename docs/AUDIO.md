@@ -41,7 +41,7 @@ Download `es_ES-davefx-medium.onnx` and `es_ES-davefx-medium.onnx.json` from the
 C:\piper\Scripts\python.exe tools\audio\generate_clips.py C:\piper\es_ES-davefx-medium.onnx
 ```
 
-Only new and changed texts get a clip. `--dry-run` prints the phonetic transcription and writes nothing. In a phrase with a slot (`Tengo … años`) the slot becomes a short pause.
+Only texts without a clip get one. A clip belongs to its text, so it stays when the text is used in another lesson. `--dry-run` prints the phonetic transcription of the texts without a clip and writes nothing. Every new clip is decoded, and one that is broken or silent is reported. Units with a source in `course/` are built again at the end, so they refer to the new clips. In a phrase with a slot (`Tengo … años`) the slot becomes a short pause.
 
 To replace a clip with a human recording, put the file in its place and set `origin`, `attribution`, and `license` in `audio.json`. The script rewrites that file with its own credits, so it must first learn to keep recordings.
 
@@ -59,7 +59,7 @@ Android text-to-speech reads only text that has no clip. The whole starter pack 
 
 The learner hears an item and answers a question about it. The text and its translation appear after the answer. A learner who cannot listen can show the text first. The answer is then stored as `with-transcript` when it is right, so it completes the lesson but is not evidence of listening.
 
-The placement test has three listening questions with the choice "I can't listen now". Such a question is left out of the result.
+The placement test can ask listening questions, with the choice "I can't listen now". Such a question is left out of the result, and no other listening question follows.
 
 ## Speaking practice
 

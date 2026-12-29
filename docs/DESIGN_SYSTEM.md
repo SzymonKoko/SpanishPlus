@@ -89,6 +89,7 @@ Buttons and tiles have a minimum height, never a fixed one, so a label can take 
 | `QuietButton` | A way out or a small change. |
 | `AppCard` | A group of facts. Its `CardTone` is plain, highlight (what matters today), success, retry, or error. |
 | `InfoRow`, `IconBadge` | One fact with its icon. |
+| `UnitHeader` | The title of a unit. A tap shows or hides its lessons; the arrow and, for a screen reader, words say which. |
 | `RadioRow`, `Tile`, `MinutesPicker` | Things to choose from. Chosen: a filled radio button, a word, or a check mark, besides the color. |
 | `OrangeProgress` | The daily goal: six oranges that fill up one segment at a time. |
 | `ProgressBar` | A part of a whole: a session, or one day next to the longest day. Any progress shows, so a very small part looks a little larger. |

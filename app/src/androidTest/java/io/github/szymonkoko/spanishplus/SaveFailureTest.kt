@@ -8,11 +8,13 @@ import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasScrollAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isSelected
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performScrollToNode
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import io.github.szymonkoko.spanishplus.domain.placement.PlacementState
 import io.github.szymonkoko.spanishplus.ui.navigation.TopLevelDestination
@@ -40,6 +42,8 @@ class SaveFailureTest {
     val compose = createAndroidComposeRule<MainActivity>()
 
     private val dataStoreDirectory by lazy { File(compose.activity.filesDir, "datastore") }
+
+    private val catalog = runBlocking { targetApp.contentRepository.catalog() }
 
     @After
     fun allowWrites() = assertTrue(dataStoreDirectory.setWritable(true))
@@ -90,18 +94,21 @@ class SaveFailureTest {
     fun theLearningPathReportsAFailedSaveNextToTheVisibleLessons() {
         placement.set(PlacementState(startLessonId = "lesson.introductions-greetings"))
         openTab(TopLevelDestination.LEARN)
-        val startHere = hasContentDescription(text(R.string.path_start_here), substring = true)
-        waitFor(startHere)
-        val last = compose.onAllNodes(startHere).fetchSemanticsNodes().lastIndex
+        val list = hasScrollAction()
+        waitFor(list)
+        val startHere = hasContentDescription(text(R.string.path_start_here), substring = true) and
+            hasContentDescription(catalog.lessons[2].titlePl, substring = true)
+        compose.onNode(list).performScrollToNode(startHere)
 
         blockWrites()
-        compose.onAllNodes(startHere)[last].performScrollTo().performClick()
+        compose.onNode(startHere).performClick()
         assertMessageShown()
         assertEquals("lesson.introductions-greetings", placement.stored().startLessonId)
 
         allowWrites()
-        // The message takes some of the height, so the last lesson has to be scrolled back into view.
-        compose.onAllNodes(startHere)[last].performScrollTo().performClick()
+        // The message takes some of the height, so the lesson may have to be scrolled back into view.
+        compose.onNode(list).performScrollToNode(startHere)
+        compose.onNode(startHere).performClick()
         compose.waitUntilDoesNotExist(message, TIMEOUT)
         compose.waitUntil(TIMEOUT) { placement.stored().startLessonId != "lesson.introductions-greetings" }
     }

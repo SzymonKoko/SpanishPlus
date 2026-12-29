@@ -89,6 +89,9 @@
 
     <string name="cefr_pre_a1" translatable="false">Pre-A1</string>
     <string name="cefr_a1" translatable="false">A1</string>
+    <string name="cefr_a2" translatable="false">A2</string>
+    <string name="cefr_b1" translatable="false">B1</string>
+    <string name="cefr_b2" translatable="false">B2</string>
     <string name="lesson_level">Poziom materiału: %1$s</string>
 
     <string name="skills_title">Umiejętności według testu</string>
@@ -104,30 +107,30 @@
 
     <string name="placement_intro_title">Znajdź swój punkt startowy</string>
     <!-- Not a plural: Android would pick the form by the device language, which may not be Polish. -->
-    <string name="placement_intro_body">Krótki test (liczba pytań: %1$d) sprawdzi słownictwo, podstawową gramatykę, czytanie i słuchanie. Dzięki temu nie zaczniesz od materiału, który już znasz.</string>
+    <string name="placement_intro_body">Krótki test (najwyżej %1$d pytań) dopasowuje się do Twoich odpowiedzi i kończy się, gdy znajdzie dobre miejsce na start. Dzięki temu nie zaczniesz od materiału, który już znasz.</string>
     <string name="placement_intro_guessing">Nie zgaduj: gdy nie znasz odpowiedzi, wybierz „Nie wiem”. Propozycję startu możesz potem zmienić.</string>
     <string name="placement_intro_listening">W kilku pytaniach trzeba czegoś posłuchać. Jeśli teraz nie możesz, pominiemy te pytania i nie wpłyną na wynik.</string>
     <string name="placement_disclaimer">To pomoc w wyborze lekcji, a nie egzamin. Wynik nie jest oficjalną oceną ani certyfikatem poziomu CEFR (ESOKJ).</string>
     <string name="placement_start">Rozpocznij test</string>
     <string name="placement_skip">Pomiń test</string>
     <string name="placement_cancel">Przerwij i wróć</string>
-    <string name="placement_question_number">Pytanie %1$d z %2$d</string>
+    <string name="placement_question_number">Pytanie %1$d, będzie ich najwyżej %2$d</string>
     <string name="placement_dont_know">Nie wiem</string>
     <string name="placement_cannot_listen">Nie mogę teraz słuchać</string>
     <string name="placement_next">Dalej</string>
     <string name="placement_finish">Zobacz wynik</string>
     <string name="placement_result_title">Proponowany start</string>
     <string name="placement_reason_no_answers">Nie mamy odpowiedzi z testu, więc proponujemy początek ścieżki.</string>
-    <string name="placement_reason_gap">To pierwsza lekcja, w której test pokazał lukę (%1$s). Wcześniejsze lekcje możesz pominąć.</string>
+    <string name="placement_reason_gap">W tej lekcji test pokazał lukę (%1$s). Wcześniejsze lekcje możesz pominąć.</string>
+    <string name="placement_reason_gap_in_unit">Test pokazał luki (%1$s) w dalszych lekcjach tego działu. Tej lekcji nie sprawdzał, więc warto od niej zacząć.</string>
     <string name="placement_reason_not_checked">Odpowiedzi dotyczące wcześniejszych lekcji były poprawne. Tej lekcji test nie sprawdzał, więc warto od niej zacząć.</string>
     <string name="placement_reason_all_confirmed">Wszystkie odpowiedzi były poprawne. To ostatnia lekcja, jaką mamy, ale możesz wybrać dowolną wcześniejszą.</string>
     <string name="placement_choose_other">Wybierz inną lekcję</string>
     <string name="placement_choose_title">Od której lekcji chcesz zacząć?</string>
-    <string name="placement_lesson_choice">%1$d. %2$s (%3$s)</string>
+    <string name="placement_unit_choice">%1$s (%2$s)</string>
     <string name="placement_confirm">Zacznij od: %1$s</string>
     <string name="placement_keep_current">Zostaw obecny start</string>
 
-    <string name="path_next">Następna lekcja: %1$s</string>
     <string name="path_nothing_next">Wszystkie lekcje od punktu startowego są ukończone lub pominięte.</string>
     <string name="path_intro">Możesz otworzyć dowolną lekcję, pominąć znany materiał albo zmienić punkt startowy.</string>
     <string name="path_suggestion">Według ostatniego testu lepszym startem jest „%1$s”.</string>
@@ -135,6 +138,11 @@
     <string name="path_take_test">Zrób test poziomujący</string>
     <string name="path_repeat_test">Powtórz test poziomujący</string>
     <string name="path_level">Poziom %1$s</string>
+    <string name="unit_expanded">Lekcje widoczne</string>
+    <string name="unit_collapsed">Lekcje ukryte</string>
+    <string name="unit_lessons">Lekcje: %1$d</string>
+    <string name="unit_progress">Ukończone lekcje: %1$d z %2$d</string>
+    <string name="unit_before_start">Przed punktem startowym. Lekcje: %1$d</string>
     <string name="path_lesson">%1$d. %2$s</string>
     <string name="path_open">Otwórz</string>
     <string name="path_start_lesson">Rozpocznij lekcję</string>
@@ -151,7 +159,6 @@
     <string name="path_evidence_confirmed">W teście: poprawnie</string>
     <string name="path_evidence_can_skip">W teście: poprawnie, możesz pominąć</string>
     <string name="path_evidence_gap">W teście: jest luka</string>
-    <string name="path_evidence_not_checked">W teście: nie sprawdzano</string>
 
     <string name="lesson_time_title">Ile masz teraz czasu?</string>
     <string name="lesson_minutes">%1$d min</string>

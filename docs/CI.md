@@ -5,6 +5,7 @@
 | Step | Fails when |
 |---|---|
 | Validate the Gradle wrapper | `gradle-wrapper.jar` is not one that Gradle has published |
+| Check the course and its tools | A word is used before it is taught, a built file differs from its source, a released ID is missing, or a test of the tools fails ([AUTHORING.md](AUTHORING.md)) |
 | Build the app and the emulator tests | The app or any test does not compile |
 | Run unit tests and validate the content | A test fails or the bundled content is invalid ([CONTENT_FORMAT.md](CONTENT_FORMAT.md)) |
 | Check that the tests really ran | No test ran, or `BundledCatalogTest`, which loads the bundled content, did not run |

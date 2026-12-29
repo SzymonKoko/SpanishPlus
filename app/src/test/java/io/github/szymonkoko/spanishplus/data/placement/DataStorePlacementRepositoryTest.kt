@@ -64,7 +64,7 @@ class DataStorePlacementRepositoryTest {
     fun `answers survive reopening the store`() = runTest {
         val answers = mapOf("exercise.a" to true, "exercise.b" to false)
         withRepository { it.saveAnswers(answers) }
-        assertEquals(PlacementState(answers), reopened())
+        assertEquals(PlacementState(answers, adaptive = true), reopened())
     }
 
     @Test
@@ -86,7 +86,7 @@ class DataStorePlacementRepositoryTest {
         inMemory.setLessonSkipped("lesson.c", skipped = true)
         inMemory.saveAnswers(mapOf("exercise.b" to false))
         assertEquals(
-            PlacementState(mapOf("exercise.b" to false), "lesson.b", setOf("lesson.c")),
+            PlacementState(mapOf("exercise.b" to false), "lesson.b", setOf("lesson.c"), adaptive = true),
             inMemory.state.first(),
         )
     }

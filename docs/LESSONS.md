@@ -35,10 +35,12 @@ The default is the daily goal ([MOTIVATION.md](MOTIVATION.md)). The learner can 
 
 | | Up to 10 minutes | Longer |
 |---|---|---|
-| Due reviews | May take the whole session | At most a third |
+| Due reviews | May take the whole session | A third. If more is due, enough for half of it, but at most 80% |
 | Lesson | What still fits | What fits after reviews |
 | Retrieval check | 15% of the time left after reviews, at most 3 minutes | The same |
 | Extras | None | Offered if at least 2 minutes are left |
+
+The share of reviews grows with what is due because otherwise the due items of a long course would pile up without end; [SCALE.md](SCALE.md) has the numbers. At least a fifth of the time always stays for the lesson.
 
 A lesson that does not fit is continued in the next session. If reviews leave less than 2 minutes, the lesson is not touched. The home screen then offers only the reviews, for as long as the goal allows, and says that the lesson comes next.
 

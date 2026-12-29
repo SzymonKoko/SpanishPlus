@@ -66,6 +66,6 @@ Every graphic in the app is listed here with its source. "Drawn for the project"
 | `illustration_reviews_done.webp` (32 KB) | ChatGPT image generation, from the brief above | 2026-12-28 | See below |
 | `art_lemon.xml` | Drawn for the project | 2026-12-28 | Goal card on the home screen |
 | `ic_launcher_foreground.xml`, `ic_launcher_monochrome.xml` | Drawn for the project | 2026-12-28 | A slice of orange as a speech bubble |
-| All other `ic_*.xml` | Drawn for the project | Issues #1–#8 | One style: 2 px stroke, round ends |
+| All other `ic_*.xml` | Drawn for the project | Issues #1–#20 | One style: 2 px stroke, round ends |
 
 **The three illustrations** were made in one conversation through Claude in Chrome, on the owner's ChatGPT account, and the owner saw them and approved all three before they were added. No reference picture was used. The originals were 1536 × 1024 PNG files with an alpha channel. They were cropped to 3:2, cleaned of almost invisible pixels around the edges, scaled to 960 × 640, and saved as WebP with quality 82. Rights follow the OpenAI terms for output of the owner's account; pictures made by AI may not be protected by copyright everywhere, so others could use similar ones.

@@ -36,13 +36,13 @@ A change applies to the current day at once, so the learner can lower the goal o
 
 | For | Targets |
 |---|---|
-| Learning days, not necessarily in a row | 1, 7, 30, 100 |
-| Different lessons completed | 1, 5, 10 |
-| Due words and phrases recalled | 10, 100, 500 |
-| Listening exercises answered without the text | 10, 50 |
-| Spanish written or put together | 10, 100 |
+| Learning days, not necessarily in a row | 1, 7, 30, 100, 200, 365 |
+| Different lessons completed | 1, 5, 10, 25, 50, 100, 150, 200, 250 |
+| Due words and phrases recalled | 10, 100, 500, 1,000, 5,000, 10,000 |
+| Listening exercises answered without the text | 10, 50, 200, 500 |
+| Spanish written or put together | 10, 100, 500, 1,000 |
 
-They are calculated, not stored. Everything they count can only grow, so an earned milestone cannot be lost or earned twice. For lessons, `LessonProgress.completed` remembers every lesson that was completed once. When an update adds an exercise, the lesson is open again in the path but still counts here.
+The progress tab shows the last earned and the next milestone of each kind. They are calculated, not stored. Everything they count can only grow, so an earned milestone cannot be lost or earned twice. For lessons, `LessonProgress.completed` remembers every lesson that was completed once. When an update adds an exercise, the lesson is open again in the path but still counts here.
 
 ## Statistics
 

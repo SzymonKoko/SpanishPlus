@@ -12,4 +12,4 @@ The initial project backlog is published as nine medium-sized GitHub issues. The
 8. [#8 — UI design system and collaborative visual asset workflow](https://github.com/SzymonKoko/SpanishPlus/issues/8)
 9. [#9 — Automated checks, ChatGPT PR review, and owner approval gates](https://github.com/SzymonKoko/SpanishPlus/issues/9)
 
-All nine are implemented. New work starts from a new issue. Keep the GitHub issue tracker as the canonical place for updates; avoid maintaining duplicate issue descriptions that can drift.
+All nine are implemented. Issues [#20](https://github.com/SzymonKoko/SpanishPlus/issues/20) to [#37](https://github.com/SzymonKoko/SpanishPlus/issues/37) extend the course to B2 in the order of the [course map](../COURSE_MAP.md). Other new work starts from a new issue. Keep the GitHub issue tracker as the canonical place for updates; avoid maintaining duplicate issue descriptions that can drift.

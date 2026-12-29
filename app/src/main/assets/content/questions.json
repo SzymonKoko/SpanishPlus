@@ -1,5 +1,23 @@
 {
   "schemaVersion": 1,
+  "units": [
+    {
+      "id": "unit.questions",
+      "titlePl": "Podstawowe pytania",
+      "cefr": "A1",
+      "lessons": [
+        "lesson.questions-words",
+        "lesson.questions-help"
+      ]
+    }
+  ],
+  "placement": [
+    "exercise.class-start-listening",
+    "exercise.class-question-choice",
+    "exercise.too-fast-choice",
+    "exercise.metro-listening",
+    "exercise.toilet-choice"
+  ],
   "lessons": [
     {
       "id": "lesson.questions-words",

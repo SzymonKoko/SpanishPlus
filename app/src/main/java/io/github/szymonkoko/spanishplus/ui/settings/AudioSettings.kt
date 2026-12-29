@@ -38,7 +38,8 @@ fun AudioSettings(clips: List<AudioClip>) {
     }
 
     SectionTitle(R.string.settings_audio, Modifier.padding(top = Spacing.sm))
-    clips.distinctBy { Triple(it.origin, it.attribution, it.license) }.forEach { clip ->
+    val credits = remember(clips) { clips.distinctBy { Triple(it.origin, it.attribution, it.license) } }
+    credits.forEach { clip ->
         AppCard {
             Body(
                 stringResource(

@@ -21,6 +21,7 @@ import io.github.szymonkoko.spanishplus.domain.content.TextItem
 import io.github.szymonkoko.spanishplus.domain.content.TranslationDirection
 import io.github.szymonkoko.spanishplus.domain.content.VocabularyItem
 import io.github.szymonkoko.spanishplus.domain.lesson.comparable
+import io.github.szymonkoko.spanishplus.domain.placement.DECIDING_ANSWERS
 import java.text.Normalizer
 
 /** Checks the rules that the JSON structure alone cannot express. It cannot judge the language itself. */
@@ -37,6 +38,7 @@ internal class ContentValidator(
         catalog.items.forEach(::checkItem)
         checkAudioClips()
         checkLearningPath()
+        checkUnits()
         checkPlacement()
         return problems
     }
@@ -46,11 +48,12 @@ internal class ContentValidator(
     }
 
     private fun checkIds() {
-        val ids = catalog.items.map { it.id } + catalog.audioClips.map { it.id }
+        val ids = catalog.items.map { it.id } + catalog.units.map { it.id } + catalog.audioClips.map { it.id }
         (duplicates(ids) + duplicates(catalog.topics.map { it.id })).forEach {
             report(Kind.DUPLICATE_ID, it, "the ID is used more than once")
         }
         catalog.items.forEach { checkIdFormat(it.id, prefixOf(it)) }
+        catalog.units.forEach { checkIdFormat(it.id, "unit") }
         catalog.audioClips.forEach { checkIdFormat(it.id, "audio") }
     }
 
@@ -355,10 +358,43 @@ internal class ContentValidator(
         }
     }
 
+    /** The path shows lessons by unit and units by level, so the three orders must agree. */
+    private fun checkUnits() {
+        catalog.units.forEach { unit ->
+            polish(unit.id, "titlePl", unit.titlePl)
+            if (unit.lessons.isEmpty()) report(Kind.INVALID_VALUE, unit.id, "lessons is empty")
+            unit.lessons.forEach { id ->
+                reference(unit.id, "lessons", id, "a lesson") { it is Lesson }
+                val level = (catalog.item(id) as? Lesson)?.cefr ?: return@forEach
+                if (level != unit.cefr) report(Kind.INVALID_VALUE, unit.id, "\"$id\" has another level than the unit")
+            }
+        }
+        catalog.units.zipWithNext().filter { (first, second) -> first.cefr > second.cefr }.forEach { (_, unit) ->
+            report(Kind.INVALID_VALUE, unit.id, "the unit has a lower level than the one before it")
+        }
+        val inUnits = catalog.units.flatMap { it.lessons }
+        (catalog.lessons.map { it.id } - inUnits.toSet()).forEach {
+            report(Kind.INVALID_VALUE, it, "the lesson is not in any unit")
+        }
+        duplicates(inUnits).forEach { report(Kind.INVALID_VALUE, it, "the lesson is in units more than once") }
+        val known = inUnits.distinct().filter { catalog.item(it) is Lesson }
+        if (known != catalog.lessons.map { it.id }.filter { it in known }) {
+            report(Kind.INVALID_VALUE, MANIFEST_NAME, "units list the lessons in another order than the files")
+        }
+    }
+
     /** The assessment compares a picked choice, so it can use only exercises with choices. */
     private fun checkPlacement() {
-        val location = MANIFEST_NAME
-        if (catalog.placement.isEmpty()) report(Kind.INVALID_VALUE, location, "placement is empty")
+        val location = "placement"
+        catalog.units.zip(catalog.placementByUnit).forEach { (unit, questions) ->
+            if (questions.size < MIN_PLACEMENT_QUESTIONS) {
+                report(Kind.INVALID_VALUE, unit.id, "placement needs at least $MIN_PLACEMENT_QUESTIONS questions")
+            }
+            // Someone who cannot listen now still needs two right answers to show that they know the unit.
+            if (questions.count { it.skill != Skill.LISTENING } < DECIDING_ANSWERS) {
+                report(Kind.INVALID_VALUE, unit.id, "placement needs $DECIDING_ANSWERS questions without listening")
+            }
+        }
         duplicates(catalog.placement).forEach {
             report(Kind.INVALID_VALUE, location, "placement lists \"$it\" more than once")
         }
@@ -400,6 +436,7 @@ internal class ContentValidator(
 
     private companion object {
         const val MIN_CHOICES = 3
+        const val MIN_PLACEMENT_QUESTIONS = 3
         val SLUG = Regex("[a-z0-9]+(-[a-z0-9]+)*")
         val POLISH_ONLY_LETTERS = Regex("[ąćęłńśźżĄĆĘŁŃŚŹŻ]")
         val STARTS_WITH_A = Regex("^h?[aá]", RegexOption.IGNORE_CASE)

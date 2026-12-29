@@ -100,7 +100,7 @@ private fun ReviewFinished(
                 SaveFailureMessage(saveFailure)
                 PrimaryButton(stringResource(R.string.lesson_save_again), onSaveAgain)
             }
-            if (state.leftCount > 0) {
+            if (state.canGoOn) {
                 SecondaryButton(stringResource(R.string.review_go_on), onGoOn, Modifier.fillMaxWidth())
             }
             // Only one button is the main one, and after a failed save it is the new try.

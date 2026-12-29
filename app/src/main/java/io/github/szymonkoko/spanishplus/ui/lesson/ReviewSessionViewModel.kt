@@ -30,8 +30,10 @@ sealed interface ReviewSessionUiState {
         /** First answers in this session only. */
         val correct: Int,
         val answered: Int,
-        /** Due items that did not fit in the chosen time. */
+        /** Due items that were not in this session. */
         val leftCount: Int,
+        /** Whether some of them can be added to this session. */
+        val canGoOn: Boolean,
         val unsaved: Boolean,
     ) : ReviewSessionUiState
 }
@@ -58,7 +60,8 @@ class ReviewSessionViewModel(
                 ?: ReviewSessionUiState.Finished(
                     correct = session.correctCount,
                     answered = session.outcomes.size,
-                    leftCount = session.extras.size,
+                    leftCount = session.extras.size + session.waiting,
+                    canGoOn = session.extras.isNotEmpty(),
                     unsaved = state.hasUnsaved,
                 )
         }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), ReviewSessionUiState.Loading)

@@ -1,5 +1,23 @@
 {
   "schemaVersion": 1,
+  "units": [
+    {
+      "id": "unit.verbs",
+      "titlePl": "Podstawowe czasowniki",
+      "cefr": "A1",
+      "lessons": [
+        "lesson.verbs-regular",
+        "lesson.verbs-ser-estar-tener",
+        "lesson.verbs-plans"
+      ]
+    }
+  ],
+  "placement": [
+    "exercise.vivir-form-choice",
+    "exercise.tired-choice",
+    "exercise.where-ana-lives-listening",
+    "exercise.plans-morning-choice"
+  ],
   "lessons": [
     {
       "id": "lesson.verbs-regular",

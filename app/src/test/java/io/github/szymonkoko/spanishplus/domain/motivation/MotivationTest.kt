@@ -126,6 +126,15 @@ class MotivationTest {
     }
 
     @Test
+    fun `only the last earned and the next milestone of a goal are shown`() {
+        val shown = shownMilestones(milestones(emptyList(), completedLessons = 120)).filter { it.goal == MilestoneGoal.LESSONS }
+        assertEquals(listOf(100 to true, 150 to false), shown.map { it.target to it.earned })
+        val allLessons = shownMilestones(milestones(emptyList(), completedLessons = 263)).filter { it.goal == MilestoneGoal.LESSONS }
+        assertEquals(listOf(250), allLessons.map { it.target })
+        assertTrue(shownMilestones(milestones(emptyList(), 0)).size == MilestoneGoal.entries.size)
+    }
+
+    @Test
     fun `an earned milestone stays earned with every further day`() {
         val days = learned(*IntArray(40) { it * 3 }).map { it.copy(reviewsCorrect = 4, productionCorrect = 3) }
         val earned = days.indices.map { count -> milestones(days.take(count), count / 5).filter { it.earned }.map { it.goal to it.target } }

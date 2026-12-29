@@ -39,7 +39,7 @@ Use the **CEFR** as the progression reference: Pre-A1/A1 initially, then A2 and 
 - Native Android application.
 - Kotlin and Jetpack Compose.
 - Local, version-controlled JSON learning content.
-- Pre-A1/A1 beginner path with practical topics and useful phrases.
+- Pre-A1/A1 beginner path with practical topics and useful phrases, and a [plan up to B2](docs/COURSE_MAP.md).
 - Short lessons with varied exercises: active-recall cards, translation, cloze, matching, sentence ordering, and listening comprehension.
 - Local review scheduling and learner progress.
 - Daily goals, lightweight XP/streaks, achievements, and useful progress statistics.
@@ -86,6 +86,7 @@ Work starts from a GitHub issue and is tested locally first. **Every commit, pus
 ├── gradle/                   # Gradle wrapper and version catalog
 ├── tools/
 │   ├── audio/                # Generates the audio clips
+│   ├── content/              # Builds and checks the lessons
 │   └── checks/               # Checks that tests really ran
 ├── .github/
 │   ├── workflows/            # Automated checks
@@ -95,7 +96,10 @@ Work starts from a GitHub issue and is tested locally first. **Every commit, pus
 │   ├── PRODUCT_BRIEF.md
 │   ├── LEARNING_DESIGN.md
 │   ├── ARCHITECTURE.md
+│   ├── COURSE_MAP.md         # The planned course from Pre-A1 to B2
+│   ├── AUTHORING.md          # How to write and check new lessons
 │   ├── CONTENT_FORMAT.md     # Content fields, validation, and editorial rules
+│   ├── SCALE.md              # Measurements with a course of the planned size
 │   ├── PLACEMENT.md          # Placement test and learning path rules
 │   ├── LESSONS.md            # Session steps, answer checking, and stored progress
 │   ├── REVIEWS.md            # Spaced repetition rules and review history
@@ -117,7 +121,7 @@ Work starts from a GitHub issue and is tested locally first. **Every commit, pus
 The nine issues of the [initial backlog](docs/backlog/README.md) are implemented. The app covers the MVP scope above and works offline:
 
 - **Content:** 14 Pre-A1/A1 lessons with 98 words, 36 phrases, and 116 exercises ([format and rules](docs/CONTENT_FORMAT.md)).
-- **Placement:** a 17-question test, or skipping it, leads to a suggested starting lesson ([rules](docs/PLACEMENT.md)).
+- **Placement:** an adaptive test of at most 20 questions, or skipping it, leads to a suggested starting lesson ([rules](docs/PLACEMENT.md)).
 - **Lessons:** sessions of 5 to 60 minutes with seven exercise types and immediate feedback ([rules](docs/LESSONS.md)).
 - **Reviews:** words and phrases come back at intervals that depend on recall ([rules](docs/REVIEWS.md)).
 - **Listening and speaking:** a bundled clip for every Spanish text, and optional speaking practice ([rules](docs/AUDIO.md)).

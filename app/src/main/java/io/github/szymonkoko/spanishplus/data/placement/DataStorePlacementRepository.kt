@@ -30,7 +30,7 @@ class DataStorePlacementRepository(
         .catch { error -> if (error is IOException) emit(PlacementState()) else throw error }
 
     override suspend fun saveAnswers(answers: Map<String, Boolean>) {
-        dataStore.updateData { it.copy(answers = answers) }
+        dataStore.updateData { it.copy(answers = answers, adaptive = true) }
     }
 
     override suspend fun startFrom(lessonId: String) {

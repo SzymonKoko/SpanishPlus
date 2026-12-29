@@ -1,0 +1,86 @@
+# An example of every kind of block in the lesson source, described in docs/AUTHORING.md.
+# The app does not contain it. The tests build it and validate the result.
+
+unit sample | A1 | sample | Przykład
+
+lesson sample-family | Moja rodzina
+
+grammar sample-possessives = Czyj? „Mi” i „tu”
+  body: „Mi” to „mój” i „moja”, a „tu” to „twój” i „twoja”. Rodzaj nie ma znaczenia.
+  row: yo | mi hermano | mój brat
+  row: tú | tu casa | twój dom
+  e: Mi casa es grande. = Mój dom jest duży.
+
+n.m hermano / hermana = brat (siostra)
+  e: Mi hermano vive en Madrid. = Mój brat mieszka w Madrycie.
+  e: Tu hermana es alta. = Twoja siostra jest wysoka. // „Alta”, bo mowa o kobiecie.
+
+n.f casa = dom
+  e: Mi casa es grande. = Mój dom jest duży.
+
+n.f.el agua = woda
+  note: Rodzaj żeński, ale w liczbie pojedynczej z „el”.
+  e: El agua es buena. = Woda jest dobra.
+
+n.m zumo = sok
+  latam: jugo | W Hiszpanii mówi się „zumo”.
+  e: Mi zumo es bueno. = Mój sok jest dobry.
+
+v vivir = mieszkać, żyć
+  e: Mi hermano vive en Madrid. = Mój brat mieszka w Madrycie.
+
+adj alto / alta = wysoki
+  e: Tu hermana es alta. = Twoja siostra jest wysoka. // „Alta”, bo mowa o kobiecie.
+
+phrase ¿Cómo está usted? = Jak się pan / pani ma?
+  id: como-esta-usted
+  register: formal
+  note: Do osoby, do której mówimy per „usted”.
+
+dialogue sample-photo = Zdjęcie
+  situation: Ana pokazuje Adamowi zdjęcie.
+  - Adam: ¿Es tu hermano? = To twój brat?
+  - Ana: Sí, vive en Madrid. = Tak, mieszka w Madrycie.
+
+match sample-words-match
+  items: hermano, casa, agua, zumo
+
+cloze sample-my-cloze <- sample-possessives, hermano
+  es: ___ hermano vive en Madrid.
+  pl: Mój brat mieszka w Madrycie.
+  answers: Mi
+  why: „Mi” znaczy „mój”.
+
+translate sample-house-translate <- casa
+  pl: Mój dom jest duży.
+  answers: Mi casa es grande.
+
+understand sample-sister-understand <- hermano, alto
+  es: Tu hermana es alta.
+  answers: Twoja siostra jest wysoka. | Wysoka jest twoja siostra.
+
+order sample-brother-order <- vivir, hermano
+  tokens: Mi / hermano / vive / en Madrid
+  also: en Madrid / vive / Mi / hermano
+
+choice! sample-photo-choice reading <- sample-photo
+  dialogue: sample-photo
+  ask: Kto jest na zdjęciu?
+  options: *Brat Any | Brat Adama | Siostra Any
+
+choice! sample-tall-choice grammar <- alto
+  ask: Uzupełnij: Mi hermana es ___.
+  options-es: alto | *alta | altas
+
+listen! sample-water-listening
+  hear: agua
+  ask: Co słyszysz?
+  options: *woda | sok | dom
+
+listen sample-madrid-listening <- vivir
+  hear: Mi hermano vive en Madrid.
+  ask: Gdzie mieszka brat?
+  options: *W Madrycie | W Warszawie | W Barcelonie
+
+recall sample-polite-recall
+  item: phrase.como-esta-usted

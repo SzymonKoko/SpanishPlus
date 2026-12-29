@@ -22,11 +22,11 @@ The app is one Gradle module, `:app`, with packages under `io.github.szymonkoko.
 | `data/lesson/` | DataStore implementation of the lesson progress repository | `domain`, Android |
 | `data/review/` | Room database with the review schedule and history, and the learning log | `domain`, Android |
 | `data/audio/` | Clip player, text-to-speech, and speech recognition of Android | `domain`, Android |
-| `data/content/` | Read-only loading and validation of bundled JSON from `app/src/main/assets/content/` | `domain`, Android |
+| `data/content/` | Read-only loading of bundled JSON from `app/src/main/assets/content/`. The validation is in the unit tests, in the same package | `domain`, Android |
 
 `SpanishPlusApplication` creates the `data` implementations and `MainActivity` passes them to the UI as `domain` interfaces. They are the only classes that know both sides. Compose UI never opens assets, DataStore, or the database directly.
 
-These boundaries are a convention checked in review, not enforced by the build. Split out a Gradle module when there is a concrete reason, such as a content validator that must run without Android.
+These boundaries are a convention checked in review, not enforced by the build. Split out a Gradle module when there is a concrete reason.
 
 ## Key decisions
 

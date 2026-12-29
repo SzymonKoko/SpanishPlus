@@ -1,5 +1,6 @@
 package io.github.szymonkoko.spanishplus.ui.home
 
+import androidx.activity.compose.ReportDrawnWhen
 import androidx.annotation.StringRes
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
@@ -82,6 +83,8 @@ fun HomeRoute(
         onPauseOrDispose {}
     }
     val state by viewModel.uiState.collectAsStateWithLifecycle()
+    // Android logs the time from the start of the app until the plan for today is on the screen.
+    ReportDrawnWhen { state != null }
     HomeScreen(state, actions)
 }
 
