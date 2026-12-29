@@ -70,7 +70,7 @@ private fun numberInWords(number: Int, one: String): String? = when (number) {
     else -> null
 }
 
-private val CLOCK_TIME = Regex("\\b(\\d{1,2}):([0-5]\\d)\\b")
+private val CLOCK_TIME = Regex("\\b([01]?\\d|2[0-3]):([0-5]\\d)\\b")
 
 private val SMALL_NUMBERS = listOf(
     "cero", "uno", "dos", "tres", "cuatro", "cinco", "seis", "siete", "ocho", "nueve", "diez", "once", "doce",

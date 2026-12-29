@@ -22,11 +22,11 @@ n.m hijo / hija = syn (córka)
   e: Mi hijo tiene cinco años. = Mój syn ma pięć lat.
   e: Mi hija tiene catorce años. = Moja córka ma czternaście lat.
 n.m marido = mąż
-  latam: esposo | W Hiszpanii brzmi bardziej oficjalnie.
+  latam: esposo | W Hiszpanii brzmi zwykle bardziej oficjalnie.
   e: Mi marido se llama Pablo. = Mój mąż ma na imię Pablo.
 n.f mujer = kobieta; żona
   note: „Mi mujer” to w Hiszpanii zwykłe „moja żona”.
-  latam: esposa | W znaczeniu „żona”. W Hiszpanii brzmi bardziej oficjalnie.
+  latam: esposa | W znaczeniu „żona”. W Hiszpanii brzmi zwykle bardziej oficjalnie.
   e: La mujer de Pablo es polaca. = Żona Pabla jest Polką.
   e: Hay una mujer en la puerta. = Przy drzwiach stoi jakaś kobieta.
 n.m hombre = mężczyzna
@@ -141,7 +141,7 @@ n.m novio / novia = chłopak (dziewczyna)
   note: O kimś, z kim jest się w związku. Także narzeczony i pan młody.
   e: Mi hermana vive con su novio. = Moja siostra mieszka ze swoim chłopakiem.
 n.m pariente = krewny
-  note: Nie myl z angielskim „parents”. Rodzice to „los padres”.
+  note: O kobiecie: „la pariente”. Nie myl z angielskim „parents”. Rodzice to „los padres”.
   e: Tengo parientes en Polonia. = Mam krewnych w Polsce.
 n.f foto = zdjęcie
   note: Rodzaj żeński, bo to skrót od „fotografía”.

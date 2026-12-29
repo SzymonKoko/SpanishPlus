@@ -208,7 +208,7 @@ Update this section after such a review. A corrected text also needs a new clip.
 
 ### People, daily routine, and time (issue #21)
 
-The 16 lessons of `a1-family`, `a1-clothes`, `a1-calendar`, and `a1-routine` were written by an AI assistant (Claude) in December 2026. It reread every text in separate passes, but it was checking its own work. No spell checker was run.
+The 16 lessons of `a1-family`, `a1-clothes`, `a1-calendar`, and `a1-routine` were written by an AI assistant (Claude) in December 2026. It reread every text in separate passes, but it was checking its own work. ChatGPT reviewed the text for PR #39 and found imprecise notes and one accepted answer with another meaning, which were corrected. It is not a fluent speaker either. No spell checker was run.
 
 Search summaries of RAE pages (dictionary and Diccionario panhispánico de dudas) were compared for: `azul oscuro` without agreement, `jerséis`, `el bebé`, `el uno de` and `el primero de`, `un cuarto para las ocho`, `nunca` without `no`, `flojo`, `playera`, `remera`, `campera`, `alberca`, and `pileta`. **Not looked up:** the notes about `pollera`, `chamarra`, `cartera`, `media`, `tenis`, `café`, `rosado`, `anaranjado`, `suéter`, `lindo`, and `en la noche`.
 

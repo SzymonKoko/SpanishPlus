@@ -77,6 +77,11 @@ class SpeakingPracticeTest {
         assertTrue(wasUnderstood("Las ocho menos cuarto", listOf("las 7:45")))
         assertTrue(wasUnderstood("La película empieza a las ocho.", listOf("la película empieza a las 20:00")))
         assertTrue(wasUnderstood("Es la una menos diez.", listOf("es la 12:50")))
+        assertTrue(wasUnderstood("Son las doce menos diez.", listOf("son las 23:50")))
+        assertTrue(wasUnderstood("Son las doce y cuarto.", listOf("son las 0:15")))
         assertFalse(wasUnderstood("Son las siete y media.", listOf("son las 8:30")))
+        // These are not times.
+        assertFalse(wasUnderstood("Son las doce.", listOf("son las 24:00")))
+        assertFalse(wasUnderstood("Son las tres y media.", listOf("son las 99:30")))
     }
 }

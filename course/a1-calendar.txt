@@ -116,7 +116,7 @@ recall calendar-wednesday-recall
 lesson calendar-numbers | Liczby od 21 do 100
 
 num veintiuno / veintiuna = dwadzieścia jeden
-  note: Przed rzeczownikiem męskim skraca się do „veintiún”, z akcentem.
+  note: Przed rzeczownikiem męskim skraca się do „veintiún”, z akcentem: „veintiún años”. Przed żeńskim jest „veintiuna”: „veintiuna páginas”.
   e: Luis tiene veintiún años. = Luis ma dwadzieścia jeden lat.
 num veintidós = dwadzieścia dwa
   e: En la clase hay veintidós sillas. = W klasie są dwadzieścia dwa krzesła.

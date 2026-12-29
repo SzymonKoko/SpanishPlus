@@ -341,7 +341,7 @@ translate routine-always-translate <- siempre, desayunar
   answers: Siempre desayuno en casa. | Desayuno siempre en casa.
 translate routine-often-translate <- a-menudo
   pl: Często rozmawiam z babcią.
-  answers: Hablo a menudo con mi abuela. | A menudo hablo con mi abuela. | Hablo con mi abuela a menudo. | Hablo con frecuencia con mi abuela. | Hablo mucho con mi abuela. | Hablo frecuentemente con mi abuela.
+  answers: Hablo a menudo con mi abuela. | A menudo hablo con mi abuela. | Hablo con mi abuela a menudo. | Hablo con frecuencia con mi abuela. | Hablo frecuentemente con mi abuela.
 understand routine-every-saturday-understand <- cada, limpiar
   es: Cada sábado limpio la casa.
   answers: W każdą sobotę sprzątam dom. | Co sobotę sprzątam dom. | W każdą sobotę sprzątam mieszkanie. | Co sobotę sprzątam mieszkanie. | Sprzątam dom w każdą sobotę. | Sprzątam dom co sobotę. | Sprzątam mieszkanie w każdą sobotę. | Sprzątam mieszkanie co sobotę. | Każdej soboty sprzątam dom.
@@ -372,7 +372,7 @@ n.m deporte = sport
 v jugar = grać (w coś); bawić się
   note: Zmienia „u” w „ue”: „juego”, „juegas”, „juega”, „juegan”, ale „jugamos”. Przed nazwą sportu stoi „a”: „jugar al fútbol”.
   e: Los niños juegan al fútbol. = Dzieci grają w piłkę nożną.
-  e: Juego mucho con mis sobrinos. = Dużo bawię się z siostrzeńcami.
+  e: Juego mucho con mis sobrinos. = Dużo bawię się z siostrzeńcami. // Bez kontekstu mogą to być także bratankowie.
 n.m fútbol = piłka nożna
   e: Los niños juegan al fútbol. = Dzieci grają w piłkę nożną.
 v correr = biegać
