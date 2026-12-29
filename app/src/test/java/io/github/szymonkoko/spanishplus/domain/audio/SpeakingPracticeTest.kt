@@ -48,4 +48,35 @@ class SpeakingPracticeTest {
         assertFalse(wasUnderstood("Mi hermano tiene dieciséis años.", listOf("mi hermano tiene 17 años")))
         assertFalse(wasUnderstood("Tengo veinte euros.", listOf("tengo 200 euros")))
     }
+
+    @Test
+    fun `numbers up to 100 are known as digits`() {
+        for ((digits, words) in mapOf(
+            "0" to "cero", "1" to "uno", "20" to "veinte", "21" to "veintiuno", "22" to "veintidós",
+            "26" to "veintiséis", "30" to "treinta", "31" to "treinta y uno", "45" to "cuarenta y cinco",
+            "67" to "sesenta y siete", "76" to "setenta y seis", "99" to "noventa y nueve", "100" to "cien",
+        )) {
+            assertTrue(digits, wasUnderstood(words, listOf(digits)))
+        }
+        assertFalse(wasUnderstood("sesenta y siete", listOf("77")))
+        assertFalse(wasUnderstood("cien", listOf("101")))
+    }
+
+    @Test
+    fun `a number that ends in one fits its noun`() {
+        assertTrue(wasUnderstood("Luis tiene veintiún años.", listOf("Luis tiene 21 años")))
+        assertTrue(wasUnderstood("Enero tiene treinta y un días.", listOf("enero tiene 31 días")))
+        assertTrue(wasUnderstood("Treinta y una páginas.", listOf("31 páginas")))
+        assertTrue(wasUnderstood("Quiero un café, por favor.", listOf("quiero 1 café por favor")))
+    }
+
+    @Test
+    fun `times written as digits are the same words`() {
+        assertTrue(wasUnderstood("Son las siete y media.", listOf("son las 7:30")))
+        assertTrue(wasUnderstood("Las siete y cuarto", listOf("las 7:15")))
+        assertTrue(wasUnderstood("Las ocho menos cuarto", listOf("las 7:45")))
+        assertTrue(wasUnderstood("La película empieza a las ocho.", listOf("la película empieza a las 20:00")))
+        assertTrue(wasUnderstood("Es la una menos diez.", listOf("es la 12:50")))
+        assertFalse(wasUnderstood("Son las siete y media.", listOf("son las 8:30")))
+    }
 }

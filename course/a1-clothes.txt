@@ -1,0 +1,322 @@
+# Unit 8 of the course map. The format is described in docs/AUTHORING.md.
+
+unit a1-clothes | A1 | clothes | Kolory i ubrania
+
+lesson clothes-colours | Kolory
+
+n.m color = kolor
+  e: ¿De qué color es tu coche? = Jakiego koloru jest twój samochód?
+adj rojo / roja = czerwony
+  e: Mi coche es rojo. = Mój samochód jest czerwony.
+  e: Tengo una mochila roja. = Mam czerwony plecak.
+adj azul = niebieski
+  e: Ana tiene los ojos azules. = Ana ma niebieskie oczy.
+adj verde = zielony
+  e: Las sillas son verdes. = Krzesła są zielone.
+adj amarillo / amarilla = żółty
+  e: La puerta es amarilla. = Drzwi są żółte.
+adj negro / negra = czarny
+  e: Mi gato es negro. = Mój kot jest czarny.
+  e: Elena tiene un perro pequeño y negro. = Elena ma małego, czarnego psa.
+adj blanco / blanca = biały
+  e: Quiero una mesa blanca. = Chcę biały stół.
+adj gris = szary
+  e: Mi ordenador es gris. = Mój komputer jest szary.
+adj marrón = brązowy
+  latam: café | „Marrón” też jest tam zrozumiałe.
+  e: Pablo tiene los ojos marrones. = Pablo ma brązowe oczy.
+adj naranja = pomarańczowy
+  note: Rzeczownik „la naranja” to „pomarańcza”.
+  latam: anaranjado
+  e: Tengo un bolígrafo naranja. = Mam pomarańczowy długopis.
+adj rosa = różowy
+  note: Rzeczownik „la rosa” to „róża”.
+  latam: rosado
+  e: Mi hija quiere una mochila rosa. = Moja córka chce różowy plecak.
+adj morado / morada = fioletowy
+  e: La silla morada es nueva. = Fioletowe krzesło jest nowe.
+adj claro / clara = jasny
+  note: „Azul claro” to „jasnoniebieski”. „¡Claro!” znaczy „jasne!”, „oczywiście!”.
+  e: Mi madre tiene los ojos claros. = Moja mama ma jasne oczy.
+adj oscuro / oscura = ciemny
+  note: Nazwa odcienia z dwóch słów się nie odmienia: „una silla azul oscuro”.
+  e: Mi coche es azul oscuro. = Mój samochód jest ciemnoniebieski.
+adj favorito / favorita = ulubiony
+  e: Mi color favorito es el verde. = Mój ulubiony kolor to zielony. // Nazwa koloru użyta jak rzeczownik jest rodzaju męskiego: „el verde”.
+phrase ¿De qué color es? = Jakiego to jest koloru?
+
+grammar colours = Kolory zgadzają się z rzeczownikiem
+  body: Kolor stoi po rzeczowniku i zgadza się z nim: „un coche rojo”, „una mochila roja”. Kolory na „-o” mają cztery formy. „Azul”, „verde”, „gris” i „marrón” zmieniają się tylko w liczbie mnogiej: „azules”, „verdes”, „grises”, „marrones”. „Rosa” i „naranja” to też nazwy kwiatu i owocu, dlatego przy rodzaju męskim nie dostają „-o”: „un coche rosa”.
+  row: na „-o” | rojo, roja, rojos, rojas | czerwony, czerwona, czerwoni, czerwone
+  row: bez „-o” | azul, azules | niebieski, niebieska, niebiescy, niebieskie
+  row: „rosa”, „naranja” | un coche rosa, una silla rosa | różowy samochód, różowe krzesło
+  e: Mi coche es rojo. = Mój samochód jest czerwony.
+  e: Tengo una mochila roja. = Mam czerwony plecak.
+  e: Las sillas son verdes. = Krzesła są zielone.
+
+dialogue clothes-backpack = Czyj to plecak?
+  situation: Pablo znalazł w klasie plecak i pyta o niego Anę.
+  - Pablo: ¿De qué color es tu mochila? = Jakiego koloru jest twój plecak?
+  - Ana: Es azul. ¿Por qué? = Niebieski. Dlaczego pytasz?
+  - Pablo: Hay una mochila en la silla, pero es verde. = Na krześle leży plecak, ale zielony.
+  - Ana: Es la mochila de Luis. El verde es su color favorito. = To plecak Luisa. Zielony to jego ulubiony kolor.
+
+match clothes-colours-match
+  items: rojo, azul, verde, amarillo, negro, blanco
+match clothes-more-colours-match
+  items: gris, marrón, naranja, rosa, morado
+match clothes-shades-match
+  items: color, claro, oscuro, favorito, ¿De qué color es?
+cloze clothes-red-backpack-cloze <- colours, rojo
+  es: Tengo una mochila ___.
+  pl: Mam czerwony plecak.
+  answers: roja
+  base: rojo
+  why: „Mochila” jest rodzaju żeńskiego, więc kolor też: „roja”.
+cloze clothes-blue-eyes-cloze <- colours, azul
+  es: Ana tiene los ojos ___.
+  pl: Ana ma niebieskie oczy.
+  answers: azules
+  base: azul
+  why: Po spółgłosce liczba mnoga ma „-es”: „azules”.
+choice! clothes-green-chairs-choice grammar <- colours, verde
+  ask: „Krzesła są zielone”. Które zdanie jest poprawne?
+  options-es: *Las sillas son verdes. | Las sillas son verdas. | Las sillas son verde.
+  why: „Verde” ma jedną formę dla obu rodzajów, ale zmienia się w liczbie mnogiej.
+translate clothes-black-cat-translate <- negro
+  pl: Mój kot jest czarny.
+  answers: Mi gato es negro.
+translate clothes-favourite-translate <- favorito, color
+  pl: Mój ulubiony kolor to zielony.
+  answers: Mi color favorito es el verde. | Mi color favorito es verde. | El verde es mi color favorito. | Mi color preferido es el verde.
+understand clothes-dark-blue-understand <- oscuro, azul
+  es: Mi coche es azul oscuro.
+  answers: Mój samochód jest ciemnoniebieski. | Mój samochód jest granatowy. | Moje auto jest ciemnoniebieskie. | Moje auto jest granatowe.
+order clothes-pink-order <- rosa
+  tokens: mi / hija / quiere / una / mochila / rosa
+choice clothes-backpack-choice reading <- clothes-backpack
+  dialogue: clothes-backpack
+  ask: Czyj jest zielony plecak?
+  options: *Luisa | Any | Pabla
+  why: Ana mówi: „Es la mochila de Luis”.
+listen! clothes-brown-eyes-listening <- marrón
+  hear: Pablo tiene los ojos marrones.
+  ask: Jakie oczy ma Pablo?
+  options: *Brązowe | Zielone | Niebieskie
+recall clothes-white-recall
+  item: blanco
+
+lesson clothes-items | Ubrania
+
+n.f ropa = ubrania
+  note: Tylko w liczbie pojedynczej: „la ropa es nueva” znaczy „ubrania są nowe”.
+  e: Mi ropa está en la cama. = Moje ubrania leżą na łóżku.
+n.f camiseta = koszulka, T-shirt
+  latam: playera | W Meksyku. W Argentynie mówi się „remera”.
+  e: Quiero una camiseta blanca. = Chcę białą koszulkę.
+n.f camisa = koszula
+  e: La camisa azul es de Luis. = Niebieska koszula należy do Luisa.
+n.m pantalón = spodnie
+  note: Jedna para to „un pantalón” albo „unos pantalones”.
+  e: Necesito unos pantalones negros. = Potrzebuję czarnych spodni.
+n.m.los vaqueros = dżinsy
+  note: Zwykle w liczbie mnogiej.
+  latam: jeans
+  e: Mis vaqueros son viejos, pero me gustan mucho. = Moje dżinsy są stare, ale bardzo je lubię.
+n.f falda = spódnica
+  latam: pollera | Między innymi w Argentynie i Urugwaju.
+  e: Ana compra una falda corta. = Ana kupuje krótką spódnicę.
+n.m vestido = sukienka
+  e: El vestido de Marta es verde. = Sukienka Marty jest zielona.
+n.m jersey = sweter
+  note: W liczbie mnogiej „jerséis”.
+  latam: suéter
+  e: Tengo un jersey gris. = Mam szary sweter.
+  e: Los jerséis están en la silla. = Swetry leżą na krześle.
+n.f chaqueta = kurtka, marynarka
+  latam: chamarra | O kurtce, w Meksyku. W Argentynie mówi się „campera”.
+  e: ¿Dónde está mi chaqueta? = Gdzie jest moja kurtka?
+n.m abrigo = płaszcz
+  e: Necesito un abrigo nuevo. = Potrzebuję nowego płaszcza.
+n.m zapato = but
+  e: Los zapatos negros son de mi padre. = Czarne buty należą do mojego ojca.
+n.f zapatilla = but sportowy; kapeć
+  note: „Zapatillas” to w Hiszpanii i buty sportowe, i kapcie. Buty sportowe to dokładniej „zapatillas de deporte”.
+  latam: tenis | O butach sportowych, między innymi w Meksyku.
+  e: Mis zapatillas son blancas. = Moje buty sportowe są białe.
+n.m calcetín = skarpetka
+  latam: media | W wielu krajach. W Hiszpanii „medias” to pończochy.
+  e: Necesito calcetines negros. = Potrzebuję czarnych skarpetek.
+n.f gorra = czapka z daszkiem
+  note: Ciepła czapka zimowa to „el gorro”.
+  e: Mi hijo tiene una gorra amarilla. = Mój syn ma żółtą czapkę z daszkiem.
+n.m bolso = torebka
+  latam: cartera | Między innymi w Argentynie i Chile. W Hiszpanii „cartera” to „portfel”.
+  e: Las llaves están en el bolso. = Klucze są w torebce.
+
+dialogue clothes-packing = Co zabrać?
+  situation: Marta pomaga Anie się spakować.
+  - Marta: ¿Qué ropa necesitas? = Jakich ubrań potrzebujesz?
+  - Ana: Dos camisetas, unos vaqueros y un jersey. = Dwóch koszulek, dżinsów i swetra.
+  - Marta: ¿Y qué zapatos? = A jakich butów?
+  - Ana: Las zapatillas blancas. ¿Dónde están? = Białych sportowych. Gdzie one są?
+  - Marta: Están en mi mochila. = Są w moim plecaku.
+
+match clothes-items-match
+  items: camiseta, camisa, pantalón, falda, vestido, jersey
+match clothes-outdoor-match
+  items: chaqueta, abrigo, zapato, calcetín, gorra, bolso
+match clothes-casual-match
+  items: ropa, vaqueros, zapatilla
+cloze clothes-black-trousers-cloze <- pantalón, negro
+  es: Necesito unos pantalones ___.
+  pl: Potrzebuję czarnych spodni.
+  answers: negros
+  base: negro
+cloze clothes-on-the-bed-cloze <- ropa
+  es: Mi ropa ___ en la cama.
+  pl: Moje ubrania leżą na łóżku.
+  answers: está
+  base: estar
+  why: „Ropa” to liczba pojedyncza, choć po polsku mówimy „ubrania”.
+translate clothes-jacket-translate <- chaqueta
+  pl: Gdzie jest moja kurtka?
+  answers: ¿Dónde está mi chaqueta? | ¿Dónde está mi cazadora? | ¿Dónde está mi chamarra? | ¿Dónde está mi campera?
+translate clothes-dress-translate <- vestido
+  pl: Sukienka Marty jest zielona.
+  answers: El vestido de Marta es verde.
+understand clothes-new-coat-understand <- abrigo
+  es: Necesito un abrigo nuevo.
+  answers: Potrzebuję nowego płaszcza. | Potrzebuję nowy płaszcz. | Potrzebny mi nowy płaszcz. | Potrzebny mi jest nowy płaszcz.
+order clothes-keys-order <- bolso
+  tokens: las / llaves / están / en / el / bolso
+  also: en / el / bolso / están / las / llaves
+choice clothes-feet-choice <- calcetín, camisa, falda
+  ask: Co nosi się na stopach?
+  options-es: *los calcetines | las camisas | las faldas
+choice! clothes-packing-choice reading <- clothes-packing
+  dialogue: clothes-packing
+  ask: Co Ana chce zabrać?
+  options: *Koszulki, dżinsy i sweter | Koszule, spódnicę i płaszcz | Sukienkę, sweter i czapkę
+listen! clothes-skirt-listening <- falda
+  hear: Ana compra una falda corta.
+  ask: Co kupuje Ana?
+  options: *Krótką spódnicę | Krótką sukienkę | Długą spódnicę
+listen clothes-packing-listening
+  hear: clothes-packing
+  ask: Gdzie są białe buty?
+  options: *W plecaku Marty | Na krześle | Przy drzwiach
+  why: Marta mówi: „Están en mi mochila”.
+recall clothes-sweater-recall
+  item: jersey
+
+lesson clothes-wearing | Co dziś noszę
+
+v llevar = nosić, mieć na sobie
+  e: Hoy llevo una camisa blanca. = Dziś mam na sobie białą koszulę.
+  e: Mi hermana lleva gafas. = Moja siostra nosi okulary.
+v buscar = szukać
+  note: Rzecz, której się szuka, podaje się bez przyimka: „busco las llaves”.
+  e: Busco mi móvil. = Szukam telefonu.
+  e: Busco unos zapatos cómodos. = Szukam wygodnych butów.
+n.m traje = garnitur
+  e: En el trabajo llevo traje. = W pracy noszę garnitur.
+n.f corbata = krawat
+  e: Luis lleva una corbata azul. = Luis ma na sobie niebieski krawat.
+n.m cinturón = pasek (do spodni)
+  e: Necesito un cinturón marrón. = Potrzebuję brązowego paska.
+n.f bota = wysoki but, kozak
+  e: Mis botas están muy sucias. = Moje wysokie buty są bardzo brudne.
+n.m paraguas = parasol (od deszczu)
+  note: Liczba mnoga jest taka sama: „los paraguas”.
+  e: Hoy necesito el paraguas. = Dziś potrzebuję parasola.
+adj bonito / bonita = ładny
+  note: Głównie o rzeczach i miejscach. O ludziach mówi się w Hiszpanii częściej „guapo”.
+  latam: lindo
+  e: Tu vestido es muy bonito. = Twoja sukienka jest bardzo ładna.
+adj elegante = elegancki
+  e: Hoy estás muy elegante. = Dziś wyglądasz bardzo elegancko. // „Estás”, bo chodzi o wygląd właśnie dziś.
+adj cómodo / cómoda = wygodny
+  e: Busco unos zapatos cómodos. = Szukam wygodnych butów.
+adj limpio / limpia = czysty
+  e: La camisa está limpia. = Koszula jest czysta.
+adj sucio / sucia = brudny
+  note: „Limpio” i „sucio” to stan, więc łączą się zwykle z „estar”.
+  e: Mis botas están muy sucias. = Moje wysokie buty są bardzo brudne.
+prep para = dla; na, do
+  note: „Dla ciebie” to „para ti”, bez akcentu, inaczej niż „para mí”.
+  e: El bolso es para mi madre. = Torebka jest dla mojej mamy.
+  e: Necesito un vestido para la fiesta. = Potrzebuję sukienki na imprezę.
+n.f fiesta = impreza; święto
+  e: Necesito un vestido para la fiesta. = Potrzebuję sukienki na imprezę.
+phrase Tengo frío = Jest mi zimno
+  note: Dosłownie „mam zimno”, tak jak „tengo hambre”.
+phrase Tengo calor = Jest mi gorąco
+
+grammar wearing = „Llevar”: co mam na sobie
+  body: „Llevar” odmienia się regularnie, tak jak „hablar”. O ubraniu znaczy „mieć na sobie” teraz albo „nosić” na co dzień: „hoy llevo una falda”, „siempre llevo gafas”, gdzie „siempre” to „zawsze”. Ten sam czasownik znaczy też „zanieść” lub „zabrać”: „llevo el libro a casa”.
+  row: yo | llevo | noszę
+  row: tú | llevas | nosisz
+  row: él, ella, usted | lleva | nosi
+  row: nosotros, nosotras | llevamos | nosimy
+  row: vosotros, vosotras | lleváis | nosicie
+  row: ellos, ellas, ustedes | llevan | noszą
+  e: Hoy llevo una camisa blanca. = Dziś mam na sobie białą koszulę.
+  e: Mi hermana lleva gafas. = Moja siostra nosi okulary.
+
+dialogue clothes-party = W czym na imprezę?
+  situation: Elena i Pablo szykują się na imprezę.
+  - Elena: ¿Vas a la fiesta con traje? = Idziesz na imprezę w garniturze?
+  - Pablo: No, llevo vaqueros y una camisa blanca. = Nie, w dżinsach i białej koszuli.
+  - Elena: Pero la camisa blanca está sucia. = Ale biała koszula jest brudna.
+  - Pablo: ¿Y la camisa azul? = A niebieska koszula?
+  - Elena: Está limpia y es muy bonita. = Jest czysta i bardzo ładna.
+  - Pablo: ¡Muy bien! Hoy llevo la azul. = Świetnie! Dziś założę niebieską.
+
+match clothes-wearing-match
+  items: llevar, buscar, traje, corbata, cinturón, bota
+match clothes-adjectives-match
+  items: bonito, elegante, cómodo, limpio, sucio
+match clothes-weather-match
+  items: paraguas, para, fiesta, Tengo frío, Tengo calor
+cloze clothes-glasses-cloze <- llevar, wearing
+  es: Mi hermana ___ gafas.
+  pl: Moja siostra nosi okulary.
+  answers: lleva | usa
+  base: llevar
+cloze clothes-dirty-boots-cloze <- sucio, bota
+  es: Mis botas están muy ___.
+  pl: Moje wysokie buty są bardzo brudne.
+  answers: sucias
+  base: sucio
+  why: „Botas” to rodzaj żeński i liczba mnoga, więc „sucias”.
+cloze clothes-for-mum-cloze <- para, bolso
+  es: El bolso es ___ mi madre.
+  pl: Torebka jest dla mojej mamy.
+  answers: para
+choice! clothes-cold-choice <- tengo-frio
+  ask: Jest ci zimno. Co powiesz?
+  options-es: *Tengo frío. | Soy frío. | Hago frío.
+  why: Zimno się „ma”, tak jak głód: „tengo frío”.
+translate clothes-white-shirt-translate <- llevar, wearing
+  pl: Dziś mam na sobie białą koszulę.
+  answers: Hoy llevo una camisa blanca. | Llevo una camisa blanca hoy. | Hoy llevo puesta una camisa blanca. | Hoy tengo puesta una camisa blanca.
+translate clothes-comfortable-translate <- buscar, cómodo
+  pl: Szukam wygodnych butów.
+  answers: Busco unos zapatos cómodos. | Busco zapatos cómodos. | Estoy buscando unos zapatos cómodos. | Estoy buscando zapatos cómodos.
+understand clothes-party-dress-understand <- para, fiesta
+  es: Necesito un vestido para la fiesta.
+  answers: Potrzebuję sukienki na imprezę. | Potrzebuję sukienkę na imprezę. | Potrzebuję sukienki na przyjęcie. | Potrzebuję sukienkę na przyjęcie. | Potrzebna mi sukienka na imprezę. | Potrzebna mi sukienka na przyjęcie.
+order clothes-blue-tie-order <- corbata, llevar
+  tokens: Luis / lleva / una / corbata / azul
+choice! clothes-party-choice reading <- clothes-party, limpio
+  dialogue: clothes-party
+  ask: W czym Pablo pójdzie na imprezę?
+  options: *W dżinsach i niebieskiej koszuli | W dżinsach i białej koszuli | W garniturze
+  why: Biała koszula „está sucia”, więc Pablo wybiera niebieską: „la azul”.
+listen clothes-umbrella-listening <- paraguas
+  hear: Hoy necesito el paraguas.
+  ask: Czego potrzebuje ta osoba?
+  options: *Parasola | Płaszcza | Paska
+recall clothes-dirty-recall
+  item: sucio

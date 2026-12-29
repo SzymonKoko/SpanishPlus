@@ -1,0 +1,581 @@
+# Unit 10 of the course map. The format is described in docs/AUTHORING.md.
+
+unit a1-routine | A1 | routine | Mój dzień i czas wolny
+
+lesson routine-morning | Poranek
+
+v levantarse = wstawać
+  e: Me levanto a las siete. = Wstaję o siódmej.
+v ducharse = brać prysznic
+  e: Ana se ducha por la noche. = Ana bierze prysznic wieczorem.
+v lavarse = myć się; myć (sobie)
+  note: Przy częściach ciała stoi rodzajnik, a nie „mi”: „me lavo las manos”.
+  e: Me lavo los dientes después del desayuno. = Myję zęby po śniadaniu.
+  e: Me lavo el pelo por la noche. = Myję włosy wieczorem.
+v peinarse = czesać się
+  e: Marta se peina antes de salir. = Marta czesze się przed wyjściem.
+v afeitarse = golić się
+  e: Los domingos mi padre no se afeita. = W niedziele mój ojciec się nie goli.
+v ponerse = zakładać (ubranie)
+  note: Forma dla „yo” jest nieregularna: „me pongo”.
+  e: Me pongo una camisa limpia. = Zakładam czystą koszulę.
+  e: En invierno me pongo un jersey. = Zimą zakładam sweter.
+v desayunar = jeść śniadanie
+  e: ¿A qué hora desayunas? = O której jesz śniadanie?
+  e: Desayuno dos huevos y un zumo. = Na śniadanie jem dwa jajka i piję sok.
+n.m desayuno = śniadanie
+  note: „Desayuno” to także „jem śniadanie”, forma czasownika „desayunar”.
+  e: El desayuno es a las ocho. = Śniadanie jest o ósmej.
+v preparar = przygotowywać
+  e: Mi marido prepara el desayuno. = Mój mąż przygotowuje śniadanie.
+  e: Preparo la ropa por la noche. = Przygotowuję ubrania wieczorem.
+v salir = wychodzić
+  note: Forma dla „yo” jest nieregularna: „salgo”. Miejsce, z którego się wychodzi, podaje się z „de”.
+  e: Salgo de casa a las ocho y media. = Wychodzę z domu o wpół do dziewiątej.
+adv temprano = wcześnie
+  note: W Hiszpanii równie często mówi się „pronto”: „me levanto pronto”.
+  e: Quiero levantarme temprano. = Chcę wcześnie wstać.
+adv tarde = późno
+  id: tarde-adverbio
+  note: To samo słowo co „la tarde” – „popołudnie”.
+  e: Los sábados me levanto tarde. = W soboty wstaję późno.
+adv luego = potem, później
+  e: Me ducho y luego desayuno. = Biorę prysznic, a potem jem śniadanie.
+n.m diente = ząb
+  e: Me lavo los dientes después del desayuno. = Myję zęby po śniadaniu.
+phrase Tengo prisa = Spieszę się
+  note: Dosłownie „mam pośpiech”, tak jak „tengo hambre”.
+
+grammar reflexive-verbs = Czasowniki zwrotne: „me levanto”
+  body: Polskie „się” jest jedno dla wszystkich osób, a hiszpański zaimek zmienia się razem z osobą: „me”, „te”, „se”, „nos”, „os”, „se”. Stoi przed odmienionym czasownikiem, a z bezokolicznikiem pisze się go łącznie: „quiero levantarme”. Nie zawsze zgadza się to z polskim: „levantarse” to „wstawać”, bez „się”.
+  row: yo | me levanto | wstaję
+  row: tú | te levantas | wstajesz
+  row: él, ella, usted | se levanta | wstaje
+  row: nosotros, nosotras | nos levantamos | wstajemy
+  row: vosotros, vosotras | os levantáis | wstajecie
+  row: ellos, ellas, ustedes | se levantan | wstają
+  e: Me levanto a las siete. = Wstaję o siódmej.
+  e: Ana se ducha por la noche. = Ana bierze prysznic wieczorem.
+  e: Quiero levantarme temprano. = Chcę wcześnie wstać.
+
+dialogue routine-late = Luis się spieszy
+  situation: Pablo dzwoni rano do Luisa, z którym jedzie do pracy.
+  - Pablo: ¡Buenos días, Luis! ¿Estás en casa? = Dzień dobry, Luis! Jesteś w domu?
+  - Luis: Sí, me ducho y salgo. = Tak, biorę prysznic i wychodzę.
+  - Pablo: Son las ocho. ¿No desayunas? = Jest ósma. Nie jesz śniadania?
+  - Luis: No, hoy tengo prisa. = Nie, dziś się spieszę.
+  - Pablo: ¿Por qué no te levantas temprano? = Dlaczego nie wstajesz wcześnie?
+  - Luis: ¡Porque me gusta mucho mi cama! = Bo bardzo lubię swoje łóżko!
+
+match routine-morning-match
+  items: levantarse, ducharse, lavarse, peinarse, afeitarse, ponerse
+match routine-breakfast-match
+  items: desayunar, desayuno, preparar, salir, diente
+match routine-early-late-match
+  items: temprano, tarde-adverbio, luego, Tengo prisa
+cloze routine-i-get-up-cloze <- reflexive-verbs, levantarse
+  es: ___ levanto a las siete.
+  pl: Wstaję o siódmej.
+  answers: Me
+  why: Forma „levanto” to „yo”, więc zaimek to „me”.
+cloze routine-ana-showers-cloze <- reflexive-verbs, ducharse
+  es: Ana ___ ducha por la noche.
+  pl: Ana bierze prysznic wieczorem.
+  answers: se
+  why: Dla „él” i „ella” zaimek to „se”.
+cloze routine-leave-home-cloze <- salir
+  es: ___ de casa a las ocho y media.
+  pl: Wychodzę z domu o wpół do dziewiątej.
+  answers: Salgo
+  base: salir
+choice! routine-we-get-up-choice grammar <- reflexive-verbs, levantarse
+  ask: „Wstajemy o ósmej”. Które zdanie jest poprawne?
+  options-es: *Nos levantamos a las ocho. | Se levantamos a las ocho. | Levantamos a las ocho.
+  why: Do „nosotros” należy zaimek „nos”. Nie można go pominąć ani zastąpić „se”.
+translate routine-saturday-translate <- tarde-adverbio, levantarse
+  pl: W soboty wstaję późno.
+  answers: Los sábados me levanto tarde. | Me levanto tarde los sábados.
+translate routine-breakfast-time-translate <- desayunar
+  pl: O której jesz śniadanie?
+  answers: ¿A qué hora desayunas? | ¿A qué hora tomas el desayuno?
+understand routine-shower-understand <- ducharse, luego
+  es: Me ducho y luego desayuno.
+  answers: Biorę prysznic, a potem jem śniadanie. | Biorę prysznic i potem jem śniadanie. | Biorę prysznic, a później jem śniadanie. | Biorę prysznic i później jem śniadanie. | Biorę prysznic, a następnie jem śniadanie.
+order routine-teeth-order <- lavarse, diente
+  tokens: me / lavo / los / dientes / después / del / desayuno
+  also: después / del / desayuno / me / lavo / los / dientes
+choice! routine-late-choice reading <- routine-late, tengo-prisa
+  dialogue: routine-late
+  ask: Dlaczego Luis nie je śniadania?
+  options: *Bo się spieszy | Bo nie jest głodny | Bo jest już w pracy
+  why: Luis mówi: „hoy tengo prisa”, czyli „dziś się spieszę”.
+listen routine-husband-listening <- preparar, desayuno
+  hear: Mi marido prepara el desayuno.
+  ask: Co robi mąż?
+  options: *Przygotowuje śniadanie | Je śniadanie | Wychodzi z domu
+recall routine-put-on-recall
+  item: ponerse
+
+lesson routine-work-school | W pracy i w szkole
+
+v despertarse = budzić się
+  note: „Me despierto”, „te despiertas”, „se despierta”, ale „nos despertamos”.
+  e: Me despierto a las seis y media. = Budzę się o wpół do siódmej.
+v llegar = przychodzić, przyjeżdżać
+  e: Llego al trabajo a las nueve. = Przychodzę do pracy o dziewiątej.
+  e: Llego en diez minutos. = Będę za dziesięć minut.
+v volver = wracać
+  e: Vuelvo a casa a las seis. = Wracam do domu o szóstej.
+  e: Termino a las cinco y vuelvo a casa. = Kończę o piątej i wracam do domu.
+v cenar = jeść kolację
+  note: W Hiszpanii kolację je się późno, zwykle około dziewiątej wieczorem.
+  e: Cenamos a las nueve. = Jemy kolację o dziewiątej.
+  e: Los viernes ceno con mis amigos. = W piątki jem kolację z przyjaciółmi.
+v acostarse = kłaść się spać
+  note: „Me acuesto”, „te acuestas”, „se acuesta”, ale „nos acostamos”.
+  e: Los niños se acuestan temprano. = Dzieci wcześnie kładą się spać.
+v dormir = spać
+  note: „Poco” bez „un” znaczy „mało”: „duermo poco” to „mało śpię”.
+  e: El bebé duerme mucho. = Niemowlę dużo śpi.
+  e: Los domingos duermo hasta las diez. = W niedziele śpię do dziesiątej.
+  e: ¿Cuántas horas duermes? = Ile godzin śpisz?
+v entender = rozumieć
+  e: No entiendo los deberes. = Nie rozumiem pracy domowej.
+  e: Ahora entiendo. = Teraz rozumiem.
+v leer = czytać
+  e: Leo un libro muy bueno. = Czytam bardzo dobrą książkę.
+  e: Leo cincuenta páginas al día. = Czytam pięćdziesiąt stron dziennie.
+v escribir = pisać
+  e: Escribo muchos mensajes en el trabajo. = W pracy piszę dużo wiadomości.
+n.m mensaje = wiadomość
+  note: Wiadomość wysłana do kogoś. Wiadomości w telewizji to „las noticias”.
+  e: Escribo muchos mensajes en el trabajo. = W pracy piszę dużo wiadomości.
+n.f oficina = biuro
+  e: Trabajo en una oficina. = Pracuję w biurze.
+  e: En la oficina como un bocadillo de queso. = W biurze jem kanapkę z serem.
+n.m colegio = szkoła
+  note: Głównie podstawowa. Szkoła średnia to w Hiszpanii „el instituto”.
+  latam: escuela
+  e: Mi hija va al colegio. = Moja córka chodzi do szkoły.
+n.f universidad = uniwersytet
+  e: Estudio en la universidad. = Studiuję na uniwersytecie.
+n.m compañero / compañera = kolega (koleżanka)
+  note: Ktoś, z kim się pracuje, uczy albo mieszka: „compañero de trabajo”, „compañero de clase”.
+  e: Mis compañeros de trabajo son muy simpáticos. = Moi koledzy z pracy są bardzo sympatyczni.
+n.m jefe / jefa = szef (szefowa)
+  e: Mi jefa es seria, pero amable. = Moja szefowa jest poważna, ale uprzejma.
+  e: El hombre alto es mi jefe. = Ten wysoki mężczyzna to mój szef.
+n.m.los deberes = praca domowa
+  note: W tym znaczeniu zawsze w liczbie mnogiej. „Odrabiać” to po prostu „hacer”.
+  latam: tarea
+  e: Hago los deberes por la tarde. = Odrabiam pracę domową po południu.
+n.m examen = egzamin, sprawdzian
+  note: W liczbie mnogiej pojawia się akcent: „exámenes”.
+  e: Mañana tengo un examen. = Jutro mam egzamin.
+  e: Tengo un examen el treinta de mayo. = Mam egzamin trzydziestego maja.
+
+grammar stem-changing = „Empiezo”, „vuelvo”: wymiana samogłoski
+  body: W części czasowników zmienia się samogłoska, na którą pada akcent: „e” w „ie” („empezar” – „empiezo”) albo „o” w „ue” („volver” – „vuelvo”). Formy dla „nosotros” i „vosotros” zostają bez zmiany. Końcówki są regularne. Tak działają też „querer”, „entender”, „despertarse”, „dormir” i „acostarse”.
+  row: yo | empiezo, vuelvo | zaczynam, wracam
+  row: tú | empiezas, vuelves | zaczynasz, wracasz
+  row: él, ella, usted | empieza, vuelve | zaczyna, wraca
+  row: nosotros, nosotras | empezamos, volvemos | zaczynamy, wracamy
+  row: vosotros, vosotras | empezáis, volvéis | zaczynacie, wracacie
+  row: ellos, ellas, ustedes | empiezan, vuelven | zaczynają, wracają
+  e: Vuelvo a casa a las seis. = Wracam do domu o szóstej.
+  e: Empezamos a las nueve. = Zaczynamy o dziewiątej.
+  e: ¿Cuántas horas duermes? = Ile godzin śpisz?
+
+dialogue routine-workday = Dzień Adama
+  situation: Marta pyta Adama, jak wygląda jego dzień.
+  - Marta: ¿A qué hora llegas al trabajo? = O której przychodzisz do pracy?
+  - Adam: A las nueve menos cuarto. Empezamos a las nueve. = Za kwadrans dziewiąta. Zaczynamy o dziewiątej.
+  - Marta: ¿Y cuándo vuelves a casa? = A kiedy wracasz do domu?
+  - Adam: A las seis. Luego tengo clase de español. = O szóstej. Potem mam zajęcia z hiszpańskiego.
+  - Marta: ¿Te acuestas tarde? = Późno kładziesz się spać?
+  - Adam: Sí, y duermo muy poco. = Tak, i bardzo mało śpię.
+
+match routine-day-match
+  items: despertarse, llegar, volver, cenar, acostarse, dormir
+match routine-study-match
+  items: entender, leer, escribir, mensaje, deberes, examen
+match routine-places-match
+  items: oficina, colegio, universidad, compañero, jefe
+cloze routine-return-cloze <- stem-changing, volver
+  es: ___ a casa a las seis.
+  pl: Wracam do domu o szóstej.
+  answers: Vuelvo
+  base: volver
+  why: W formie dla „yo” akcent pada na rdzeń, więc „o” zmienia się w „ue”.
+cloze routine-baby-sleeps-cloze <- stem-changing, dormir
+  es: El bebé ___ mucho.
+  pl: Niemowlę dużo śpi.
+  answers: duerme
+  base: dormir
+cloze routine-we-start-cloze <- stem-changing
+  es: Nosotros ___ a las nueve.
+  pl: Zaczynamy o dziewiątej.
+  answers: empezamos
+  base: empezar
+  why: Dla „nosotros” samogłoska się nie zmienia.
+choice! routine-we-sleep-choice grammar <- stem-changing, dormir
+  ask: Która forma znaczy „śpimy”?
+  options-es: *dormimos | duermimos | duermen
+  why: Forma dla „nosotros” zachowuje „o”. „Duermen” to „śpią”.
+translate routine-exam-translate <- examen
+  pl: Jutro mam egzamin.
+  answers: Mañana tengo un examen. | Tengo un examen mañana. | Mañana tengo examen. | Tengo examen mañana.
+translate routine-wake-up-translate <- despertarse
+  pl: Budzę się o wpół do siódmej.
+  answers: Me despierto a las seis y media. | A las seis y media me despierto.
+understand routine-school-understand <- colegio
+  es: Mi hija va al colegio.
+  answers: Moja córka chodzi do szkoły. | Moja córka idzie do szkoły. | Moja córka chodzi do podstawówki.
+order routine-children-bed-order <- acostarse
+  tokens: los / niños / se / acuestan / temprano
+choice routine-workday-choice reading <- routine-workday, llegar
+  dialogue: routine-workday
+  ask: O której Adam przychodzi do pracy?
+  options: *O 8:45 | O 9:00 | O 9:15
+  why: „A las nueve menos cuarto” to kwadrans przed dziewiątą.
+listen! routine-dinner-listening <- cenar
+  hear: Cenamos a las nueve.
+  ask: Co te osoby robią o dziewiątej?
+  options: *Jedzą kolację | Jedzą śniadanie | Kładą się spać
+listen routine-homework-listening <- deberes
+  hear: Hago los deberes por la tarde.
+  ask: Co ta osoba robi po południu?
+  options: *Odrabia pracę domową | Pisze wiadomości | Wraca do domu
+recall routine-understand-recall
+  item: entender
+
+lesson routine-how-often | Jak często?
+
+adv siempre = zawsze
+  e: Siempre desayuno en casa. = Zawsze jem śniadanie w domu.
+adv normalmente = zwykle, zazwyczaj
+  e: Normalmente vuelvo a casa a las cinco. = Zwykle wracam do domu o piątej.
+adv a menudo = często
+  e: Hablo a menudo con mi abuela. = Często rozmawiam z babcią.
+  e: Como fruta a menudo. = Często jem owoce.
+adv a veces = czasami
+  e: A veces como en la oficina. = Czasami jem obiad w biurze.
+adv nunca = nigdy
+  e: Nunca bebo café por la noche. = Nigdy nie piję kawy wieczorem.
+adv todos los días = codziennie
+  note: Dosłownie „wszystkie dni”. Tak samo: „todos los meses” – „co miesiąc”.
+  e: Compro pan todos los días. = Codziennie kupuję chleb.
+n.f vez = raz
+  note: Liczba mnoga to „veces”: „una vez”, „dos veces”.
+  e: Cocino dos veces por semana. = Gotuję dwa razy w tygodniu.
+  e: Voy a Madrid una vez al mes. = Jeżdżę do Madrytu raz w miesiącu.
+adj cada = każdy; co
+  note: Nigdy się nie zmienia, a rzeczownik stoi po nim w liczbie pojedynczej: „cada día”.
+  e: Cada sábado limpio la casa. = W każdą sobotę sprzątam dom.
+phrase ¿Con qué frecuencia? = Jak często?
+  note: W rozmowie równie dobre jest „¿Cuántas veces?” – „Ile razy?”.
+v ver = widzieć; oglądać
+  note: Forma dla „yo” to „veo”, dalej: „ves”, „ve”, „vemos”, „veis”, „ven”.
+  e: Por la noche vemos una película. = Wieczorem oglądamy film.
+  e: ¿Quieres ver una foto? = Chcesz zobaczyć zdjęcie?
+n.f televisión = telewizja
+  note: Potocznie „la tele”. Telewizor to „el televisor” albo „la televisión”.
+  e: Nunca veo la televisión. = Nigdy nie oglądam telewizji.
+v cocinar = gotować
+  e: Cocino dos veces por semana. = Gotuję dwa razy w tygodniu.
+  e: Hoy cocino arroz con pollo. = Dziś gotuję ryż z kurczakiem.
+v limpiar = sprzątać, czyścić
+  e: Cada sábado limpio la casa. = W każdą sobotę sprzątam dom.
+  e: Mi marido limpia las ventanas. = Mój mąż myje okna.
+v descansar = odpoczywać
+  e: Los domingos descanso. = W niedziele odpoczywam.
+  e: Estoy cansado y quiero descansar. = Jestem zmęczony i chcę odpocząć.
+phrase Hacer la compra = Robić zakupy (na co dzień)
+  note: Zakupy spożywcze. Zakupy ubrań i dla przyjemności to „ir de compras”.
+
+grammar frequency = „Siempre”, „a veces”, „nunca”
+  body: „Siempre” i „nunca” stoją najczęściej przed czasownikiem: „siempre ceno en casa”. „Nunca” przed czasownikiem zastępuje „no”, więc inaczej niż po polsku jest tylko jedno przeczenie: „nunca bebo café”. Gdy „nunca” stoi po czasowniku, „no” wraca na swoje miejsce: „no bebo café nunca”. „Normalmente” i „a veces” często zaczynają zdanie. „Raz w tygodniu” to „una vez por semana” albo „una vez a la semana”.
+  row: „nunca” na początku | nunca bebo café | nigdy nie piję kawy
+  row: „nunca” na końcu | no bebo café nunca | nigdy nie piję kawy
+  row: ile razy | dos veces por semana | dwa razy w tygodniu
+  e: Siempre desayuno en casa. = Zawsze jem śniadanie w domu.
+  e: Nunca bebo café por la noche. = Nigdy nie piję kawy wieczorem.
+  e: Cocino dos veces por semana. = Gotuję dwa razy w tygodniu.
+
+dialogue routine-housework = Kto u was gotuje?
+  situation: Elena pyta Luisa o domowe obowiązki.
+  - Elena: ¿Con qué frecuencia cocinas? = Jak często gotujesz?
+  - Luis: Casi nunca. Normalmente como en la oficina. = Prawie nigdy. Zwykle jem w biurze.
+  - Elena: ¿Y quién hace la compra? = A kto robi zakupy?
+  - Luis: Mi novia. Yo limpio la casa una vez por semana. = Moja dziewczyna. Ja raz w tygodniu sprzątam mieszkanie.
+  - Elena: ¿Veis la televisión? = Oglądacie telewizję?
+  - Luis: A veces, por la noche. = Czasami, wieczorem.
+
+match routine-frequency-match
+  items: siempre, normalmente, a menudo, a veces, nunca, todos los días
+match routine-housework-match
+  items: vez, cada, ver, televisión, cocinar, limpiar
+match routine-shopping-match
+  items: descansar, ¿Con qué frecuencia?, Hacer la compra
+cloze routine-twice-cloze <- vez, frequency
+  es: Cocino dos ___ por semana.
+  pl: Gotuję dwa razy w tygodniu.
+  answers: veces
+  base: vez
+  why: W liczbie mnogiej „z” zmienia się w „c”: „veces”.
+cloze routine-never-coffee-cloze <- nunca, frequency
+  es: ___ bebo café por la noche.
+  pl: Nigdy nie piję kawy wieczorem.
+  answers: Nunca | Jamás
+cloze routine-no-nunca-cloze <- nunca, frequency
+  es: ___ veo la televisión nunca.
+  pl: Nigdy nie oglądam telewizji.
+  answers: No
+  why: Gdy „nunca” stoi po czasowniku, przed nim musi być „no”.
+choice! routine-never-choice grammar <- nunca, frequency, ver
+  ask: „Nigdy nie oglądam telewizji”. Które zdanie jest poprawne?
+  options-es: *Nunca veo la televisión. | Nunca no veo la televisión. | Veo nunca la televisión.
+  why: „Nunca” przed czasownikiem zastępuje „no”.
+translate routine-always-translate <- siempre, desayunar
+  pl: Zawsze jem śniadanie w domu.
+  answers: Siempre desayuno en casa. | Desayuno siempre en casa.
+translate routine-often-translate <- a-menudo
+  pl: Często rozmawiam z babcią.
+  answers: Hablo a menudo con mi abuela. | A menudo hablo con mi abuela. | Hablo con mi abuela a menudo. | Hablo con frecuencia con mi abuela. | Hablo mucho con mi abuela. | Hablo frecuentemente con mi abuela.
+understand routine-every-saturday-understand <- cada, limpiar
+  es: Cada sábado limpio la casa.
+  answers: W każdą sobotę sprzątam dom. | Co sobotę sprzątam dom. | W każdą sobotę sprzątam mieszkanie. | Co sobotę sprzątam mieszkanie. | Sprzątam dom w każdą sobotę. | Sprzątam dom co sobotę. | Sprzątam mieszkanie w każdą sobotę. | Sprzątam mieszkanie co sobotę. | Każdej soboty sprzątam dom.
+order routine-home-at-five-order <- normalmente, volver
+  tokens: normalmente / vuelvo / a / casa / a / las / cinco
+  also: vuelvo / a / casa / normalmente / a / las / cinco
+  also: vuelvo / normalmente / a / casa / a / las / cinco
+choice! routine-housework-choice reading <- routine-housework, vez
+  dialogue: routine-housework
+  ask: Jak często Luis sprząta?
+  options: *Raz w tygodniu | Codziennie | Prawie nigdy
+  why: „Casi nunca” dotyczy gotowania. O sprzątaniu Luis mówi „una vez por semana”.
+listen routine-once-a-month-listening <- vez
+  hear: Voy a Madrid una vez al mes.
+  ask: Jak często ta osoba jeździ do Madrytu?
+  options: *Raz w miesiącu | Raz w tygodniu | Dwa razy w miesiącu
+recall routine-sometimes-recall
+  item: a-veces
+
+lesson routine-hobbies | Sport i hobby
+
+n.m tiempo libre = czas wolny
+  e: ¿Qué haces en tu tiempo libre? = Co robisz w wolnym czasie?
+n.m deporte = sport
+  note: „Uprawiać sport” to „hacer deporte”.
+  e: Hago deporte dos veces por semana. = Uprawiam sport dwa razy w tygodniu.
+  e: Los lunes y los miércoles hago deporte. = W poniedziałki i środy uprawiam sport.
+v jugar = grać (w coś); bawić się
+  note: Zmienia „u” w „ue”: „juego”, „juegas”, „juega”, „juegan”, ale „jugamos”. Przed nazwą sportu stoi „a”: „jugar al fútbol”.
+  e: Los niños juegan al fútbol. = Dzieci grają w piłkę nożną.
+  e: Juego mucho con mis sobrinos. = Dużo bawię się z siostrzeńcami.
+n.m fútbol = piłka nożna
+  e: Los niños juegan al fútbol. = Dzieci grają w piłkę nożną.
+v correr = biegać
+  e: Corro todos los días antes del trabajo. = Codziennie biegam przed pracą.
+  e: Necesito zapatillas nuevas para correr. = Potrzebuję nowych butów do biegania.
+v nadar = pływać
+  e: Me gusta nadar. = Lubię pływać.
+v bailar = tańczyć
+  e: Ana baila muy bien. = Ana bardzo dobrze tańczy.
+  e: Luis nunca baila en las fiestas. = Luis nigdy nie tańczy na imprezach.
+v cantar = śpiewać
+  e: Elena canta en casa y en el coche. = Elena śpiewa w domu i w samochodzie.
+v tocar = grać (na instrumencie); dotykać
+  e: Pablo toca la guitarra. = Pablo gra na gitarze.
+n.f guitarra = gitara
+  e: Pablo toca la guitarra. = Pablo gra na gitarze.
+  e: Mi guitarra es roja. = Moja gitara jest czerwona.
+v escuchar = słuchać
+  note: Bez przyimka: „escuchar música”.
+  e: Siempre escucho música en el coche. = Zawsze słucham muzyki w samochodzie.
+n.f música = muzyka
+  e: Siempre escucho música en el coche. = Zawsze słucham muzyki w samochodzie.
+v preferir = woleć
+  note: Zmienia „e” w „ie”: „prefiero”, „prefieres”, „prefiere”, „prefieren”, ale „preferimos”.
+  e: Prefiero el té. = Wolę herbatę.
+  e: Prefiero leer en casa. = Wolę czytać w domu.
+adv también = też, także
+  e: A mí también me gusta bailar. = Ja też lubię tańczyć.
+adv tampoco = też nie
+  e: Yo tampoco veo la televisión. = Ja też nie oglądam telewizji.
+
+grammar me-too = „También” i „tampoco”
+  body: Gdy zgadzasz się ze zdaniem twierdzącym, mówisz „también” (też), a gdy z przeczącym – „tampoco” (też nie). Po „me gusta” odpowiada się „a mí”, a po zwykłym czasowniku „yo”. Z „me gusta” może stać czynność w bezokoliczniku, a czasownik ma wtedy zawsze formę „gusta”: „me gusta nadar y bailar”.
+  row: Me gusta correr. | A mí también. | Lubię biegać. – Ja też.
+  row: No me gusta correr. | A mí tampoco. | Nie lubię biegać. – Ja też nie.
+  row: Canto mucho. | Yo también. | Dużo śpiewam. – Ja też.
+  row: No canto. | Yo tampoco. | Nie śpiewam. – Ja też nie.
+  e: A mí también me gusta bailar. = Ja też lubię tańczyć.
+  e: Yo tampoco veo la televisión. = Ja też nie oglądam telewizji.
+
+dialogue routine-free-time = Co lubisz robić?
+  situation: Marta i Adam rozmawiają o czasie wolnym.
+  - Marta: ¿Qué haces en tu tiempo libre? = Co robisz w wolnym czasie?
+  - Adam: Los sábados juego al fútbol. ¿Te gusta el fútbol? = W soboty gram w piłkę nożną. Lubisz piłkę nożną?
+  - Marta: No mucho. Prefiero nadar. = Nie bardzo. Wolę pływać.
+  - Adam: ¡A mí también me gusta nadar! = Ja też lubię pływać!
+  - Marta: Pero no me gusta correr. = Ale nie lubię biegać.
+  - Adam: A mí tampoco. = Ja też nie.
+
+match routine-hobbies-match
+  items: correr, nadar, bailar, cantar, escuchar, preferir
+match routine-sport-music-match
+  items: tiempo libre, deporte, fútbol, guitarra, música
+match routine-play-match
+  items: jugar, tocar, también, tampoco
+cloze routine-play-football-cloze <- jugar, fútbol
+  es: Los niños ___ al fútbol.
+  pl: Dzieci grają w piłkę nożną.
+  answers: juegan
+  base: jugar
+  why: W sport „gra się” czasownikiem „jugar”: „juegan al fútbol”.
+cloze routine-guitar-cloze <- tocar, guitarra
+  es: Pablo ___ la guitarra.
+  pl: Pablo gra na gitarze.
+  answers: toca
+  why: Na instrumencie gra się czasownikiem „tocar”, a nie „jugar”.
+choice! routine-me-neither-choice grammar <- me-too, tampoco
+  ask: Ty też tego nie lubisz. Co odpowiesz?
+  es: No me gusta correr.
+  options-es: *A mí tampoco. | A mí también. | Yo también.
+  why: Zdanie jest przeczące, więc „tampoco”, a po „me gusta” odpowiada się „a mí”.
+translate routine-dance-translate <- bailar
+  pl: Ana bardzo dobrze tańczy.
+  answers: Ana baila muy bien.
+translate routine-prefer-tea-translate <- preferir
+  pl: Wolę herbatę.
+  answers: Prefiero el té. | Yo prefiero el té. | Prefiero té.
+understand routine-free-time-understand <- tiempo-libre
+  es: ¿Qué haces en tu tiempo libre?
+  answers: Co robisz w wolnym czasie? | Co robisz w czasie wolnym? | Co robisz w swoim wolnym czasie? | Co robisz w swoim czasie wolnym?
+order routine-music-order <- escuchar, música
+  tokens: siempre / escucho / música / en / el / coche
+  also: en / el / coche / siempre / escucho / música
+  also: escucho / siempre / música / en / el / coche
+choice! routine-free-time-choice reading <- routine-free-time, también
+  dialogue: routine-free-time
+  ask: Co lubią i Marta, i Adam?
+  options: *Pływać | Biegać | Grać w piłkę nożną
+listen routine-sport-listening <- deporte
+  hear: Hago deporte dos veces por semana.
+  ask: Jak często ta osoba uprawia sport?
+  options: *Dwa razy w tygodniu | Raz w tygodniu | Codziennie
+recall routine-run-recall
+  item: correr
+
+lesson routine-weekend | Plany na weekend
+
+n.m plan = plan
+  e: ¿Tienes planes para el sábado? = Masz plany na sobotę?
+v visitar = odwiedzać; zwiedzać
+  note: Przed osobą stawia się „a”: „visitar a mis padres”. Przed miejscem nie: „visitar Madrid”.
+  e: Voy a visitar a mis abuelos. = Odwiedzę dziadków.
+  e: El domingo visitamos a mis tíos. = W niedzielę odwiedzamy wujka i ciocię.
+v viajar = podróżować
+  e: Vamos a viajar a España en julio. = W lipcu pojedziemy do Hiszpanii.
+  e: En febrero viajo a Polonia. = W lutym jadę do Polski.
+v pasear = spacerować
+  e: Me gusta pasear con mi perro. = Lubię spacerować z psem.
+  e: Normalmente paseamos por la tarde. = Zwykle spacerujemy po południu.
+v invitar = zapraszać
+  note: Osobę podaje się z „a”. „Invitar” znaczy też „stawiać”, czyli zapłacić za kogoś.
+  e: Voy a invitar a mis compañeros de clase. = Zaproszę kolegów z zajęć.
+v quedarse = zostawać
+  e: Esta noche voy a quedarme en casa. = Dziś wieczorem zostanę w domu.
+  e: A veces nos quedamos en casa y escuchamos música. = Czasami zostajemy w domu i słuchamy muzyki.
+n.m cine = kino
+  e: ¿Vais a ir al cine? = Pójdziecie do kina?
+  e: Necesito dinero para el cine. = Potrzebuję pieniędzy na kino.
+n.f playa = plaża
+  e: En verano vamos a la playa. = Latem jeździmy na plażę.
+  e: En octubre la playa está muy tranquila. = W październiku na plaży jest bardzo spokojnie.
+n.f montaña = góra
+  note: „Ir a la montaña”, w liczbie pojedynczej, znaczy „jechać w góry”.
+  e: El domingo voy a ir a la montaña. = W niedzielę pojadę w góry.
+  e: No me gusta la playa, prefiero la montaña. = Nie lubię plaży, wolę góry.
+n.f piscina = basen
+  latam: alberca | W Meksyku. W Argentynie mówi się „pileta”.
+  e: Los martes nado en la piscina. = We wtorki pływam na basenie.
+adj juntos / juntas = razem
+  note: Zgadza się z osobami: dwie kobiety powiedzą „juntas”.
+  e: Vamos a cenar juntos. = Zjemy razem kolację.
+phrase ¿Qué vas a hacer? = Co będziesz robić?
+phrase Este fin de semana = W ten weekend
+phrase Esta noche = Dziś wieczorem
+  note: Może też znaczyć „dziś w nocy”.
+phrase ¡Buena idea! = Dobry pomysł!
+
+grammar going-to = „Voy a…”: plany
+  body: „Ir”, „a” i bezokolicznik mówią, co ktoś zrobi lub zamierza zrobić. Po polsku najczęściej jest to czas przyszły: „voy a descansar” to „odpocznę” albo „będę odpoczywać”. „A” jest potrzebne zawsze, także przed „ir”: „voy a ir al cine”. Zaimek zwrotny dołącza się do bezokolicznika: „voy a quedarme”. Może też stać na początku: „me voy a quedar”.
+  row: yo | voy a descansar | odpocznę
+  row: tú | vas a descansar | odpoczniesz
+  row: él, ella, usted | va a descansar | odpocznie
+  row: nosotros, nosotras | vamos a descansar | odpoczniemy
+  row: vosotros, vosotras | vais a descansar | odpoczniecie
+  row: ellos, ellas, ustedes | van a descansar | odpoczną
+  e: Voy a ver una película con Ana. = Obejrzę film z Aną.
+  e: ¿Vais a ir al cine? = Pójdziecie do kina?
+  e: Esta noche voy a quedarme en casa. = Dziś wieczorem zostanę w domu.
+
+dialogue routine-weekend-plans = Wspólna niedziela
+  situation: Ana i Pablo rozmawiają w piątek po zajęciach.
+  - Ana: ¿Qué vas a hacer este fin de semana? = Co będziesz robić w ten weekend?
+  - Pablo: El sábado voy a visitar a mis abuelos. ¿Y tú? = W sobotę odwiedzę dziadków. A ty?
+  - Ana: El sábado voy a descansar y el domingo voy a ir a la playa. = W sobotę odpocznę, a w niedzielę pojadę na plażę.
+  - Pablo: ¿Con quién vas? = Z kim jedziesz?
+  - Ana: Con Marta. ¿Vamos juntos? = Z Martą. Pojedziemy razem?
+  - Pablo: ¡Buena idea! = Dobry pomysł!
+
+match routine-weekend-match
+  items: visitar, viajar, pasear, invitar, quedarse
+match routine-going-out-match
+  items: plan, cine, playa, montaña, piscina, juntos
+match routine-plans-match
+  items: ¿Qué vas a hacer?, Este fin de semana, Esta noche, ¡Buena idea!
+cloze routine-going-to-visit-cloze <- going-to, visitar
+  es: Voy ___ visitar a mis abuelos.
+  pl: Odwiedzę dziadków.
+  answers: a
+  why: Między „ir” a bezokolicznikiem zawsze stoi „a”.
+cloze routine-dinner-together-cloze <- going-to, juntos
+  es: ___ a cenar juntos.
+  pl: Zjemy razem kolację.
+  answers: Vamos
+  base: ir
+cloze routine-stay-home-cloze <- going-to, quedarse
+  es: Esta noche voy a ___ en casa.
+  pl: Dziś wieczorem zostanę w domu.
+  answers: quedarme
+  base: quedarse
+  why: Mowa o „yo”, więc „se” na końcu zmienia się w „me”.
+choice! routine-going-to-choice grammar <- going-to, viajar
+  ask: „W lipcu pojedziemy do Hiszpanii”. Które zdanie jest poprawne?
+  options-es: *Vamos a viajar a España en julio. | Vamos viajar a España en julio. | Vamos a viajamos a España en julio.
+  why: Po „vamos a” stoi bezokolicznik.
+translate routine-saturday-plans-translate <- plan
+  pl: Masz plany na sobotę?
+  answers: ¿Tienes planes para el sábado? | ¿Tienes algún plan para el sábado? | ¿Tienes plan para el sábado?
+translate routine-mountains-translate <- montaña, going-to
+  pl: W niedzielę pojadę w góry.
+  answers: El domingo voy a ir a la montaña. | Voy a ir a la montaña el domingo. | El domingo voy a la montaña. | Voy a la montaña el domingo. | El domingo iré a la montaña. | Iré a la montaña el domingo.
+understand routine-walk-dog-understand <- pasear
+  es: Me gusta pasear con mi perro.
+  answers: Lubię spacerować z psem. | Lubię spacerować z moim psem. | Lubię spacerować ze swoim psem. | Lubię spacery z psem. | Lubię spacery z moim psem. | Lubię chodzić na spacery z psem. | Lubię chodzić na spacery z moim psem.
+order routine-visit-order <- visitar, going-to
+  tokens: voy / a / visitar / a / mis / abuelos
+choice! routine-weekend-choice reading <- routine-weekend-plans, going-to
+  dialogue: routine-weekend-plans
+  ask: Co Ana zrobi w sobotę?
+  options: *Odpocznie | Odwiedzi dziadków | Pojedzie na plażę
+  why: Do dziadków idzie Pablo, a plaża jest w planie na niedzielę.
+listen! routine-cinema-listening <- cine
+  hear: ¿Vais a ir al cine?
+  ask: O co pyta ta osoba?
+  options: *Czy pójdziecie do kina | Czy jesteście w kinie | Czy lubicie kino
+recall routine-stay-recall
+  item: quedarse

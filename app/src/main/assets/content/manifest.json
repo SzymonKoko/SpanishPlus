@@ -7,7 +7,11 @@
     { "id": "verbs", "titlePl": "Podstawowe czasowniki" },
     { "id": "food", "titlePl": "Jedzenie i picie" },
     { "id": "objects", "titlePl": "Przedmioty codziennego użytku" },
-    { "id": "questions", "titlePl": "Podstawowe pytania" }
+    { "id": "questions", "titlePl": "Podstawowe pytania" },
+    { "id": "family", "titlePl": "Rodzina i wygląd" },
+    { "id": "clothes", "titlePl": "Kolory i ubrania" },
+    { "id": "calendar", "titlePl": "Kalendarz i liczby do 100" },
+    { "id": "routine", "titlePl": "Mój dzień i czas wolny" }
   ],
   "files": [
     "introductions.json",
@@ -16,6 +20,10 @@
     "food.json",
     "objects.json",
     "questions.json",
+    "a1-family.json",
+    "a1-clothes.json",
+    "a1-calendar.json",
+    "a1-routine.json",
     "audio.json"
   ]
 }

@@ -1,0 +1,437 @@
+# Unit 9 of the course map. The format is described in docs/AUTHORING.md.
+
+unit a1-calendar | A1 | calendar | Kalendarz i liczby do 100
+
+lesson calendar-weekdays | Dni tygodnia i pory dnia
+
+n.m lunes = poniedziałek
+  e: El lunes trabajo. = W poniedziałek pracuję.
+n.m martes = wtorek
+  e: El martes tengo clase de español. = We wtorek mam zajęcia z hiszpańskiego.
+n.m miércoles = środa
+  e: El miércoles voy a casa de Ana. = W środę idę do Any.
+n.m jueves = czwartek
+  e: Hoy es jueves. = Dzisiaj jest czwartek.
+n.m viernes = piątek
+  e: Los viernes no trabajo. = W piątki nie pracuję.
+n.m sábado = sobota
+  e: El sábado por la noche voy a una fiesta. = W sobotę wieczorem idę na imprezę.
+n.m domingo = niedziela
+  e: Los domingos como con mis padres. = W niedziele jem obiad z rodzicami.
+n.m día = dzień
+  note: Rodzaj męski, choć kończy się na „-a”: „un día”.
+  e: La semana tiene siete días. = Tydzień ma siedem dni.
+n.f semana = tydzień
+  e: La semana tiene siete días. = Tydzień ma siedem dni.
+n.m fin de semana = weekend
+  note: Dosłownie „koniec tygodnia”.
+  e: El fin de semana estoy en casa. = W weekend jestem w domu.
+n.f mañana = poranek, przedpołudnie
+  id: manana-poranek
+  note: „Rano” to „por la mañana”, a „jutro rano” – „mañana por la mañana”.
+  e: Por la mañana trabajo en casa. = Rano pracuję w domu.
+n.f tarde = popołudnie
+  note: „Po południu” to „por la tarde”.
+  e: El jueves por la tarde estudio español. = W czwartek po południu uczę się hiszpańskiego.
+n.f noche = wieczór, noc
+  note: „Por la noche” znaczy „wieczorem” albo „w nocy”.
+  e: Por la noche hablo con mi novia. = Wieczorem rozmawiam ze swoją dziewczyną.
+n.f clase = zajęcia, lekcja
+  note: Znaczy też „klasa”: grupa uczniów albo sala.
+  e: El martes tengo clase de español. = We wtorek mam zajęcia z hiszpańskiego.
+adj libre = wolny
+  note: Wolny, czyli niezajęty. Wolny w ruchu to „lento”.
+  e: Tengo el viernes libre. = Mam wolny piątek.
+  e: El baño está libre. = Łazienka jest wolna.
+phrase ¿Qué día es hoy? = Jaki dzisiaj jest dzień?
+
+grammar weekdays = „El lunes” i „los lunes”
+  body: „W poniedziałek” to „el lunes”, bez przyimka „en”, a „w poniedziałki” – „los lunes”. Nazwy na „-s” nie zmieniają się w liczbie mnogiej, a „sábado” i „domingo” dostają „-s”: „los sábados”. Nazwy dni są rodzaju męskiego i pisze się je małą literą. Rodzajnika nie ma, gdy mówisz, jaki jest dzień: „hoy es jueves”.
+  row: jeden raz | el lunes | w poniedziałek
+  row: co tydzień | los lunes | w poniedziałki
+  row: z porą dnia | el lunes por la mañana | w poniedziałek rano
+  e: El lunes trabajo. = W poniedziałek pracuję.
+  e: Los domingos como con mis padres. = W niedziele jem obiad z rodzicami.
+  e: El sábado por la noche voy a una fiesta. = W sobotę wieczorem idę na imprezę.
+
+dialogue calendar-free-day = Kiedy masz czas?
+  situation: Marta i Adam chcą się spotkać.
+  - Marta: ¿Qué haces el viernes? = Co robisz w piątek?
+  - Adam: Por la mañana tengo clase y por la tarde trabajo. = Rano mam zajęcia, a po południu pracuję.
+  - Marta: ¿Y el sábado? = A w sobotę?
+  - Adam: El sábado estoy libre. = W sobotę jestem wolny.
+  - Marta: ¡Muy bien! ¿Por la mañana? = Świetnie! Rano?
+  - Adam: No, por la tarde. = Nie, po południu.
+
+match calendar-weekdays-match
+  items: lunes, martes, miércoles, jueves, viernes
+match calendar-week-match
+  items: sábado, domingo, día, semana, fin de semana
+match calendar-parts-of-day-match
+  items: manana-poranek, tarde, noche, clase, libre, ¿Qué día es hoy?
+cloze calendar-on-monday-cloze <- weekdays, lunes
+  es: ___ lunes trabajo.
+  pl: W poniedziałek pracuję.
+  answers: El | Este
+  why: Chodzi o jeden poniedziałek, więc „el lunes”. „En” nie jest potrzebne.
+cloze calendar-on-sundays-cloze <- weekdays, domingo
+  es: ___ domingos como con mis padres.
+  pl: W niedziele jem obiad z rodzicami.
+  answers: Los
+  why: „W niedziele”, czyli co tydzień, to „los domingos”.
+cloze calendar-evening-cloze <- noche
+  es: ___ la noche hablo con mi novia.
+  pl: Wieczorem rozmawiam ze swoją dziewczyną.
+  answers: Por | En
+  why: Porę dnia podaje się z „por”: „por la noche”. W Ameryce Łacińskiej mówi się też „en la noche”.
+choice! calendar-fridays-choice grammar <- weekdays, viernes
+  ask: Co mówi ta osoba?
+  es: Los viernes no trabajo.
+  options: *W piątki nie pracuję. | W ten piątek nie pracuję. | W czwartki nie pracuję.
+  why: „Los viernes” znaczy „w piątki”, czyli co tydzień. „W ten piątek” to „el viernes”.
+translate calendar-tuesday-translate <- martes, clase
+  pl: We wtorek mam zajęcia z hiszpańskiego.
+  answers: El martes tengo clase de español. | Tengo clase de español el martes. | El martes tengo clases de español. | Tengo clases de español el martes.
+translate calendar-today-translate <- jueves
+  pl: Dzisiaj jest czwartek.
+  answers: Hoy es jueves.
+  why: Gdy mówisz, jaki jest dzień, nie stawiasz rodzajnika.
+understand calendar-weekend-understand <- fin-de-semana
+  es: El fin de semana estoy en casa.
+  answers: W weekend jestem w domu. | W ten weekend jestem w domu. | Weekend spędzam w domu. | W weekend będę w domu.
+order calendar-wednesday-order <- miércoles
+  tokens: el / miércoles / voy / a / casa / de / Ana
+  also: voy / a / casa / de / Ana / el / miércoles
+choice calendar-free-day-choice reading <- calendar-free-day
+  dialogue: calendar-free-day
+  ask: Kiedy Adam może się spotkać z Martą?
+  options: *W sobotę po południu | W sobotę rano | W piątek po południu
+listen! calendar-thursday-listening <- jueves, tarde
+  hear: El jueves por la tarde estudio español.
+  ask: Kiedy ta osoba uczy się hiszpańskiego?
+  options: *W czwartek po południu | W czwartek rano | We wtorek po południu
+recall calendar-wednesday-recall
+  item: miércoles
+
+lesson calendar-numbers | Liczby od 21 do 100
+
+num veintiuno / veintiuna = dwadzieścia jeden
+  note: Przed rzeczownikiem męskim skraca się do „veintiún”, z akcentem.
+  e: Luis tiene veintiún años. = Luis ma dwadzieścia jeden lat.
+num veintidós = dwadzieścia dwa
+  e: En la clase hay veintidós sillas. = W klasie są dwadzieścia dwa krzesła.
+num treinta = trzydzieści
+  e: Mi hermano mayor tiene treinta años. = Mój starszy brat ma trzydzieści lat.
+num cuarenta = czterdzieści
+  e: Los zapatos cuestan cuarenta euros. = Buty kosztują czterdzieści euro.
+num cincuenta = pięćdziesiąt
+  e: Mi madre tiene cincuenta y dos años. = Moja mama ma pięćdziesiąt dwa lata.
+num sesenta = sześćdziesiąt
+  note: Łatwo pomylić z „setenta” (siedemdziesiąt). „Sesenta” ma „s” jak „seis”, a „setenta” – „t” jak „siete”.
+  e: El vestido cuesta sesenta y cinco euros. = Sukienka kosztuje sześćdziesiąt pięć euro.
+num setenta = siedemdziesiąt
+  e: Mi abuela tiene setenta y seis años. = Moja babcia ma siedemdziesiąt sześć lat.
+num ochenta = osiemdziesiąt
+  e: El libro tiene ochenta páginas. = Książka ma osiemdziesiąt stron.
+num noventa = dziewięćdziesiąt
+  e: Mi abuelo tiene casi noventa años. = Mój dziadek ma prawie dziewięćdziesiąt lat.
+num cien = sto
+  note: Dokładnie sto to „cien”. Od 101 mówi się „ciento”: „ciento uno”.
+  e: El abrigo cuesta cien euros. = Płaszcz kosztuje sto euro.
+adv más = więcej; plus
+  e: Treinta más cuarenta son setenta. = Trzydzieści plus czterdzieści to siedemdziesiąt.
+adv menos = mniej; minus
+  e: Cien menos veinte son ochenta. = Sto minus dwadzieścia to osiemdziesiąt.
+adv casi = prawie
+  e: Mi abuelo tiene casi noventa años. = Mój dziadek ma prawie dziewięćdziesiąt lat.
+n.f página = strona (w książce)
+  e: Está en la página treinta y tres. = To jest na stronie trzydziestej trzeciej.
+n.m teléfono = telefon
+  e: ¿Cuál es tu número de teléfono? = Jaki masz numer telefonu?
+n.f edad = wiek
+  note: „¿Qué edad tienes?” znaczy to samo co „¿Cuántos años tienes?”.
+  e: ¿Qué edad tiene tu hija? = W jakim wieku jest twoja córka?
+
+grammar numbers-21-99 = Jak powstają liczby od 21 do 99
+  body: Liczby od 21 do 29 pisze się łącznie. Akcent mają „veintidós”, „veintitrés” i „veintiséis”. Od 31 pisze się osobno, z „y” między dziesiątkami i jednościami: „treinta y uno”. Przed rzeczownikiem męskim „uno” skraca się do „un”: „treinta y un años”, a przed żeńskim jest „una”: „treinta y una páginas”.
+  row: 21–25 | veintiuno, veintidós, veintitrés, veinticuatro, veinticinco | 21, 22, 23, 24, 25
+  row: 26–29 | veintiséis, veintisiete, veintiocho, veintinueve | 26, 27, 28, 29
+  row: 31, 45 | treinta y uno, cuarenta y cinco | trzydzieści jeden, czterdzieści pięć
+  e: Mi hermana tiene veinticinco años. = Moja siostra ma dwadzieścia pięć lat.
+  e: Mi madre tiene cincuenta y dos años. = Moja mama ma pięćdziesiąt dwa lata.
+
+dialogue calendar-grandparents = Ile lat mają dziadkowie?
+  situation: Ana ogląda u Pabla rodzinne zdjęcia.
+  - Ana: ¿Cuántos años tiene tu abuela? = Ile lat ma twoja babcia?
+  - Pablo: Tiene ochenta y cuatro años. = Ma osiemdziesiąt cztery lata.
+  - Ana: ¿Y tu abuelo? = A dziadek?
+  - Pablo: Casi noventa. Tiene ochenta y nueve. = Prawie dziewięćdziesiąt. Ma osiemdziesiąt dziewięć.
+  - Ana: Mi abuela es muy joven: tiene cincuenta y ocho años. = Moja babcia jest bardzo młoda: ma pięćdziesiąt osiem lat.
+
+match calendar-tens-match
+  items: treinta, cuarenta, cincuenta, sesenta, setenta
+match calendar-to-100-match
+  items: ochenta, noventa, cien, veintiuno, veintidós
+match calendar-counting-match
+  items: más, menos, casi, página, teléfono, edad
+choice! calendar-sum-choice <- cuarenta, numbers-21-99
+  ask: Ile to jest?
+  es: treinta y cinco + diez
+  options-es: *cuarenta y cinco | cincuenta y cinco | treinta y seis
+  why: 35 + 10 = 45, czyli „cuarenta y cinco”.
+translate calendar-sixty-seven-translate <- sesenta, numbers-21-99
+  pl: sześćdziesiąt siedem
+  answers: sesenta y siete
+  why: Od 31 liczby pisze się osobno, z „y”.
+translate calendar-grandmother-translate <- setenta
+  pl: Moja babcia ma siedemdziesiąt sześć lat.
+  answers: Mi abuela tiene setenta y seis años.
+cloze calendar-twenty-one-cloze <- veintiuno
+  es: Luis tiene ___ años.
+  pl: Luis ma dwadzieścia jeden lat.
+  answers: veintiún
+  base: veintiuno
+  why: „Años” jest rodzaju męskiego, więc „veintiuno” skraca się do „veintiún”.
+cloze calendar-fifty-two-cloze <- cincuenta, numbers-21-99
+  es: Mi madre tiene cincuenta ___ dos años.
+  pl: Moja mama ma pięćdziesiąt dwa lata.
+  answers: y
+understand calendar-almost-ninety-understand <- casi, noventa
+  es: Mi abuelo tiene casi noventa años.
+  answers: Mój dziadek ma prawie dziewięćdziesiąt lat. | Mój dziadek ma niemal dziewięćdziesiąt lat.
+order calendar-dress-price-order <- sesenta
+  tokens: el / vestido / cuesta / sesenta / y / cinco / euros
+choice calendar-grandparents-choice reading <- calendar-grandparents
+  dialogue: calendar-grandparents
+  ask: Ile lat ma dziadek Pabla?
+  options: *89 | 84 | 90
+  why: „Casi noventa” to „prawie dziewięćdziesiąt”, a dokładnie „ochenta y nueve”.
+listen! calendar-shoes-price-listening <- cuarenta
+  hear: Los zapatos cuestan cuarenta euros.
+  ask: Ile kosztują buty?
+  options: *40 euro | 14 euro | 50 euro
+  why: „Cuarenta” to 40, „catorce” – 14, a „cincuenta” – 50.
+listen calendar-page-listening <- página, treinta
+  hear: Está en la página treinta y tres.
+  ask: Na której stronie to jest?
+  options: *Na 33 | Na 63 | Na 13
+recall calendar-hundred-recall
+  item: cien
+
+lesson calendar-months | Miesiące, pory roku i urodziny
+
+n.m enero = styczeń
+  e: Enero tiene treinta y un días. = Styczeń ma trzydzieści jeden dni.
+n.m febrero = luty
+  e: Febrero es un mes muy corto. = Luty to bardzo krótki miesiąc.
+n.m marzo = marzec
+  e: En marzo voy a Madrid. = W marcu jadę do Madrytu.
+n.m abril = kwiecień
+  e: El cumpleaños de Ana es en abril. = Ana ma urodziny w kwietniu.
+n.m mayo = maj
+  e: Hoy es cinco de mayo. = Dzisiaj jest piąty maja.
+n.m junio = czerwiec
+  e: Mi cumpleaños es el veinte de junio. = Mam urodziny dwudziestego czerwca.
+n.m julio = lipiec
+  e: En julio vamos a España. = W lipcu jedziemy do Hiszpanii.
+n.m agosto = sierpień
+  e: En agosto no trabajo. = W sierpniu nie pracuję.
+n.m septiembre = wrzesień
+  e: En septiembre tengo clases de español. = We wrześniu mam zajęcia z hiszpańskiego.
+n.m octubre = październik
+  e: El doce de octubre es fiesta en España. = Dwunasty października to święto w Hiszpanii.
+n.m noviembre = listopad
+  e: Noviembre tiene treinta días. = Listopad ma trzydzieści dni.
+n.m diciembre = grudzień
+  e: En diciembre estoy con mi familia. = W grudniu jestem z rodziną.
+n.m mes = miesiąc
+  e: Febrero es un mes muy corto. = Luty to bardzo krótki miesiąc.
+n.f primavera = wiosna
+  e: Me gusta mucho la primavera. = Bardzo lubię wiosnę.
+  e: Sevilla es muy bonita en primavera. = Sewilla jest bardzo ładna wiosną.
+n.m verano = lato
+  e: En verano estoy con mis abuelos. = Latem jestem u dziadków.
+n.m otoño = jesień
+  e: En otoño llevo botas. = Jesienią noszę wysokie buty.
+n.m invierno = zima
+  e: En invierno necesito un buen abrigo. = Zimą potrzebuję dobrego płaszcza.
+n.m cumpleaños = urodziny
+  note: Jedne urodziny to liczba pojedyncza: „mi cumpleaños es…”. W liczbie mnogiej wyraz się nie zmienia.
+  e: Para mi cumpleaños quiero un reloj. = Na urodziny chcę zegarek.
+  e: Mi cumpleaños es el veinte de junio. = Mam urodziny dwudziestego czerwca.
+phrase ¿Cuándo es tu cumpleaños? = Kiedy masz urodziny?
+  note: Pytanie można odwrócić krótkim „¿Y el tuyo?” – „A ty?”, dosłownie „a twoje?”.
+phrase ¡Feliz cumpleaños! = Wszystkiego najlepszego z okazji urodzin!
+
+grammar dates = Daty, miesiące i pory roku
+  body: W dacie jest zwykła liczba i „de”: „el cinco de mayo” znaczy „piątego maja”. O pierwszym dniu miesiąca mówi się w Hiszpanii zwykle „el uno de junio”, a w Ameryce Łacińskiej „el primero de junio”. Nazwy miesięcy pisze się małą literą. Z miesiącem i porą roku łączy się „en”, bez rodzajnika: „en mayo”, „en verano”.
+  row: data | el veinte de junio | dwudziestego czerwca
+  row: miesiąc | en junio | w czerwcu
+  row: pora roku | en verano | latem
+  e: Hoy es cinco de mayo. = Dzisiaj jest piąty maja.
+  e: Mi cumpleaños es el veinte de junio. = Mam urodziny dwudziestego czerwca.
+  e: En agosto no trabajo. = W sierpniu nie pracuję.
+
+dialogue calendar-birthday = Kiedy masz urodziny?
+  situation: Luis i Ana rozmawiają o urodzinach.
+  - Luis: ¿Cuándo es tu cumpleaños? = Kiedy masz urodziny?
+  - Ana: El dos de abril. ¿Y el tuyo? = Drugiego kwietnia. A ty?
+  - Luis: En verano, el quince de julio. = Latem, piętnastego lipca.
+  - Ana: ¿Haces una fiesta? = Robisz imprezę?
+  - Luis: Sí, una fiesta muy grande. = Tak, bardzo dużą.
+
+match calendar-first-months-match
+  items: enero, febrero, marzo, abril, mayo, junio
+match calendar-last-months-match
+  items: julio, agosto, septiembre, octubre, noviembre, diciembre
+match calendar-seasons-match
+  items: mes, primavera, verano, otoño, invierno, cumpleaños
+cloze calendar-may-cloze <- dates, mayo
+  es: Hoy es cinco ___ mayo.
+  pl: Dzisiaj jest piąty maja.
+  answers: de
+  why: Między dniem a miesiącem stoi „de”.
+cloze calendar-august-cloze <- dates, agosto
+  es: ___ agosto no trabajo.
+  pl: W sierpniu nie pracuję.
+  answers: En
+choice! calendar-season-choice <- invierno, enero, febrero
+  ask: Jaka to pora roku w Hiszpanii?
+  es: enero y febrero
+  options-es: *el invierno | el otoño | el verano
+  why: Styczeń i luty to w Hiszpanii zima, czyli „el invierno”.
+choice calendar-wishes-choice <- feliz-cumpleanos
+  ask: Ana ma dziś urodziny. Co jej powiesz?
+  options-es: *¡Feliz cumpleaños! | ¡Que aproveche! | ¡De nada!
+translate calendar-birthday-translate <- cuando-es-tu-cumpleanos, cumpleaños
+  pl: Kiedy masz urodziny?
+  answers: ¿Cuándo es tu cumpleaños? | ¿Cuándo cumples años? | ¿Qué día es tu cumpleaños?
+translate calendar-july-translate <- julio, dates
+  pl: W lipcu jedziemy do Hiszpanii.
+  answers: En julio vamos a España. | Vamos a España en julio. | En julio viajamos a España. | Viajamos a España en julio.
+understand calendar-spring-understand <- primavera
+  es: Me gusta mucho la primavera.
+  answers: Bardzo lubię wiosnę. | Bardzo mi się podoba wiosna. | Wiosna bardzo mi się podoba. | Bardzo podoba mi się wiosna.
+order calendar-june-order <- dates, junio, cumpleaños
+  tokens: mi / cumpleaños / es / el / veinte / de / junio
+choice! calendar-birthday-choice reading <- calendar-birthday, dates
+  dialogue: calendar-birthday
+  ask: Kiedy Luis ma urodziny?
+  options: *15 lipca | 2 kwietnia | 15 czerwca
+listen calendar-holiday-listening <- octubre
+  hear: El doce de octubre es fiesta en España.
+  ask: Kiedy jest to święto?
+  options: *12 października | 2 października | 12 sierpnia
+recall calendar-autumn-recall
+  item: otoño
+
+lesson calendar-time | O której to jest?
+
+n.f hora = godzina
+  note: Zarówno sześćdziesiąt minut, jak i godzina na zegarze.
+  e: Trabajo ocho horas al día. = Pracuję osiem godzin dziennie.
+n.m minuto = minuta
+  e: Tengo cinco minutos. = Mam pięć minut.
+phrase ¿A qué hora es? = O której to jest?
+  note: Odpowiedź zaczyna się od „a la” lub „a las”: „a las ocho”.
+phrase Las siete y cuarto = Kwadrans po siódmej
+  note: „Cuarto” to „czwarta część”, czyli kwadrans.
+phrase Las siete y media = Wpół do ósmej
+  note: Dosłownie „siódma i pół”. Hiszpański liczy od godziny, która minęła, a polski do następnej.
+phrase Las ocho menos cuarto = Za kwadrans ósma
+  latam: un cuarto para las ocho | W większości krajów.
+phrase En punto = Równo, punktualnie
+  note: „A las ocho en punto” znaczy „równo o ósmej”.
+v empezar = zaczynać (się)
+  note: Zmienia „e” w „ie”: „empiezo”, „empiezas”, „empieza”, „empiezan”, ale „empezamos”.
+  e: La película empieza a las ocho. = Film zaczyna się o ósmej.
+  e: ¿Cuándo empieza la clase? = Kiedy zaczynają się zajęcia?
+v terminar = kończyć (się)
+  e: La clase termina a las seis y media. = Zajęcia kończą się o wpół do siódmej.
+n.f película = film
+  e: La película empieza a las ocho. = Film zaczyna się o ósmej.
+  e: La película es muy divertida. = Film jest bardzo zabawny.
+n.f reunión = zebranie, spotkanie
+  note: Spotkanie w pracy lub większej grupy, nie randka.
+  e: La reunión es a las diez menos cuarto. = Zebranie jest za kwadrans dziesiąta.
+  e: Las reuniones son aburridas. = Zebrania są nudne.
+adv ahora = teraz
+  e: Ahora estoy en el trabajo. = Teraz jestem w pracy.
+adv antes = wcześniej, przedtem
+  note: „Przed czymś” to „antes de”: „antes de la clase”.
+  e: Antes de la clase bebo un café. = Przed zajęciami piję kawę.
+adv después = potem, później
+  note: „Po czymś” to „después de”: „después de la clase”.
+  e: Después del trabajo voy a casa. = Po pracy idę do domu.
+prep hasta = do, aż do
+  e: Trabajo hasta las tres. = Pracuję do trzeciej.
+
+grammar time-details = Kwadranse, wpół do i „od … do …”
+  body: W pierwszej połowie godziny mówi się, ile minęło: „las ocho y diez” to 8:10. W drugiej – ile brakuje do następnej: „las nueve menos diez” to 8:50. „Od … do …” to „de … a …”, zwykle bez rodzajnika: „de nueve a cinco”. Można też powiedzieć „desde las nueve hasta las cinco”.
+  row: 7:15 | las siete y cuarto | kwadrans po siódmej
+  row: 7:30 | las siete y media | wpół do ósmej
+  row: 7:45 | las ocho menos cuarto | za kwadrans ósma
+  e: Son las siete y media. = Jest wpół do ósmej.
+  e: Trabajo de nueve a cinco. = Pracuję od dziewiątej do piątej.
+
+dialogue calendar-cinema = O której jest film?
+  situation: Elena i Pablo chcą obejrzeć film.
+  - Elena: ¿A qué hora es la película? = O której jest film?
+  - Pablo: Empieza a las nueve menos cuarto. = Zaczyna się za kwadrans dziewiąta.
+  - Elena: ¿Y a qué hora termina? = A o której się kończy?
+  - Pablo: A las once en punto. = Równo o jedenastej.
+  - Elena: Ahora son las ocho. ¿Vamos? = Teraz jest ósma. Idziemy?
+  - Pablo: ¡Sí, vamos! = Tak, chodźmy!
+
+match calendar-schedule-match
+  items: empezar, terminar, película, reunión, hora, minuto
+match calendar-before-after-match
+  items: ahora, antes, después, hasta, En punto
+match calendar-clock-match
+  items: ¿A qué hora es?, Las siete y cuarto, Las siete y media, Las ocho menos cuarto
+cloze calendar-half-past-cloze <- time-details, las-siete-y-media
+  es: Son las siete y ___.
+  pl: Jest wpół do ósmej.
+  answers: media
+  why: 7:30 to „siódma i pół”, więc mówi się „las siete”, a nie „las ocho”.
+cloze calendar-film-starts-cloze <- empezar, película
+  es: La película ___ a las ocho.
+  pl: Film zaczyna się o ósmej.
+  answers: empieza | comienza
+  base: empezar
+cloze calendar-nine-to-five-cloze <- time-details
+  es: Trabajo de nueve ___ cinco.
+  pl: Pracuję od dziewiątej do piątej.
+  answers: a
+  why: „Od … do …” to „de … a …”.
+choice! calendar-quarter-to-choice reading <- time-details, las-ocho-menos-cuarto
+  ask: Która jest godzina?
+  es: Son las ocho menos cuarto.
+  options: *7:45 | 8:15 | 8:45
+  why: Od ósmej odejmujesz kwadrans, więc jest 7:45.
+translate calendar-class-start-translate <- empezar, a-que-hora-es
+  pl: O której zaczynają się zajęcia?
+  answers: ¿A qué hora empieza la clase? | ¿A qué hora empiezan las clases? | ¿A qué hora comienza la clase? | ¿A qué hora comienzan las clases?
+translate calendar-half-past-ten-translate <- time-details
+  pl: Jest wpół do jedenastej.
+  answers: Son las diez y media.
+  why: Po hiszpańsku liczysz od dziesiątej: „dziesiąta i pół”.
+understand calendar-after-work-understand <- después
+  es: Después del trabajo voy a casa.
+  answers: Po pracy idę do domu. | Po pracy jadę do domu.
+order calendar-class-ends-order <- terminar, time-details
+  tokens: la / clase / termina / a / las / seis / y / media
+choice calendar-cinema-choice reading <- calendar-cinema, en-punto
+  dialogue: calendar-cinema
+  ask: O której kończy się film?
+  options: *O 23:00 | O 20:45 | O 21:15
+listen! calendar-meeting-listening <- reunión
+  hear: La reunión es a las diez menos cuarto.
+  ask: O której jest zebranie?
+  options: *O 9:45 | O 10:15 | O 10:45
+listen calendar-until-three-listening <- hasta
+  hear: Trabajo hasta las tres.
+  ask: Do której pracuje ta osoba?
+  options: *Do trzeciej | Do dziesiątej | Do trzynastej
+recall calendar-now-recall
+  item: ahora

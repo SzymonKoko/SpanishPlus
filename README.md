@@ -83,6 +83,7 @@ Work starts from a GitHub issue and is tested locally first. **Every commit, pus
 │       │   └── assets/content/  # Bundled learning content (JSON)
 │       ├── test/             # JVM unit tests
 │       └── androidTest/      # Emulator/device tests
+├── course/                   # Sources of the lessons; the JSON in assets is built from them
 ├── gradle/                   # Gradle wrapper and version catalog
 ├── tools/
 │   ├── audio/                # Generates the audio clips
@@ -120,7 +121,7 @@ Work starts from a GitHub issue and is tested locally first. **Every commit, pus
 
 The nine issues of the [initial backlog](docs/backlog/README.md) are implemented. The app covers the MVP scope above and works offline:
 
-- **Content:** 14 Pre-A1/A1 lessons with 98 words, 36 phrases, and 116 exercises ([format and rules](docs/CONTENT_FORMAT.md)).
+- **Content:** 30 Pre-A1/A1 lessons with 329 words, 59 phrases, and 339 exercises ([format and rules](docs/CONTENT_FORMAT.md)).
 - **Placement:** an adaptive test of at most 20 questions, or skipping it, leads to a suggested starting lesson ([rules](docs/PLACEMENT.md)).
 - **Lessons:** sessions of 5 to 60 minutes with seven exercise types and immediate feedback ([rules](docs/LESSONS.md)).
 - **Reviews:** words and phrases come back at intervals that depend on recall ([rules](docs/REVIEWS.md)).

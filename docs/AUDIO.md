@@ -20,8 +20,8 @@ The clips are **synthetic speech, not recordings of a person**. The settings scr
 | Voice data | [OHF-Voice/voice-datasets](https://github.com/OHF-Voice/voice-datasets), CC0. According to the model card, the base model (`rdh`) was also trained on CC0 data |
 | Model | [rhasspy/piper-voices](https://huggingface.co/rhasspy/piper-voices/tree/main/es/es_ES/davefx/medium), SHA-256 `d2c9224e122321aac3c33343957fff4d0f465226cb74c66b0f520ca3f8c0dd07` |
 | Tool | `piper-tts` 1.9.2 (GPL-3.0-or-later). It ran on the developer's computer and is not part of the app |
-| Created | 2026-12-27 with `tools/audio/generate_clips.py`, without sending any text to a server |
-| Format | Ogg Opus, mono, 32 kbit/s; 246 clips, about 7 minutes and 1.5 MB in total |
+| Created | From 2026-12-27 to 2026-12-29 with `tools/audio/generate_clips.py`, without sending any text to a server |
+| Format | Ogg Opus, mono, 32 kbit/s; 852 clips, about 25 minutes and 5.6 MB in total |
 
 The owner chose this source for issue #6. Openly licensed recordings by people (Lingua Libre) covered single words by many speakers but none of the example sentences.
 
@@ -53,7 +53,7 @@ To replace a clip with a human recording, put the file in its place and set `ori
 
 ## Phone voice
 
-Android text-to-speech reads only text that has no clip. The whole starter pack has clips, so it is a fallback for later content. The app uses a voice only if it is installed, works offline, and is for `es-ES`; another regional variety would teach a different pronunciation. The settings screen shows what was found, and says that downloading a voice needs a connection.
+Android text-to-speech reads only text that has no clip. All bundled content has clips, so it is only a fallback. The app uses a voice only if it is installed, works offline, and is for `es-ES`; another regional variety would teach a different pronunciation. The settings screen shows what was found, and says that downloading a voice needs a connection.
 
 ## Listening exercises
 
@@ -75,5 +75,5 @@ The microphone is an extra on that screen:
 
 - Android asks for the microphone only after the learner taps the button. After a refusal the practice continues without it. Android does not tell the app whether a refusal is permanent, so the screen then offers both another try and the app settings.
 - The microphone goes off when the learner stops it, goes on, leaves, rotates the phone, or switches apps.
-- The result only says whether the service understood the same words. It is not a pronunciation score, and the screen says so.
+- The result only says whether the service understood the same words. It is not a pronunciation score, and the screen says so. Services often write digits, so `21 años` counts as `veintiún años` and `7:45` as `ocho menos cuarto`. This covers numbers up to 100, as far as the course teaches them.
 - SpanishPlus has no `INTERNET` permission. A recognition service is another app with its own permissions.

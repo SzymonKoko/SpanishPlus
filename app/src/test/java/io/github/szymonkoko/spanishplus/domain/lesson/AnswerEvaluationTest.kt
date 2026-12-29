@@ -61,6 +61,7 @@ class AnswerEvaluationTest {
         assertEquals(AnswerNote.MARKS_CHANGE_THE_WORD, result.note)
         assertOutcomes("book-on-table-translate", "El libro esta en la mesa" to WRONG)
         assertOutcomes("coffee-with-milk-translate", "Para mi, un café con leche" to WRONG)
+        assertEquals(TextMatch.DIFFERENT_MARKS, matchSpanish("El bebe duerme mucho.", "El bebé duerme mucho."))
     }
 
     @Test
