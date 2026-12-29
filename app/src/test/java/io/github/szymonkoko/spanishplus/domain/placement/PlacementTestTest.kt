@@ -57,6 +57,19 @@ class PlacementTestTest {
     }
 
     @Test
+    fun `when the limit ends the test inside a unit, the start is right after the last known one`() {
+        val catalog = testCourse(70)
+        val asked = mutableMapOf<Int, Int>()
+        // Right, wrong, right: every unit takes three questions, so the limit comes after two in the seventh.
+        val answers = take(catalog) { unit, _ -> asked.merge(unit, 1, Int::plus) != 2 }
+        assertEquals(MAX_PLACEMENT_QUESTIONS, answers.size)
+        assertEquals(2, asked.values.last())
+        val lastKnown = asked.filterValues { it == 3 }.keys.max()
+        assertTrue(lastKnown < asked.keys.last())
+        assertEquals(lastKnown + 1, startOf(catalog, answers))
+    }
+
+    @Test
     fun `a beginner answers few questions, and the first one is not from the middle of the course`() {
         val catalog = testCourse(70)
         val answers = take(catalog) { _, _ -> false }

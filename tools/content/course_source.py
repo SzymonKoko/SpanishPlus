@@ -5,6 +5,7 @@ The format is described in docs/AUTHORING.md. Nothing here knows Spanish; course
 
 import re
 import unicodedata
+from contextlib import contextmanager
 
 LISTS = ("vocabulary", "phrases", "sentences", "grammarNotes", "dialogues", "exercises", "lessons")
 PARTS_OF_SPEECH = {
@@ -19,6 +20,17 @@ SKILLS = {
 
 class SourceError(Exception):
     pass
+
+
+@contextmanager
+def naming_line(number, header):
+    """Every mistake in a block names its line, also one that Python notices first, such as a missing part."""
+    try:
+        yield
+    except SourceError as error:
+        raise error if str(error).startswith("line") else SourceError(f"line {number}: {error}")
+    except (ValueError, KeyError) as error:
+        raise SourceError(f"line {number}: \"{header}\" has a missing, extra, or unknown part") from error
 
 
 def slug(text):
@@ -83,15 +95,11 @@ class UnitCompiler:
                     raise SourceError(f"line {number}: an exercise needs a lesson above it")
                 exercises.append((self.lesson, number, kind, rest.strip(), fields))
                 continue
-            try:
+            with naming_line(number, header):
                 self.add(number, kind, rest.strip(), fields)
-            except SourceError as error:
-                raise error if str(error).startswith("line") else SourceError(f"line {number}: {error}")
         for lesson, number, kind, rest, fields in exercises:
-            try:
+            with naming_line(number, f"{kind} {rest}"):
                 self.add_exercise(lesson, kind, rest, fields)
-            except SourceError as error:
-                raise error if str(error).startswith("line") else SourceError(f"line {number}: {error}")
         return {"schemaVersion": 1, "units": self.units, "placement": self.placement, **self.content}
 
     # Items

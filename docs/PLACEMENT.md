@@ -12,9 +12,9 @@ The test looks for the last unit that the learner knows, like a search in a sort
 - **Two wrong answers** mean that it is not known. The test goes on with earlier units.
 - One right and one wrong answer lead to a third question. When a unit has no more questions, it counts as not known.
 
-The next unit is the middle one of those still possible. Before anything is known it is the one at a quarter instead, because most learners who take the test are beginners and difficult questions discourage them. Within a unit the test prefers the skill that it has asked about the least.
+The next unit is the middle one of those still possible, or the earlier of the two middle ones. Before anything is known it is the one at a quarter instead, because most learners who take the test are beginners and difficult questions discourage them. Within a unit the test prefers the skill that it has asked about the least in the whole test, so the result says something about every skill.
 
-**The test has at most 20 questions, however many lessons the course has** (`MAX_PLACEMENT_QUESTIONS`). The first screen says how many there can be in this version; with the first six units it is 13. A consistent learner needs at most 14 questions in a course of 70 units, and a beginner 8. If the limit is reached, the start is the first unit after the last known one, so the app never assumes knowledge that was not shown.
+**The test has at most 20 questions, however many lessons the course has** (`MAX_PLACEMENT_QUESTIONS`). The first screen says how many there can be in this version; with the first six units it is 13. A consistent learner needs at most 14 questions in a course of 70 units, and a beginner 8. If the limit is reached, the start is the first unit after the last known one, so the app never assumes knowledge that was not shown. This happens only to learners with mixed answers, and the start can then be too early, because the last unit was not decided.
 
 Every question has an "I don't know" choice, which counts as a wrong answer. A listening question also has "I can't listen now": it is then left out, as if it had not been asked, and no other listening question follows. Correct answers and the text of what was heard are not shown during the test. Going back and answering differently can lead to other questions.
 

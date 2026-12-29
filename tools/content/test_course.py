@@ -45,10 +45,20 @@ class SourceTest(unittest.TestCase):
             "choice a\n  ask: Co?\n  options: a | b | c": "line 3: mark exactly one",
             "order a\n  tokens: Hay / pan": "line 3: no example sentence says",
             "verb pan = chleb": "line 3: unknown kind",
+            "n.x pan = chleb": "line 3: \"n.x pan = chleb\" has a missing, extra, or unknown part",
+            "grammar a = Tytuł\n  body: Opis.\n  row: yo | soy": "line 3: \"grammar a = Tytuł\" has a missing",
+            "n.m año = rok\nn.m ano = odbyt": "line 4: word.ano exists already. Give the new item its own \"id:\"",
         }.items():
             with self.subTest(body), self.assertRaises(SourceError) as error:
                 compile_text(lesson("a", body))
             self.assertIn(expected, str(error.exception))
+
+    def test_a_unit_and_a_lesson_need_all_their_parts(self):
+        for text, line in {"unit a | A1 | Dział": 1, "unit a | A1 | food | Dział | b": 1,
+                           "unit a | A1 | food | Dział\nlesson a": 2}.items():
+            with self.subTest(text), self.assertRaises(SourceError) as error:
+                compile_text(text)
+            self.assertIn(f"line {line}: ", str(error.exception))
 
     def test_a_sentence_is_written_once_and_keeps_its_translation(self):
         same = "n.m pan = chleb\n  e: Hay pan. = Jest chleb.\nadv hay = jest\n  e: Hay pan. = "
@@ -86,7 +96,8 @@ class ChecksTest(unittest.TestCase):
 
     def test_plurals(self):
         for word, plural in {"casa": "casas", "luz": "luces", "ratón": "ratones", "azúcar": "azúcares",
-                             "lunes": "lunes", "autobús": "autobuses", "café": "cafés"}.items():
+                             "lunes": "lunes", "autobús": "autobuses", "café": "cafés",
+                             "mes": "meses", "país": "países", "crisis": "crisis", "francés": "franceses"}.items():
             self.assertEqual({word, plural}, checks.plurals(word))
 
     def test_a_repeated_word_needs_a_reason(self):

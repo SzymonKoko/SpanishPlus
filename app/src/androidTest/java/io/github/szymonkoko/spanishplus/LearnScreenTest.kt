@@ -6,10 +6,12 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasScrollAction
 import androidx.compose.ui.test.hasStateDescription
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isHeading
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollToIndex
@@ -94,6 +96,26 @@ class LearnScreenTest {
     }
 
     @Test
+    fun theNextLessonIsShownAlsoWhenItsUnitWasClosedBefore() {
+        show()
+        // Lesson 201 is in unit 50, and lesson 205 in unit 51.
+        fun header(unit: Int, @StringRes state: Int) = hasText("Dział $unit") and hasStateDescription(text(state))
+        val list = compose.onNode(hasScrollAction())
+        repeat(2) {
+            list.performScrollToNode(header(51, if (it == 0) R.string.unit_collapsed else R.string.unit_expanded))
+            compose.onNode(hasText("Dział 51") and isHeading()).performClick()
+        }
+        list.performScrollToNode(header(50, R.string.unit_expanded))
+        compose.onNode(header(50, R.string.unit_expanded)).performClick()
+        compose.onNode(lesson(201)).assertDoesNotExist()
+
+        for (next in listOf(205, 202)) {
+            compose.runOnUiThread { start = "lesson.$next" }
+            compose.onNode(hasText(text(R.string.path_status_next)) and lesson(next)).assertIsDisplayed()
+        }
+    }
+
+    @Test
     fun everyLevelAndUnitCanBeReachedAndAnotherUnitOpened() {
         show()
         val list = compose.onNode(hasScrollAction())
@@ -101,7 +123,9 @@ class LearnScreenTest {
         CefrLevel.entries.forEach { level ->
             list.performScrollToNode(hasText(text(R.string.path_level, level.name.replace("PRE_A1", "Pre-A1"))))
         }
-        val unit = hasText("Dział 3") and hasStateDescription(text(R.string.unit_collapsed))
+        // What a screen reader needs: a heading that can be tapped and says whether it is open.
+        val unit = hasText("Dział 3") and hasStateDescription(text(R.string.unit_collapsed)) and
+            isHeading() and hasClickAction()
         list.performScrollToIndex(0)
         list.performScrollToNode(unit)
         compose.onNode(unit).performClick()

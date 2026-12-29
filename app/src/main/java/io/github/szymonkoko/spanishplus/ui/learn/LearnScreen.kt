@@ -157,8 +157,14 @@ private fun Path(
     }
     val list = rememberLazyListState(initialFirstVisibleItemIndex = position())
     var shownNextId by rememberSaveable { mutableStateOf(nextId) }
-    LaunchedEffect(nextId) {
+    val nextIsHidden = nextId != null && rows.none { it.key == nextId }
+    LaunchedEffect(nextId, nextIsHidden) {
         if (nextId == shownNextId) return@LaunchedEffect
+        if (nextIsHidden) {
+            // The learner closed this unit earlier. Once it is open, the effect runs again and scrolls.
+            currentUnitId?.let { toggled = toggled - it }
+            return@LaunchedEffect
+        }
         shownNextId = nextId
         list.scrollToItem(position())
     }

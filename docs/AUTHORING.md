@@ -76,7 +76,7 @@ The checks also count the words that no later lesson uses. It is a hint, not an 
 
 The tool derives regular plurals, feminine forms, and verb forms. [`lexicon.txt`](../tools/content/lexicon.txt) holds what it cannot know: names, irregular forms (`word.hacer: hago`), and the grammar note from which a tense may be used (`tense preterite: grammar.…`). **Add the irregular forms together with the verb**, and a tense together with its note.
 
-**Limits.** The check compares spellings. It does not notice a known word in a new meaning, a construction that was not explained, or an unnatural sentence. The first 14 lessons were written before it and show about 120 words with a translation before teaching them; they are not checked for this.
+**Limits.** The check compares spellings. It does not notice a known word in a new meaning, a construction that was not explained, or an unnatural sentence. Its rules cover regular forms only: `busqué`, `pienso`, or `durmiendo` count as unknown until `lexicon.txt` has them, and a word that happens to look like a form of a taught one counts as known. **Passing the check is not a language review.** Read every sentence yourself. The first 14 lessons were written before it and show about 120 words with a translation before teaching them; they are not checked for this.
 
 ## Testing the tools
 
