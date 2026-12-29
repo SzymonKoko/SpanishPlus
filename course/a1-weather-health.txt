@@ -1,0 +1,553 @@
+# Issue #22, fourth unit: weather, the body, feeling ill, and the revision of A1.
+
+unit a1-weather-health | A1 | weather-health | Pogoda i zdrowie
+
+lesson weather-today | Jaka jest pogoda?
+
+n.m tiempo = pogoda; czas
+  note: Znaczenie widać z całego zdania: „hace buen tiempo” – jest ładna pogoda, „no tengo tiempo” – nie mam czasu.
+  e: Hoy hace buen tiempo. = Dziś jest ładna pogoda.
+  e: Hoy no tengo tiempo. = Dziś nie mam czasu.
+
+phrase ¿Qué tiempo hace? = Jaka jest pogoda?
+
+grammar weather = Pogoda: „hace”, „llueve”, „está”
+  body: O pogodzie mówi się najczęściej „hace” z rzeczownikiem: „hace frío”, „hace sol”. „Llueve” i „nieva” to czasowniki: w czasie teraźniejszym mają tylko tę jedną formę. „Frío” i „calor” są tu rzeczownikami, więc „bardzo” to „mucho”, a nie „muy”: „hace mucho calor”. O sobie powiesz „tengo frío”, a o rzeczach używasz „estar”: „el agua está fría”.
+  row: zimno | hace frío | jest zimno
+  row: gorąco | hace calor | jest gorąco
+  row: słońce | hace sol | świeci słońce
+  row: wiatr | hace viento | wieje
+  row: deszcz | llueve | pada deszcz
+  row: śnieg | nieva | pada śnieg
+  row: chmury | está nublado | jest pochmurno
+  e: Hoy hace mucho calor. = Dziś jest bardzo gorąco.
+  e: Aquí llueve mucho. = Tutaj dużo pada.
+
+n.m sol = słońce
+  e: Hoy hace sol. = Dziś świeci słońce.
+
+n.m calor = gorąco, upał
+  note: O sobie powiesz „tengo calor” – gorąco mi. Nie mów „estoy caliente”, bo ma to podtekst seksualny.
+  e: Hoy hace mucho calor. = Dziś jest bardzo gorąco.
+
+n.m frío = zimno
+  note: „Frío” to także przymiotnik „zimny”: „el agua fría”, „las manos frías”.
+  e: En invierno hace mucho frío. = Zimą jest bardzo zimno.
+
+n.m viento = wiatr
+  e: En la parada hace mucho viento. = Na przystanku mocno wieje.
+
+n.f lluvia = deszcz
+  e: No me gusta la lluvia. = Nie lubię deszczu.
+
+v llover = padać (o deszczu)
+  note: W czasie teraźniejszym używa się tylko formy „llueve”. O tej chwili powiesz „está lloviendo”.
+  e: Aquí llueve mucho. = Tutaj dużo pada.
+  e: Está lloviendo y no tengo paraguas. = Pada deszcz, a nie mam parasola.
+
+n.f nieve = śnieg
+  e: Hay mucha nieve en el parque. = W parku jest dużo śniegu.
+
+v nevar = padać (o śniegu)
+  note: W czasie teraźniejszym używa się tylko formy „nieva”. O tej chwili powiesz „está nevando”.
+  e: En Polonia nieva en invierno. = W Polsce zimą pada śnieg.
+
+n.f nube = chmura
+  e: Hoy no hay nubes. = Dziś nie ma chmur.
+
+adj nublado / nublada = pochmurny
+  e: Hoy está nublado. = Dziś jest pochmurno.
+
+n.m cielo = niebo
+  e: Hoy el cielo está muy azul. = Dziś niebo jest bardzo niebieskie.
+
+n.f tormenta = burza
+  note: „Por la tormenta” znaczy tu „z powodu burzy”.
+  e: Hoy el avión no sale por la tormenta. = Dziś samolot nie odlatuje z powodu burzy.
+
+n.m grado = stopień
+  note: „Cinco grados bajo cero” to pięć stopni mrozu.
+  e: Hoy estamos a treinta grados. = Dziś jest trzydzieści stopni.
+
+n.m norte = północ
+  e: En el norte llueve mucho. = Na północy dużo pada.
+
+n.m sur = południe
+  note: To strona świata. „W południe”, czyli o dwunastej, to „a mediodía”.
+  e: En el sur hace mucho calor. = Na południu jest bardzo gorąco.
+
+dialogue weather-call = Pogoda w Warszawie i w Madrycie
+  situation: Ana dzwoni z Madrytu do Adama, który jest w Warszawie.
+  - Ana: Hola, Adam. ¿Qué tiempo hace en Varsovia? = Cześć, Adam. Jaka pogoda w Warszawie?
+  - Adam: Está nevando y hace mucho frío. ¿Y en Madrid? = Pada śnieg i jest bardzo zimno. A w Madrycie?
+  - Ana: Hace sol, pero también hace viento. = Świeci słońce, ale też wieje.
+  - Adam: ¿Cuántos grados hay? = Ile jest stopni?
+  - Ana: Quince. ¿Y allí? = Piętnaście. A tam?
+  - Adam: ¡Diez grados bajo cero! = Dziesięć stopni mrozu!
+
+match weather-nouns-match
+  items: sol, lluvia, nieve, viento, calor, frío
+
+match weather-more-match
+  items: grado, norte, sur, cielo, nublado, tiempo
+
+match weather-say-match
+  items: llover, nevar, nube, tormenta, que-tiempo-hace
+
+cloze weather-sun-cloze <- weather, sol
+  es: Hoy ___ sol.
+  pl: Dziś świeci słońce.
+  answers: hace
+  why: O słońcu, zimnie, upale i wietrze mówi się „hace”.
+
+cloze weather-hot-cloze <- weather, calor
+  es: Hoy hace ___ calor.
+  pl: Dziś jest bardzo gorąco.
+  answers: mucho
+  why: „Calor” to rzeczownik, więc „mucho”, a nie „muy”.
+
+cloze weather-rain-cloze <- llover, weather
+  es: En el norte ___ mucho.
+  pl: Na północy dużo pada.
+  answers: llueve
+  base: llover
+  why: „O” zmienia się w „ue”: „llueve”.
+
+translate weather-cold-translate <- tengo-frio
+  pl: Jest mi zimno.
+  answers: Tengo frío. | Yo tengo frío. | Siento frío.
+  why: „Hace frío” znaczy, że zimno jest na dworze.
+
+translate weather-ask-translate <- que-tiempo-hace, hoy
+  pl: Jaka jest dziś pogoda?
+  answers: ¿Qué tiempo hace hoy? | ¿Hoy qué tiempo hace? | ¿Cómo está el tiempo hoy? | ¿Qué tiempo hace? | ¿Cómo está el tiempo? | ¿Cómo está el clima hoy?
+
+understand weather-umbrella-understand <- paraguas, llover, tener
+  es: Está lloviendo y no tengo paraguas.
+  answers: Pada deszcz, a nie mam parasola. | Pada deszcz i nie mam parasola. | Pada, a nie mam parasola. | Pada, a ja nie mam parasola. | Pada i nie mam parasola. | Pada deszcz, a ja nie mam parasola. | Pada deszcz, a nie mam parasolki. | Pada deszcz i nie mam parasolki.
+
+order weather-snow-order <- nieve, parque
+  tokens: hay / mucha / nieve / en el parque
+  also: en el parque / hay / mucha / nieve
+
+choice! weather-freezing-choice grammar <- tengo-frio
+  ask: Marzniesz. Co powiesz?
+  options-es: Soy frío. | Estoy frío. | *Tengo frío.
+  why: Zimno się „ma”, tak jak głód i pragnienie.
+
+choice! weather-call-choice reading <- weather-call, sol, viento
+  dialogue: weather-call
+  ask: Jaka jest pogoda w Madrycie?
+  options: Pada śnieg i jest mróz | *Świeci słońce i wieje | Jest pochmurno i pada
+
+listen! weather-thirty-listening <- grado
+  hear: Hoy estamos a treinta grados.
+  ask: Ile jest stopni?
+  options: 13 | *30 | 3
+  why: „Treinta” to 30, „trece” – 13, a „tres” – 3.
+
+listen weather-south-listening <- sur, calor
+  hear: En el sur hace mucho calor.
+  ask: Co mówi ta osoba o pogodzie?
+  options: Na północy jest zimno | Na południu dużo pada | *Na południu jest gorąco
+
+lesson health-body | Ciało
+
+n.m cuerpo = ciało
+  e: Me duele todo el cuerpo. = Boli mnie całe ciało.
+
+n.f cabeza = głowa
+  e: Me duele la cabeza. = Boli mnie głowa.
+
+v doler = boleć
+  note: W czasie teraźniejszym używa się zwykle form „duele” i „duelen”.
+  e: Me duele la cabeza. = Boli mnie głowa.
+  e: ¿Te duelen los pies? = Bolą cię stopy?
+
+grammar doler-like-gustar = Co cię boli: „me duele”, „me duelen”
+  body: „Doler” działa jak „gustar”. Gdy boli jedna część ciała, mówisz „me duele”, a gdy kilka – „me duelen”. Kogo boli, pokazuje krótki zaimek przed czasownikiem. Przy części ciała stoi rodzajnik, a nie „mi”: „me duele la cabeza”. Gdy nazywasz osobę, dodaj ją z „a”, a zaimek zostaw: „A Marta le duele la espalda”.
+  row: mnie | me duele la cabeza | boli mnie głowa
+  row: ciebie | te duele la cabeza | boli cię głowa
+  row: jego, ją, pana, panią | le duele la cabeza | boli go / ją głowa
+  row: nas | nos duelen los pies | bolą nas stopy
+  row: was | os duelen los pies | bolą was stopy
+  row: ich, państwa | les duelen los pies | bolą ich stopy
+  e: ¿Te duelen los pies? = Bolą cię stopy?
+  e: A Marta le duele la espalda. = Martę bolą plecy.
+
+n.f cara = twarz
+  note: „Cara” to także forma żeńska przymiotnika „caro” – droga.
+  e: Los niños tienen la cara sucia. = Dzieci mają brudne buzie.
+
+n.f nariz = nos
+  note: Rodzaj żeński: „la nariz”. Liczba mnoga: „narices”.
+  e: Tienes la nariz roja. = Masz czerwony nos.
+
+n.f boca = usta
+  e: Tienes que abrir la boca. = Musisz otworzyć usta.
+
+n.f oreja = ucho
+  note: To ucho, które widać. Gdy ucho boli, mówi się „me duele el oído”.
+  e: Mi perro tiene las orejas muy grandes. = Mój pies ma bardzo duże uszy.
+
+n.m cuello = szyja
+  e: Me duele el cuello. = Boli mnie szyja.
+
+n.m brazo = ręka (od barku), ramię
+  note: „Brazo” to cała ręka od barku do dłoni, a „mano” to sama dłoń. Po polsku jedno i drugie nazywamy ręką.
+  e: Me duele mucho el brazo. = Bardzo boli mnie ręka.
+
+n.f mano = dłoń
+  note: Rodzaj żeński, choć słowo kończy się na „-o”: „la mano”.
+  e: Tengo las manos frías. = Mam zimne ręce.
+
+n.m dedo = palec
+  note: Także palec u nogi.
+  e: Me duele un dedo. = Boli mnie palec.
+
+n.f espalda = plecy
+  note: Po hiszpańsku liczba pojedyncza: „la espalda”.
+  e: A Marta le duele la espalda. = Martę bolą plecy.
+
+n.f pierna = noga
+  note: „Pierna” to noga bez stopy. Stopa to „el pie”.
+  e: Me duelen las piernas. = Bolą mnie nogi.
+
+n.f rodilla = kolano
+  e: A Pablo le duele la rodilla. = Pabla boli kolano.
+
+n.m pie = stopa
+  note: Stąd „a pie” – pieszo.
+  e: ¿Te duelen los pies? = Bolą cię stopy?
+
+n.m estómago = żołądek, brzuch
+  note: Potocznie brzuch to także „la tripa” albo „la barriga”.
+  e: Me duele el estómago. = Boli mnie brzuch.
+
+dialogue health-after-sport = Po treningu
+  situation: Marta spotyka Pabla, który wraca z treningu.
+  - Marta: Hola, Pablo. ¿Estás cansado? = Cześć, Pablo. Jesteś zmęczony?
+  - Pablo: Sí, y me duele todo el cuerpo. = Tak, i boli mnie całe ciało.
+  - Marta: ¿Las piernas también? = Nogi też?
+  - Pablo: Sí, las piernas, los brazos y la espalda. = Tak, nogi, ręce i plecy.
+  - Marta: ¿Y la cabeza? = A głowa?
+  - Pablo: No, la cabeza no. = Nie, głowa nie.
+
+match health-head-match
+  items: cabeza, cara, nariz, boca, oreja, ojo
+
+match health-limbs-match
+  items: brazo, mano, dedo, pierna, rodilla, pie
+
+match health-body-match
+  items: cuerpo, cuello, espalda, estómago, doler
+
+cloze health-head-cloze <- doler, doler-like-gustar, cabeza
+  es: Me ___ la cabeza.
+  pl: Boli mnie głowa.
+  answers: duele
+  base: doler
+  why: Boli jedna rzecz, więc „duele”.
+
+cloze health-legs-cloze <- doler, doler-like-gustar, pierna
+  es: Me ___ las piernas.
+  pl: Bolą mnie nogi.
+  answers: duelen
+  base: doler
+  why: „Las piernas” to liczba mnoga, więc „duelen”.
+
+cloze health-back-cloze <- doler-like-gustar, espalda
+  es: A Marta ___ duele la espalda.
+  pl: Martę bolą plecy.
+  answers: le
+  why: Zaimek „le” zostaje, także gdy osoba jest nazwana.
+
+translate health-stomach-translate <- estómago, doler
+  pl: Boli mnie brzuch.
+  answers: Me duele el estómago. | Me duele la barriga. | Me duele la tripa. | A mí me duele el estómago. | Tengo dolor de estómago. | Me duele el vientre. | Me duele la panza.
+
+translate health-feet-translate <- pie, doler
+  pl: Bolą cię stopy?
+  answers: ¿Te duelen los pies? | ¿A ti te duelen los pies?
+
+understand health-knee-understand <- rodilla, doler
+  es: A Pablo le duele la rodilla.
+  answers: Pabla boli kolano. | Pabla kolano boli. | Boli Pabla kolano. | Kolano boli Pabla. | Pablo ma bolące kolano.
+
+order health-dirty-face-order <- cara, niño
+  tokens: los niños / tienen / la cara / sucia
+
+choice! health-headache-choice grammar <- doler-like-gustar, cabeza
+  ask: Boli cię głowa. Co powiesz?
+  options-es: *Me duele la cabeza. | Tengo duele la cabeza. | Estoy duele la cabeza.
+
+choice! health-sport-choice reading <- health-after-sport
+  dialogue: health-after-sport
+  ask: Co nie boli Pabla?
+  options: Plecy | Ręce | *Głowa
+
+listen! health-neck-listening <- cuello
+  hear: Me duele el cuello.
+  ask: Co boli tę osobę?
+  options: Kolano | *Szyja | Głowa
+
+listen health-finger-listening <- dedo
+  hear: Me duele un dedo.
+  ask: Co boli tę osobę?
+  options: *Palec | Ząb | Stopa
+
+lesson health-ill | Źle się czuję
+
+adj enfermo / enferma = chory
+  note: Łączy się z „estar”, bo to stan: „estoy enfermo”, „estoy enferma”.
+  e: Hoy estoy enfermo. = Dziś jestem chory.
+
+adv mal = źle
+  note: Przeciwieństwo to „bien” – dobrze.
+  e: Hablo muy mal inglés. = Bardzo słabo mówię po angielsku.
+
+phrase Me encuentro mal = Źle się czuję
+  note: To samo znaczy „me siento mal”.
+  latam: Me siento mal
+
+phrase ¿Qué te pasa? = Co ci jest?
+  register: informal
+  note: Lekarz zapyta grzecznie: „¿Qué le pasa?”.
+
+n.f fiebre = gorączka
+  e: Tengo fiebre y me duele todo el cuerpo. = Mam gorączkę i boli mnie całe ciało.
+
+n.f garganta = gardło
+  e: Me duele la garganta. = Boli mnie gardło.
+
+n.f tos = kaszel
+  note: Rodzaj żeński: „la tos”.
+  e: Necesito un medicamento para la tos. = Potrzebuję leku na kaszel.
+
+n.m resfriado = przeziębienie
+  note: „Estoy resfriado” znaczy „jestem przeziębiony”. Uwaga na „constipado”: w Hiszpanii to też „przeziębiony”.
+  e: No es gripe, es un resfriado. = To nie grypa, tylko przeziębienie.
+
+n.f gripe = grypa
+  latam: gripa | Na przykład w Meksyku i Kolumbii.
+  e: Ana está en casa porque tiene gripe. = Ana jest w domu, bo ma grypę.
+
+n.m médico / médica = lekarz
+  note: Zwracasz się do niego „doctor”, a do niej „doctora”.
+  e: Tienes que ir al médico y descansar. = Musisz iść do lekarza i odpoczywać.
+
+n.f cita = umówiona wizyta; randka
+  note: O wizycie u lekarza mówi się bez rodzajnika: „tengo cita”.
+  e: Tengo cita con el médico a las once. = Mam wizytę u lekarza o jedenastej.
+
+n.m medicamento = lek
+  e: Necesito un medicamento para la tos. = Potrzebuję leku na kaszel.
+
+n.f pastilla = tabletka
+  e: Tengo que tomar una pastilla. = Muszę wziąć tabletkę.
+
+v tomar = brać (lek); pić, jeść
+  note: Kelner zapyta: „¿Qué va a tomar?” – Co dla pana?
+  e: Tengo que tomar una pastilla. = Muszę wziąć tabletkę.
+  e: ¿Quieres tomar un café? = Chcesz się napić kawy?
+
+phrase ¡Que te mejores! = Wracaj do zdrowia!
+  register: informal
+  note: Do pana lub pani: „¡Que se mejore!”.
+
+dialogue health-doctor = U lekarza
+  situation: Adam jest chory i idzie do lekarki.
+  - Elena: Buenos días. ¿Qué le pasa? = Dzień dobry. Co panu dolega?
+  - Adam: Me encuentro mal. Me duele la garganta y tengo tos. = Źle się czuję. Boli mnie gardło i mam kaszel.
+  - Elena: ¿Tiene fiebre? = Ma pan gorączkę?
+  - Adam: Sí, treinta y ocho grados. = Tak, trzydzieści osiem stopni.
+  - Elena: Tiene gripe. Tiene que descansar y beber mucha agua. = Ma pan grypę. Musi pan odpoczywać i pić dużo wody.
+  - Adam: ¿Tengo que tomar un medicamento? = Muszę brać jakiś lek?
+  - Elena: Sí, una pastilla por la mañana y una por la noche. = Tak, jedną tabletkę rano i jedną wieczorem.
+
+match health-ill-match
+  items: fiebre, tos, garganta, resfriado, gripe
+
+match health-doctor-match
+  items: médico, cita, medicamento, pastilla, tomar
+
+match health-feel-match
+  items: enfermo, mal, me-encuentro-mal, que-te-pasa, que-te-mejores
+
+cloze health-ill-cloze <- enfermo, ser-or-estar
+  es: Hoy ___ enfermo.
+  pl: Dziś jestem chory.
+  answers: estoy
+  why: Choroba to stan, więc „estar”.
+
+cloze health-cough-cloze <- medicamento, tos
+  es: Necesito un medicamento ___ la tos.
+  pl: Potrzebuję leku na kaszel.
+  answers: para | contra
+  why: Lek „na” coś to lek „para” coś.
+
+cloze health-throat-cloze <- garganta, doler
+  es: Me ___ la garganta.
+  pl: Boli mnie gardło.
+  answers: duele
+  base: doler
+
+translate health-rest-translate <- descansar, tener-que-hay-que
+  pl: Musisz odpocząć.
+  answers: Tienes que descansar. | Tú tienes que descansar. | Debes descansar. | Necesitas descansar.
+
+translate health-see-doctor-translate <- médico, tener-que-hay-que
+  pl: Muszę iść do lekarza.
+  answers: Tengo que ir al médico. | Yo tengo que ir al médico. | Tengo que ir a la médica. | Tengo que ir al doctor. | Debo ir al médico. | Necesito ir al médico.
+
+understand health-appointment-understand <- cita, médico
+  es: Tengo cita con el médico a las once.
+  answers: Mam wizytę u lekarza o jedenastej. | O jedenastej mam wizytę u lekarza. | Mam umówioną wizytę u lekarza o jedenastej. | Jestem umówiony do lekarza na jedenastą. | Jestem umówiona do lekarza na jedenastą. | Jestem umówiony z lekarzem na jedenastą. | Jestem umówiona z lekarzem na jedenastą. | Mam wizytę u lekarza o 11. | Mam wizytę lekarską o jedenastej. | Mam lekarza o jedenastej. | O jedenastej mam lekarza.
+
+order health-flu-order <- gripe, porque
+  tokens: Ana está / en casa / porque / tiene gripe
+
+choice! health-wish-choice <- que-te-mejores
+  ask: Koleżanka jest chora. Czego jej życzysz?
+  options-es: ¡Que aproveche! | Nada más, gracias. | *¡Que te mejores!
+
+choice! health-doctor-choice reading <- health-doctor, descansar, pastilla
+  dialogue: health-doctor
+  ask: Co zaleca lekarka?
+  options: *Odpoczynek, dużo wody i tabletki | Tylko herbatę z cytryną | Wizytę w szpitalu
+
+listen! health-visit-listening <- health-doctor
+  hear: health-doctor
+  ask: Na co skarży się Adam?
+  options: Na ból głowy i brzucha | *Na ból gardła i kaszel | Na ból pleców i nóg
+
+listen health-cold-listening <- resfriado, gripe
+  hear: No es gripe, es un resfriado.
+  ask: Co to za choroba?
+  options: *Przeziębienie | Grypa | Zapalenie gardła
+
+lesson a1-revision | Powtórka A1: dzień w mieście
+
+v encantar = bardzo się podobać
+  note: „Me encanta” to także „uwielbiam”.
+  e: Me encanta esta ciudad. = Uwielbiam to miasto.
+  e: Me encantan los museos. = Uwielbiam muzea.
+
+v interesar = interesować
+  e: ¿Te interesan los museos? = Interesują cię muzea?
+
+grammar verbs-like-gustar = Jak „gustar”: „me encanta”, „me interesa”
+  body: „Encantar”, „interesar” i „doler” działają tak samo jak „gustar”: „me encanta” przy jednej rzeczy lub czynności, „me encantan” przy kilku. Zmienia się zaimek, a nie osoba czasownika: „me”, „te”, „le”, „nos”, „os”, „les”. „Encantar” jest mocniejsze niż „gustar” i nie łączy się z „mucho”. Gdy się zgadzasz, powiedz „a mí también”.
+  row: ja | me encanta el parque | uwielbiam ten park
+  row: ty | te interesan los museos | interesują cię muzea
+  row: on, ona, pan, pani | le gusta la ciudad | podoba mu się / jej się miasto
+  row: my | nos encanta viajar | uwielbiamy podróżować
+  e: Me encanta esta ciudad. = Uwielbiam to miasto.
+  e: ¿Te interesan los museos? = Interesują cię muzea?
+
+n.m viaje = podróż
+  note: Rodzaj męski: „el viaje”.
+  e: El viaje en tren es muy cómodo. = Podróż pociągiem jest bardzo wygodna.
+
+phrase Vale = Dobrze, OK
+  note: Bardzo częste w Hiszpanii. W Ameryce Łacińskiej mówi się raczej „está bien” albo „OK”.
+
+phrase ¿Quedamos a las…? = Spotkamy się o…?
+  note: „Quedar” znaczy tu „umówić się”: „¿Quedamos a las siete?”.
+
+phrase ¡Qué bonito! = Jakie to ładne!
+  note: „Qué” z przymiotnikiem wyraża zachwyt lub zdziwienie: „¡Qué caro!” – Ale drogie!
+
+phrase ¡Buen viaje! = Szczęśliwej podróży!
+
+dialogue revision-morning = Rano: plan dnia
+  situation: Adam zwiedza Madryt. Rano dzwoni do niego Ana.
+  - Ana: Hola, Adam. ¿Qué quieres hacer hoy? = Cześć, Adam. Co chcesz dziś robić?
+  - Adam: Me interesan los museos, pero hoy hace sol. ¿Vamos al parque? = Interesują mnie muzea, ale dziś świeci słońce. Idziemy do parku?
+  - Ana: Buena idea. Luego podemos comer en la plaza. = Dobry pomysł. Potem możemy zjeść obiad na placu.
+  - Adam: Vale. ¿Está lejos el parque? = Dobrze. Czy park jest daleko?
+  - Ana: No, está a diez minutos a pie. Hay que cruzar el puente. = Nie, dziesięć minut pieszo. Trzeba przejść przez most.
+  - Adam: También tengo que comprar un regalo para mi madre. = Muszę też kupić prezent dla mamy.
+  - Ana: Al lado del parque hay una tienda muy buena. ¿Quedamos a las once? = Obok parku jest bardzo dobry sklep. Spotkamy się o jedenastej?
+  - Adam: Vale, a las once, delante del hotel. = Dobrze, o jedenastej, przed hotelem.
+
+dialogue revision-evening = Wieczorem: droga na dworzec
+  situation: Dzień się kończy. Ana i Adam piją kawę w centrum.
+  - Ana: ¿Te gusta la ciudad? = Podoba ci się miasto?
+  - Adam: Sí, me encanta. Es más grande que mi ciudad. = Tak, bardzo. Jest większe niż moje miasto.
+  - Ana: ¿Estás cansado? = Jesteś zmęczony?
+  - Adam: Un poco. Me duelen los pies. = Trochę. Bolą mnie stopy.
+  - Ana: ¿A qué hora sale tu tren? = O której odjeżdża twój pociąg?
+  - Adam: A las nueve y media. Puedo coger el metro. = O wpół do dziesiątej. Mogę pojechać metrem.
+  - Ana: Está lloviendo. Vamos a la estación en mi coche. = Pada deszcz. Pojedźmy na dworzec moim samochodem.
+  - Adam: Muchas gracias, Ana. = Bardzo dziękuję, Ano.
+  - Ana: De nada. ¡Buen viaje! = Nie ma za co. Szczęśliwej podróży!
+
+match revision-words-match
+  items: encantar, interesar, viaje, vale
+
+match revision-phrases-match
+  items: quedamos-a-las, que-bonito, buen-viaje
+
+cloze revision-museums-cloze <- encantar, verbs-like-gustar, museo
+  es: Me ___ los museos.
+  pl: Uwielbiam muzea.
+  answers: encantan
+  base: encantar
+  why: „Los museos” to liczba mnoga, więc „encantan”.
+
+cloze revision-le-cloze <- encantar, verbs-like-gustar
+  es: A Adam ___ encanta esta ciudad.
+  pl: Adam uwielbia to miasto.
+  answers: le
+
+cloze revision-bridge-cloze <- tener-que-hay-que, puente
+  es: ___ que cruzar el puente.
+  pl: Trzeba przejść przez most.
+  answers: Hay
+  why: „Trzeba” to „hay que”. Nie mówi się, kto ma to zrobić.
+
+translate revision-gift-translate <- regalo, tener-que-hay-que, comprar
+  pl: Muszę kupić prezent.
+  answers: Tengo que comprar un regalo. | Yo tengo que comprar un regalo. | Debo comprar un regalo. | Necesito comprar un regalo.
+
+translate revision-train-translate <- a-que-hora-sale, tren
+  pl: O której odjeżdża pociąg?
+  answers: ¿A qué hora sale el tren? | ¿Cuándo sale el tren? | ¿A qué hora se va el tren? | ¿A qué hora parte el tren?
+
+understand revision-journey-understand <- viaje, cómodo
+  es: El viaje en tren es muy cómodo.
+  answers: Podróż pociągiem jest bardzo wygodna. | Jazda pociągiem jest bardzo wygodna. | Podróżowanie pociągiem jest bardzo wygodne. | Podróż koleją jest bardzo wygodna.
+
+order revision-city-order <- encantar, ciudad
+  tokens: me / encanta / esta / ciudad
+  also: esta / ciudad / me / encanta
+
+choice! revision-likes-choice grammar <- verbs-like-gustar, encantar
+  ask: Adam uwielbia muzea. Które zdanie to mówi?
+  options-es: Adam encanta los museos. | *A Adam le encantan los museos. | Adam se encanta los museos.
+
+choice! revision-plan-choice reading <- revision-morning, quedamos-a-las
+  dialogue: revision-morning
+  ask: Gdzie spotkają się Ana i Adam?
+  options: W parku | Na placu | *Przed hotelem
+
+choice! revision-station-choice reading <- revision-evening
+  dialogue: revision-evening
+  ask: Jak Adam dostanie się na dworzec?
+  options: Metrem | *Samochodem Any | Pieszo
+  why: Adam mówi o metrze, ale Ana proponuje: „Vamos a la estación en mi coche”.
+
+listen! revision-departure-listening <- revision-evening
+  hear: revision-evening
+  ask: O której odjeżdża pociąg Adama?
+  options: O dziewiątej | *O wpół do dziesiątej | O dziesiątej
+  why: „Las nueve y media” to dosłownie „dziewiąta i pół”.
+
+listen revision-walk-listening <- revision-morning
+  hear: revision-morning
+  ask: Jak daleko jest park?
+  options: *Dziesięć minut pieszo | Dwie minuty pieszo | Dwanaście minut autobusem
+
+recall revision-trip-recall
+  item: phrase.buen-viaje

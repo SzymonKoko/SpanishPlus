@@ -1,0 +1,423 @@
+# Issue #22, third unit: rooms and furniture, housework, and what is happening now.
+
+unit a1-home | A1 | home | Dom i codzienne czynności
+
+lesson home-rooms | Pokoje i meble
+
+n.m piso = mieszkanie
+  note: W Hiszpanii to mieszkanie w bloku. „Piso” znaczy też „piętro”.
+  latam: departamento | W wielu krajach, na przykład w Meksyku i Argentynie. Mówi się też „apartamento”.
+  e: Vivo en un piso pequeño. = Mieszkam w małym mieszkaniu.
+
+n.f habitación = pokój
+  note: Często chodzi o sypialnię: w ogłoszeniach „un piso de tres habitaciones” to trzy sypialnie i salon.
+  e: El piso tiene tres habitaciones. = Mieszkanie ma trzy pokoje.
+
+n.m salón = salon
+  e: El sofá está en el salón. = Kanapa stoi w salonie.
+
+n.f cocina = kuchnia
+  note: „Cocina” to także kuchenka.
+  e: En la cocina hay cuatro sillas. = W kuchni są cztery krzesła.
+
+n.m dormitorio = sypialnia
+  e: Mi dormitorio tiene una ventana grande. = Moja sypialnia ma duże okno.
+
+n.f ducha = prysznic
+  e: En el baño hay una ducha. = W łazience jest prysznic.
+
+n.f terraza = taras
+  note: Tak nazywają się też stoliki kawiarni na zewnątrz, czyli ogródek.
+  e: Hoy comemos en la terraza. = Dziś jemy obiad na tarasie.
+
+n.m jardín = ogród
+  e: La casa tiene un jardín pequeño. = Dom ma mały ogród.
+
+n.f planta = piętro
+  note: „La primera planta” to pierwsze piętro, a „la planta baja” – parter. „Planta” to także roślina.
+  e: Vivo en la segunda planta. = Mieszkam na drugim piętrze.
+
+n.m ascensor = winda
+  latam: elevador | Na przykład w Meksyku.
+  e: El edificio no tiene ascensor. = W budynku nie ma windy.
+
+n.f escalera = schody
+  note: Mówi się też „las escaleras”. „Una escalera” to także drabina.
+  e: Subo por la escalera. = Wchodzę po schodach.
+
+v subir = wchodzić (na górę); wsiadać
+  note: Przeciwieństwo to „bajar”. „Subir al autobús” – wsiąść do autobusu.
+  e: Subo por la escalera. = Wchodzę po schodach.
+
+n.m armario = szafa
+  e: Mi abrigo está en el armario. = Mój płaszcz jest w szafie.
+
+n.m sofá = kanapa
+  note: Rodzaj męski, choć słowo kończy się na „-a”: „el sofá”.
+  e: El sofá está en el salón. = Kanapa stoi w salonie.
+
+n.f lámpara = lampa
+  e: Esta lámpara es cara, pero es muy moderna. = Ta lampa jest droga, ale bardzo nowoczesna.
+
+n.m espejo = lustro
+  e: Hay un espejo al lado de la puerta. = Obok drzwi jest lustro.
+
+n.f nevera = lodówka
+  note: Mówi się też „el frigorífico”.
+  latam: refrigerador
+  e: El jamón y los tomates están en la nevera. = Szynka i pomidory są w lodówce.
+
+v alquilar = wynajmować
+  note: Tak samo mówi najemca i właściciel mieszkania. Czynsz to „el alquiler”.
+  latam: rentar | Na przykład w Meksyku.
+  e: Quiero alquilar un piso en el centro. = Chcę wynająć mieszkanie w centrum.
+
+dialogue home-flat = Mieszkanie do wynajęcia
+  situation: Adam dzwoni w sprawie mieszkania.
+  - Adam: Buenos días. ¿Cómo es el piso? = Dzień dobry. Jakie jest to mieszkanie?
+  - Elena: Tiene dos habitaciones, un salón grande y una cocina nueva. = Ma dwa pokoje, duży salon i nową kuchnię.
+  - Adam: ¿En qué planta está? = Na którym piętrze ono jest?
+  - Elena: En la segunda, y hay ascensor. = Na drugim i jest winda.
+  - Adam: ¿Es tranquila la calle? = Czy ulica jest spokojna?
+  - Elena: Sí, es muy tranquila. = Tak, bardzo spokojna.
+  - Adam: ¿Y cuánto cuesta? = A ile kosztuje?
+  - Elena: Setecientos euros al mes. = Siedemset euro miesięcznie.
+
+match house-rooms-match
+  items: salón, cocina, dormitorio, terraza, jardín, habitación
+
+match house-furniture-match
+  items: armario, sofá, lámpara, espejo, nevera, ducha
+
+match house-building-match
+  items: piso, planta, ascensor, escalera, subir
+
+cloze house-rent-cloze <- alquilar, piso
+  es: Quiero ___ un piso en el centro.
+  pl: Chcę wynająć mieszkanie w centrum.
+  answers: alquilar | rentar | arrendar
+
+cloze house-shower-cloze <- ducha, hay-or-esta
+  es: En el baño ___ una ducha.
+  pl: W łazience jest prysznic.
+  answers: hay
+  why: Przed „una” stoi „hay”, bo mówisz, co się tam znajduje.
+
+cloze house-quiet-cloze <- tranquilo, adjective-agreement
+  es: Es una calle muy ___.
+  pl: To bardzo spokojna ulica.
+  answers: tranquila
+  base: tranquilo
+  why: „Calle” jest rodzaju żeńskiego.
+
+translate house-lift-translate <- ascensor, edificio
+  pl: W budynku nie ma windy.
+  answers: El edificio no tiene ascensor. | En el edificio no hay ascensor. | No hay ascensor en el edificio. | El edificio no tiene elevador. | En el edificio no hay elevador. | No hay elevador en el edificio.
+  why: Po „no tiene” i „no hay” zwykle nie dodaje się rodzajnika.
+
+translate house-floor-translate <- planta, segundo, vivir
+  pl: Mieszkam na drugim piętrze.
+  answers: Vivo en la segunda planta. | Vivo en el segundo piso. | Yo vivo en la segunda planta. | Yo vivo en el segundo piso. | Vivo en el segundo.
+
+understand house-three-rooms-understand <- habitación, piso
+  es: El piso tiene tres habitaciones.
+  answers: Mieszkanie ma trzy pokoje. | To mieszkanie ma trzy pokoje. | W mieszkaniu są trzy pokoje. | Mieszkanie ma trzy sypialnie. | W mieszkaniu są trzy sypialnie. | To mieszkanie ma trzy sypialnie.
+
+order house-mirror-order <- espejo, al lado de
+  tokens: hay / un espejo / al lado de / la puerta
+  also: al lado de / la puerta / hay / un espejo
+
+choice! house-milk-choice <- nevera
+  ask: Gdzie trzymasz mleko, żeby było zimne?
+  options-es: En el armario. | *En la nevera. | En la terraza.
+
+choice! house-flat-choice reading <- home-flat, planta, ascensor
+  dialogue: home-flat
+  ask: Jakie jest to mieszkanie?
+  options: Na parterze, z ogrodem | Na drugim piętrze, bez windy | *Na drugim piętrze, z windą
+
+listen! house-price-listening <- home-flat
+  hear: home-flat
+  ask: Ile kosztuje mieszkanie miesięcznie?
+  options: 600 euro | *700 euro | 900 euro
+
+listen house-sofa-listening <- sofá, salón
+  hear: El sofá está en el salón.
+  ask: Gdzie stoi kanapa?
+  options: W sypialni | Na tarasie | *W salonie
+
+lesson home-chores | Prace domowe
+
+v ordenar = porządkować, układać
+  e: Tienes que ordenar tu habitación. = Musisz zrobić porządek w swoim pokoju.
+
+n.m suelo = podłoga; ziemia
+  note: W Ameryce Łacińskiej podłoga to najczęściej „el piso”.
+  latam: piso
+  e: El suelo está sucio. = Podłoga jest brudna.
+
+v lavar = myć, prać
+  e: Tengo que lavar los pantalones. = Muszę wyprać spodnie.
+
+n.f lavadora = pralka
+  note: „Poner la lavadora” znaczy „nastawić pranie”.
+  e: La lavadora nueva cuesta cuatrocientos euros. = Nowa pralka kosztuje czterysta euro.
+
+v planchar = prasować
+  e: No me gusta planchar. = Nie lubię prasować.
+
+v fregar = zmywać; szorować
+  note: Odmiana: „friego”, „friegas”, „friega”, „fregamos”, „fregáis”, „friegan”.
+  latam: lavar los platos
+  e: Yo cocino y tú friegas los platos. = Ja gotuję, a ty zmywasz naczynia.
+
+n.m plato = talerz; danie
+  note: „Los platos” to w zdaniach o zmywaniu po prostu naczynia.
+  e: Los platos están limpios. = Talerze są czyste.
+
+n.m vaso = szklanka
+  note: Fałszywy przyjaciel: wazon to „el jarrón”.
+  e: ¿Dónde pongo los vasos? = Gdzie mam postawić szklanki?
+
+n.f cuchara = łyżka
+  note: Łyżeczka to „la cucharita” albo „la cucharilla”.
+  e: Necesito una cuchara y un tenedor. = Potrzebuję łyżki i widelca.
+
+n.m tenedor = widelec
+  e: Los tenedores están limpios. = Widelce są czyste.
+
+n.m cuchillo = nóż
+  e: El cuchillo está al lado del plato. = Nóż leży obok talerza.
+
+v poner = kłaść, stawiać; włączać
+  note: Forma dla „yo” to „pongo”.
+  e: ¿Dónde pongo los vasos? = Gdzie mam postawić szklanki?
+
+phrase poner la mesa = nakrywać do stołu
+
+phrase hacer la cama = słać łóżko
+
+v sacar = wyjmować; wynosić
+  e: ¿Quién saca la basura hoy? = Kto dziś wynosi śmieci?
+
+n.f basura = śmieci
+  note: Zwykle w liczbie pojedynczej: „la basura”.
+  e: ¿Quién saca la basura hoy? = Kto dziś wynosi śmieci?
+
+v ayudar = pomagać
+  note: Przed osobą stoi „a”: „ayudo a mi madre”.
+  e: ¿Puedes ayudarme? = Możesz mi pomóc?
+
+dialogue home-cleaning = Kto co robi?
+  situation: Ana i Pablo mieszkają razem i dzielą się pracą.
+  - Ana: La cocina está muy sucia. Tenemos que limpiar. = Kuchnia jest bardzo brudna. Musimy posprzątać.
+  - Pablo: Tienes razón. ¿Qué hago yo? = Masz rację. Co ja mam zrobić?
+  - Ana: ¿Puedes fregar los platos y sacar la basura? = Możesz pozmywać naczynia i wynieść śmieci?
+  - Pablo: Sí. ¿Y quién pone la lavadora? = Tak. A kto nastawi pranie?
+  - Ana: Yo. Luego podemos comer en un restaurante. = Ja. Potem możemy zjeść w restauracji.
+  - Pablo: ¡Muy bien! = Świetnie!
+
+match house-chores-match
+  items: lavar, planchar, fregar, ordenar, limpiar, cocinar
+
+match house-things-match
+  items: plato, vaso, cuchara, tenedor, cuchillo, suelo
+
+match house-tidy-match
+  items: poner, sacar, ayudar, basura, lavadora
+
+cloze house-put-cloze <- poner, vaso
+  es: ¿Dónde ___ los vasos?
+  pl: Gdzie mam postawić szklanki?
+  answers: pongo
+  base: poner
+  why: Forma dla „yo” jest nieregularna: „pongo”.
+
+cloze house-dishes-cloze <- fregar, plato
+  es: Yo cocino y tú ___ los platos.
+  pl: Ja gotuję, a ty zmywasz naczynia.
+  answers: friegas
+  base: fregar
+  why: Gdy akcent pada na rdzeń, „e” zmienia się w „ie”: „friegas”.
+
+cloze house-clean-cloze <- limpio, adjective-agreement
+  es: Los platos están ___.
+  pl: Talerze są czyste.
+  answers: limpios
+  base: limpio
+
+translate house-trousers-translate <- lavar, tener-que-hay-que
+  pl: Muszę wyprać spodnie.
+  answers: Tengo que lavar los pantalones. | Tengo que lavar el pantalón. | Yo tengo que lavar los pantalones. | Debo lavar los pantalones. | Necesito lavar los pantalones. | Tengo que lavar mis pantalones.
+
+translate house-help-translate <- ayudar, poder
+  pl: Możesz mi pomóc?
+  answers: ¿Puedes ayudarme? | ¿Me puedes ayudar? | ¿Tú puedes ayudarme? | ¿Me ayudas?
+  why: Zaimek „me” stoi na końcu bezokolicznika albo przed całą konstrukcją: „ayudarme” albo „me puedes ayudar”.
+
+understand house-rubbish-understand <- sacar, basura
+  es: ¿Quién saca la basura hoy?
+  answers: Kto dziś wynosi śmieci? | Kto dzisiaj wynosi śmieci? | Kto wynosi dziś śmieci? | Kto wynosi dzisiaj śmieci? | Kto wynosi śmieci dziś? | Kto wynosi śmieci dzisiaj? | Kto dziś wyrzuca śmieci? | Kto dzisiaj wyrzuca śmieci? | Kto wyrzuca dziś śmieci? | Kto wyrzuca dzisiaj śmieci? | Kto dziś wyniesie śmieci? | Kto dzisiaj wyniesie śmieci?
+
+order house-tidy-order <- ordenar, habitación
+  tokens: tienes que / ordenar / tu / habitación
+
+choice! house-table-choice <- poner-la-mesa
+  ask: Zaraz będzie obiad. Stawiasz na stole talerze i szklanki. Co robisz?
+  options-es: Hago la cama. | Saco la basura. | *Pongo la mesa.
+
+choice! house-cleaning-choice reading <- home-cleaning
+  dialogue: home-cleaning
+  ask: Co ma zrobić Pablo?
+  options: *Pozmywać i wynieść śmieci | Nastawić pranie | Ugotować obiad
+
+listen! house-floor-listening <- suelo, sucio
+  hear: El suelo está sucio.
+  ask: Co jest brudne?
+  options: Talerz | *Podłoga | Łazienka
+
+listen house-ironing-listening <- planchar
+  hear: No me gusta planchar.
+  ask: Czego nie lubi ta osoba?
+  options: Gotować | Sprzątać | *Prasować
+
+recall house-bed-recall
+  item: phrase.hacer-la-cama
+
+lesson home-now | Co teraz robisz?
+
+grammar estar-gerund = Co się dzieje teraz: „estoy trabajando”
+  body: O tym, co trwa w tej chwili, mówisz czasownikiem „estar” i formą na „-ando” albo „-iendo”. Końcówkę „-ando” mają czasowniki na „-ar”, a „-iendo” – na „-er” i „-ir”. Ta forma jest zawsze taka sama, odmienia się tylko „estar”. O zwyczajach mówi się zwykłym czasem teraźniejszym: „trabajo en un banco”. Kilka form jest nieregularnych, na przykład „leyendo” od „leer” i „durmiendo” od „dormir”.
+  row: hablar | estoy hablando | rozmawiam (teraz)
+  row: comer | estás comiendo | jesz (teraz)
+  row: escribir | está escribiendo | pisze (teraz)
+  row: leer | estamos leyendo | czytamy (teraz)
+  row: dormir | están durmiendo | śpią (teraz)
+  e: Ahora estoy trabajando. = Teraz pracuję.
+  e: ¿Qué estás haciendo? = Co teraz robisz?
+  e: Los niños están durmiendo. = Dzieci śpią.
+
+v llamar = dzwonić; wołać
+  note: Przed osobą stoi „a”: „llamo a Ana”. „Me llamo” to dosłownie „nazywam się”.
+  e: Tengo que llamar a Marta. = Muszę zadzwonić do Marty.
+
+v contestar = odpowiadać
+  note: „Contestar al teléfono” znaczy „odebrać telefon”.
+  e: Marta no contesta al teléfono. = Marta nie odbiera telefonu.
+
+n.m correo = mail; poczta
+  note: Pełna nazwa maila to „el correo electrónico”.
+  e: Estoy escribiendo un correo. = Piszę maila.
+
+v mirar = patrzeć
+  note: „Patrzeć na coś” nie wymaga przyimka: „miro el mapa”.
+  e: Adam está mirando el mapa. = Adam patrzy na mapę.
+
+n.m vecino / vecina = sąsiad
+  e: Mi vecino está cantando. = Mój sąsiad śpiewa.
+  e: Los vecinos hacen mucho ruido. = Sąsiedzi bardzo hałasują.
+
+n.m ruido = hałas
+  e: Los vecinos hacen mucho ruido. = Sąsiedzi bardzo hałasują.
+
+n.m periódico = gazeta
+  e: Pablo está leyendo el periódico. = Pablo czyta gazetę.
+
+n.f radio = radio
+  note: Rodzaj żeński, choć słowo kończy się na „-o”: „la radio”. Samo urządzenie to w Meksyku i Ameryce Środkowej częściej „el radio”.
+  e: Estoy escuchando la radio. = Słucham radia.
+
+v llorar = płakać
+  e: El bebé está llorando. = Niemowlę płacze.
+
+v aprender = uczyć się
+  note: „Aprender” podkreśla, że coś poznajesz, a „estudiar” – że się uczysz, na przykład z książki.
+  e: Estoy aprendiendo español. = Uczę się hiszpańskiego.
+
+adv todavía = jeszcze, wciąż
+  note: To samo znaczy „aún”.
+  e: Marta todavía está trabajando. = Marta jeszcze pracuje.
+
+adv ya = już
+  e: La tienda ya está cerrada. = Sklep jest już zamknięty.
+
+phrase ahora mismo = w tej chwili; od razu
+
+phrase Un momento, por favor = Chwileczkę, proszę
+
+phrase ¿Diga? = Słucham? (przez telefon)
+  note: Tak odbiera się telefon w Hiszpanii. Często mówi się też po prostu „¿Sí?”.
+  latam: ¿Aló? | W wielu krajach. W Meksyku mówi się „¿Bueno?”.
+
+dialogue home-phone = Rozmowa przez telefon
+  situation: Adam dzwoni do Marty.
+  - Marta: ¿Diga? = Słucham?
+  - Adam: Hola, Marta. Soy Adam. ¿Qué estás haciendo? = Cześć, Marta. Tu Adam. Co teraz robisz?
+  - Marta: Estoy cocinando. ¿Y tú? = Gotuję. A ty?
+  - Adam: Estoy en el parque con Pablo. Estamos esperando a Ana. = Jestem w parku z Pablem. Czekamy na Anę.
+  - Marta: Ahora mismo no puedo hablar. ¿Te llamo luego? = W tej chwili nie mogę rozmawiać. Zadzwonić do ciebie później?
+  - Adam: Sí, gracias. ¡Hasta luego! = Tak, dzięki. Na razie!
+
+match house-people-match
+  items: vecino, ruido, periódico, correo, radio
+
+match house-now-verbs-match
+  items: llamar, contestar, mirar, llorar, aprender
+
+match house-time-match
+  items: ya, todavía, ahora mismo, un-momento-por-favor, diga
+
+cloze house-working-cloze <- estar-gerund, ahora, trabajar
+  es: Ahora estoy ___.
+  pl: Teraz pracuję.
+  answers: trabajando
+  base: trabajar
+  why: Czasowniki na „-ar” mają końcówkę „-ando”.
+
+cloze house-writing-cloze <- estar-gerund, escribir, correo
+  es: Estoy ___ un correo.
+  pl: Piszę maila.
+  answers: escribiendo
+  base: escribir
+  why: Czasowniki na „-er” i „-ir” mają końcówkę „-iendo”.
+
+cloze house-sleeping-cloze <- estar-gerund, estar, niño
+  es: Los niños ___ durmiendo.
+  pl: Dzieci śpią.
+  answers: están
+  base: estar
+
+translate house-doing-translate <- estar-gerund, hacer
+  pl: Co teraz robisz?
+  answers: ¿Qué estás haciendo? | ¿Qué estás haciendo ahora? | ¿Qué haces ahora? | ¿Qué haces? | ¿Ahora qué estás haciendo? | ¿Ahora qué haces? | ¿Qué estás haciendo ahora mismo? | ¿Qué haces ahora mismo?
+
+translate house-learning-translate <- aprender, estar-gerund
+  pl: Uczę się hiszpańskiego.
+  answers: Estoy aprendiendo español. | Aprendo español. | Estudio español. | Estoy estudiando español. | Yo aprendo español. | Yo estudio español. | Yo estoy aprendiendo español. | Yo estoy estudiando español.
+
+understand house-noise-understand <- vecino, ruido
+  es: Los vecinos hacen mucho ruido.
+  answers: Sąsiedzi bardzo hałasują. | Sąsiedzi robią dużo hałasu. | Sąsiedzi robią duży hałas. | Sąsiedzi strasznie hałasują. | Sąsiedzi mocno hałasują. | Sąsiedzi są bardzo głośni. | Sąsiedzi robią wiele hałasu.
+
+order house-newspaper-order <- periódico, estar-gerund
+  tokens: Pablo / está / leyendo / el periódico
+
+choice! house-eating-choice grammar <- estar-gerund, comer
+  ask: Ktoś dzwoni, a ty właśnie jesz. Co powiesz?
+  options-es: Soy comiendo. | *Estoy comiendo. | Estoy comer.
+  why: Potrzebne jest „estar” i forma na „-iendo”.
+
+choice! house-phone-choice reading <- home-phone
+  dialogue: home-phone
+  ask: Dlaczego Marta nie może rozmawiać?
+  options: Czeka na Anę | Jest w parku | *Właśnie gotuje
+
+listen! house-children-listening <- niño
+  hear: Los niños están durmiendo.
+  ask: Co robią dzieci?
+  options: Jedzą | *Śpią | Czytają
+
+listen house-still-listening <- todavía
+  hear: Marta todavía está trabajando.
+  ask: Co wiadomo o Marcie?
+  options: *Jeszcze pracuje | Już skończyła pracę | Szuka pracy
