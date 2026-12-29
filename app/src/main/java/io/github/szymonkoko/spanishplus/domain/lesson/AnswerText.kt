@@ -66,4 +66,4 @@ private val POLISH_OPTIONAL_MARKS = mapOf(
  * Question words are not here: inside a question, "donde" cannot be taken for anything but "dónde".
  */
 private val OTHER_WORDS_WITHOUT_ACCENT =
-    setOf("de", "el", "esta", "estas", "mas", "mi", "se", "si", "te", "tu")
+    setOf("bebe", "de", "el", "esta", "estas", "mas", "mi", "se", "si", "te", "tu")

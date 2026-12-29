@@ -28,8 +28,11 @@ class BundledCatalogTest {
     }
 
     @Test
-    fun `the starter pack covers the planned topics`() {
-        val expected = setOf("introductions", "numbers", "verbs", "food", "objects", "questions")
+    fun `the course covers the planned topics`() {
+        val expected = setOf(
+            "introductions", "numbers", "verbs", "food", "objects", "questions",
+            "family", "clothes", "calendar", "routine",
+        )
         assertEquals(expected, catalog.topics.map { it.id }.toSet())
         assertEquals(expected, catalog.lessons.flatMap { it.topics }.toSet())
         assertEquals(expected, catalog.vocabulary.flatMap { it.topics }.toSet())

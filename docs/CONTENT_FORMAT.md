@@ -182,7 +182,11 @@ If a file cannot be read, only file problems are reported; fix them first to see
 - Explain pairs that differ only by an accent when a learner meets them, such as `sí` and `si`.
 - Accepted answers keep their accents. [LESSONS.md](LESSONS.md) says when a missing accent is only a slip. If a new word means something else without its accent, add the unaccented form to `OTHER_WORDS_WITHOUT_ACCENT`.
 
-## Review status of the starter pack
+## Review status
+
+**No native or fluent speaker has reviewed any text of the course, and nobody has listened to the clips.**
+
+### First 14 lessons (issue #2)
 
 The Spanish and Polish text was written by an AI assistant (Claude) in December 2026 and reread by it item by item. The rule for `el agua` and the regional notes for `patata`, `ordenador`, `bolígrafo`, `coche`, `gafas`, `bocadillo`, and `¿Qué hora es?` were compared with web sources, mostly search summaries of RAE pages and language blogs. ChatGPT also reviewed the text for PR #11 and found one imprecise grammar note, which was corrected. **No native speaker has reviewed it, and no spell checker was run.**
 
@@ -201,3 +205,30 @@ A native or fluent speaker of Spanish from Spain should confirm these items firs
 | `alternativeOrders` in all files | Are the listed orders natural, and is any missing? |
 
 Update this section after such a review. A corrected text also needs a new clip. Nobody has listened to the clips yet; see [AUDIO.md](AUDIO.md).
+
+### People, daily routine, and time (issue #21)
+
+The 16 lessons of `a1-family`, `a1-clothes`, `a1-calendar`, and `a1-routine` were written by an AI assistant (Claude) in December 2026. It reread every text in separate passes, but it was checking its own work. ChatGPT reviewed the text for PR #39 and found imprecise notes and one accepted answer with another meaning, which were corrected. It is not a fluent speaker either. No spell checker was run.
+
+Search summaries of RAE pages (dictionary and Diccionario panhispánico de dudas) were compared for: `azul oscuro` without agreement, `jerséis`, `el bebé`, `el uno de` and `el primero de`, `un cuarto para las ocho`, `nunca` without `no`, `flojo`, `playera`, `remera`, `campera`, `alberca`, and `pileta`. **Not looked up:** the notes about `pollera`, `chamarra`, `cartera`, `media`, `tenis`, `café`, `rosado`, `anaranjado`, `suéter`, `lindo`, and `en la noche`.
+
+A native or fluent speaker of Spanish from Spain should confirm these items first:
+
+| Item | Question |
+|---|---|
+| `Hay una mujer en la puerta.` | Is it natural for somebody who stands at the door? |
+| `¿Y qué hace?` in `dialogue.family-boyfriend` | Is it understood as a question about the job without `en la vida`? |
+| `¿Tienes mascota?` | Or rather `¿Tienes mascotas?` or `¿Tienes alguna mascota?` |
+| `Mi gato es muy vago.` | Does `vago` fit an animal? |
+| `Luis está soltero.` | `está` or `es`? |
+| `¿Vas a la fiesta con traje?`, `Hoy llevo la azul.` | `con traje` or `de traje`? Is `llevo` good for a decision made now, or rather `me pongo`? |
+| `Tengo el viernes libre.`, `El sábado estoy libre.` | Do both sound natural? |
+| `El doce de octubre es fiesta en España.` | Is `es fiesta` the usual wording? |
+| `¿Haces una fiesta?` | Is the present natural for a plan? |
+| `Está en la página treinta y tres.` | Does it work without a subject? |
+| `Me ducho y salgo.`, `Llego en diez minutos.` | Would somebody say this on the phone? |
+| `Desayuno dos huevos y un zumo.` | Is `desayunar` with a drink as its object natural? |
+| `Quiero levantarme temprano.` | `temprano` or `pronto` as the first word to teach in Spain? |
+| `Voy a ir a la montaña.`, `¿Con quién vas?` | Is `voy a ir a` too heavy next to `voy a`? |
+| `regionalVariants` in the four files | Are the countries named in the notes right? |
+| `alternativeOrders` in the ordering exercises | Are all accepted word orders natural? |
