@@ -5,8 +5,8 @@
 #   tense gerund: grammar.x        regular forms of a tense, known from the lesson with this grammar note
 #   repeats: word.a word.b         the same spelling taught twice on purpose, for example with two meanings
 
-names: Adam Ana Marta Pablo
-names: España Madrid Polonia Varsovia
+names: Adam Ana Coco Elena Luis Marta Pablo
+names: España Madrid Polonia Sevilla Varsovia
 
 word.hacer: hago
 word.querer: quiero quieres quiere queremos queréis quieren
@@ -14,4 +14,24 @@ grammar.ser-present: yo tú él ella nosotros nosotras vosotros vosotras ellos e
 grammar.articles: el la los las un una unos unas
 grammar.ir-present: a al
 grammar.hay-or-esta: hay
-grammar.gustar: me te
+grammar.gustar: me te gustan
+phrase.cuanto-cuesta: cuestan
+
+repeats: word.manana word.manana-poranek
+repeats: word.tarde word.tarde-adverbio
+
+grammar.possessives-our: del
+word.bueno: buen
+word.jersey: jerséis
+word.veintiuno: veintiún
+word.empezar: empiezo empiezas empieza empiezan
+word.ponerse: pongo
+word.salir: salgo
+word.despertarse: despierto despiertas despierta despiertan
+word.volver: vuelvo vuelves vuelve vuelven
+word.acostarse: acuesto acuestas acuesta acuestan
+word.dormir: duermo duermes duerme duermen
+word.entender: entiendo entiendes entiende entienden
+word.ver: veo ves ve vemos veis ven
+word.jugar: juego juegas juega juegan
+word.preferir: prefiero prefieres prefiere prefieren

@@ -1,0 +1,455 @@
+# Unit 7 of the course map. The format is described in docs/AUTHORING.md.
+
+unit a1-family | A1 | family | Rodzina i wygląd
+
+lesson family-close | Moja rodzina
+
+n.f familia = rodzina
+  e: Mi familia es de Polonia. = Moja rodzina jest z Polski.
+n.m padre = ojciec
+  note: Liczba mnoga „los padres” znaczy najczęściej „rodzice”. Tata to „papá”.
+  e: Mi padre trabaja mucho. = Mój ojciec dużo pracuje.
+  e: ¿Dónde están tus padres? = Gdzie są twoi rodzice?
+n.f madre = matka
+  note: Mama to „mamá”, z akcentem na końcu.
+  e: Mi madre es profesora. = Moja mama jest nauczycielką.
+n.m hermano / hermana = brat (siostra)
+  note: Liczba mnoga „hermanos” znaczy „bracia” albo „rodzeństwo”.
+  e: Mi hermano vive en Madrid. = Mój brat mieszka w Madrycie.
+  e: Mi hermana tiene dos hijos. = Moja siostra ma dwoje dzieci.
+n.m hijo / hija = syn (córka)
+  note: „Hijos” to „synowie” albo ogólnie czyjeś dzieci, także dorosłe.
+  e: Mi hijo tiene cinco años. = Mój syn ma pięć lat.
+  e: Mi hija tiene catorce años. = Moja córka ma czternaście lat.
+n.m marido = mąż
+  latam: esposo | W Hiszpanii brzmi zwykle bardziej oficjalnie.
+  e: Mi marido se llama Pablo. = Mój mąż ma na imię Pablo.
+n.f mujer = kobieta; żona
+  note: „Mi mujer” to w Hiszpanii zwykłe „moja żona”.
+  latam: esposa | W znaczeniu „żona”. W Hiszpanii brzmi zwykle bardziej oficjalnie.
+  e: La mujer de Pablo es polaca. = Żona Pabla jest Polką.
+  e: Hay una mujer en la puerta. = Przy drzwiach stoi jakaś kobieta.
+n.m hombre = mężczyzna
+  e: El hombre de las gafas es mi padre. = Mężczyzna w okularach to mój ojciec.
+n.m niño / niña = dziecko, chłopiec (dziewczynka)
+  note: „Los niños” to dzieci w ogóle. O własnych dzieciach mówi się częściej „mis hijos”.
+  e: Los niños están en casa. = Dzieci są w domu.
+  e: La niña tiene seis años. = Dziewczynka ma sześć lat.
+n.m bebé = niemowlę, małe dziecko
+  note: W Hiszpanii mówi się „el bebé” także o dziewczynce. Bez akcentu „bebe” znaczy „pije”.
+  e: El bebé tiene hambre. = Niemowlę jest głodne.
+adj casado / casada = żonaty (zamężna)
+  note: W Hiszpanii mówi się zwykle „estar casado”.
+  e: Mi hermano está casado. = Mój brat jest żonaty.
+  e: ¿Estás casada? = Jesteś mężatką?
+adj soltero / soltera = nieżonaty (niezamężna)
+  e: Luis está soltero. = Luis jest kawalerem.
+adj mayor = starszy
+  note: Jedna forma dla obu rodzajów: „mi hermano mayor”, „mi hermana mayor”.
+  e: Mi hermano mayor vive en Varsovia. = Mój starszy brat mieszka w Warszawie.
+adj menor = młodszy
+  note: O rodzeństwie mówi się w Hiszpanii równie często „pequeño”: „mi hermana pequeña”.
+  e: Mi hermana menor estudia español. = Moja młodsza siostra uczy się hiszpańskiego.
+prep con = z (kimś, czymś)
+  note: „Ze mną” to jedno słowo: „conmigo”, a „z tobą” – „contigo”.
+  e: Vivo con mis padres. = Mieszkam z rodzicami.
+  e: Un café con leche, por favor. = Poproszę kawę z mlekiem.
+
+grammar possessives = „Mi”, „tu”, „su”: czyj? czyja?
+  body: Przed rzeczownikiem „mi” znaczy „mój” i „moja”, „tu” – „twój” i „twoja”, a „su” – „jego”, „jej” albo „pana”, „pani”. Rodzaj nie ma tu znaczenia. Gdy osób lub rzeczy jest więcej, dodaje się „-s”: „mis hermanos”. Uważaj na akcent: „tu” to „twój”, a „tú” to „ty”.
+  row: yo | mi hermano, mis hermanos | mój brat, moi bracia
+  row: tú | tu hermana, tus hermanas | twoja siostra, twoje siostry
+  row: él, ella, usted | su hijo, sus hijos | jego (jej) syn, jego (jej) synowie
+  e: Mi hermano vive en Madrid. = Mój brat mieszka w Madrycie.
+  e: ¿Dónde están tus padres? = Gdzie są twoi rodzice?
+  e: Ana vive con sus padres. = Ana mieszka z rodzicami. // Dosłownie „ze swoimi rodzicami”. „Sus”, bo „padres” to liczba mnoga.
+
+dialogue family-photo = Zdjęcie rodzinne
+  situation: Marta pokazuje Adamowi zdjęcie swojej rodziny.
+  - Adam: ¿Quién es ella? = Kim ona jest?
+  - Marta: Es mi hermana Elena. = To moja siostra Elena.
+  - Adam: ¿Y los niños? = A dzieci?
+  - Marta: Son sus hijos, Luis y Ana. = To jej dzieci, Luis i Ana.
+  - Adam: ¿Tu hermana vive en Madrid? = Twoja siostra mieszka w Madrycie?
+  - Marta: Sí, con su marido y los niños. = Tak, z mężem i dziećmi.
+
+match family-close-match
+  items: padre, madre, hermano, hijo, marido, mujer
+match family-people-match
+  items: hombre, niño, bebé, casado, soltero
+match family-older-match
+  items: familia, mayor, menor, con
+cloze family-my-parents-cloze <- possessives, padre, con
+  es: Vivo con ___ padres.
+  pl: Mieszkam z rodzicami.
+  answers: mis
+  why: „Padres” to liczba mnoga, więc mówi się „mis”, a nie „mi”.
+cloze family-his-children-cloze <- possessives, hijo
+  es: Pablo vive con ___ hijos.
+  pl: Pablo mieszka ze swoimi dziećmi.
+  answers: sus
+  why: „Jego” i „swój” to „su”, a przy liczbie mnogiej „sus”.
+translate family-teacher-translate <- madre, possessives
+  pl: Moja mama jest nauczycielką.
+  answers: Mi madre es profesora. | Mi mamá es profesora. | Mi madre es maestra. | Mi mamá es maestra.
+translate family-two-children-translate <- hermano, hijo
+  pl: Moja siostra ma dwoje dzieci.
+  answers: Mi hermana tiene dos hijos. | Mi hermana tiene dos niños.
+  why: O czyichś dzieciach mówi się „hijos”.
+understand family-married-understand <- hermano, mayor, casado
+  es: Mi hermano mayor está casado.
+  answers: Mój starszy brat jest żonaty. | Mój starszy brat ma żonę.
+order family-older-brother-order <- hermano, mayor
+  tokens: mi / hermano / mayor / vive / en / Varsovia
+  also: en / Varsovia / vive / mi / hermano / mayor
+choice! family-photo-choice reading <- family-photo, hermano
+  dialogue: family-photo
+  ask: Kim jest Elena?
+  options: *Siostrą Marty | Córką Marty | Żoną Adama
+  why: Marta mówi: „Es mi hermana Elena”.
+listen family-husband-listening <- marido
+  hear: Mi marido se llama Pablo.
+  ask: Kim jest Pablo?
+  options: *Mężem tej osoby | Bratem tej osoby | Synem tej osoby
+listen family-photo-listening
+  hear: family-photo
+  ask: Z kim mieszka siostra Marty?
+  options: *Z mężem i dziećmi | Z rodzicami | Z Martą
+  why: Marta mówi: „con su marido y los niños”.
+recall family-woman-recall
+  item: mujer
+
+lesson family-wider | Dziadkowie, kuzyni i zwierzęta
+
+n.m abuelo / abuela = dziadek (babcia)
+  note: „Los abuelos” to „dziadkowie”, czyli babcia i dziadek.
+  e: La casa de mis abuelos es muy grande. = Dom moich dziadków jest bardzo duży.
+  e: Nuestra abuela vive en Sevilla. = Nasza babcia mieszka w Sewilli.
+n.m nieto / nieta = wnuk (wnuczka)
+  e: Mis abuelos tienen ocho nietos. = Moi dziadkowie mają ośmioro wnuków.
+n.m tío / tía = wujek (ciocia)
+  note: W Hiszpanii „tío” i „tía” to potocznie także „facet” i „babka”.
+  e: Mi tío trabaja en Madrid. = Mój wujek pracuje w Madrycie.
+  e: Mi tía es la hermana de mi madre. = Moja ciocia to siostra mojej mamy.
+n.m primo / prima = kuzyn (kuzynka)
+  e: Mi prima Ana vive en Polonia. = Moja kuzynka Ana mieszka w Polsce.
+  e: Mis primos son de Madrid. = Moi kuzyni są z Madrytu.
+n.m sobrino / sobrina = siostrzeniec, bratanek (siostrzenica, bratanica)
+  note: Hiszpański nie rozróżnia dzieci siostry i dzieci brata.
+  e: Mi sobrina tiene tres años. = Moja siostrzenica ma trzy lata. // Bez kontekstu może to być także bratanica.
+n.m novio / novia = chłopak (dziewczyna)
+  note: O kimś, z kim jest się w związku. Także narzeczony i pan młody.
+  e: Mi hermana vive con su novio. = Moja siostra mieszka ze swoim chłopakiem.
+n.m pariente = krewny
+  note: O kobiecie: „la pariente”. Nie myl z angielskim „parents”. Rodzice to „los padres”.
+  e: Tengo parientes en Polonia. = Mam krewnych w Polsce.
+n.f foto = zdjęcie
+  note: Rodzaj żeński, bo to skrót od „fotografía”.
+  e: En la mesa hay una foto de mi familia. = Na stole stoi zdjęcie mojej rodziny.
+n.m perro = pies
+  e: Nuestro perro se llama Coco. = Nasz pies wabi się Coco.
+  e: ¿Cómo se llama vuestro perro? = Jak się wabi wasz pies?
+n.m gato = kot
+  e: Tengo dos gatos. = Mam dwa koty.
+n.m animal = zwierzę
+  e: Me gustan los animales. = Lubię zwierzęta.
+n.f mascota = zwierzę domowe, pupil
+  note: Znaczy też „maskotka” w sensie symbolu, na przykład drużyny.
+  e: ¿Tienes mascota? = Masz jakieś zwierzę w domu?
+phrase Se llama… = Ma na imię…
+  note: Tak samo mówi się o zwierzętach. O kilku osobach: „se llaman…”.
+phrase ¿Tienes hermanos? = Masz rodzeństwo?
+phrase Soy hijo único = Jestem jedynakiem
+  note: Kobieta powie „soy hija única”.
+
+grammar possessives-our = „Nuestro”, „vuestro” i „de”
+  body: „Nuestro” (nasz) i „vuestro” (wasz) zmieniają się jak przymiotniki na „-o”: „nuestro tío”, „nuestra tía”, „nuestros primos”. „Su” znaczy też „ich”. Czyjąś rzecz lub krewnego opisuje się przyimkiem „de”: „la casa de Ana” to „dom Any”. „De” i „el” zlewają się w „del”: „la casa del profesor”. W Ameryce Łacińskiej nie mówi się „vuestro”, tylko „su”.
+  row: nosotros, nosotras | nuestro tío, nuestra tía | nasz wujek, nasza ciocia
+  row: vosotros, vosotras | vuestro primo, vuestra prima | wasz kuzyn, wasza kuzynka
+  row: ellos, ellas, ustedes | su abuelo, su abuela | ich dziadek, ich babcia
+  e: Nuestra abuela vive en Sevilla. = Nasza babcia mieszka w Sewilli.
+  e: ¿Cómo se llama vuestro perro? = Jak się wabi wasz pies?
+  e: La casa de mis abuelos es muy grande. = Dom moich dziadków jest bardzo duży.
+
+dialogue family-siblings = Rodzeństwo i zwierzęta
+  situation: Pablo i Marta rozmawiają przy kawie.
+  - Pablo: ¿Tienes hermanos? = Masz rodzeństwo?
+  - Marta: No, soy hija única. ¿Y tú? = Nie, jestem jedynaczką. A ty?
+  - Pablo: Yo tengo una hermana y dos sobrinos. = Ja mam siostrę i dwóch siostrzeńców.
+  - Marta: ¿Tienes mascota? = Masz jakieś zwierzę w domu?
+  - Pablo: Sí, un perro. Se llama Coco. = Tak, psa. Wabi się Coco.
+  - Marta: Yo tengo dos gatos. = Ja mam dwa koty.
+
+match family-relatives-match
+  items: abuelo, nieto, tío, primo, sobrino, novio
+match family-animals-match
+  items: perro, gato, animal, mascota, foto, pariente
+match family-phrases-match
+  items: Se llama, ¿Tienes hermanos?, Soy hijo único
+cloze family-our-grandmother-cloze <- possessives-our, abuelo
+  es: ___ abuela vive en Sevilla.
+  pl: Nasza babcia mieszka w Sewilli.
+  answers: Nuestra
+  why: „Abuela” jest rodzaju żeńskiego, więc „nuestra”.
+cloze family-del-cloze <- possessives-our
+  es: La casa ___ profesor es grande.
+  pl: Dom nauczyciela jest duży.
+  answers: del
+  why: „De” i „el” zlewają się w jedno słowo: „del”.
+translate family-two-cats-translate <- gato
+  pl: Mam dwa koty.
+  answers: Tengo dos gatos. | Yo tengo dos gatos.
+translate family-siblings-translate <- tienes-hermanos
+  pl: Masz rodzeństwo?
+  answers: ¿Tienes hermanos? | ¿Tú tienes hermanos? | ¿Tienes algún hermano?
+  why: Hiszpański używa tu zwykłej liczby mnogiej: „hermanos” to bracia, ale też rodzeństwo.
+understand family-uncle-understand <- tío
+  es: Mi tío trabaja en Madrid.
+  answers: Mój wujek pracuje w Madrycie. | Mój wuj pracuje w Madrycie. | Mój stryj pracuje w Madrycie.
+order family-grandparents-house-order <- abuelo, possessives-our
+  tokens: la / casa / de / mis / abuelos / es / muy / grande
+  also: es / muy / grande / la / casa / de / mis / abuelos
+choice! family-cousin-choice <- primo, tío
+  ask: Kto to jest?
+  es: el hijo de mi tío
+  options-es: *mi primo | mi sobrino | mi nieto
+  why: Syn wujka to kuzyn, czyli „primo”.
+choice family-siblings-choice reading <- family-siblings, soy-hijo-unico
+  dialogue: family-siblings
+  ask: Co wiadomo o Marcie?
+  options: *Nie ma rodzeństwa i ma dwa koty | Ma siostrę i psa | Ma dwóch siostrzeńców
+  why: „Soy hija única” znaczy „jestem jedynaczką”.
+listen! family-niece-listening <- sobrino
+  hear: Mi sobrina tiene tres años.
+  ask: Kto ma trzy lata?
+  options: *Córka brata lub siostry tej osoby | Córka tej osoby | Wnuczka tej osoby
+  why: „Sobrina” to siostrzenica albo bratanica, a „nieta” – wnuczka.
+recall family-relative-recall
+  item: pariente
+
+lesson family-looks | Jak wygląda?
+
+adj alto / alta = wysoki
+  e: Mi hermano es muy alto. = Mój brat jest bardzo wysoki.
+adj bajo / baja = niski
+  e: Mi abuela es baja. = Moja babcia jest niska.
+adj delgado / delgada = szczupły
+  e: Luis es alto y delgado. = Luis jest wysoki i szczupły.
+adj gordo / gorda = gruby
+  note: O ludziach brzmi niegrzecznie, tak jak po polsku.
+  e: Nuestro gato es muy gordo. = Nasz kot jest bardzo gruby.
+adj guapo / guapa = przystojny, ładny
+  note: Mówi się tak o ludziach, a nie o rzeczach.
+  e: Tu novio es muy guapo. = Twój chłopak jest bardzo przystojny.
+adj feo / fea = brzydki
+  e: Mi coche es viejo y feo. = Mój samochód jest stary i brzydki.
+adj joven = młody
+  note: Jedna forma dla obu rodzajów. W liczbie mnogiej pojawia się akcent: „jóvenes”.
+  e: La profesora es muy joven. = Nauczycielka jest bardzo młoda.
+adj viejo / vieja = stary
+  note: O starszej osobie grzeczniej jest powiedzieć „mayor”: „mi abuelo es muy mayor”.
+  e: Mi ordenador es muy viejo. = Mój komputer jest bardzo stary.
+n.m pelo = włosy
+  note: Włosy na głowie to liczba pojedyncza: „el pelo”.
+  e: Ana tiene el pelo largo. = Ana ma długie włosy.
+adj largo / larga = długi
+  note: Nie myl z angielskim „large”. Duży to „grande”.
+  e: Ana tiene el pelo largo. = Ana ma długie włosy.
+adj corto / corta = krótki
+  e: Pablo tiene el pelo corto. = Pablo ma krótkie włosy.
+adj rizado / rizada = kręcony
+  e: Mi hermana tiene el pelo rizado. = Moja siostra ma kręcone włosy.
+adj moreno / morena = ciemnowłosy
+  note: Może też znaczyć „o ciemnej cerze” albo „opalony”.
+  e: Marta es morena. = Marta ma ciemne włosy.
+adj rubio / rubia = jasnowłosy, blond
+  e: Mi hija es rubia. = Moja córka jest blondynką.
+n.m ojo = oko
+  e: El bebé tiene los ojos grandes. = Niemowlę ma duże oczy.
+n.f barba = broda
+  note: Chodzi o zarost. Część twarzy to „la barbilla”.
+  e: Mi padre tiene barba. = Mój ojciec ma brodę.
+phrase ¿Cómo es? = Jaki on jest? / Jaka ona jest?
+  note: Pytanie o wygląd lub charakter. „¿Cómo está?” to pytanie o samopoczucie.
+
+grammar describing-people = Jak opisać wygląd
+  body: O wzroście, sylwetce i wieku mówi się z „ser”: „es alta”, „es joven”. O włosach, oczach i brodzie – z „tener”. Przy „pelo” i „ojos” stoi wtedy rodzajnik: „tiene el pelo corto”, „tiene los ojos grandes”, a przy „barba” go nie ma. Przymiotnik zgadza się z tym, co opisuje: „ella es alta”, ale „ella tiene el pelo largo”.
+  row: ser | es alto, es alta | jest wysoki, jest wysoka
+  row: tener z rodzajnikiem | tiene el pelo corto | ma krótkie włosy
+  row: tener bez rodzajnika | tiene barba | ma brodę
+  e: Mi hermano es muy alto. = Mój brat jest bardzo wysoki.
+  e: El bebé tiene los ojos grandes. = Niemowlę ma duże oczy.
+  e: Mi padre tiene barba. = Mój ojciec ma brodę.
+
+dialogue family-cousin-looks = Jak wygląda twój kuzyn?
+  situation: Elena ma odebrać z dworca kuzyna Luisa. Nigdy go nie widziała.
+  - Elena: ¿Cómo es tu primo? = Jak wygląda twój kuzyn?
+  - Luis: Es alto y delgado. = Jest wysoki i szczupły.
+  - Elena: ¿Es rubio? = Jest blondynem?
+  - Luis: No, es moreno y tiene el pelo corto. = Nie, ma ciemne, krótkie włosy.
+  - Elena: ¿Tiene barba? = Ma brodę?
+  - Luis: Sí, y tiene una mochila muy grande. = Tak, i ma bardzo duży plecak.
+
+match family-looks-match
+  items: alto, bajo, delgado, gordo, guapo, feo
+match family-age-match
+  items: joven, viejo, largo, corto, rizado
+match family-hair-match
+  items: pelo, ojo, barba, moreno, rubio, ¿Cómo es?
+cloze family-long-hair-cloze <- describing-people, pelo
+  es: Ana ___ el pelo largo.
+  pl: Ana ma długie włosy.
+  answers: tiene | lleva
+  why: O włosach mówi się z „tener”, a nie z „ser”.
+cloze family-young-parents-cloze <- joven
+  es: Mis padres son muy ___.
+  pl: Moi rodzice są bardzo młodzi.
+  answers: jóvenes
+  base: joven
+  why: W liczbie mnogiej dochodzi „-es” i akcent: „jóvenes”.
+cloze family-big-eyes-cloze <- describing-people, ojo
+  es: El bebé tiene ___ ojos grandes.
+  pl: Niemowlę ma duże oczy.
+  answers: los
+  why: W opisie oczu i włosów po „tener” stoi rodzajnik.
+choice! family-tall-sister-choice grammar <- describing-people, alto
+  ask: „Moja siostra jest wysoka”. Które zdanie jest poprawne?
+  options-es: *Mi hermana es alta. | Mi hermana es alto. | Mi hermana tiene alta.
+  why: O wzroście mówi się z „ser”, a przymiotnik ma rodzaj żeński, tak jak „hermana”.
+translate family-slim-translate <- alto, delgado
+  pl: Luis jest wysoki i szczupły.
+  answers: Luis es alto y delgado. | Luis es delgado y alto.
+translate family-beard-translate <- barba
+  pl: Mój ojciec ma brodę.
+  answers: Mi padre tiene barba. | Mi padre lleva barba. | Mi papá tiene barba. | Mi papá lleva barba.
+understand family-blonde-understand <- rubio
+  es: Mi hija es rubia.
+  answers: Moja córka jest blondynką. | Moja córka ma blond włosy. | Moja córka ma jasne włosy. | Moja córka jest jasnowłosa.
+order family-curly-order <- pelo, rizado
+  tokens: mi / hermana / tiene / el / pelo / rizado
+choice! family-cousin-looks-choice reading <- family-cousin-looks
+  dialogue: family-cousin-looks
+  ask: Kogo szuka Elena?
+  options: *Wysokiego bruneta z brodą | Wysokiego blondyna z brodą | Niskiego bruneta z długimi włosami
+  why: Kuzyn jest „alto” i „moreno”, ma „el pelo corto” i brodę.
+listen family-short-hair-listening <- pelo, corto
+  hear: Pablo tiene el pelo corto.
+  ask: Jakie włosy ma Pablo?
+  options: *Krótkie | Długie | Kręcone
+recall family-handsome-recall
+  item: guapo
+
+lesson family-character | Jaki jest?
+
+adj simpático / simpática = sympatyczny, miły
+  e: Ana es muy simpática. = Ana jest bardzo sympatyczna.
+adj amable = uprzejmy
+  e: El profesor es muy amable. = Nauczyciel jest bardzo uprzejmy.
+adj alegre = wesoły
+  e: Pablo es una persona alegre. = Pablo jest wesołą osobą.
+adj serio / seria = poważny
+  e: Mi abuelo es serio, pero amable. = Mój dziadek jest poważny, ale uprzejmy.
+adj divertido / divertida = zabawny
+  e: Tu hermana es muy divertida. = Twoja siostra jest bardzo zabawna.
+adj aburrido / aburrida = nudny
+  note: Z „estar” znaczy „znudzony”: „estoy aburrido” to „nudzę się”.
+  e: El libro es aburrido. = Książka jest nudna.
+adj tranquilo / tranquila = spokojny
+  e: Nuestro perro es muy tranquilo. = Nasz pies jest bardzo spokojny.
+adj inteligente = inteligentny
+  e: Mis nietos son muy inteligentes. = Moje wnuki są bardzo inteligentne.
+adj trabajador / trabajadora = pracowity
+  note: Przymiotniki na „-dor” mają osobną formę żeńską: „trabajadora”.
+  e: Marta es muy trabajadora. = Marta jest bardzo pracowita.
+adj vago / vaga = leniwy
+  note: Potoczne w Hiszpanii. Neutralne słowo to „perezoso”.
+  latam: flojo | W wielu krajach, między innymi w Meksyku.
+  e: Mi gato es muy vago. = Mój kot jest bardzo leniwy.
+adj tímido / tímida = nieśmiały
+  e: Mi hijo es un poco tímido. = Mój syn jest trochę nieśmiały.
+adj bueno / buena = dobry
+  note: Przed rzeczownikiem męskim skraca się do „buen”: „un buen amigo”.
+  e: Luis es un buen amigo. = Luis jest dobrym przyjacielem.
+  e: Elena es una buena persona. = Elena jest dobrym człowiekiem.
+n.f persona = osoba
+  note: Zawsze rodzaju żeńskiego, także o mężczyźnie.
+  e: Pablo es una persona alegre. = Pablo jest wesołą osobą.
+adj mucho / mucha = dużo, wiele
+  e: Tengo muchos amigos. = Mam wielu przyjaciół.
+  e: Bebo mucha agua. = Piję dużo wody.
+phrase Un poco = Trochę
+  note: Przed rzeczownikiem z „de”: „un poco de agua”.
+conj pero = ale
+  note: Nie myl z „perro” (pies). W „pero” słychać krótkie „r”, a w „perro” długie i mocne.
+  e: Luis es tímido, pero muy divertido. = Luis jest nieśmiały, ale bardzo zabawny.
+
+grammar muy-mucho = „Muy” czy „mucho”?
+  body: „Muy” znaczy „bardzo”. Stoi przed przymiotnikiem lub przysłówkiem i nigdy się nie zmienia: „muy simpática”, „muy bien”. „Mucho” po czasowniku znaczy „dużo” albo „bardzo” i też się nie zmienia: „trabaja mucho”, „me gusta mucho”. Przed rzeczownikiem „mucho” się odmienia: „mucho dinero”, „mucha agua”, „muchos amigos”.
+  row: przed przymiotnikiem | muy alto | bardzo wysoki
+  row: po czasowniku | trabaja mucho | dużo pracuje
+  row: przed rzeczownikiem | muchos amigos | wielu przyjaciół
+  e: Ana es muy simpática. = Ana jest bardzo sympatyczna.
+  e: Mi padre trabaja mucho. = Mój ojciec dużo pracuje.
+  e: Tengo muchos amigos. = Mam wielu przyjaciół.
+
+dialogue family-boyfriend = Nowy chłopak
+  situation: Elena opowiada Marcie o swoim nowym chłopaku.
+  - Marta: ¿Cómo es tu novio? = Jaki jest twój chłopak?
+  - Elena: Es muy simpático, pero un poco tímido. = Jest bardzo sympatyczny, ale trochę nieśmiały.
+  - Marta: ¿Y qué hace? = A czym się zajmuje?
+  - Elena: Es profesor. Trabaja mucho. = Jest nauczycielem. Dużo pracuje.
+  - Marta: ¿Es muy serio? = Jest bardzo poważny?
+  - Elena: No, es muy divertido. = Nie, jest bardzo zabawny.
+
+match family-character-match
+  items: simpático, amable, alegre, serio, divertido, aburrido
+match family-character-more-match
+  items: tranquilo, inteligente, trabajador, vago, tímido, bueno
+match family-small-words-match
+  items: persona, mucho, Un poco, pero
+cloze family-very-nice-cloze <- muy-mucho, simpático
+  es: Ana es ___ simpática.
+  pl: Ana jest bardzo sympatyczna.
+  answers: muy
+  why: Przed przymiotnikiem stoi „muy”, a nie „mucho”.
+cloze family-many-friends-cloze <- muy-mucho, mucho
+  es: Tengo ___ amigos.
+  pl: Mam wielu przyjaciół.
+  answers: muchos
+  base: mucho
+  why: Przed rzeczownikiem „mucho” przyjmuje jego rodzaj i liczbę: „muchos amigos”.
+cloze family-hardworking-cloze <- trabajador
+  es: Marta es muy ___.
+  pl: Marta jest bardzo pracowita.
+  answers: trabajadora
+  base: trabajador
+choice! family-muy-mucho-choice grammar <- muy-mucho
+  ask: „Mój ojciec dużo pracuje”. Które zdanie jest poprawne?
+  options-es: *Mi padre trabaja mucho. | Mi padre trabaja muy. | Mi padre trabaja muchos.
+  why: Po czasowniku stoi „mucho”, zawsze w tej samej formie.
+choice family-opposite-choice <- vago, trabajador
+  ask: Które słowo znaczy coś przeciwnego niż „trabajador”?
+  options-es: *vago | amable | serio
+translate family-shy-son-translate <- tímido, un-poco
+  pl: Mój syn jest trochę nieśmiały.
+  answers: Mi hijo es un poco tímido. | Mi hijo es algo tímido.
+translate family-shy-funny-translate <- pero, tímido, divertido
+  pl: Luis jest nieśmiały, ale bardzo zabawny.
+  answers: Luis es tímido, pero muy divertido. | Luis es tímido, pero muy gracioso.
+understand family-calm-dog-understand <- tranquilo
+  es: Nuestro perro es muy tranquilo.
+  answers: Nasz pies jest bardzo spokojny.
+order family-good-friend-order <- bueno
+  tokens: Luis / es / un / buen / amigo
+  why: Przed rzeczownikiem męskim „bueno” skraca się do „buen”.
+listen family-boyfriend-listening
+  hear: family-boyfriend
+  ask: Jaki jest chłopak Eleny?
+  options: *Nieśmiały i zabawny | Poważny i leniwy | Spokojny i nudny
+  why: Elena mówi: „un poco tímido” i „muy divertido”.
+listen family-boring-book-listening <- aburrido
+  hear: El libro es aburrido.
+  ask: Jaka jest książka?
+  options: *Nudna | Zabawna | Krótka
+recall family-kind-recall
+  item: amable
