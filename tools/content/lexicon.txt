@@ -19,6 +19,7 @@ phrase.cuanto-cuesta: cuestan
 
 repeats: word.manana word.manana-poranek
 repeats: word.tarde word.tarde-adverbio
+repeats: word.naranja word.naranja-fruta
 
 grammar.possessives-our: del
 word.bueno: buen
@@ -35,3 +36,18 @@ word.entender: entiendo entiendes entiende entienden
 word.ver: veo ves ve vemos veis ven
 word.jugar: juego juegas juega juegan
 word.preferir: prefiero prefieres prefiere prefieren
+
+tense gerund: grammar.estar-gerund
+word.seguir: sigo sigues sigue siguen
+word.coger: cojo
+word.primero: primer
+word.tercero: tercer
+word.cerrar: cierro cierras cierra cierran
+word.probarse: pruebo pruebas prueba prueban
+word.malo: mal
+word.fregar: friego friegas friega friegan
+word.poner: pongo
+word.llover: llueve
+word.nevar: nieva
+word.doler: duele duelen
+word.frio: fría fríos frías

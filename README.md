@@ -121,7 +121,7 @@ Work starts from a GitHub issue and is tested locally first. **Every commit, pus
 
 The nine issues of the [initial backlog](docs/backlog/README.md) are implemented. The app covers the MVP scope above and works offline:
 
-- **Content:** 30 Pre-A1/A1 lessons with 329 words, 59 phrases, and 339 exercises ([format and rules](docs/CONTENT_FORMAT.md)).
+- **Content:** 45 Pre-A1/A1 lessons with 534 words, 90 phrases, and 554 exercises ([format and rules](docs/CONTENT_FORMAT.md)).
 - **Placement:** an adaptive test of at most 20 questions, or skipping it, leads to a suggested starting lesson ([rules](docs/PLACEMENT.md)).
 - **Lessons:** sessions of 5 to 60 minutes with seven exercise types and immediate feedback ([rules](docs/LESSONS.md)).
 - **Reviews:** words and phrases come back at intervals that depend on recall ([rules](docs/REVIEWS.md)).

@@ -232,3 +232,30 @@ A native or fluent speaker of Spanish from Spain should confirm these items firs
 | `Voy a ir a la montaña.`, `¿Con quién vas?` | Is `voy a ir a` too heavy next to `voy a`? |
 | `regionalVariants` in the four files | Are the countries named in the notes right? |
 | `alternativeOrders` in the ordering exercises | Are all accepted word orders natural? |
+
+### City, shopping, home, weather, and health (issue #22)
+
+The 15 lessons of `a1-city`, `a1-shopping`, `a1-home`, and `a1-weather-health` were written by an AI assistant (Claude) in December 2026. It reread every text in a separate pass, but it was checking its own work. ChatGPT reviewed the texts for PR #40 and found imprecise notes and two accepted answers that were too loose, which were corrected. It is not a fluent speaker either. No spell checker was run.
+
+Search summaries of RAE pages were compared for: the gender of `azúcar` and `radio`, `gripe` and `gripa`, `la médica`, the forms of `fregar`, `cien` and `ciento`, the hundreds, `primer` and `tercer`, `doler`, `encantar`, `coger`, `girar` and `doblar`, `esperar`, and `boleto`. The RAE pages themselves could not be opened automatically. **Not looked up:** `estamos a treinta grados`, `cambiar de línea`, `constipado`, and the other notes about Latin America, such as those for `piso`, `nevera`, `ascensor`, `alquilar`, `plátano`, and `¿Diga?`.
+
+A native or fluent speaker of Spanish from Spain should confirm these items first:
+
+| Item | Question |
+|---|---|
+| `Hay que seguir hasta el puente.` | Natural, or rather `seguir recto`? |
+| `Hay que cambiar de línea en la plaza de España.` | `cambiar de línea` or `hacer transbordo`? |
+| `Tengo que bajar en la próxima parada.` | `bajar` or `bajarme`? |
+| `Quiero un kilo de tomates, por favor.` | Too direct next to `Póngame` or `Me pone`? Is `Póngame` still usual at the market? |
+| `Este café es muy malo.` | `es` or `está`? |
+| `Este`, `ese`, `aquel` | Is `aquel` used in everyday speech, as in `Aquella tienda es nueva.`? |
+| `Subo por la escalera.` | `la escalera` or `las escaleras`? |
+| `Tienes que ordenar tu habitación.` | `ordenar` or `recoger`? |
+| `Vivo en la segunda planta.` | Or rather `Vivo en el segundo`? |
+| `Marta no contesta al teléfono.` | `contesta al teléfono` or `coge el teléfono`? |
+| `Hoy estamos a treinta grados.` | Is it a good first way to give the temperature? |
+| `Hoy el avión no sale por la tormenta.` | Clear enough? |
+| `Necesito un medicamento para la tos.` | `medicamento` or `medicina`? |
+| `dialogue.shopping-market`, `dialogue.shopping-coat`, `dialogue.health-doctor` | Do they sound natural, with `usted` throughout? |
+| `regionalVariants` in the four files | Are the countries named in the notes right? |
+| `alternativeOrders` in the ordering exercises | Are all accepted word orders natural? |

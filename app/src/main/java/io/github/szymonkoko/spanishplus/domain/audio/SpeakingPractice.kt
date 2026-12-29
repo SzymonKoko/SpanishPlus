@@ -29,20 +29,24 @@ fun speakingItems(catalog: ContentCatalog, lesson: Lesson, introduced: Set<Strin
  * pronunciation. Accents in the spelling are the service's choice, so they do not matter.
  */
 fun wasUnderstood(expected: String, alternatives: List<String>): Boolean = alternatives.any { heard ->
-    // "21" stands for "veintiuno", "veintiún", and "veintiuna". Only the expected text tells which.
-    listOf("uno", "un", "una").any { one ->
-        matchSpanish(withNumbersAsWords(heard, one), expected) != TextMatch.DIFFERENT
-    }
+    // "21" stands for "veintiuno", "veintiún", and "veintiuna", and "200" for "doscientos" and "doscientas".
+    // Only the expected text tells which.
+    NUMBER_FORMS.any { form -> matchSpanish(withNumbersAsWords(heard, form), expected) != TextMatch.DIFFERENT }
 }
 
 /**
  * Services often write "16 años" for "dieciséis años" and "7:30" for "siete y media". The course teaches
- * numbers up to 100. [one] is how a number that ends in 1 is said here.
+ * numbers up to 1,000, which can also be written as "1.000", and prices such as "200 €".
  */
-private fun withNumbersAsWords(text: String, one: String): String =
-    comparable(CLOCK_TIME.replace(text) { timeInWords(it.groupValues[1].toInt(), it.groupValues[2].toInt()) })
+private fun withNumbersAsWords(text: String, form: NumberForm): String {
+    val withoutSigns = text.replace(THOUSANDS_POINT, "").replace("€", " euros")
+    val withoutTimes = CLOCK_TIME.replace(withoutSigns) {
+        timeInWords(it.groupValues[1].toInt(), it.groupValues[2].toInt())
+    }
+    return comparable(withoutTimes)
         .split(" ")
-        .joinToString(" ") { word -> word.toIntOrNull()?.let { numberInWords(it, one) } ?: word }
+        .joinToString(" ") { word -> word.toIntOrNull()?.let { numberInWords(it, form) } ?: word }
+}
 
 /** 7:45 is "ocho menos cuarto". The numbers left here become words later, together with all others. */
 private fun timeInWords(hour: Int, minute: Int): String {
@@ -61,14 +65,28 @@ private fun timeInWords(hour: Int, minute: Int): String {
 }
 
 /** Accents may be missing, because they do not matter here. Null for numbers that the course does not teach. */
-private fun numberInWords(number: Int, one: String): String? = when (number) {
-    1 -> one
+private fun numberInWords(number: Int, form: NumberForm): String? = when (number) {
+    1 -> form.one
     in SMALL_NUMBERS.indices -> SMALL_NUMBERS[number]
-    in 21..29 -> "veinti" + numberInWords(number - 20, one)
-    in 30..99 -> TENS[number / 10 - 3] + if (number % 10 == 0) "" else " y " + numberInWords(number % 10, one)
+    in 21..29 -> "veinti" + numberInWords(number - 20, form)
+    in 30..99 -> TENS[number / 10 - 3] + if (number % 10 == 0) "" else " y " + numberInWords(number % 10, form)
     100 -> "cien"
+    in 101..999 -> {
+        val hundreds = if (number < 200) "ciento" else HUNDREDS[number / 100 - 2] + form.hundredsEnding
+        hundreds + if (number % 100 == 0) "" else " " + numberInWords(number % 100, form)
+    }
+    1000 -> "mil"
     else -> null
 }
+
+/** How a number that ends in 1 is said, and how the hundreds from 200 to 900 end. Both depend on the noun. */
+private class NumberForm(val one: String, val hundredsEnding: String)
+
+private val NUMBER_FORMS =
+    listOf("uno", "un", "una").flatMap { one -> listOf("os", "as").map { NumberForm(one, it) } }
+
+/** The point in "1.000". */
+private val THOUSANDS_POINT = Regex("(?<=\\b\\d{1,3})\\.(?=\\d{3}\\b)")
 
 private val CLOCK_TIME = Regex("\\b([01]?\\d|2[0-3]):([0-5]\\d)\\b")
 
@@ -78,3 +96,7 @@ private val SMALL_NUMBERS = listOf(
 )
 
 private val TENS = listOf("treinta", "cuarenta", "cincuenta", "sesenta", "setenta", "ochenta", "noventa")
+
+private val HUNDREDS = listOf(
+    "doscient", "trescient", "cuatrocient", "quinient", "seiscient", "setecient", "ochocient", "novecient",
+)

@@ -11,7 +11,11 @@
     { "id": "family", "titlePl": "Rodzina i wygląd" },
     { "id": "clothes", "titlePl": "Kolory i ubrania" },
     { "id": "calendar", "titlePl": "Kalendarz i liczby do 100" },
-    { "id": "routine", "titlePl": "Mój dzień i czas wolny" }
+    { "id": "routine", "titlePl": "Mój dzień i czas wolny" },
+    { "id": "city", "titlePl": "Miasto i droga" },
+    { "id": "shopping", "titlePl": "Zakupy i ceny" },
+    { "id": "home", "titlePl": "Dom i codzienne czynności" },
+    { "id": "weather-health", "titlePl": "Pogoda i zdrowie" }
   ],
   "files": [
     "introductions.json",
@@ -24,6 +28,10 @@
     "a1-clothes.json",
     "a1-calendar.json",
     "a1-routine.json",
+    "a1-city.json",
+    "a1-shopping.json",
+    "a1-home.json",
+    "a1-weather-health.json",
     "audio.json"
   ]
 }
