@@ -86,6 +86,17 @@ class SpeakingPracticeTest {
     }
 
     @Test
+    fun `each number in a sentence has its own form`() {
+        assertTrue(
+            wasUnderstood("Hay doscientos euros y trescientas sillas.", listOf("hay 200 euros y 300 sillas")),
+        )
+        assertTrue(wasUnderstood("Necesito una cuchara y un tenedor.", listOf("necesito 1 cuchara y 1 tenedor")))
+        assertTrue(wasUnderstood("Doscientas una páginas y veintiún libros.", listOf("201 páginas y 21 libros")))
+        assertFalse(wasUnderstood("Hay doscientos euros y trescientas sillas.", listOf("hay 300 euros y 200 sillas")))
+        assertFalse(wasUnderstood("Hay doscientos euros.", listOf("hay 200 euros y 300 sillas")))
+    }
+
+    @Test
     fun `prices with a euro sign are the same words`() {
         assertTrue(wasUnderstood("El móvil cuesta doscientos euros.", listOf("el móvil cuesta 200 €")))
         assertTrue(wasUnderstood("El ordenador nuevo cuesta mil euros.", listOf("el ordenador nuevo cuesta 1.000€")))

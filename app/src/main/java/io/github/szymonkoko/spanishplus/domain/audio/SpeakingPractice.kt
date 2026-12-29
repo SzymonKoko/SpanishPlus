@@ -29,23 +29,33 @@ fun speakingItems(catalog: ContentCatalog, lesson: Lesson, introduced: Set<Strin
  * pronunciation. Accents in the spelling are the service's choice, so they do not matter.
  */
 fun wasUnderstood(expected: String, alternatives: List<String>): Boolean = alternatives.any { heard ->
-    // "21" stands for "veintiuno", "veintiún", and "veintiuna", and "200" for "doscientos" and "doscientas".
-    // Only the expected text tells which.
-    NUMBER_FORMS.any { form -> matchSpanish(withNumbersAsWords(heard, form), expected) != TextMatch.DIFFERENT }
+    matchSpanish(withNumbersAsWords(heard, expected), expected) != TextMatch.DIFFERENT
 }
 
 /**
  * Services often write "16 años" for "dieciséis años" and "7:30" for "siete y media". The course teaches
  * numbers up to 1,000, which can also be written as "1.000", and prices such as "200 €".
+ *
+ * "21" stands for "veintiuno", "veintiún", and "veintiuna", and "200" for "doscientos" and "doscientas". Only
+ * the words at the same place in [expected] tell which, and each number in a sentence can need another form.
  */
-private fun withNumbersAsWords(text: String, form: NumberForm): String {
+private fun withNumbersAsWords(text: String, expected: String): String {
     val withoutSigns = text.replace(THOUSANDS_POINT, "").replace("€", " euros")
     val withoutTimes = CLOCK_TIME.replace(withoutSigns) {
         timeInWords(it.groupValues[1].toInt(), it.groupValues[2].toInt())
     }
-    return comparable(withoutTimes)
-        .split(" ")
-        .joinToString(" ") { word -> word.toIntOrNull()?.let { numberInWords(it, form) } ?: word }
+    val expectedWords = comparable(expected).split(" ")
+    val words = mutableListOf<String>()
+    for (word in comparable(withoutTimes).split(" ")) {
+        val forms = word.toIntOrNull()?.let { number -> NUMBER_FORMS.mapNotNull { numberInWords(number, it)?.split(" ") } }
+            .orEmpty()
+        val fitting = forms.find { form ->
+            val sameRange = expectedWords.drop(words.size).take(form.size)
+            matchSpanish(form.joinToString(" "), sameRange.joinToString(" ")) != TextMatch.DIFFERENT
+        }
+        words += fitting ?: forms.firstOrNull() ?: listOf(word)
+    }
+    return words.joinToString(" ")
 }
 
 /** 7:45 is "ocho menos cuarto". The numbers left here become words later, together with all others. */

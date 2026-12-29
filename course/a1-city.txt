@@ -533,7 +533,7 @@ translate city-tickets-translate <- billete
 
 translate city-waiting-translate <- esperar, tren
   pl: Czekam na pociąg.
-  answers: Espero el tren. | Estoy esperando el tren. | Yo espero el tren. | Espero al tren. | Estoy esperando al tren.
+  answers: Espero el tren. | Estoy esperando el tren. | Yo espero el tren.
   why: „Esperar” nie potrzebuje przyimka przed rzeczą: „espero el tren”.
 
 understand city-next-stop-understand <- bajar, próximo, parada
